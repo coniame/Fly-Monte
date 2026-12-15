@@ -93,7 +93,7 @@ class FlightDynamics{
  }
 }
 
-/* Monte Free Flight 0.9.3 — anatomical flight rig. Metres, +Y up, +Z forward. */
+/* Monte Free Flight 0.9.4 — anatomical flight rig. Metres, +Y up, +Z forward. */
 function createPilot(canvas){
  const {T,RoomEnvironment,RoundedBoxGeometry,mergeGeometries}=FlightKit;
  const pi=Math.PI,sin=Math.sin,cos=Math.cos,abs=Math.abs,clamp=x=>Math.max(0,Math.min(1,x)),mix=(a,b,t)=>a+(b-a)*t;
@@ -730,9 +730,12 @@ const load9=(()=>{
    else if(now>=finish)reveal();
    return
   }
+  if(sceneName==='google'&&!good&&engine&&(elapsed>26000||(errors>=4&&elapsed>9000))){
+   write('Google 3D non disponibile. Avvio della mappa base…');engine.useBase();return
+  }
   if(elapsed>8000||errors>1)actions(true);
   if(!pilot?.textured)write('Preparazione del pilota…');
-  else if(elapsed>24000&&good===0&&sceneName!=='base')write('Vista 3D ancora in attesa. Puoi partire con la mappa base.');
+  else if(elapsed>24000&&good===0&&sceneName!=='base')write('Google 3D in attesa. A breve partirà la mappa base.');
   else if(elapsed>30000&&good===0&&sceneName==='base'&&tracking)write('La mappa non è ancora visibile. Controlla la rete o riprova.');
   else if(!engine)write('Avvio del motore geografico…');
   else if(ready)write('Preparazione del volo…');

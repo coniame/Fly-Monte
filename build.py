@@ -14,11 +14,11 @@ def include(match):
 
 
 html = re.sub(rb"{% include ([a-z0-9-]+\.txt) %}", include, body)
-expected = "c3f116bf511536c681f2c30c7b032bda328b4b87b51e6bacc0106345eb01d21d"
+expected = "f13e163c5d5af55e900f216682a2eaab159a10122ed86547b8bafc7197f65d92"
 if hashlib.sha256(html).hexdigest() != expected:
-    raise SystemExit("Verifica fallita. Controlla che i file della versione 0.9.3 siano completi.")
+    raise SystemExit("Verifica fallita. Controlla che i file della versione 0.9.4 siano completi.")
 
-destination = root / "Monte_Free_Flight_v093.html"
+destination = root / "Monte_Free_Flight_v094.html"
 if destination.exists() and destination.read_bytes() != html:
     raise SystemExit("Il file esiste già con contenuto diverso. Rinominalo per conservarlo.")
 destination.write_bytes(html)

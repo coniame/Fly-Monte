@@ -1,0 +1,9 @@
+{
+  "name": "fly-monte-ion",
+  "main": "index.mjs",
+  "compatibility_date": "2025-06-01",
+  "workers_dev": true,
+  "ratelimits": [
+    {"name": "LIMITER", "namespace_id": "2275207", "simple": {"limit": 8, "period": 60}}
+  ]
+}
