@@ -36,7 +36,7 @@ export default {
       if (env.LIMITER && !(await env.LIMITER.limit({key:ip})).success) return reply(429);
       const res = await fetch("https://api.cesium.com" + PATH, {
         headers:{Authorization:"Bearer " + token, Accept:"application/json"},
-        redirect:"error", cache:"no-store", signal:AbortSignal.timeout(10000)
+        redirect:"manual"
       });
       if (!res.ok) return reply(res.status === 429 ? 429 : 502);
       const data = await res.json();
