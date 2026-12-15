@@ -1,0 +1,6 @@
+title: Monte Free Flight
+lang: it
+exclude:
+  - README.md
+  - build.py
+  - Monte_Free_Flight_v093.html

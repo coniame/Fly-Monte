@@ -1,0 +1,486 @@
+
+/* @mapbox/vector-tile, @mapbox/point-geometry, pbf
+Copyright (c) 2024, Mapbox
+
+All rights reserved.
+
+Redistribution and use in source and binary forms, with or without modification,
+are permitted provided that the following conditions are met:
+
+    * Redistributions of source code must retain the above copyright notice,
+      this list of conditions and the following disclaimer.
+    * Redistributions in binary form must reproduce the above copyright notice,
+      this list of conditions and the following disclaimer in the documentation
+      and/or other materials provided with the distribution.
+    * Neither the name of Mapbox nor the names of its contributors
+      may be used to endorse or promote products derived from this software
+      without specific prior written permission.
+
+THIS SOFTWARE IS PROVIDED BY THE COPYRIGHT HOLDERS AND CONTRIBUTORS
+"AS IS" AND ANY EXPRESS OR IMPLIED WARRANTIES, INCLUDING, BUT NOT
+LIMITED TO, THE IMPLIED WARRANTIES OF MERCHANTABILITY AND FITNESS FOR
+A PARTICULAR PURPOSE ARE DISCLAIMED. IN NO EVENT SHALL THE COPYRIGHT OWNER OR
+CONTRIBUTORS BE LIABLE FOR ANY DIRECT, INDIRECT, INCIDENTAL, SPECIAL,
+EXEMPLARY, OR CONSEQUENTIAL DAMAGES (INCLUDING, BUT NOT LIMITED TO,
+PROCUREMENT OF SUBSTITUTE GOODS OR SERVICES; LOSS OF USE, DATA, OR
+PROFITS; OR BUSINESS INTERRUPTION) HOWEVER CAUSED AND ON ANY THEORY OF
+LIABILITY, WHETHER IN CONTRACT, STRICT LIABILITY, OR TORT (INCLUDING
+NEGLIGENCE OR OTHERWISE) ARISING IN ANY WAY OUT OF THE USE OF THIS
+SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.
+Copyright (c) 2024, Mapbox
+
+Permission to use, copy, modify, and/or distribute this software for any
+purpose with or without fee is hereby granted, provided that the above
+copyright notice and this permission notice appear in all copies.
+
+THE SOFTWARE IS PROVIDED "AS IS" AND THE AUTHOR DISCLAIMS ALL WARRANTIES
+WITH REGARD TO THIS SOFTWARE INCLUDING ALL IMPLIED WARRANTIES OF
+MERCHANTABILITY AND FITNESS. IN NO EVENT SHALL THE AUTHOR BE LIABLE FOR
+ANY SPECIAL, DIRECT, INDIRECT, OR CONSEQUENTIAL DAMAGES OR ANY DAMAGES
+WHATSOEVER RESULTING FROM LOSS OF USE, DATA OR PROFITS, WHETHER IN AN
+ACTION OF CONTRACT, NEGLIGENCE OR OTHER TORTIOUS ACTION, ARISING OUT OF
+OR IN CONNECTION WITH THE USE OR PERFORMANCE OF THIS SOFTWARE.
+Copyright (c) 2024, Mapbox
+All rights reserved.
+
+Redistribution and use in source and binary forms, with or without
+modification, are permitted provided that the following conditions are met:
+
+* Redistributions of source code must retain the above copyright notice, this
+  list of conditions and the following disclaimer.
+
+* Redistributions in binary form must reproduce the above copyright notice,
+  this list of conditions and the following disclaimer in the documentation
+  and/or other materials provided with the distribution.
+
+* Neither the name of pbf nor the names of its
+  contributors may be used to endorse or promote products derived from
+  this software without specific prior written permission.
+
+THIS SOFTWARE IS PROVIDED BY THE COPYRIGHT HOLDERS AND CONTRIBUTORS "AS IS"
+AND ANY EXPRESS OR IMPLIED WARRANTIES, INCLUDING, BUT NOT LIMITED TO, THE
+IMPLIED WARRANTIES OF MERCHANTABILITY AND FITNESS FOR A PARTICULAR PURPOSE ARE
+DISCLAIMED. IN NO EVENT SHALL THE COPYRIGHT HOLDER OR CONTRIBUTORS BE LIABLE
+FOR ANY DIRECT, INDIRECT, INCIDENTAL, SPECIAL, EXEMPLARY, OR CONSEQUENTIAL
+DAMAGES (INCLUDING, BUT NOT LIMITED TO, PROCUREMENT OF SUBSTITUTE GOODS OR
+SERVICES; LOSS OF USE, DATA, OR PROFITS; OR BUSINESS INTERRUPTION) HOWEVER
+CAUSED AND ON ANY THEORY OF LIABILITY, WHETHER IN CONTRACT, STRICT LIABILITY,
+OR TORT (INCLUDING NEGLIGENCE OR OTHERWISE) ARISING IN ANY WAY OUT OF THE USE
+OF THIS SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.
+*/
+var Tiles92=(()=>{var S=Object.defineProperty;var C=Object.getOwnPropertyDescriptor;var L=Object.getOwnPropertyNames;var A=Object.prototype.hasOwnProperty;var U=(i,t)=>{for(var e in t)S(i,e,{get:t[e],enumerable:!0})},v=(i,t,e,r)=>{if(t&&typeof t=="object"||typeof t=="function")for(let s of L(t))!A.call(i,s)&&s!==e&&S(i,s,{get:()=>t[s],enumerable:!(r=C(t,s))||r.enumerable});return i};var G=i=>v(S({},"__esModule",{value:!0}),i);var at={};U(at,{decode:()=>ht});function w(i,t){this.x=i,this.y=t}w.prototype={clone(){return new w(this.x,this.y)},add(i){return this.clone()._add(i)},sub(i){return this.clone()._sub(i)},multByPoint(i){return this.clone()._multByPoint(i)},divByPoint(i){return this.clone()._divByPoint(i)},mult(i){return this.clone()._mult(i)},div(i){return this.clone()._div(i)},rotate(i){return this.clone()._rotate(i)},rotateAround(i,t){return this.clone()._rotateAround(i,t)},matMult(i){return this.clone()._matMult(i)},unit(){return this.clone()._unit()},perp(){return this.clone()._perp()},round(){return this.clone()._round()},mag(){return Math.sqrt(this.x*this.x+this.y*this.y)},equals(i){return this.x===i.x&&this.y===i.y},dist(i){return Math.sqrt(this.distSqr(i))},distSqr(i){let t=i.x-this.x,e=i.y-this.y;return t*t+e*e},angle(){return Math.atan2(this.y,this.x)},angleTo(i){return Math.atan2(this.y-i.y,this.x-i.x)},angleWith(i){return this.angleWithSep(i.x,i.y)},angleWithSep(i,t){return Math.atan2(this.x*t-this.y*i,this.x*i+this.y*t)},_matMult(i){let t=i[0]*this.x+i[1]*this.y,e=i[2]*this.x+i[3]*this.y;return this.x=t,this.y=e,this},_add(i){return this.x+=i.x,this.y+=i.y,this},_sub(i){return this.x-=i.x,this.y-=i.y,this},_mult(i){return this.x*=i,this.y*=i,this},_div(i){return this.x/=i,this.y/=i,this},_multByPoint(i){return this.x*=i.x,this.y*=i.y,this},_divByPoint(i){return this.x/=i.x,this.y/=i.y,this},_unit(){return this._div(this.mag()),this},_perp(){let i=this.y;return this.y=this.x,this.x=-i,this},_rotate(i){let t=Math.cos(i),e=Math.sin(i),r=t*this.x-e*this.y,s=e*this.x+t*this.y;return this.x=r,this.y=s,this},_rotateAround(i,t){let e=Math.cos(i),r=Math.sin(i),s=t.x+e*(this.x-t.x)-r*(this.y-t.y),n=t.y+r*(this.x-t.x)+e*(this.y-t.y);return this.x=s,this.y=n,this},_round(){return this.x=Math.round(this.x),this.y=Math.round(this.y),this},constructor:w};w.convert=function(i){if(i instanceof w)return i;if(Array.isArray(i))return new w(+i[0],+i[1]);if(i.x!==void 0&&i.y!==void 0)return new w(+i.x,+i.y);throw new Error("Expected [x, y] or {x, y} point format")};var V=class{constructor(t,e,r,s,n){this.properties={},this.extent=r,this.type=0,this.id=void 0,this._pbf=t,this._geometry=-1,this._keys=s,this._values=n,t.readFields(H,this,e)}loadGeometry(){let t=this._pbf;t.pos=this._geometry;let e=t.readVarint()+t.pos,r=[],s,n=1,o=0,h=0,d=0;for(;t.pos<e;){if(o<=0){let a=t.readVarint();n=a&7,o=a>>3}if(o--,n===1||n===2)h+=t.readSVarint(),d+=t.readSVarint(),n===1&&(s&&r.push(s),s=[]),s&&s.push(new w(h,d));else if(n===7)s&&s.push(s[0].clone());else throw new Error(`unknown command ${n}`)}return s&&r.push(s),r}bbox(){let t=this._pbf;t.pos=this._geometry;let e=t.readVarint()+t.pos,r=1,s=0,n=0,o=0,h=1/0,d=-1/0,a=1/0,l=-1/0;for(;t.pos<e;){if(s<=0){let c=t.readVarint();r=c&7,s=c>>3}if(s--,r===1||r===2)n+=t.readSVarint(),o+=t.readSVarint(),n<h&&(h=n),n>d&&(d=n),o<a&&(a=o),o>l&&(l=o);else if(r!==7)throw new Error(`unknown command ${r}`)}return[h,a,d,l]}toGeoJSON(t,e,r){let s=this.extent*Math.pow(2,r),n=this.extent*t,o=this.extent*e,h=this.loadGeometry();function d(u){return[(u.x+n)*360/s-180,360/Math.PI*Math.atan(Math.exp((1-(u.y+o)*2/s)*Math.PI))-90]}function a(u){return u.map(d)}let l;if(this.type===1){let u=[];for(let p of h)u.push(p[0]);let f=a(u);l=u.length===1?{type:"Point",coordinates:f[0]}:{type:"MultiPoint",coordinates:f}}else if(this.type===2){let u=h.map(a);l=u.length===1?{type:"LineString",coordinates:u[0]}:{type:"MultiLineString",coordinates:u}}else if(this.type===3){let u=q(h),f=[];for(let p of u)f.push(p.map(a));l=f.length===1?{type:"Polygon",coordinates:f[0]}:{type:"MultiPolygon",coordinates:f}}else throw new Error("unknown feature type");let c={type:"Feature",geometry:l,properties:this.properties};return this.id!=null&&(c.id=this.id),c}};V.types=["Unknown","Point","LineString","Polygon"];function H(i,t,e){i===1?t.id=e.readVarint():i===2?R(e,t):i===3?t.type=e.readVarint():i===4&&(t._geometry=e.pos)}function R(i,t){let e=i.readVarint()+i.pos;for(;i.pos<e;){let r=t._keys[i.readVarint()],s=t._values[i.readVarint()];t.properties[r]=s}}function q(i){let t=i.length;if(t<=1)return[i];let e=[],r,s;for(let n=0;n<t;n++){let o=N(i[n]);o!==0&&(s===void 0&&(s=o<0),s===o<0?(r&&e.push(r),r=[i[n]]):r&&r.push(i[n]))}return r&&e.push(r),e}function N(i){let t=0;for(let e=0,r=i.length,s=r-1,n,o;e<r;s=e++)n=i[e],o=i[s],t+=(o.x-n.x)*(n.y+o.y);return t}var k=class{constructor(t,e){this.version=1,this.name="",this.extent=4096,this.length=0,this._pbf=t,this._keys=[],this._values=[],this._features=[],t.readFields(b,this,e),this.length=this._features.length}feature(t){if(t<0||t>=this._features.length)throw new Error("feature index out of bounds");this._pbf.pos=this._features[t];let e=this._pbf.readVarint()+this._pbf.pos;return new V(this._pbf,e,this.extent,this._keys,this._values)}};function b(i,t,e){i===15?t.version=e.readVarint():i===1?t.name=e.readString():i===5?t.extent=e.readVarint():i===2?t._features.push(e.pos):i===3?t._keys.push(e.readString()):i===4&&t._values.push(j(e))}function j(i){let t=null,e=i.readVarint()+i.pos;for(;i.pos<e;){let r=i.readVarint()>>3;t=r===1?i.readString():r===2?i.readFloat():r===3?i.readDouble():r===4?i.readVarint64():r===5?i.readVarint():r===6?i.readSVarint():r===7?i.readBoolean():null}if(t==null)throw new Error("unknown feature value");return t}var _=class{constructor(t,e){this.layers=t.readFields(O,{},e)}};function O(i,t,e){if(i===3){let r=new k(e,e.readVarint()+e.pos);r.length&&(t[r.name]=r)}}var D=23283064365386963e-26,W=12,T=typeof TextDecoder>"u"?null:new TextDecoder("utf-8"),M=0,P=1,F=2,m=5,g=class{constructor(t=new Uint8Array(16)){this.buf=ArrayBuffer.isView(t)?t:new Uint8Array(t),this.dataView=new DataView(this.buf.buffer),this.pos=0,this.type=0,this.length=this.buf.length}readFields(t,e,r=this.length){for(;this.pos<r;){let s=this.readVarint(),n=s>>3,o=this.pos;this.type=s&7,t(n,e,this),this.pos===o&&this.skip(s)}return e}readMessage(t,e){return this.readFields(t,e,this.readVarint()+this.pos)}readFixed32(){let t=this.dataView.getUint32(this.pos,!0);return this.pos+=4,t}readSFixed32(){let t=this.dataView.getInt32(this.pos,!0);return this.pos+=4,t}readFixed64(){let t=this.dataView.getUint32(this.pos,!0)+this.dataView.getUint32(this.pos+4,!0)*4294967296;return this.pos+=8,t}readSFixed64(){let t=this.dataView.getUint32(this.pos,!0)+this.dataView.getInt32(this.pos+4,!0)*4294967296;return this.pos+=8,t}readFloat(){let t=this.dataView.getFloat32(this.pos,!0);return this.pos+=4,t}readDouble(){let t=this.dataView.getFloat64(this.pos,!0);return this.pos+=8,t}readVarint(t){let e=this.buf,r,s;return s=e[this.pos++],r=s&127,s<128||(s=e[this.pos++],r|=(s&127)<<7,s<128)||(s=e[this.pos++],r|=(s&127)<<14,s<128)||(s=e[this.pos++],r|=(s&127)<<21,s<128)?r:(s=e[this.pos],r|=(s&15)<<28,X(r,t,this))}readVarint64(){return this.readVarint(!0)}readSVarint(){let t=this.readVarint();return t%2===1?(t+1)/-2:t/2}readBoolean(){return!!this.readVarint()}readString(){let t=this.readVarint()+this.pos,e=this.pos;return this.pos=t,t-e>=W&&T?T.decode(this.buf.subarray(e,t)):nt(this.buf,e,t)}readBytes(){let t=this.readVarint()+this.pos,e=this.buf.subarray(this.pos,t);return this.pos=t,e}readPackedVarint(t=[],e){let r=this.readPackedEnd();for(;this.pos<r;)t.push(this.readVarint(e));return t}readPackedSVarint(t=[]){let e=this.readPackedEnd();for(;this.pos<e;)t.push(this.readSVarint());return t}readPackedBoolean(t=[]){let e=this.readPackedEnd();for(;this.pos<e;)t.push(this.readBoolean());return t}readPackedFloat(t=[]){let e=this.readPackedEnd();for(;this.pos<e;)t.push(this.readFloat());return t}readPackedDouble(t=[]){let e=this.readPackedEnd();for(;this.pos<e;)t.push(this.readDouble());return t}readPackedFixed32(t=[]){let e=this.readPackedEnd();for(;this.pos<e;)t.push(this.readFixed32());return t}readPackedSFixed32(t=[]){let e=this.readPackedEnd();for(;this.pos<e;)t.push(this.readSFixed32());return t}readPackedFixed64(t=[]){let e=this.readPackedEnd();for(;this.pos<e;)t.push(this.readFixed64());return t}readPackedSFixed64(t=[]){let e=this.readPackedEnd();for(;this.pos<e;)t.push(this.readSFixed64());return t}readPackedEnd(){return this.type===F?this.readVarint()+this.pos:this.pos+1}skip(t){let e=t&7;if(e===M)for(;this.buf[this.pos++]>127;);else if(e===F)this.pos=this.readVarint()+this.pos;else if(e===m)this.pos+=4;else if(e===P)this.pos+=8;else throw new Error(`Unimplemented type: ${e}`)}writeTag(t,e){this.writeVarint(t<<3|e)}realloc(t){let e=this.length||16;for(;e<this.pos+t;)e*=2;if(e!==this.length){let r=new Uint8Array(e);r.set(this.buf),this.buf=r,this.dataView=new DataView(r.buffer),this.length=e}}finish(){return this.length=this.pos,this.pos=0,this.buf.subarray(0,this.length)}writeFixed32(t){this.realloc(4),this.dataView.setInt32(this.pos,t,!0),this.pos+=4}writeSFixed32(t){this.realloc(4),this.dataView.setInt32(this.pos,t,!0),this.pos+=4}writeFixed64(t){this.realloc(8),this.dataView.setInt32(this.pos,t&-1,!0),this.dataView.setInt32(this.pos+4,Math.floor(t*D),!0),this.pos+=8}writeSFixed64(t){this.realloc(8),this.dataView.setInt32(this.pos,t&-1,!0),this.dataView.setInt32(this.pos+4,Math.floor(t*D),!0),this.pos+=8}writeVarint(t){if(t=+t||0,t>268435455||t<0){$(t,this);return}this.realloc(4),this.buf[this.pos++]=t&127|(t>127?128:0),!(t<=127)&&(this.buf[this.pos++]=(t>>>=7)&127|(t>127?128:0),!(t<=127)&&(this.buf[this.pos++]=(t>>>=7)&127|(t>127?128:0),!(t<=127)&&(this.buf[this.pos++]=t>>>7&127)))}writeSVarint(t){this.writeVarint(t<0?-t*2-1:t*2)}writeBoolean(t){this.writeVarint(+t)}writeString(t){t=String(t),this.realloc(t.length*4),this.pos++;let e=this.pos;this.pos=ot(this.buf,t,this.pos);let r=this.pos-e;r>=128&&I(e,r,this),this.pos=e-1,this.writeVarint(r),this.pos+=r}writeFloat(t){this.realloc(4),this.dataView.setFloat32(this.pos,t,!0),this.pos+=4}writeDouble(t){this.realloc(8),this.dataView.setFloat64(this.pos,t,!0),this.pos+=8}writeBytes(t){let e=t.length;this.writeVarint(e),this.realloc(e);for(let r=0;r<e;r++)this.buf[this.pos++]=t[r]}writeRawMessage(t,e){this.pos++;let r=this.pos;t(e,this);let s=this.pos-r;s>=128&&I(r,s,this),this.pos=r-1,this.writeVarint(s),this.pos+=s}writeMessage(t,e,r){this.writeTag(t,F),this.writeRawMessage(e,r)}writePackedVarint(t,e){e.length&&this.writeMessage(t,Y,e)}writePackedSVarint(t,e){e.length&&this.writeMessage(t,K,e)}writePackedBoolean(t,e){e.length&&this.writeMessage(t,tt,e)}writePackedFloat(t,e){e.length&&this.writeMessage(t,Q,e)}writePackedDouble(t,e){e.length&&this.writeMessage(t,Z,e)}writePackedFixed32(t,e){e.length&&this.writeMessage(t,et,e)}writePackedSFixed32(t,e){e.length&&this.writeMessage(t,it,e)}writePackedFixed64(t,e){e.length&&this.writeMessage(t,st,e)}writePackedSFixed64(t,e){e.length&&this.writeMessage(t,rt,e)}writeBytesField(t,e){this.writeTag(t,F),this.writeBytes(e)}writeFixed32Field(t,e){this.writeTag(t,m),this.writeFixed32(e)}writeSFixed32Field(t,e){this.writeTag(t,m),this.writeSFixed32(e)}writeFixed64Field(t,e){this.writeTag(t,P),this.writeFixed64(e)}writeSFixed64Field(t,e){this.writeTag(t,P),this.writeSFixed64(e)}writeVarintField(t,e){this.writeTag(t,M),this.writeVarint(e)}writeSVarintField(t,e){this.writeTag(t,M),this.writeSVarint(e)}writeStringField(t,e){this.writeTag(t,F),this.writeString(e)}writeFloatField(t,e){this.writeTag(t,m),this.writeFloat(e)}writeDoubleField(t,e){this.writeTag(t,P),this.writeDouble(e)}writeBooleanField(t,e){this.writeVarintField(t,+e)}};function X(i,t,e){let r=e.buf,s,n;if(n=r[e.pos++],s=(n&112)>>4,n<128||(n=r[e.pos++],s|=(n&127)<<3,n<128)||(n=r[e.pos++],s|=(n&127)<<10,n<128)||(n=r[e.pos++],s|=(n&127)<<17,n<128)||(n=r[e.pos++],s|=(n&127)<<24,n<128)||(n=r[e.pos++],s|=(n&1)<<31,n<128))return y(i,s,t);throw new Error("Expected varint not more than 10 bytes")}function y(i,t,e){return e?t*4294967296+(i>>>0):(t>>>0)*4294967296+(i>>>0)}function $(i,t){let e,r;if(i>=0?(e=i%4294967296|0,r=i/4294967296|0):(e=~(-i%4294967296),r=~(-i/4294967296),e^4294967295?e=e+1|0:(e=0,r=r+1|0)),i>=18446744073709552e3||i<-18446744073709552e3)throw new Error("Given varint doesn't fit into 10 bytes");t.realloc(10),z(e,r,t),J(r,t)}function z(i,t,e){e.buf[e.pos++]=i&127|128,i>>>=7,e.buf[e.pos++]=i&127|128,i>>>=7,e.buf[e.pos++]=i&127|128,i>>>=7,e.buf[e.pos++]=i&127|128,i>>>=7,e.buf[e.pos]=i&127}function J(i,t){let e=(i&7)<<4;t.buf[t.pos++]|=e|((i>>>=3)?128:0),i&&(t.buf[t.pos++]=i&127|((i>>>=7)?128:0),i&&(t.buf[t.pos++]=i&127|((i>>>=7)?128:0),i&&(t.buf[t.pos++]=i&127|((i>>>=7)?128:0),i&&(t.buf[t.pos++]=i&127|((i>>>=7)?128:0),i&&(t.buf[t.pos++]=i&127)))))}function I(i,t,e){let r=t<=16383?1:t<=2097151?2:t<=268435455?3:Math.floor(Math.log(t)/(Math.LN2*7));e.realloc(r);for(let s=e.pos-1;s>=i;s--)e.buf[s+r]=e.buf[s]}function Y(i,t){for(let e=0;e<i.length;e++)t.writeVarint(i[e])}function K(i,t){for(let e=0;e<i.length;e++)t.writeSVarint(i[e])}function Q(i,t){for(let e=0;e<i.length;e++)t.writeFloat(i[e])}function Z(i,t){for(let e=0;e<i.length;e++)t.writeDouble(i[e])}function tt(i,t){for(let e=0;e<i.length;e++)t.writeBoolean(i[e])}function et(i,t){for(let e=0;e<i.length;e++)t.writeFixed32(i[e])}function it(i,t){for(let e=0;e<i.length;e++)t.writeSFixed32(i[e])}function st(i,t){for(let e=0;e<i.length;e++)t.writeFixed64(i[e])}function rt(i,t){for(let e=0;e<i.length;e++)t.writeSFixed64(i[e])}function nt(i,t,e){let r="",s=t;for(;s<e;){let n=i[s],o=null,h=n>239?4:n>223?3:n>191?2:1;if(s+h>e)break;let d,a,l;h===1?n<128&&(o=n):h===2?(d=i[s+1],(d&192)===128&&(o=(n&31)<<6|d&63,o<=127&&(o=null))):h===3?(d=i[s+1],a=i[s+2],(d&192)===128&&(a&192)===128&&(o=(n&15)<<12|(d&63)<<6|a&63,(o<=2047||o>=55296&&o<=57343)&&(o=null))):h===4&&(d=i[s+1],a=i[s+2],l=i[s+3],(d&192)===128&&(a&192)===128&&(l&192)===128&&(o=(n&15)<<18|(d&63)<<12|(a&63)<<6|l&63,(o<=65535||o>=1114112)&&(o=null))),o===null?(o=65533,h=1):o>65535&&(o-=65536,r+=String.fromCharCode(o>>>10&1023|55296),o=56320|o&1023),r+=String.fromCharCode(o),s+=h}return r}function ot(i,t,e){for(let r=0,s,n;r<t.length;r++){if(s=t.charCodeAt(r),s>55295&&s<57344)if(n)if(s<56320){i[e++]=239,i[e++]=191,i[e++]=189,n=s;continue}else s=n-55296<<10|s-56320|65536,n=null;else{s>56319||r+1===t.length?(i[e++]=239,i[e++]=191,i[e++]=189):n=s;continue}else n&&(i[e++]=239,i[e++]=191,i[e++]=189,n=null);s<128?i[e++]=s:(s<2048?i[e++]=s>>6|192:(s<65536?i[e++]=s>>12|224:(i[e++]=s>>18|240,i[e++]=s>>12&63|128),i[e++]=s>>6&63|128),i[e++]=s&63|128)}return e}var E={motorway:4,trunk:4,primary:4,secondary:4,tertiary:3,minor:2,service:1,track:0,path:0,street:2,living_street:2,pier:1};function ht(i){let t=new _(new g(i)),e=[],r=[],s=[],n=[];for(let o of["water","transportation","transportation_name","place"]){let h=t.layers[o];if(h)for(let d=0;d<h.length;d++){let a=h.feature(d),l=a.properties,c=l.class,u=l["name:it"]||l.name,f=4096/a.extent;if(o==="place"){if(u&&["city","town","suburb","village","hamlet","quarter","neighbourhood","island"].includes(c)){let x=a.loadGeometry()[0]?.[0];x&&x.x>=0&&x.x<h.extent&&x.y>=0&&x.y<h.extent&&n.push([u,Math.round(x.x*f),Math.round(x.y*f)])}continue}if((o==="water"?c==="swimming_pool":a.type!==2||!Object.hasOwn(E,c))||o==="transportation_name"&&!u)continue;let p=a.loadGeometry().map(x=>x.flatMap(B=>[Math.round(B.x*f),Math.round(B.y*f)])).filter(x=>x.length>=4);if(o==="water")s.push(p);else for(let x of p)o==="transportation"?e.push([E[c],x]):r.push([u,E[c],x])}}return{r:e,n:r,w:s,p:n}}return G(at);})();
+// Local gazetteer. Lat/lon in WGS84. Last fields are reference altitude, display priority
+// and, where needed, an indicative position on the street rather than the school building.
+// Comune di Monte di Procida /it/luoghi, ICS Capoluogo-Vespucci, OpenStreetMap contributors (ODbL).
+const sites93=[
+ ['Chiese','Chiesa di Santa Maria Assunta in Cielo','S. Maria Assunta',40.795634,14.050983,103,5],
+ ['Chiese','Chiesa di San Giuseppe e Madonna di Loreto','San Giuseppe',40.797868,14.056218,112,5],
+ ['Chiese','Chiesa di Sant’Antonio e San Michele Arcangelo','Sant’Antonio',40.799419,14.045447,104,5],
+ ['Chiese','Chiesa di Santa Maria del Buon Consiglio','Buon Consiglio',40.802233,14.060467,32,4],
+ ['Piazze e servizi','Piazza XXVII Gennaio','P.za XXVII Gennaio',40.795649,14.051745,95,5],
+ ['Piazze e servizi','Comune di Monte di Procida','Municipio',40.794716,14.055263,96,5],
+ ['Piazze e servizi','Piazza della Terra','P.za della Terra',40.795838,14.051288,95,2],
+ ['Piazze e servizi','Piazza Sant’Antonio','P.za S. Antonio',40.799269,14.045536,98,2],
+ ['Piazze e servizi','Piazzetta San Giuseppe','P.za S. Giuseppe',40.797765,14.056196,102,2],
+ ['Piazze e servizi','Cimitero comunale','Cimitero',40.808255,14.055832,25,2],
+ ['Costa e panorami','Marina di Acquamorta','Acquamorta',40.792012,14.042512,3,5],
+ ['Costa e panorami','Isolotto di San Martino','San Martino',40.798769,14.036656,26,5],
+ ['Costa e panorami','Via Panoramica · Belvedere Stupor Mundi','Panoramica',40.793591,14.060212,113,5],
+ ['Costa e panorami','Belvedere Caduti in Mare','Caduti in Mare',40.793334,14.043435,16,3],
+ ['Costa e panorami','Belvedere Hyperion','Hyperion',40.790009,14.053262,77,3],
+ ['Costa e panorami','Belvedere Antonio Lubrano di Scorpaniello','Belv. Lubrano',40.790834,14.056685,89,3],
+ ['Costa e panorami','Laghetto di Torrefumo','Torrefumo',40.788905,14.055172,3,4],
+ ['Costa e panorami','Monte Grillo','Monte Grillo',40.792211,14.059437,146,3],
+ ['Costa e panorami','Pontile di Torregaveta','Pontile',40.810878,14.043011,3,4],
+ ['Costa e panorami','Stazione di Torregaveta','Staz. Torregaveta',40.811495,14.044873,7,3],
+ ['Costa e panorami','Miliscola','Miliscola',40.789709,14.066110,4,4],
+ ['Cultura e sport','Necropoli di Cappella','Necropoli',40.798871,14.062414,27,4],
+ ['Cultura e sport','Villa Matarese','Villa Matarese',40.800893,14.048717,103,4],
+ ['Cultura e sport','Giardini di Dedalo','Giardini Dedalo',40.795947,14.062752,58,3],
+ ['Cultura e sport','Parco del Benessere','Parco Benessere',40.800190,14.052513,99,3],
+ ['Cultura e sport','Laboratorio delle Arti','Laboratorio Arti',40.793478,14.046777,81,3],
+ ['Cultura e sport','AcquavivaLab','AcquavivaLab',40.792419,14.060299,123,2],
+ ['Cultura e sport','Biblioteca Liberamente','Liberamente',40.799890,14.062897,25,3],
+ ['Cultura e sport','Stadio Vezzuto Marasco','Stadio',40.793766,14.049084,86,4],
+ ['Cultura e sport','Pala Pippo Coppola','Palazzetto',40.795273,14.057441,100,3],
+ ['Scuole','Scuola Dante Alighieri · Capoluogo','D. Alighieri',40.798044,14.051757,103,4],
+ ['Scuole','Scuola Amerigo Vespucci · Corso Umberto I','A. Vespucci',40.796373,14.049121,100,4],
+ ['Scuole','Scuola Vespucci · Sede Panoramica','Vespucci Pan.',40.795030,14.053812,102,3,1],
+ ['Scuole','Scuola primaria Montegrillo','S. Montegrillo',40.799362,14.054503,105,4],
+ ['Scuole','Scuola primaria Corricella','S. Corricella',40.797811,14.044561,98,4],
+ ['Scuole','Scuola dell’infanzia · Via Amedeo','S. Amedeo',40.803460,14.046061,79,3],
+ ['Scuole','Plesso di Cappella','S. Cappella',40.80007,14.06162,30,3,1],
+ ['Scuole','Scuola primaria Torregaveta','S. Torregaveta',40.80706,14.04824,47,3,1],
+ ['Scuole','Plesso Torrione','S. Torrione',40.79314,14.04673,78,3,1],
+ ['Scuole','Scuola primaria Fantasy','Fantasy',40.801364,14.061497,35,2],
+ ['Costa e panorami','Panoramica · Affaccio su Miseno','Vista Miseno',40.788945,14.060065,82,4],
+ ['Scuole','Scuola Mickey Mouse','Mickey Mouse',40.793332,14.055639,99,2]
+].map(([category,name,short,lat,lon,z,priority,approx],id)=>({category,name,short,lat,lon,z,priority,approx,id}));
+
+function createLabels93(scene,C){
+ const $=id=>document.getElementById(id),layer=$('landmarks93'),cam=scene.camera;
+ const points=sites93.map(site=>({site,active:false,armed:true,nearest:Infinity,anchor:C.Cartographic.fromDegrees(site.lon,site.lat),xyz:new C.Cartesian3(),world:new C.Cartesian3(),xy:new C.Cartesian2(),since:0}));
+ const motionOK=!matchMedia('(prefers-reduced-motion: reduce)').matches;
+ const slots=Array.from({length:2},()=>{
+  const node=document.createElement('div');node.className='label93';node.hidden=true;
+  node.innerHTML='<i class="wire93"></i><div class="face93"><div class="info93"><span></span><span></span></div><b class="red93"></b></div>';
+  layer.append(node);
+  return {node,line:node.firstElementChild,txt:node.querySelector('b'),cat:node.querySelector('span'),dist:node.querySelector('span:last-child'),point:null}
+ });
+ let last=-1,clock=0,sceneID=-1,priorTarget=null,sampled=0;
+ const reset=()=>{
+  for(const p of points){p.active=false;p.armed=true;p.nearest=Infinity;p.z=undefined;p.sampleAt=0}
+  for(const q of slots){q.node.hidden=true;q.point=null}
+ };
+ function frame(now,lat,lon,height,target){
+  const W=innerWidth,H=innerHeight,compact=W<770||H<550;
+  if($('config').style.display!=='none'||!$('labels93').checked){layer.hidden=true;last=-1;return}
+  if(sceneID!==load9.generation||last===-1){reset();sceneID=load9.generation}
+  layer.hidden=false;
+  clock+=last<0?0:Math.min(now-last,500);last=now;
+  const span=bound(360+height*.48,405,850),chosen=target?.siteId;
+  if(chosen!==undefined&&chosen!==priorTarget&&points[chosen])points[chosen].armed=true;
+  priorTarget=chosen;
+  const matches=[];
+  for(const p of points){
+   const {site}=p;
+   const d=p.d=Math.hypot((lat-site.lat)*111320,(lon-site.lon)*111320*Math.cos(lat*Math.PI/180));
+   if(!p.armed&&!p.active&&(d>span+125||(p.nearest<135&&d>Math.max(240,p.nearest+170)))){
+    p.armed=true;p.nearest=Infinity
+   }
+   if(!p.active&&(!p.armed||d>span)){
+    if(!p.armed)p.nearest=Math.min(d,p.nearest);
+    continue
+   }
+   const targeted=chosen===site.id;
+   const altitude=load9.source==='base'?0:load9.source==='osm'?scene.globe.getHeight(p.anchor)??site.z:p.z??site.z;
+   C.Cartesian3.fromDegrees(site.lon,site.lat,altitude+3,C.Ellipsoid.WGS84,p.world);
+   C.Cartesian3.subtract(p.world,cam.positionWC,p.xyz);
+   const visible=C.Cartesian3.dot(p.xyz,cam.directionWC)>0&&scene.cartesianToCanvasCoordinates(p.world,p.xy);
+   p.onMap=!!visible&&p.xy.x>8&&p.xy.x<W-8&&p.xy.y>10&&p.xy.y<H-10;
+   p.over=d<bound(height*.34,68,155);
+   if(p.active)p.nearest=Math.min(d,p.nearest);
+   if(p.onMap&&!p.active&&d<95&&targeted)p.over=true;
+   if(p.active||(!p.onMap&&!p.over))continue;
+   p.score=d-site.priority*37-(targeted?500:0)-(p.over?115:0);
+   matches.push(p)
+  }
+  matches.sort((a,b)=>a.score-b.score);
+  const limit=compact?1:2;
+  for(let i=0;i<slots.length;i++){
+   const q=slots[i];
+   if(q.point&&(clock-q.point.since>=4400||q.point.d>span+165||i>=limit)){
+    q.point.active=false;q.point=null;q.node.hidden=true
+   }
+   if(!q.point&&i<limit&&matches.length){
+    const p=q.point=matches.shift();
+    p.armed=false;p.active=true;p.nearest=p.d;p.since=clock;
+    q.cat.textContent=p.site.approx?'Zona indicativa':p.site.category;
+    q.txt.textContent=p.site.name;q.node.hidden=false;
+    q.node.style.opacity='0';q.dist.textContent='000 m';
+    q.w=q.node.offsetWidth;q.h=q.node.offsetHeight;q.side=null
+   }
+  }
+  if(!slots.some(q=>q.point))return;
+  const rects=[];
+  for(const id of ['hud','nav','arsenal','pilotBtn','toggle','touch','vertical','visor92']){
+   const b=$(id).getBoundingClientRect();if(b.width)rects.push([b.left-5,b.top-4,b.right+5,b.bottom+4])
+  }
+  const hw=Math.min(W*.135,H*.15);rects.push([W/2-hw,H*.34,W/2+hw,H*.71]);
+  for(const q of slots){
+   const p=q.point;if(!p)continue;
+   if(load9.source==='google'&&p.onMap&&scene.sampleHeightSupported&&now>sampled+550&&now>p.sampleAt){
+    sampled=now;p.sampleAt=now+2200;
+    try{const h=scene.sampleHeight(p.anchor);if(Number.isFinite(h)&&h>-10&&h<220)p.z=h}catch{}
+   }
+   const age=clock-p.since;
+   if(q.view!==W||q.vh!==H){q.view=W;q.vh=H;q.w=q.node.offsetWidth;q.h=q.node.offsetHeight}
+   const w=q.w,h=q.h;
+   const ax=p.onMap?p.xy.x:W/2,ay=p.onMap?p.xy.y:H*.72;
+   const choices=[[ax+30,ay-h-43],[ax-w-30,ay-h-43],[ax+28,ay+36],[ax-w-28,ay+36],[ax-w*.5,ay-h-78],[ax-w*.5,ay+66],[W/2-w/2,H*.21],[W/2-w/2,H*.72],[W/2-w/2,16],[W/2-w/2,H*.32],[W/2-w/2,Math.max(180,H*.23)],[W/2-w/2,H*.32-h]];
+   if(!p.onMap)choices.unshift([W*.5-w*.5,H*.72],[W*.5-w*.5,H*.25]);
+   let x=0,y=0,cost=Infinity;
+   for(const [ind,[u,v]] of choices.entries()){
+    const X=bound(u,8,W-w-8),Y=bound(v,8,H-h-22);
+    const overlap=rects.reduce((a,[l,t,r,b])=>a+Math.max(0,Math.min(r,X+w)-Math.max(l,X))*Math.max(0,Math.min(b,Y+h)-Math.max(t,Y)),0);
+    const inside=ax>X&&ax<X+w&&ay>Y&&ay<Y+h;
+    const c=overlap*50+ind*4+Math.hypot(X-u,Y-v)+(inside&&p.onMap?500:0)-(q.side===ind?36:0);
+    if(c<cost){x=X;y=Y;cost=c;q.best=ind}
+   }
+   q.side=q.best;rects.push([x-8,y-7,x+w+8,y+h+7]);
+   const startX=bound(ax-x,1,w-1),startY=bound(ay-y,1,h-1),dx=ax-x-startX,dy=ay-y-startY;
+   q.node.style.transform='translate3d('+Math.round(x)+'px,'+Math.round(y)+'px,0)';
+   q.line.hidden=!p.onMap||Math.hypot(dx,dy)<12||Math.hypot(dx,dy)>(compact?130:240)||rects.slice(0,-1).some(([a,b,c,d])=>ax>=a&&ax<=c&&ay>=b&&ay<=d);
+   q.line.style.width=Math.hypot(dx,dy)+'px';q.line.style.transform='translate('+startX+'px,'+startY+'px) rotate('+Math.atan2(dy,dx)+'rad)';
+   const msg=Math.round(p.d)+' m';if(q.dist.textContent!==msg)q.dist.textContent=msg;
+   const tag=p.site.approx?'Zona indicativa':p.onMap?p.site.category:p.over?'In sorvolo':'In zona';
+   if(q.cat.textContent!==tag)q.cat.textContent=tag;
+   q.txt.style.clipPath=motionOK&&age<370?'inset(0 '+(100-Math.floor(age/19)*5)+'% 0 0)':'none';
+   q.node.style.opacity=motionOK?Math.max(0,Math.min(1,age/120,(4400-age)/530)):1
+  }
+ }
+ return Object.assign(frame,{reset})
+}
+
+function createRadar92(){
+ const $=id=>document.getElementById(id),root=$('visor92'),canvas=$('mapCanvas92'),ctx=canvas.getContext('2d');
+ if(!ctx)return ()=>{};
+ const lab=$('street92'),where=$('where92'),scale=$('scale92'),north=$('north92'),dist=$('dist92');
+ const unit=4096,world=unit*16384,pi=Math.PI,rad=pi/180;
+ const mx=lon=>(lon+180)/360*world,my=lat=>(1-Math.asinh(Math.tan(Math.min(85.05,Math.max(-85.05,lat))*rad))/pi)*.5*world;
+ const clamp=(a,b,c)=>Math.min(c,Math.max(b,a));
+ let enlarged=false,folded=false,fixed=false,manual=0,dirty=true,last=0,data=null,prev='',currentName='',retryAt=Infinity;
+ const remote=new Map(),busy=new Set(),again=new Map();
+ let source=null;
+ const local=id=>data[id]||remote.get(id);
+ function getSource(){
+  if(!source)source=fetch('https://tiles.openfreemap.org/planet',{signal:AbortSignal.timeout(9000),credentials:'omit'}).then(async r=>{
+   if(!r.ok)throw Error();
+   const t=(await r.json()).tiles?.[0];
+   if(!t?.startsWith('https://tiles.openfreemap.org/')||!t.includes('{z}'))throw Error();
+   return t
+  }).catch(e=>{source=null;throw e});
+  return source
+ }
+ async function request(x,y,id){
+  if(busy.size>=3||busy.has(id)||performance.now()<(again.get(id)||0))return;
+  busy.add(id);
+  try{
+   const url=(await getSource()).replace('{z}','14').replace('{x}',x).replace('{y}',y);
+   const r=await fetch(url,{signal:AbortSignal.timeout(9500),credentials:'omit'});
+   if(!r.ok)throw Error();
+   const d=Tiles92.decode(new Uint8Array(await r.arrayBuffer()));
+   if(remote.size>=64)remote.delete(remote.keys().next().value);
+   remote.set(id,d);again.delete(id)
+  }catch{again.set(id,performance.now()+24000);retryAt=Math.min(retryAt,performance.now()+24200);if(again.size>64)again.delete(again.keys().next().value)}
+  finally{busy.delete(id);dirty=true}
+ }
+ // Convert to bounded local paths only once per tile. The same geometry is reused at every heading.
+ function path(a,p=new Path2D()){
+  p.moveTo(a[0],a[1]);for(let i=2;i<a.length;i+=2)p.lineTo(a[i],a[i+1]);return p
+ }
+ function prepare(tile){
+  if(tile.roads)return;
+  tile.roads=Array.from({length:5},()=>new Path2D());tile.water=new Path2D();
+  for(const [k,a] of tile.r)path(a,tile.roads[k]);
+  for(const poly of tile.w)for(const a of poly){path(a,tile.water);tile.water.closePath()}
+  for(const line of tile.n)line[3]=path(line[2])
+ }
+ function prefs(){
+  try{const p=JSON.parse(localStorage.getItem('monte-free-flight.radar')||'{}');
+   folded=p.folded??matchMedia('(max-height:490px),(max-width:620px) and (max-height:710px)').matches;fixed=!!p.fixed
+  }catch{}
+ }
+ function persist(){try{if($('remember').checked)localStorage.setItem('monte-free-flight.radar',JSON.stringify({folded,fixed}));else localStorage.removeItem('monte-free-flight.radar')}catch{}}
+ function update(){
+  dirty=true;root.classList.toggle('fold92',folded);root.classList.toggle('large92',enlarged);
+  const title=(el,t)=>{el.title=t;el.setAttribute('aria-label',t)};
+  title(north,fixed?'Ruota con il pilota':'Tieni il nord in alto');north.setAttribute('aria-pressed',fixed);
+  title($('fold92'),(folded?'Mostra':'Nascondi')+' mappa (M)');$('fold92').setAttribute('aria-expanded',!folded);
+  title($('expand92'),enlarged?'Riduci mappa':'Ingrandisci mappa');$('expand92').setAttribute('aria-expanded',enlarged);
+  $('auto92').style.color=manual?'#ff969e':'white'
+ }
+ function fold(){folded=!folded;enlarged=false;manual=0;update();persist()}
+ prefs();update();
+ $('remember').addEventListener('change',persist);
+ $('forget').addEventListener('click',()=>{try{localStorage.removeItem('monte-free-flight.radar')}catch{}});
+ $('fold92').onclick=fold;
+ $('expand92').onclick=()=>{enlarged=!enlarged;manual=0;update()};
+ north.onclick=()=>{fixed=!fixed;update();persist()};
+ $('plus92').onclick=()=>{manual=clamp(manual+1,-2,3);update()};
+ $('minus92').onclick=()=>{manual=clamp(manual-1,-2,3);update()};
+ $('auto92').onclick=()=>{manual=0;update()};
+ window.addEventListener('resize',()=>{dirty=true});
+ window.addEventListener('keydown',e=>{
+  if(e.ctrlKey||e.altKey||e.metaKey||e.repeat||inspecting||load9.waiting||$('config').style.display!=='none'||e.target.matches?.('input,textarea,select,[contenteditable=true]'))return;
+  if(e.code==='KeyM'){e.preventDefault();fold()}
+  if(e.code==='Escape'&&enlarged){manual=0;enlarged=false;update()}
+ });
+ function near(a,u,v){
+  let d=Infinity;
+  for(let i=2;i<a.length;i+=2){
+   const ax=a[i-2],ay=a[i-1],dx=a[i]-ax,dy=a[i+1]-ay;
+   const t=clamp(((u-ax)*dx+(v-ay)*dy)/(dx*dx+dy*dy||1),0,1);
+   const x=ax+dx*t-u,y=ay+dy*t-v;d=Math.min(d,x*x+y*y)
+  }
+  return Math.sqrt(d)
+ }
+ function text(el,s){if(el.textContent!==s)el.textContent=s}
+ function draw(now,lat,lon,height,heading,target){
+  if($('config').style.display!=='none'){dirty=true;return}
+  if(!dirty&&now-last<(folded?210:66))return;
+  last=now;
+  if(!data){data=JSON.parse($('streetData92').textContent);root.hidden=false}
+  const angle=fixed?0:heading;
+  const stamp=[lat.toFixed(6),lon.toFixed(6),Math.round(height),heading.toFixed(3),target?.lat,target?.lon].join(',');
+  if(!dirty&&prev===stamp&&now<retryAt)return;
+  if(now>=retryAt)retryAt=Infinity;
+  prev=stamp;dirty=false;
+  const X=mx(lon),Y=my(lat),meters=40075016.686*Math.cos(lat*rad)/world;
+  const W=canvas.clientWidth,H=canvas.clientHeight,small=W<260;
+  const mpp=clamp(((small?2.45:enlarged?1.32:1.9)+Math.max(height,0)*.0053)*Math.pow(1.48,-manual),.52,enlarged?6.6:8.5);
+  const s=meters/mpp,ox=W/2,oy=H/2,cos=Math.cos(angle),sin=Math.sin(angle);
+  const px=(a,b)=>[ox+(a*cos+b*sin)*s,oy+(b*cos-a*sin)*s];
+  const radius=Math.max(180/meters,Math.hypot(ox,oy)/s);
+  const tx=Math.floor(X/unit),ty=Math.floor(Y/unit),tiles=[];
+  const need=(i,j)=>{
+   const x=(i%16384+16384)%16384,id=x+'-'+j,dx=i*unit-X,dy=j*unit-Y;
+   const d=local(id);
+   if(d)tiles.push({d,dx,dy});
+   else if(j>=0&&j<16384)request(x,j,id)
+  };
+  need(tx,ty);
+  for(let j=Math.floor((Y-radius)/unit);j<=Math.floor((Y+radius)/unit);j++)
+   for(let i=Math.floor((X-radius)/unit);i<=Math.floor((X+radius)/unit);i++)if(i!==tx||j!==ty)need(i,j);
+  const mainId=((tx%16384+16384)%16384)+'-'+ty,center=local(mainId);
+  let nearest='',best=Infinity,keep=Infinity;
+  for(const {d,dx,dy} of tiles){
+   if(dx>180/meters||dx< -unit-180/meters||dy>180/meters||dy< -unit-180/meters)continue;
+   for(const [name,k,a] of d.n){
+    const distance=near(a,-dx,-dy)*meters;
+    if(name===currentName)keep=Math.min(keep,distance);
+    if(distance<best){best=distance;nearest=name}
+   }
+  }
+  if(keep<best+5&&keep<65){nearest=currentName;best=keep}
+  let sea=false;
+  if(center){
+   prepare(center);ctx.save();ctx.resetTransform();
+   sea=ctx.isPointInPath(center.water,X-tx*unit,Y-ty*unit,'evenodd');ctx.restore()
+  }
+  if(!center||best>175||(sea&&best>12))nearest='';
+  currentName=nearest;
+  if(!center){
+   const failure=again.has(mainId);text(where,'Stradario');text(lab,failure?'Mappa non disponibile':'Ricerca strade…')
+  }else if(nearest){
+   text(where,best<=12?'Strada vicina':'Via a circa '+Math.round(best/5)*5+' m');text(lab,nearest)
+  }else{
+   text(where,'Stradario');text(lab,sea?'Sull’acqua':'Nessuna via vicina')
+  }
+  if(folded||!W||!H)return;
+  const dpr=clamp(window.devicePixelRatio||1,1,2);
+  if(canvas.width!==Math.round(W*dpr)||canvas.height!==Math.round(H*dpr)){canvas.width=Math.round(W*dpr);canvas.height=Math.round(H*dpr)}
+  const c=ctx;c.setTransform(dpr,0,0,dpr,0,0);c.clearRect(0,0,W,H);
+  north.firstElementChild.style.transform='rotate('+(-angle)+'rad)';
+  const meter=[20,25,40,50,75,100,150,200,300,400,500].find(t=>t/mpp>=40)||500;
+  text(scale,meter+' m');scale.style.width=Math.max(38,meter/mpp)+'px';
+  const lines=[.65,1.05,1.65,2.4,3.2],colors=['#9d4556','#c64356','#fa364d','#ff5864','#ff8891'];
+  const factor=clamp(1.22/Math.sqrt(mpp*.5),.58,1.65);
+  c.save();c.translate(ox,oy);c.rotate(-angle);c.scale(s,s);
+  for(const {d,dx,dy} of tiles){
+   prepare(d);c.save();c.translate(dx,dy);c.beginPath();c.rect(-.4/s,-.4/s,unit+.8/s,unit+.8/s);c.clip();
+   c.fillStyle='#070813e8';c.fill(d.water,'evenodd');c.strokeStyle='#e65369';c.lineWidth=1.2/s;c.stroke(d.water);
+   c.lineJoin=c.lineCap='round';
+   for(let i=1;i<5;i++){
+    c.strokeStyle='#ff102542';c.lineWidth=(lines[i]*factor+4)/s;c.stroke(d.roads[i])
+   }
+   for(let i=0;i<5;i++){
+    c.strokeStyle=colors[i];c.lineWidth=lines[i]*factor/s;c.stroke(d.roads[i])
+   }
+   if(nearest)for(const [name,k,a,line] of d.n)if(name===nearest){
+    c.strokeStyle='#ff253fb0';c.lineWidth=6/s;c.stroke(line);c.strokeStyle='#ffd2c9';c.lineWidth=2.2/s;c.stroke(line)
+   }
+   c.restore()
+  }
+  c.restore();
+  c.save();c.lineWidth=.6;c.strokeStyle='#ff85971c';c.beginPath();
+  for(let i=ox%32;i<W;i+=32){c.moveTo(i,0);c.lineTo(i,H)}
+  for(let j=oy%32;j<H;j+=32){c.moveTo(0,j);c.lineTo(W,j)}
+  c.stroke();c.restore();
+  dist.hidden=!target;
+  if(target){
+   const [x,y]=px(mx(target.lon)-X,my(target.lat)-Y);
+   const dx=x-ox,dy=y-oy,len=Math.hypot(dx,dy),k=Math.min(1,(ox-12)/Math.abs(dx||.01),(oy-12)/Math.abs(dy||.01));
+   const u=ox+dx*k,v=oy+dy*k,metersLeft=len*mpp;
+   text(dist,metersLeft<1000?Math.round(metersLeft)+' m':(metersLeft/1000).toFixed(1).replace('.',',')+' km');
+   c.save();c.strokeStyle='#ffbd60';c.lineWidth=2;c.fillStyle='#ffe19b';c.beginPath();c.moveTo(ox,oy);c.lineTo(u,v);c.setLineDash([6,4]);c.stroke();c.setLineDash([]);
+   c.translate(u,v);c.rotate(Math.atan2(dy,dx));c.beginPath();
+   if(k<1){c.moveTo(7,0);c.lineTo(-5,-5);c.lineTo(-5,5);c.closePath()}else c.arc(0,0,5,0,pi*2);c.fill();c.restore()
+  }
+  // Estimate the tangent around the middle of each visible stretch, then avoid labels already placed.
+  const font=small?10:enlarged?12:11;
+  c.font='600 '+font+'px system-ui,sans-serif';c.textAlign='center';c.textBaseline='middle';c.lineJoin='round';
+  const blocked=[[ox-18,oy-18,ox+18,oy+18],[0,0,42,44],[0,H-26,83,H]];
+  if(enlarged)blocked.push([W-49,H-117,W,H]);if(target)blocked.push([W-86,0,W,36]);
+  // Persistent red POI layer. Place names first, moving road labels into the remaining space.
+  const markers93=sites93.map(p=>{
+   const [u,v]=px(mx(p.lon)-X,my(p.lat)-Y);
+   return {p,u,v,score:Math.hypot(u-ox,v-oy)-p.priority*12-(target?.siteId===p.id?500:0)}
+  }).filter(m=>m.u>1&&m.u<W-1&&m.v>1&&m.v<H-1).sort((a,b)=>a.score-b.score);
+  const maxNames=enlarged?10:small?3:5;
+  let named=0;
+  c.save();
+  c.font='700 '+(enlarged?12:small?10:11)+'px Consolas,"Courier New",monospace';c.textBaseline='middle';c.textAlign='left';
+  for(const {p,u,v} of markers93){
+   if(named>=maxNames)break;
+   const name=p.short.toUpperCase(),boxW=Math.ceil(c.measureText(name).width)+7,boxH=enlarged?17:15;
+   for(const [x,y] of [[u+7,v-boxH-2],[u-boxW-7,v-boxH-2],[u+7,v+1],[u-boxW-7,v+1],[u-boxW*.5,v-boxH-10],[u-boxW*.5,v+10],[u+9,v-32],[u-boxW-9,v-32],[u+9,v+18],[u-boxW-9,v+18],[u-boxW*.5,v+23],[u-boxW*.5,v-boxH-23],[u+22,v+4],[u-boxW-22,v+4],[u+12,v-43],[u-boxW-12,v-43]]){
+    if(x<3||x+boxW>W-3||y<3||y+boxH>H-3||blocked.some(([l,t,r,b])=>x+boxW>l&&y+boxH>t&&x<r&&y<b))continue;
+    if(markers93.some(m=>m.p!==p&&m.u>x-2&&m.u<x+boxW+2&&m.v>y-2&&m.v<y+boxH+2))continue;
+    c.lineWidth=.9;c.strokeStyle='#ff4758';c.beginPath();c.moveTo(u,v);c.lineTo(clamp(u,x,x+boxW),clamp(v,y,y+boxH));c.stroke();
+    c.fillStyle='#19030af2';c.fillRect(x,y,boxW,boxH);
+    c.fillStyle='#ff5967';c.shadowColor='#ff092b';c.shadowBlur=3;c.fillText(name,Math.round(x+3),Math.round(y+boxH/2)+.5);c.shadowBlur=0;
+    blocked.push([x-2,y-2,x+boxW+2,y+boxH+2]);named++;break
+   }
+  }
+  for(const {u,v,p} of markers93){
+   if(Math.hypot(u-ox,v-oy)<14)continue;
+   c.save();c.translate(u,v);c.rotate(pi/4);
+   c.fillStyle='#42000d';c.strokeStyle=p.id===target?.siteId?'#ffc472':'#ff2a42';c.lineWidth=1.6;
+   c.fillRect(-3,-3,6,6);c.strokeRect(-3,-3,6,6);c.fillStyle='#ffb5b5';c.fillRect(-1,-1,2,2);
+   c.restore();blocked.push([u-4,v-4,u+4,v+4])
+  }
+  c.restore();
+
+  let candidates=[];
+  for(const {d,dx,dy} of tiles){
+   if(mpp>4.5)for(const [name,x,y] of d.p){
+    const [u,v]=px(dx+x,dy+y);candidates.push({name:name.toUpperCase(),u,v,rot:0,weight:10000,place:true})
+   }
+   for(const [name,rank,a] of d.n){
+    const pts=[];let total=0,prevPoint=null;
+    for(let i=0;i<a.length;i+=2){
+     const [u,v]=px(dx+a[i],dy+a[i+1]);
+     if(prevPoint){
+      const [x,y]=prevPoint,len=Math.hypot(u-x,v-y);
+      if(Math.max(u,x)<0||Math.min(u,x)>W||Math.max(v,y)<0||Math.min(v,y)>H){total+=len;prevPoint=[u,v];continue}
+      const n=Math.max(1,Math.ceil(len/13));
+      for(let j=1;j<=n;j++){
+       const q=x+(u-x)*j/n,r=y+(v-y)*j/n;
+       if(q>=3&&q<=W-3&&r>=3&&r<=H-3)pts.push([q,r,total+len*j/n])
+      }
+      total+=len
+     }
+     prevPoint=[u,v]
+    }
+    const l=pts.length;if(l<3)continue;
+    const label=name.replace(/^Piazza /,'P.za ').replace(/^Viale /,'V.le ').replace(/^Corso /,'C.so ');
+    const width=c.measureText(label).width,span=pts[l-1][2]-pts[0][2];
+    if(span<width*.57)continue;
+    for(const f of [.5,.26,.74]){
+     const j=Math.floor((l-1)*f),[u,v]=pts[j];
+     const [x1,y1]=pts[Math.max(0,j-3)],[x2,y2]=pts[Math.min(l-1,j+3)];
+     let rot=Math.atan2(y2-y1,x2-x1);
+     if(rot>pi/2)rot-=pi;if(rot< -pi/2)rot+=pi;
+     candidates.push({name:label,u:u+Math.sin(rot)*8,v:v-Math.cos(rot)*8,rot,weight:rank*36+Math.min(span,170)-Math.abs(f-.5)*95-(name===nearest?20:0)})
+    }
+   }
+  }
+  candidates.sort((a,b)=>b.weight-a.weight);
+  const placed=new Set();
+  for(const {name,u,v,rot,place} of candidates){
+   if(placed.has(name))continue;
+   const hw=c.measureText(name).width/2+3,co=Math.abs(Math.cos(rot)),si=Math.abs(Math.sin(rot)),w=co*hw+si*7,h=si*hw+co*7;
+   if(u-w<3||v-h<4||u+w>W-3||v+h>H-4||blocked.some(([a,b,x,y])=>u+w>a&&v+h>b&&u-w<x&&v-h<y))continue;
+   c.save();c.translate(u,v);c.rotate(rot);
+   c.lineWidth=3.3;c.strokeStyle='#1b0510';c.strokeText(name,0,0);c.fillStyle=place?'#ff9199':'#ffe6e2';c.fillText(name,0,0);c.restore();
+   placed.add(name);blocked.push([u-w-2,v-h-2,u+w+2,v+h+2]);if(placed.size>=(enlarged?16:small?3:6))break
+  }
+  c.save();c.translate(ox,oy);c.strokeStyle='#ff687d6b';c.lineWidth=.8;
+  c.beginPath();c.arc(0,0,Math.min(W,H)*.39,0,pi*2);c.stroke();
+  c.beginPath();c.arc(0,0,16,0,2*pi);c.fillStyle='#3a0717df';c.fill();c.strokeStyle='#ff5a6e';c.lineWidth=1.3;c.stroke();
+  c.rotate(heading-angle);c.shadowColor='#ff143c';c.shadowBlur=6;c.beginPath();c.moveTo(0,-11);c.lineTo(8,9);c.lineTo(0,5);c.lineTo(-8,9);c.closePath();c.fillStyle='#fff4ef';c.fill();c.restore()
+ }
+ return draw
+}
+

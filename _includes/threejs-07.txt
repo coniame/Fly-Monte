@@ -1,0 +1,11 @@
+across matching attributes."),null;r+=h.count*e}let o=new t(r),a=new Me(o,e,n),c=0;for(let l=0;l<i.length;++l){let h=i[l];if(h.isInterleavedBufferAttribute){let d=c/e;for(let f=0,p=h.count;f<p;f++)for(let g=0;g<e;g++){let v=h.getComponent(f,g);a.setComponent(f+d,g,v)}}else o.set(h.array,c);c+=h.count*e}return s!==void 0&&(a.gpuType=s),a}window.FlightKit={T:{...Object.fromEntries(Object.entries({Scene:bi,Group:yn,PerspectiveCamera:me,Mesh:$t,WebGLRenderer:Gs,SRGBColorSpace:Te,ACESFilmicToneMapping:ca,PCFSoftShadowMap:aa,PMREMGenerator:Si,HemisphereLight:tr,DirectionalLight:ir,MeshStandardMaterial:Rn,MeshPhysicalMaterial:Ks,MeshBasicMaterial:Cn,Color:Lt,BufferGeometry:be,Float32BufferAttribute:ae,TorusGeometry:$s,SphereGeometry:Js,CylinderGeometry:Zs,TextureLoader:js,DoubleSide:ke,AdditiveBlending:Is,ShaderMaterial:De,CanvasTexture:Ys,Sprite:Xs,SpriteMaterial:Yi,RepeatWrapping:Vi,DataTexture:qs,Vector3:I,Matrix4:ne}))},RoomEnvironment:ar,RoundedBoxGeometry:cr,mergeGeometries:el};})();
+/*! Bundled license information:
+
+three/build/three.module.js:
+  (**
+   * @license
+   * Copyright 2010-2024 Three.js Authors
+   * SPDX-License-Identifier: MIT
+   *)
+*/
+
