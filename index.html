@@ -46,7 +46,7 @@ body.waiting9.studying #studio{z-index:70}
   <div id="runway9" role="progressbar" aria-label="Preparazione del volo" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0"><div id="fill9"></div></div>
   <div id="stats10"><div id="phase9" role="status">Avvio del simulatore…</div><div id="percent9">0%</div></div>
   <div id="tileB"></div><div id="actions10"><div id="actions9" hidden><a style="color:#aff4e4" href="https://coniame.github.io/Fly-Monte/bacoli/offline/">Scenario offline</a> <button id="again9">Riprova</button><button id="base9" hidden>Usa mappa base</button><button id="studio9">Pilota 3D</button></div></div>
-  <div id="mark9">Bacoli　 ·　 600 m　 ·　 1.0-B</div>
+  <div id="mark9">Bacoli　 ·　 600 m　 ·　 1.0.1-B</div>
  </div>
 </div>
 <script>document.body.classList.add('waiting9')</script>
@@ -310,7 +310,7 @@ body.studying #heroCanvas:active{cursor:grabbing}body.studying #studio{z-index:2
 </style><div id="studio" hidden></div>
 <div id="studioPanel" role="dialog" aria-modal="true" aria-label="Anteprima pilota">
  <div id="demo8" hidden><div id="demoInfo"></div><div id="demoTrack"><i id="demoMeter"></i></div></div><div id="faceMoods" hidden><button data-mood="0">Sorriso</button> <button data-mood="1">Concentrazione</button> <button data-mood="2">Attesa</button></div><div id="studioHead"><small>BACOLI　 /　 COSTUMI</small><h2 id="suitTitle">Super Josi</h2><span id="jSuit">Vesuvio</span></div>
- <button id="exitStudio">←　Torna al volo</button>
+ <button hidden id="flySuitJ">Vola con questo costume →</button><button id="exitStudio">←　Torna al volo</button>
  <div id="studioSuits" aria-label="Scegli costume"></div>
  <div id="studioTools"><button id="closer" aria-label="Avvicina" title="Avvicina">+</button><button id="farther" aria-label="Allontana" title="Allontana">−</button><button id="center" aria-label="Ripristina inquadratura" title="Ripristina inquadratura">↺</button></div>
  <div id="stageMeta"><small>Assetto</small><div id="poseLabel">Sospensione</div></div>
@@ -318,7 +318,7 @@ body.studying #heroCanvas:active{cursor:grabbing}body.studying #studio{z-index:2
  <div id="studioModes"><button data-mode="5">Busto</button><button data-mode="0">Intero</button><button data-mode="1">In volo</button><button data-mode="2">Turbo</button><button data-mode="3">Volto</button><button data-mode="6">Eroe</button><button data-mode="7">Slancio</button><button data-mode="4">▷ Demo</button></div></div>
 </div>
 <style>
-#titleJ,#baseJ,#taskJ,#skipJ{position:fixed;z-index:75;color:#f5fbff;font-family:system-ui}
+#studioPanel #flySuitJ{position:absolute;top:calc(4.5vh + 56px);right:4vw;background:#9be9dd;color:#092139;font-weight:700;border-radius:22px;padding:10px 13px}#flySuitJ[hidden]{display:none!important}@media(max-width:600px){#studioPanel #flySuitJ{top:calc(4.5vh + 48px);font-size:11px;padding:6px 9px}}#titleJ,#baseJ,#taskJ,#skipJ{position:fixed;z-index:75;color:#f5fbff;font-family:system-ui}
 #titleJ{left:8vw;top:50%;transform:translateY(-50%);width:46vw}
 #titleJ h1{font-size:min(7vw,13vh);line-height:.98;font-weight:950;letter-spacing:-.07em;margin:14px 0 6px;font-style:italic}
 #titleJ em{color:#ffda83}#titleJ p{font-size:clamp(16px,2vw,32px);font-weight:300;margin:0 0 5vh}
@@ -345,6 +345,7 @@ body:has(#baseJ:not([hidden])) :is(.panel,#toggle,#pilotBtn,#visor92,#landmarks9
 <img id="skinAtlas" hidden alt="" src="data:image/webp;base64,{% include josi-01.txt %}"><script>{% include threejs-01.txt %}{% include threejs-02.txt %}{% include threejs-03.txt %}{% include threejs-04.txt %}{% include threejs-05.txt %}{% include threejs-06.txt %}{% include threejs-07.txt %}</script><script>{% include volo-01.txt %}</script><script>
 
 const slotJ='bacoli.pattuglia.1';
+let pickedJ=false;byId('flySuitJ').onclick=()=>playJ('free');
 let runJ='menu',stageJ=0,savedJ=null;
 try{savedJ=JSON.parse(localStorage.getItem(slotJ))}catch{}
 function coverJ(){
@@ -355,7 +356,8 @@ function coverJ(){
 }
 function playJ(kind){
  runJ=kind;stageJ=kind==='resume'?savedJ.stage:0;
- if(kind==='resume')studioSuit=savedJ.suit;
+ if(kind==='resume'&&!pickedJ&&[0,1,2,3].includes(savedJ.suit))studioSuit=savedJ.suit;
+ byId('flySuitJ').hidden=true;window.bacoliSuit=studioSuit;
  byId('titleJ').hidden=true;document.body.classList.remove('coverJ');leaveStudio()
 }
 byId('newJ').onclick=()=>playJ('new');
@@ -589,10 +591,10 @@ function startAudio(){if(!ac){try{ac=new (window.AudioContext||window.webkitAudi
 document.addEventListener('pointerdown',startAudio,{once:true});$('audioOn').addEventListener('change',startAudio);
 function sound(kind){if(!ac||ac.state!=='running'||!$('audioOn').checked)return;let t=ac.currentTime,d=kind==='car'?3:kind==='effort'?.55:1.15;let buf=ac.createBuffer(1,Math.floor(ac.sampleRate*d),ac.sampleRate),a=buf.getChannelData(0),smooth=0;for(let i=0;i<a.length;i++){smooth=.80*smooth+.20*(Math.random()*2-1);a[i]=smooth}let n=ac.createBufferSource(),filter=ac.createBiquadFilter(),g=ac.createGain();n.buffer=buf;filter.type='bandpass';filter.frequency.value=kind==='car'?150:kind==='effort'?450:720;filter.Q.value=.7;n.connect(filter);filter.connect(g);g.connect(master);g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(kind==='car'?.12:kind==='effort'?.30:.20,t+d*.30);g.gain.exponentialRampToValueAtTime(.001,t+d);n.start(t);n.stop(t+d);if(kind!=='breath'){let o=ac.createOscillator(),og=ac.createGain();o.type='triangle';o.frequency.setValueAtTime(kind==='car'?75:120,t);o.frequency.exponentialRampToValueAtTime(kind==='car'?45:78,t+d);og.gain.setValueAtTime(.001,t);og.gain.linearRampToValueAtTime(kind==='car'?.025:.045,t+d*.3);og.gain.exponentialRampToValueAtTime(.001,t+d);o.connect(og);og.connect(master);o.start(t);o.stop(t+d)}}
 let pose=0,camOrbit=0,bodyBank=0,prevMoving=false;function pivot(axis,angle,center){const q=C.Quaternion.fromAxisAngle(axis,angle),mat=C.Matrix3.fromQuaternion(q),v=C.Matrix3.multiplyByVector(mat,center,new C.Cartesian3());return new C.TranslationRotationScale(C.Cartesian3.subtract(center,v,new C.Cartesian3()),q,new C.Cartesian3(1,1,1));}
-const armorNames=["Vesuvio \u00b7 scarlatto e oro", "Maestrale \u00b7 blu e acquamarina", "Aurora \u00b7 avorio e oro", "Eclisse \u00b7 antracite e argento"];let activeArmor=window.bacoliSuit??0,swapStart=-1,swapTo=activeArmor,swapApplied=false;function armorUI(){ $('armorName').textContent=armorNames[activeArmor].split(' · ')[0];document.querySelectorAll('.armorChoice').forEach(b=>b.classList.toggle('active',Number(b.dataset.armor)===activeArmor));}armorUI();document.querySelectorAll('.armorChoice').forEach(b=>b.onclick=()=>{let idx=Number(b.dataset.armor);if(idx===activeArmor||swapStart>=0)return;startAudio();swapStart=performance.now();swapTo=idx;swapApplied=false;$('arsenal').open=false;$('armorStatus').textContent='Trasformazione in corso…';$('armorFx').classList.remove('fire');void $('armorFx').offsetWidth;$('armorFx').classList.add('fire');});window.addEventListener("pointerdown",startAudio,{once:true});let idleSince=performance.now(),nextGlance=performance.now()+22000,glanceStart=-1;function smooth(x){x=Math.max(0,Math.min(1,x));return x*x*(3-2*x)};hide();
+const armorNames=["Vesuvio \u00b7 scarlatto e oro", "Maestrale \u00b7 blu e acquamarina", "Aurora \u00b7 avorio e oro", "Eclisse \u00b7 antracite e argento"];let activeArmor=window.bacoliSuit??0,swapStart=-1,swapTo=activeArmor,swapApplied=false;function armorUI(){ $('armorName').textContent=armorNames[activeArmor].split(' · ')[0];document.querySelectorAll('.armorChoice').forEach(b=>b.classList.toggle('active',Number(b.dataset.armor)===activeArmor));}armorUI();savePrefs();document.querySelectorAll('.armorChoice').forEach(b=>b.onclick=()=>{let idx=Number(b.dataset.armor);if(idx===activeArmor||swapStart>=0)return;startAudio();swapStart=performance.now();swapTo=idx;swapApplied=false;$('arsenal').open=false;$('armorStatus').textContent='Trasformazione in corso…';$('armorFx').classList.remove('fire');void $('armorFx').offsetWidth;$('armorFx').classList.add('fire');});window.addEventListener("pointerdown",startAudio,{once:true});let idleSince=performance.now(),nextGlance=performance.now()+22000,glanceStart=-1;function smooth(x){x=Math.max(0,Math.min(1,x));return x*x*(3-2*x)};hide();
 hide();startMap94(location.origin==='https://coniame.github.io'?'google':'base');
 readSuit=()=>activeArmor;
-chooseSuit=i=>{swapStart=-1;$('armorFx').classList.remove('fire');activeArmor=i;armorUI();savePrefs()};
+chooseSuit=i=>{swapStart=-1;$('armorFx').classList.remove('fire');activeArmor=i;armorUI();savePrefs();saveJ()};
 clearControls=()=>{keys.clear();if(master&&ac)master.gain.setTargetAtTime(0,ac.currentTime,.05)};
 netReady=true;
 
@@ -723,7 +725,7 @@ const rear=Math.max(0,Math.cos(orbit));
 const elev=bound(.236+.41*bound((h-220)/380,0,1)+rear*(.132+.113*motion.fly)-.21*motion.grade*motion.fly*Math.cos(orbit)+lens.tilt,-.53,1.33);
 const roll=-motion.roll*(first?.115:.074)*Math.cos(first?0:orbit);
 const zoomFactor=lens.zoomNow*(1+lens.lag);
- let bodyLook=glance*2.35; if(swapStart>=0){let elapsed=now-swapStart;if(!swapApplied&&elapsed>=650){activeArmor=swapTo;armorUI();savePrefs();swapApplied=true;}if(elapsed>=1650){swapStart=-1;$('armorFx').classList.remove('fire');$('armorStatus').textContent='Costume attivo: '+armorNames[activeArmor];}}if(!load9.waiting&&ac&&master){master.gain.setTargetAtTime($('audioOn').checked?Number($('audioVol').value)/100:0,ac.currentTime,.12);if(now>nextBreath){sound('breath');nextBreath=now+12000+Math.random()*16000}if(now>nextCar&&h<350){sound('car');nextCar=now+18000+Math.random()*26000}if((moving&&!prevMoving||v>0)&&now-lastEffort>9000){sound('effort');lastEffort=now}}prevMoving=moving;const frame=C.Transforms.eastNorthUpToFixedFrame(p),camHeading=heading+orbit;
+ let bodyLook=glance*2.35; if(swapStart>=0){let elapsed=now-swapStart;if(!swapApplied&&elapsed>=650){activeArmor=swapTo;armorUI();savePrefs();saveJ();swapApplied=true;}if(elapsed>=1650){swapStart=-1;$('armorFx').classList.remove('fire');$('armorStatus').textContent='Costume attivo: '+armorNames[activeArmor];}}if(!load9.waiting&&ac&&master){master.gain.setTargetAtTime($('audioOn').checked?Number($('audioVol').value)/100:0,ac.currentTime,.12);if(now>nextBreath){sound('breath');nextBreath=now+12000+Math.random()*16000}if(now>nextCar&&h<350){sound('car');nextCar=now+18000+Math.random()*26000}if((moving&&!prevMoving||v>0)&&now-lastEffort>9000){sound('effort');lastEffort=now}}prevMoving=moving;const frame=C.Transforms.eastNorthUpToFixedFrame(p),camHeading=heading+orbit;
 const changing=motion.speed>.12||Math.abs(motion.spin)>.003||!!lens.pointer||Math.abs(lens.zoomNow-lens.zoom)>.002||Math.abs(camOrbit-orbitTarget)>.003||!!tourB;
  if(changing)lastMoveB=now;
  tuneB(load9.waiting||now-lastMoveB<450);
@@ -764,6 +766,6 @@ $('coords').textContent=lat.toFixed(5)+' N · '+lon.toFixed(5)+' E';}requestAnim
 };
 if(pilot){
  try{const a=JSON.parse(localStorage.getItem('fly-bacoli.preferences')||'{}').armor;if(Number.isInteger(a)&&a>=0&&a<4)studioSuit=a}catch(e){}
- if(new URLSearchParams(location.search).has('studio'))visitStudio();else coverJ()
+ if(new URLSearchParams(location.search).has('studio')){visitStudio();byId('exitStudio').textContent='← Menu'}else coverJ()
 }else{load9.fail('Per Super Josi serve WebGL 2. Attiva l’accelerazione grafica nel browser e riaprilo.')}
 </script></html>

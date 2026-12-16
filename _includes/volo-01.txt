@@ -780,7 +780,7 @@ function displayStudio(now){
 function visitStudio(){
  if(!pilot||inspecting)return;
  byId('exitStudio').textContent=!window.bacoliStarted?'Vola su Bacoli　↗':load9.waiting?'←　Indietro':'←　Torna al volo';
- focusBefore=document.activeElement;clearControls();studioSuit=readSuit();paintSuits();setMode(5);inspecting=true;justOpened=true;
+ byId('flySuitJ').hidden=!!window.bacoliStarted;focusBefore=document.activeElement;clearControls();studioSuit=readSuit();paintSuits();setMode(5);inspecting=true;justOpened=true;
  byId('studio').hidden=false;document.body.classList.add('studying');byId('exitStudio').focus();
  requestAnimationFrame(displayStudio)
 }
@@ -792,7 +792,7 @@ function leaveStudio(){
 byId('pilotBtn').onclick=byId('pilotInfo').onclick=visitStudio;byId('exitStudio').onclick=leaveStudio;
 for(const b of document.querySelectorAll('[data-mode]'))b.onclick=()=>setMode(+b.dataset.mode);
 [['Vesuvio','#b51a32','#edb955'],['Maestrale','#2965a8','#78eee1'],['Aurora','#eee8da','#c09653'],['Eclisse','#222632','#b0b9cf']].forEach(([name,a,b],i)=>{
- const btn=document.createElement('button');btn.title=name;btn.setAttribute('aria-label',name);btn.innerHTML='<i style="--s:'+a+';--t:'+b+'"></i>';btn.onclick=()=>{studioSuit=i;paintSuits()};byId('studioSuits').append(btn)
+ const btn=document.createElement('button');btn.title=name;btn.setAttribute('aria-label',name);btn.innerHTML='<i style="--s:'+a+';--t:'+b+'"></i>';btn.onclick=()=>{pickedJ=true;studioSuit=i;paintSuits()};byId('studioSuits').append(btn)
 });
 function zoomBy(f){zoom=Math.max(.56,Math.min(2.4,zoom*f))}
 byId('closer').onclick=()=>zoomBy(1.16);byId('farther').onclick=()=>zoomBy(1/1.16);byId('center').onclick=()=>setMode(mode);
