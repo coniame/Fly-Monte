@@ -99,11 +99,11 @@ function createPilot(canvas){
  const pi=Math.PI,sin=Math.sin,cos=Math.cos,abs=Math.abs,clamp=x=>Math.max(0,Math.min(1,x)),mix=(a,b,t)=>a+(b-a)*t;
  const renderer=new T.WebGLRenderer({canvas,alpha:true,antialias:true,premultipliedAlpha:true});
  renderer.setClearColor(0,0);renderer.outputColorSpace=T.SRGBColorSpace;renderer.toneMapping=T.ACESFilmicToneMapping;renderer.toneMappingExposure=1.04;
- renderer.shadowMap.enabled=true;renderer.shadowMap.type=T.PCFSoftShadowMap;
+ renderer.shadowMap.enabled=false;renderer.shadowMap.type=T.PCFSoftShadowMap;
  const scene=new T.Scene(),camera=new T.PerspectiveCamera(36,1,.02,30);
  const pmrem=new T.PMREMGenerator(renderer),room=new RoomEnvironment();scene.environment=pmrem.fromScene(room,.03).texture;room.dispose();pmrem.dispose();
  scene.environmentIntensity=.78;
- const key=new T.DirectionalLight(0xffeddb,2.1);key.position.set(3.2,5.3,3.8);key.castShadow=true;const shadowSize=innerWidth<740?512:1024;key.shadow.mapSize.set(shadowSize,shadowSize);
+ const key=new T.DirectionalLight(0xffeddb,2.1);key.position.set(3.2,5.3,3.8);key.castShadow=false;const shadowSize=innerWidth<740?512:1024;key.shadow.mapSize.set(shadowSize,shadowSize);
  Object.assign(key.shadow.camera,{left:-1.25,right:1.25,top:1.25,bottom:-1.25,near:.1,far:12});key.shadow.normalBias=.0015;key.shadow.bias=-.00015;scene.add(key);
  const rim=new T.DirectionalLight(0xb3dbff,2.2);rim.position.set(-4,3,-4);scene.add(rim,new T.HemisphereLight(0xd4eaff,0x596275,.92));
  function group(parent,x=0,y=0,z=0){const g=new T.Group();g.position.set(x,y,z);parent.add(g);return g}
@@ -290,7 +290,7 @@ function createPilot(canvas){
    return crownPoint(a,(1-v)*line(a),.108+.019*sin(a*22+v*3)+.020*cos(12*a-v*4))
   }),brown);
   // Individual ring sections are elliptical. A single indexed mesh keeps the draw cost low.
-  const N=innerWidth<600?144:218, R=28,K=6, locks=[],indices=[],rgb=[],points=new Float32Array(N*(R+1)*K*3);
+  const N=innerWidth<600?100:156, R=28,K=6, locks=[],indices=[],rgb=[],points=new Float32Array(N*(R+1)*K*3);
   const shades=[0x160f12,0x211718,0x2d1f1b,0x3e2d25,0x241919,0x171318,0x302423];
   for(let n=0;n<N;n++){
    const sign=n%2?1:-1,q=(Math.floor(n/2)+rand())/(N/2),a=sign*(1.02+q*2.11);
@@ -725,8 +725,8 @@ function createPilot(canvas){
    g.rotation.x=boot?-.135*idle-.32*fly-.42*braking+.045*delta:.025*fly;
    g.rotation.z=side*(boot?.043:.067)+lean*(boot?.06:.14)
   }
-  const w=innerWidth,h=innerHeight,diam=2*Math.round(Math.min(w*1.06,h*.91,800)/2);
-  const dim=2*Math.round(Math.min(w*1.05,h*.754,572)/2),cw=waiting?dim:inspect?w:diam,ch=waiting?dim:inspect?h:diam,ratio=Math.min(devicePixelRatio||1,inspect?1.6:1.75);
+  const w=innerWidth,h=innerHeight,diam=2*Math.round(Math.min(w*1.06,h*.91,520)/2);
+  const dim=2*Math.round(Math.min(w*1.05,h*.754,572)/2),cw=waiting?dim:inspect?w:diam,ch=waiting?dim:inspect?h:diam,ratio=Math.min(devicePixelRatio||1,inspect?1.4:.9);
   const id=[cw,ch,ratio].join('/');
   if(oldSize!==id){oldSize=id;renderer.setPixelRatio(ratio);renderer.setSize(cw,ch,false);canvas.style.width=cw+'px';canvas.style.height=ch+'px';camera.aspect=cw/ch;camera.updateProjectionMatrix()}
   let a=inspect?angle:pi-orbit,e=inspect?elevation:viewPitch;
@@ -827,7 +827,7 @@ const load9=(()=>{
    }
    good=ready?good+1:0;
    if(!ready){finish=0}
-   if(ready)aim=96;
+   if(ready){aim=96;scene.requestRender()}
   }));
  }
  function reveal(){
@@ -841,23 +841,23 @@ const load9=(()=>{
   const elapsed=now-started;
   if(!pilot&&elapsed>1200){fail('Pilota 3D non disponibile. Controlla WebGL e riprova.');return}
   const dt=bound((now-last)/1000,0,.4);last=now;
-  const ready=good>=2&&pilot?.textured;
+  const ready=good>=1&&pilot?.textured;
   aim=Math.max(aim,tracking?45:engine?34:pilot?.textured?24:pilot?12:3);
   const target=ready?100:aim;
-  progress=Math.min(target,progress+dt*Math.max(15,(target-progress)*7,ready?125:0));
+  progress=Math.min(target,progress+dt*Math.max(15,(target-progress)*7,ready?800:0));
   show(progress);
   if(ready&&progress===100){
    actions(false);write('Pronti al volo');
-   if(!finish)finish=now+170;
+   if(!finish)finish=now+20;
    else if(now>=finish)reveal();
    return
   }
-  if(sceneName==='google'&&!good&&engine&&(elapsed>26000||(errors>=4&&elapsed>9000))){
+  if(sceneName==='google'&&!good&&engine&&elapsed>75000){
    write('Google 3D non disponibile. Avvio della mappa base…');engine.useBase();return
   }
   if(elapsed>8000||errors>1)actions(true);
   if(!pilot?.textured)write('Preparazione del pilota…');
-  else if(elapsed>24000&&good===0&&sceneName!=='base')write('Google 3D in attesa. A breve partirà la mappa base.');
+  else if(elapsed>24000&&good===0&&sceneName!=='base')write('Google 3D in attesa. Puoi attendere o scegliere la mappa base.');
   else if(elapsed>30000&&good===0&&sceneName==='base'&&tracking)write('La mappa non è ancora visibile. Controlla la rete o riprova.');
   else if(!engine)write('Avvio del motore geografico…');
   else if(ready)write('Preparazione del volo…');
