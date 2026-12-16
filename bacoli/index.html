@@ -1385,7 +1385,7 @@ body.waiting9.studying #studio{z-index:70}
   <div id="runway9" role="progressbar" aria-label="Preparazione del volo" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0"><div id="fill9"></div></div>
   <div id="stats10"><div id="phase9" role="status">Avvio del simulatore…</div><div id="percent9">0%</div></div>
   <div id="tileB"></div><div id="actions10"><div id="actions9" hidden><a style="color:#aff4e4" href="https://coniame.github.io/Fly-Monte/bacoli/offline/">Scenario offline</a> <button id="again9">Riprova</button><button id="base9" hidden>Usa mappa base</button><button id="studio9">Pilota 3D</button></div></div>
-  <div id="mark9">Bacoli　 ·　 250 m　 ·　 1.8.1-B</div>
+  <div id="mark9">Bacoli　 ·　 250 m　 ·　 1.8.2-B</div>
  </div>
 </div>
 <script>document.body.classList.add('waiting9')</script>
@@ -1429,14 +1429,14 @@ body.waiting9 #landmarks93,body.studying #landmarks93,body:has(#config:not([styl
 <label for="weather140">Meteo · B</label><select id="weather140"><option value="auto" selected>Meteo automatico</option><option value="clear">Sereno</option><option value="cloud">Nuvoloso</option><option value="mist">Foschia</option><option value="rain">Pioggia</option><option value="storm">Temporale</option></select>
 <small id="skyState142" style="grid-column:1/-1;color:#acf8eb"></small>
 <small style="grid-column:1/-1;line-height:1.4">In automatico il giorno dura 72–100 minuti e il meteo cambia ogni 12–24 minuti di gioco. Scegli una voce per bloccarla.</small>
-</fieldset><fieldset id="fx122"><legend>Effetti e prestazioni</legend>
+</fieldset><label><input id="option182" type="checkbox"> Joystick di volo</label><small>Trascina per scegliere la direzione. Più ti allontani dal centro, più acceleri. Disattiva per riavere le frecce.</small><fieldset id="fx122"><legend>Effetti e prestazioni</legend>
 <label><input id="shade12" type="checkbox" checked> Ombra sulla terraferma</label><small>Attiva a ogni avvio. In volo la visuale da dietro include il punto d’ombra. Trascina per guardarti intorno.</small>
 <label><input id="jet122" type="checkbox" checked> Scie dai polsi</label>
 <label><input id="cine174" type="checkbox" checked> Regia cinematografica del volo</label><label><input id="cinema12" type="checkbox" checked> Velocità e campo visivo</label>
 <label><input id="flashes180" type="checkbox" checked> Lampi durante i temporali</label><label><input id="lights173" type="checkbox" checked> Luci notturne di strade, auto e barche</label><label><input id="traffic171" type="checkbox" checked> Traffico sulle strade</label><label><input id="gulls172" type="checkbox" checked> Gabbiani in volo</label><label><input id="marine172" type="checkbox" checked> Onde, gabbiani e motoscafi</label><label><input id="boats170" type="checkbox" checked> Barche e scie sul mare</label><label><input id="wind122" type="checkbox" checked> Rumore del vento</label>
 <small>X attiva o disattiva insieme scie e velocità.</small>
 <div><button type="button" id="light122">PC meno potente</button><button type="button" id="full122">Tutto attivo</button></div>
-<small id="hint122" role="status">Su PC meno potenti puoi disattivare gli effetti e ridurre il dettaglio 3D.</small></fieldset><label><input id="audioOn" type="checkbox" checked> Audio del gioco</label><label>Volume <input id="audioVol" type="range" min="0" max="100" value="22"></label><button type="button" id="test157">Attiva e prova audio</button><small id="state157" role="status"></small><button id="forget">Cancella impostazioni salvate</button><p><small id="storageInfo"></small></p><button id="close">Inizia / chiudi</button></section><div id="touch" class="panel"><button data-k="KeyQ">↶</button><button data-k="KeyW">↑</button><button data-k="KeyE">↷</button><button data-k="KeyA">←</button><button data-k="KeyS">↓</button><button data-k="KeyD">→</button><button id="brake8" data-k="KeyF" title="F · Frenata rapida">Frena · F</button></div><div class="panel" id="vertical"><button data-k="Space">+ Quota</button><button data-k="ControlLeft">− Quota</button><button data-k="ShiftLeft">Turbo</button><button id="view">Visuale</button><button id="angleBtn" title="C · Cambia angolazione">Angolo</button><button id="reset">Riparti</button><button type="button" id="land130">Atterra · L</button></div><div id="error"></div><style>
+<small id="hint122" role="status">Su PC meno potenti puoi disattivare gli effetti e ridurre il dettaglio 3D.</small></fieldset><label><input id="audioOn" type="checkbox" checked> Audio del gioco</label><label>Volume <input id="audioVol" type="range" min="0" max="100" value="22"></label><button type="button" id="test157">Attiva e prova audio</button><small id="state157" role="status"></small><button id="forget">Cancella impostazioni salvate</button><p><small id="storageInfo"></small></p><button id="close">Inizia / chiudi</button></section><div id="touch" class="panel"><div id="pad182" aria-label="Joystick di volo" role="group"><svg viewBox="0 0 100 100" fill="none" stroke="#efffff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="50" cy="50" r="30" opacity=".32" stroke-dasharray="1 7"/><path d="M44 13L50 7L56 13 M44 87L50 93L56 87 M13 44L7 50L13 56 M87 44L93 50L87 56"/></svg><i id="knob182"></i></div><button data-k="KeyQ">↶</button><button data-k="KeyW">↑</button><button data-k="KeyE">↷</button><button data-k="KeyA">←</button><button data-k="KeyS">↓</button><button data-k="KeyD">→</button><button id="brake8" data-k="KeyF" title="F · Frenata rapida">Frena · F</button></div><div class="panel" id="vertical"><button data-k="Space">+ Quota</button><button data-k="ControlLeft">− Quota</button><button data-k="ShiftLeft">Turbo</button><button id="view">Visuale</button><button id="angleBtn" title="C · Cambia angolazione">Angolo</button><button id="reset">Riparti</button><button type="button" id="land130">Atterra · L</button></div><div id="error"></div><style>
 #visor92{--red:#ff3349;--pale:#ffc8cb;--ink:#180810;position:fixed;bottom:40px;right:127px;width:clamp(268px,22vw,344px);z-index:3;isolation:isolate;color:#fff4f3;user-select:none;filter:drop-shadow(0 3px 10px #08011070) drop-shadow(0 0 4px #ff1b3738);font:500 13px/1.2 system-ui,sans-serif}
 #visor92[hidden],body.waiting9 #visor92,body.studying #visor92,body:has(#config:not([style*="display: none"])) #visor92{display:none!important}
 #visor92 .rim92{background:linear-gradient(125deg,#ff858eaa,#ff273e80 23%,#ae163c40 54%,#ff384d90 90%);padding:1px;clip-path:polygon(15px 0,100% 0,100% calc(100% - 15px),calc(100% - 15px) 100%,0 100%,0 15px)}
@@ -2425,6 +2425,19 @@ html,body{margin:0;height:100%;overflow:hidden;overscroll-behavior:none}
 #civic150 #score150{font-size:clamp(18px,3vw,25px);text-align:right}
 .paper160 footer .points180{display:block;font:900 clamp(19px,4vw,27px)/1.4 system-ui;letter-spacing:-.4px}
 #career160 small{font-size:clamp(17px,5vw,22px)}
+#pad182{display:none}
+#touch.analog182{display:flex;flex-direction:column;align-items:center;padding:0;gap:7px;background:transparent;box-shadow:none;border:0;backdrop-filter:none;-webkit-backdrop-filter:none}
+#touch.analog182 button:not(#brake8){display:none}
+#touch.analog182 #brake8{width:90%;min-height:36px;border-radius:22px;background:#23191c82;color:#ffe4ce}
+#touch.analog182 #pad182{display:grid;place-items:center;position:relative;width:clamp(112px,min(34vw,30dvh),156px);aspect-ratio:1;border:1px solid #fff9;border-radius:50%;background:radial-gradient(circle,#092b4226 44%,#092b4266);box-shadow:0 2px 10px #001c353d,inset 0 0 0 6px #ffffff12;touch-action:none;cursor:grab}
+#pad182 svg,#knob182{position:absolute;pointer-events:none}
+#pad182 svg{inset:0;width:100%;height:100%;filter:drop-shadow(0 1px 2px #042135)}
+#knob182{width:32%;height:32%;border-radius:50%;background:#c9fff082;border:2px solid #efffffe0;box-shadow:0 3px 12px #002a4066;transition:transform .14s ease-out}
+#pad182.moving182 #knob182{transition:none;background:#79ffdbc9}
+@media(pointer:coarse){
+ #vertical{background:#07192938;border-color:transparent;backdrop-filter:none;-webkit-backdrop-filter:none}
+ #vertical button:not(.held){background:#07223578;color:white;text-shadow:0 1px 3px #001728;border-color:#def8ff66}
+}
 #bolt180{position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:1}
 @media(pointer:coarse),(max-width:850px),(max-height:560px){
  #hud{width:clamp(172px,53vw,220px);min-width:0;padding:4px 6px;left:calc(var(--l180) + 5px);top:calc(var(--t180) + 5px)}
@@ -8100,7 +8113,49 @@ const armorNames=["Vesuvio \u00b7 scarlatto e oro", "Maestrale \u00b7 blu e acqu
 hide();startMap94(location.origin==='https://coniame.github.io'?'google':'base');
 readSuit=()=>activeArmor;
 chooseSuit=i=>{swapStart=-1;$('armorFx').classList.remove('fire');activeArmor=i;armorUI();savePrefs();saveJ()};
-clearControls=()=>{keys.clear();if(master&&ac)master.gain.setTargetAtTime(0,ac.currentTime,.05)};
+const pad182=$('pad182'),knob182=$('knob182'),option182=$('option182');
+const stick182={id:null,power:0,angle:0,base:0};
+function release182(e){
+ if(e?.pointerId!=null&&stick182.id!==e.pointerId)return;
+ stick182.id=null;stick182.power=0;pad182.classList.remove('moving182');knob182.style.transform='';
+}
+function mode182(){
+ release182();$('touch').classList.toggle('analog182',option182.checked)
+}
+option182.checked=matchMedia('(pointer:coarse)').matches;
+try{const old=localStorage.getItem('josi.pad182');if(old!==null)option182.checked=old==='1'}catch{}
+mode182();
+option182.onchange=()=>{mode182();try{localStorage.setItem('josi.pad182',option182.checked?'1':'0')}catch{}};
+function drag182(e){
+ const j=stick182;if(e.pointerId!==j.id)return;
+ const box=pad182.getBoundingClientRect(),radius=box.width*.34;
+ if(!radius){release182();return}
+ const x=e.clientX-box.left-box.width/2,y=e.clientY-box.top-box.height/2;
+ const d=Math.hypot(x,y),k=radius/Math.max(radius,d);
+ knob182.style.transform='translate('+x*k+'px,'+y*k+'px)';
+ j.power=bound((d/radius-.14)/.86,0,1);
+ if(j.power)j.angle=j.base+Math.atan2(x,-y);
+ else j.base=motion.heading
+}
+pad182.addEventListener('pointerdown',e=>{
+ if(stick182.id!==null||e.button!==0)return;
+ e.preventDefault();pad182.setPointerCapture(e.pointerId);
+ stick182.id=e.pointerId;stick182.base=motion.heading;pad182.classList.add('moving182');drag182(e)
+});
+pad182.addEventListener('pointermove',drag182);
+for(const event of ['pointerup','pointercancel','lostpointercapture'])pad182.addEventListener(event,release182);
+for(const event of ['blur','pagehide','orientationchange'])window.addEventListener(event,release182);
+document.addEventListener('visibilitychange',()=>{if(document.hidden)release182()});
+$('brake8').addEventListener('pointerdown',()=>release182());
+function steer182(input){
+ const j=stick182;
+ if(!j.power||input.brake)return;
+ const delta=wrapAngle(j.angle-motion.heading);
+ input.r=bound(delta*2.35,-1,1);
+ input.f=j.power*Math.max(0,Math.cos(delta));input.s=0;
+ if(input.f<.001)input.f=0
+}
+clearControls=()=>{release182();keys.clear();if(master&&ac)master.gain.setTargetAtTime(0,ac.currentTime,.05)};
 netReady=true;
 
 const flightButtons=[...document.querySelectorAll('[data-k]')];
@@ -8221,12 +8276,12 @@ function stepGround130(dt,cmd,pos,now,locked){
  }
  if(mode130!=='walk')return false;
  motion.heading=wrapAngle(motion.heading+cmd.r*1.65*dt);
- const a=motion.heading,k=Math.hypot(cmd.f,cmd.s),speed=k&&!cmd.brake?(cmd.boost?3.2:1.75):0;
+ const a=motion.heading,k=Math.hypot(cmd.f,cmd.s),speed=k&&!cmd.brake?Math.min(k,1)*(cmd.boost?3.2:1.75):0;
  const d=dt*speed/(k||1);
  const x=lon+d*(cmd.f*Math.sin(a)+cmd.s*Math.cos(a))/84200;
  const y=lat+d*(cmd.f*Math.cos(a)-cmd.s*Math.sin(a))/111150;
  let ok=now>=blocked130;
- const dirKey=cmd.f+','+cmd.s;
+ const dirKey=Math.sign(cmd.f)+','+Math.sign(cmd.s);
  if(walkDir130!==dirKey||now-lastWalk130>(speed?100:550)){
   walkDir130=dirKey;
   lastWalk130=now;
@@ -9899,7 +9954,7 @@ function lightning180(dt){
 function tick(){let now=performance.now(),dt=bound((now-last)/1000,0,.25);last=now;if(load9.waiting&&cameraReady9)return;
 const paused=!load9.waiting&&(inspecting||document.hidden);
 if(cue151&&(paused||introJ||!$("baseJ").hidden)){reset151();wait151=15}
-if(paused||introJ||!$('baseJ').hidden||load9.waiting)quiet12();
+if(paused||introJ||!$('baseJ').hidden||load9.waiting){if(stick182.id!==null)release182();quiet12()}
 if(paused){
  stop153(job150,true);if(viewer.useDefaultRenderLoop){viewer.useDefaultRenderLoop=false;tick.resumeViewer=true}
  requestAnimationFrame(tick);return
@@ -9920,6 +9975,7 @@ const inputs={
  v:key('Space')-Math.max(key('ControlLeft'),key('ControlRight')),
  boost:!!(key('ShiftLeft')||key('ShiftRight')),brake:!!key('KeyF')
 };
+steer182(inputs);
 if(target&&(inputs.f||inputs.s||inputs.r||inputs.v||inputs.brake||motion.hard))stopNav('Pilota automatico disattivato. Controllo manuale.');
 if(tourB&&(inputs.f||inputs.s||inputs.r||inputs.v||inputs.brake||motion.hard))stopNav('Volo manuale');
 const locationNow={lat,lon,h};
