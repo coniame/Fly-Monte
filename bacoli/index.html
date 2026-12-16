@@ -1385,7 +1385,7 @@ body.waiting9.studying #studio{z-index:70}
   <div id="runway9" role="progressbar" aria-label="Preparazione del volo" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0"><div id="fill9"></div></div>
   <div id="stats10"><div id="phase9" role="status">Avvio del simulatore…</div><div id="percent9">0%</div></div>
   <div id="tileB"></div><div id="actions10"><div id="actions9" hidden><a style="color:#aff4e4" href="https://coniame.github.io/Fly-Monte/bacoli/offline/">Scenario offline</a> <button id="again9">Riprova</button><button id="base9" hidden>Usa mappa base</button><button id="studio9">Pilota 3D</button></div></div>
-  <div id="mark9">Bacoli　 ·　 250 m　 ·　 1.5.1-B</div>
+  <div id="mark9">Bacoli　 ·　 250 m　 ·　 1.5.2-B</div>
  </div>
 </div>
 <script>document.body.classList.add('waiting9')</script>
@@ -8026,7 +8026,7 @@ function town150(id){
    obj(fixed,amber,i+.8,1.2,-5.22,.72,.15,.71,1)
   }
   for(const color of [0xe84a35,0xf2bc35,0x2689c8])auto(0,1.79,color);
-  auto(42,-1.85,0xf3efe6,Math.PI);
+
   const p=group(S);waste.push(p);
   const bag=obj(p,0x090b10,0,0,0,1.05,.99,.94,3);
   bag.material.roughness=.38;
@@ -8122,7 +8122,7 @@ function choose150(atHome){
   b.onclick=()=>begin150(i,atHome);root.append(b)
  })
 }
-function close150(back=false){
+function close150(back=false){reset151();
  const j=job150;if(!j)return;
  $('leave150').disabled=false;$('pins150').hidden=false;$('actions150').hidden=false;$('turn150').disabled=false;
  job150=null;document.body.classList.remove('civic150');$('civic150').hidden=true;
@@ -8139,17 +8139,62 @@ $('auto151').onchange=()=>{try{localStorage.setItem('josi.auto151',$('auto151').
 function reset151(){
  cue151=0;document.body.classList.remove('sense151');$('pulse151').hidden=$('signal151').hidden=true
 }
+function shuffle152(){
+ const a=[0,1,2];
+ for(let i=2;i>0;i--){const k=Math.floor(Math.random()*(i+1));[a[i],a[k]]=[a[k],a[i]]}
+ return a
+}
+let deck152=[],last152=-1;
+try{
+ const d=JSON.parse(localStorage.getItem('josi.deck152'));
+ if([0,1,2].includes(d.last)&&Array.isArray(d.deck)&&d.deck.length<=2&&new Set(d.deck).size===d.deck.length&&d.deck.every(i=>[0,1,2].includes(i)&&i!==d.last)){deck152=d.deck;last152=d.last}
+}catch{}
+function pick152(){
+ if(!deck152.length){
+  deck152=shuffle152();
+  if(deck152[0]===last152)deck152.reverse()
+ }
+ last152=deck152.shift();
+ try{localStorage.setItem('josi.deck152',JSON.stringify({last:last152,deck:deck152}))}catch{}
+ return last152
+}
+function tone152(){
+ if(!$('audioOn').checked)return;
+ startAudio();if(!ac)return;
+ const volume=Number($('audioVol').value)/100;
+ for(const [delay,lo,hi,level] of [[0,235,1040,.105],[.055,241,1088,.064],[.32,1420,620,.048],[.64,435,1670,.044]]){
+  const o=ac.createOscillator(),g=ac.createGain(),t=ac.currentTime+delay;
+  o.type='sine';o.frequency.setValueAtTime(lo,t);o.frequency.exponentialRampToValueAtTime(hi,t+.27);
+  o.frequency.exponentialRampToValueAtTime(hi*.87,t+.88);
+  g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(level*volume,t+.075);
+  g.gain.setTargetAtTime(0,t+.09,.19);o.connect(g);g.connect(ac.destination);o.start(t);o.stop(t+1.35)
+ }
+}
+function flash152(manual){
+ document.body.classList.add('sense151');$('signal151').hidden=false;
+ const ring=$('pulse151'),pt=pilot?.headScreen151();
+ ring.hidden=!pt||(!manual&&(first||overhead));
+ if(!ring.hidden){ring.style.left=pt[0]+'px';ring.style.top=pt[1]+'px'}
+}
+function car152(j,i,t){
+ const rank=j.order[i],d=t-j.delay,pass=ramp(.72,2.77,d);
+ const lane=rank===0?ramp(0,.82,d)-ramp(2.67,3.54,d):0;
+ return {x:-25+t*j.speed+7*(rank-1)+(rank===0?14:-7)*pass,z:1.79-3.68*lane}
+}
+function move152(j,t){
+ j.model.vehicles.forEach((v,i)=>{
+  const a=car152(j,i,t),b=car152(j,i,t+.01);
+  v.position.set(a.x,.08,a.z);v.rotation.y=-Math.atan2(b.z-a.z,b.x-a.x)
+ })
+}
 function sense151(dt){
  if(runJ!=='free'||target||verticalJ||tourB||mode130!=='air'||!$('auto151').checked||$('config').style.display!=='none'||$('arsenal').open||load9.waiting){
   if(cue151){reset151();wait151=15}
   return false
  }
  if((wait151-=dt)>0)return false;
- cue151+=dt;
- document.body.classList.add('sense151');$('signal151').hidden=false;
- const ring=$('pulse151'),pt=pilot?.headScreen151();
- ring.hidden=!pt||first||overhead;
- if(!ring.hidden){ring.style.left=pt[0]+'px';ring.style.top=pt[1]+'px'}
+ if(!cue151)tone152();
+ cue151+=dt;flash152(false);
  if(cue151<3)return false;
  reset151();wait151=720+480*Math.random();begin150(0,false,true);return !!job150
 }
@@ -8166,7 +8211,7 @@ function begin150(id,home,automatic=false){
  }catch(e){console.warn(e);model?.dispose();$('infoJ').textContent='Scena 3D non disponibile. Riavvia il gioco con WebGL 2.';return}
  const [title,street,x,y,a]=cases150[id];
  const j=job150={id,home,model,x,y,a,clock:0,t:0,phase:'arrival',points:100,angle:0,want:0,focus:0,zoom:1,
-  pause:false,pins:[],wrong:new Set(),found:new Set(),subject:Math.floor(Math.random()*3),throwAt:2.6+Math.random()*1.7,
+  pause:false,pins:[],wrong:new Set(),found:new Set(),
   fov:viewer.camera.frustum.fov,fxaa:scene.postProcessStages.fxaa.enabled,alt:id===2?29:6,elapsed:0};
  if(id===2){
   const n=Math.floor(Math.random()*5);j.faults=[n,(n+2)%5,(n+3)%5];model.marks.forEach((v,k)=>v.visible=j.faults.includes(k));
@@ -8174,6 +8219,7 @@ function begin150(id,home,automatic=false){
  }
  if(id===1)model.work.forEach(o=>o.visible=false);
  if(id===0){
+  Object.assign(j,{order:shuffle152(),speed:17+Math.random()*2,delay:Math.random()*.35,throwAt:.58+Math.random()*3.22,warm:!automatic});
   wait151=720+480*Math.random();model.waste.forEach(o=>o.visible=false);
   if(automatic){
    const cam=viewer.camera,from=C.Cartesian3.clone(cam.positionWC),to=C.Cartesian3.fromDegrees(x-.00045,y-.0011,155);
@@ -8228,7 +8274,7 @@ function answer151(i){
 function start150(){
  const j=job150,m=j.model;j.t=0;
  if(j.id===0){
-  j.phase='tail';j.focus=j.mx=-25;
+  j.subject=pick152();j.phase='tail';j.focus=j.mx=-25;
   $('leave150').disabled=true;
   say150('Osserva · Un solo passaggio','Occhio ai finestrini delle tre auto colorate. Il lancio avverrà una sola volta.',[],22);
  }else if(j.id===1){
@@ -8276,26 +8322,30 @@ function animate150(j){
  const m=j.model,t=j.t;
  if(j.id===0){
   if(j.phase!=='tail')return;
-  const time=Math.min(t,j.throwAt+1.32),u=time-j.throwAt,k=j.subject,x=j.focus=-25+time*5;
-  m.vehicles.forEach((v,i)=>v.position.x=i===3?39-time*6:x+(i-1)*8);
-  const [p,arm,shade]=m.waste,wx=m.vehicles[k].position.x+.5;
-  arm.visible=u>-.55&&u<.32;
-  arm.position.set(wx,1.32,2.60);
-  arm.scale.z=.01+.99*(ramp(-.55,0,u)-ramp(0,.32,u));
-  arm.rotation.x=-.24*Math.sin(Math.PI*ramp(-.36,.16,u));
-  p.visible=u>-.39;shade.visible=u>=0;
-  const q=bound(u,0,.84),b=bound(u-.84,0,.31),f=ramp(-.39,0,u);
+  const finish=Math.max(j.delay+3.58,j.throwAt+.89),time=Math.min(t,finish),u=time-j.throwAt,k=j.subject;
+  j.focus=-25+time*j.speed;move152(j,time);
+  const [p,arm,shade]=m.waste,v=m.vehicles[k],a=v.rotation.y;
+  const near=car152(j,k,Math.min(time,j.throwAt)),after=car152(j,k,j.throwAt+.01);
+  arm.visible=u>-.2&&u<.14;
+  arm.position.set(v.position.x+.5*Math.cos(a)+.81*Math.sin(a),1.32,v.position.z+.81*Math.cos(a)-.5*Math.sin(a));
+  arm.rotation.y=a;
+  arm.scale.z=.01+.99*(ramp(-.2,0,u)-ramp(0,.14,u));
+  p.visible=u>-.15;shade.visible=u>=0;
+  const q=bound(u,0,.54),b=bound(u-.54,0,.19),f=ramp(-.15,0,u);
+  const speed=u<0?0:(after.x-near.x)*100;
+  const yaw=u<0?a:-Math.atan2(after.z-near.z,after.x-near.x);
+  const reach=.82+.6*f;
   p.scale.setScalar(.52+.48*f);
-  p.position.set(wx-5*Math.max(0,u)+3.64*q+1.44*b-2*b*b,
-   1.24+.12*f+3.1*q-4.9*q*q+1.52*b-4.9*b*b,
-   2.61+.62*f+.72*q+.28*b);
-  p.rotation.set(-.65*q,.86*q,-.2*q+.25*b);
+  p.position.set(near.x+.5*Math.cos(yaw)+reach*Math.sin(yaw)+speed*(q-.42*q*q)+2*b-5*b*b,
+   1.24+.12*f+.96*q-4.9*q*q+.93*b-4.9*b*b,
+   near.z+reach*Math.cos(yaw)-.5*Math.sin(yaw)+1.16*q+.28*b);
+  p.rotation.set(-1.22*q,3.4*q,-.48*q+.47*b);
   shade.position.set(p.position.x,.074,p.position.z);
   shade.scale.x=1.28-.31*p.position.y;
-  if(u>=1.319){
+  if(t>=finish){
    j.phase='choice';j.t=0;
    say150('Una sola risposta','Da quale auto è uscito il sacchetto? Scegli anche se hai un dubbio.',colors151.map((c,i)=>[c,()=>answer151(i)]),72);
-   colors151.forEach((c,i)=>pin150('ABC'[i],()=>[m.vehicles[i].position.x,2.22,1.79],()=>answer151(i),c))
+   colors151.forEach((c,i)=>pin150('ABC'[i],()=>[m.vehicles[i].position.x,2.22,m.vehicles[i].position.z],()=>answer151(i),c))
   }
  }else if(j.id===1&&j.phase==='leave'){
   for(let i=1;i<=3;i++){
@@ -8345,6 +8395,14 @@ function frame150(now,dt){
  const j=job150;if(!j||j.pause)return;
  const m=j.model,cam=m.eye,w=innerWidth,h=innerHeight,ratio=w/h;
  dt=Math.min(.12,dt);j.clock+=dt;j.t+=dt;
+ if(j.warm){
+  if(!j.warned){tone152();j.warned=true}
+  canvas.style.left='50%';canvas.style.top='53%';canvas.style.opacity='1';
+  pilot?.draw({now,dt,idx:activeArmor,f:1,orbit:.4,viewPitch:.28});
+  flash152(true);
+  if(j.clock>=3){reset151();j.warm=false;j.clock=j.t=0}
+  return
+ }
  if(j.trip){
   const q=j.trip,u=ramp(0,q.span,j.clock),v=C.Cartesian3.lerp(q.from,q.to,u,new C.Cartesian3());
   C.Cartesian3.multiplyByScalar(v,1+Math.sin(Math.PI*u)*180/6371000,v);
@@ -8363,18 +8421,18 @@ function frame150(now,dt){
   }
   if(j.clock>=3.4)start150();
  }else if(j.phase!=='end'){j.elapsed+=dt;animate150(j)}else if(j.id===0&&j.t>5){close150();return}
- if(j.phase==='arrival'&&j.id===0)m.vehicles.forEach((v,i)=>v.position.x=i===3?39:-25+(i-1)*8);
+ if(j.phase==='arrival'&&j.id===0)move152(j,0);
  const fov=viewer.camera.frustum.fovy;
  const approach=ramp(0,3.35,j.clock);
  j.angle=follow(j.angle,j.want,5,dt);
  const fit=Math.max(j.id===2?10.3:14.5,(j.id===1?10:7.6)*ratio)*(h<490?1.27:1);
  const desiredX=j.phase==='arrival'&&j.id===0?-25:j.focus;
- j.mx=follow(j.mx??desiredX,desiredX,j.phase==='tail'?16:3.6,dt);
+ j.mx=follow(j.mx??desiredX,desiredX,j.phase==='tail'?24:3.6,dt);
  j.scale=follow(j.scale??1,j.zoom,3,dt);
  const distance=fit/(ratio*Math.tan(fov/2))*j.scale+165*(1-approach)**2;
  const pitch=(j.id===1?1.12:j.id===2?.99:.76)+.13*(1-approach);
  const yaw=j.angle,sz=Math.sin(yaw),cz=Math.cos(yaw);
- const focusZ=j.id===1?-.7:j.id===0?2.45+1.55*ramp(0,.45,1-j.scale):.95;
+ const focusZ=j.id===1?-.7:j.id===0?.85:.95;
  const cx=j.mx+distance*Math.cos(pitch)*sz,cy=.35+distance*Math.sin(pitch),cz0=focusZ+distance*Math.cos(pitch)*cz;
  const origin=C.Cartesian3.fromDegrees(j.x,j.y,j.alt),frame=C.Transforms.eastNorthUpToFixedFrame(origin);
  const sa=Math.sin(j.a),ca=Math.cos(j.a);
