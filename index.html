@@ -1,555 +1,91 @@
 ---
 layout: null
 ---
-<!doctype html><html lang="it"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1"><title>Super Josi · Fly Bacoli</title><link media="print" onload="this.media='all'" rel="stylesheet" href="https://cesium.com/downloads/cesiumjs/releases/1.123/Build/Cesium/Widgets/widgets.css"><style>
-*{box-sizing:border-box}body{margin:0;background:#101b29;color:white;font:14px system-ui}#world{position:fixed;inset:0}.panel{position:absolute;background:#101b29e8;border:1px solid #ffffff36;border-radius:12px;padding:12px;z-index:2}#hud{top:12px;left:12px;pointer-events:none}h1{font-size:17px;margin:0 0 7px;color:#ffcf77}#config{top:12px;right:12px;width:min(330px,90vw);max-height:85vh;overflow:auto}button,input,select{font:inherit;border:1px solid #ffffff40;border-radius:7px;padding:9px;background:#24374a;color:white}button{cursor:pointer;touch-action:none}input{width:100%;margin:7px 0}#touch{bottom:38px;left:12px;display:grid;grid-template-columns:repeat(3,48px);gap:5px;user-select:none}#vertical{bottom:38px;right:12px;display:grid;gap:6px;user-select:none}#touch button,#vertical button{min-height:44px;background:#172b42dd}#status{font-size:12px;color:#ffc979;line-height:1.5}#toggle{position:absolute;right:12px;top:12px;z-index:3;display:none}#portrait{width:46px;height:46px;object-fit:cover;object-position:center 25%;border-radius:50%;float:left;margin-right:10px}a{color:#8ed6ff}small{color:#c6d1de}#error{position:absolute;bottom:10px;left:10px;max-width:95vw;color:#ffca88;z-index:4} @media(max-width:600px){#config{top:100px}#hud{font-size:12px}h1{font-size:14px}}
-#nav{top:105px;left:12px;width:min(320px,90vw);max-height:46vh;overflow:auto}#nav input{padding:7px;margin:4px 0}#results button{display:block;width:100%;text-align:left;margin:4px 0}#navmsg{font-size:12px;color:#ffcf77}#config label{display:block;margin:7px 0}#config input[type=checkbox]{width:auto;margin:0 6px 0 0}#audioVol{width:100%} @media(max-width:600px){#nav{top:90px;max-height:35vh}#config{z-index:5}} #arsenal{right:12px;top:58px;z-index:4;width:min(340px,90vw);max-height:70vh;overflow:auto}#arsenal summary{cursor:pointer;font-weight:650}#armorGrid{display:grid;grid-template-columns:1fr 1fr;gap:7px;margin-top:8px}.armorChoice{padding:5px;font-size:12px;display:grid;gap:5px;text-align:left}.armorChoice img{width:100%;height:130px;object-fit:contain;background:#15191f;border-radius:4px}.armorChoice.active{border:2px solid #ffc979}#armorFx{position:fixed;z-index:1;pointer-events:none;width:180px;height:180px;transform:translate(-50%,-50%);opacity:0;border-radius:50%;background:radial-gradient(circle,#fff 0%,#8ce9ff99 12%,transparent 65%);box-shadow:0 0 25px #84e4ff;display:none}#armorFx.fire{display:block;animation:swapFX 1.65s both}#armorFx:after{content:'';position:absolute;inset:10%;border:3px solid #c9faff;border-radius:50%;box-shadow:0 0 16px #75cfff;animation:ringFX .8s infinite}@keyframes swapFX{0%,100%{opacity:0;scale:.35}35%,55%{opacity:.95;scale:1.2}}@keyframes ringFX{from{transform:rotateX(65deg) scale(.25);opacity:1}to{transform:rotateX(65deg) scale(1.7);opacity:0}}#bootNotice{position:absolute;right:12px;top:108px;z-index:3;max-width:320px;background:#101b29e8;padding:8px;border-radius:8px;font-size:12px}#bootNotice:empty{display:none}
-:root{color-scheme:dark;--glass:rgba(9,20,34,.72);--line:rgba(174,217,247,.22);--accent:#92e7ff}body{font-family:system-ui,-apple-system,Segoe UI,sans-serif}.panel{background:var(--glass);border:1px solid var(--line);border-radius:16px;box-shadow:0 12px 35px #06101d45;backdrop-filter:blur(15px);padding:14px}#hud{min-width:255px;padding:13px 15px}#hud h1{font-size:11px;letter-spacing:2px;color:#b9d5ea;margin:0 0 9px}#portrait{width:37px;height:37px;border:1px solid #a9d8f6;float:right;margin:0 0 0 12px}#metrics{display:flex;gap:18px;align-items:baseline}#metrics b{font-size:25px;font-weight:650;letter-spacing:-1px;font-variant-numeric:tabular-nums}#metrics small{font-size:10px;letter-spacing:1px;display:block;color:#9eb9cf}#coords{font-size:10px;letter-spacing:.8px;color:#aac0d4}#nav{top:128px;width:min(290px,88vw)}#nav summary,#arsenal summary{font-size:12px;letter-spacing:.4px}button,input,select{background:#152a3bba;border:1px solid #a7d2ef40;border-radius:9px}button:hover{background:#28516b}button:focus-visible,input:focus-visible,select:focus-visible{outline:2px solid #86ddff}#toggle{background:var(--glass);backdrop-filter:blur(12px)}#config{z-index:6}#touch,#vertical{padding:7px;gap:5px;background:#10223480}#touch button,#vertical button{background:#172b4280}#armorFx{z-index:2}#heroCanvas{position:fixed;pointer-events:none;z-index:1;display:none;transform:translate(-50%,-50%);width:280px;height:280px}#renderState{display:block;color:#9ab7c9;font-size:10px;margin-top:3px}#error{background:#131e30bb;border-radius:8px;padding:3px 8px;pointer-events:none}#error:empty{display:none}@media(max-width:600px){#nav{top:125px;max-height:30vh}#hud{min-width:215px}#metrics b{font-size:20px}#heroCanvas{width:210px;height:210px}#arsenal{width:min(270px,85vw)}}
-</style><style>
-#boarding{--mint:#9aefde;position:fixed;inset:0;z-index:60;overflow:auto;user-select:none;isolation:isolate;color:#e5f4fb;font-family:system-ui,-apple-system,sans-serif;background:radial-gradient(ellipse at 50% 46%,#173b4c 0%,#0d283c 39%,#081d30 68%,#051321 100%)}
-#boarding[hidden],#boarding [hidden],body.studying #boarding{display:none!important}
-#boarding:before{content:'';position:absolute;inset:0;pointer-events:none;background-image:linear-gradient(90deg,#97dbe307 1px,transparent 1px),linear-gradient(#97dbe307 1px,transparent 1px);background-size:50px 50px;mask-image:radial-gradient(ellipse,#0001 16%,#000 89%)}
-#launch10{position:relative;text-align:center;margin:auto;width:min(78vw,660px);min-height:100%;display:flex;flex-direction:column;justify-content:center;padding:56px 0 42px;box-sizing:border-box}
-#title9 small{font-size:clamp(10px,1.3vw,12px);font-weight:550;letter-spacing:.33em;color:var(--mint);text-transform:uppercase}
-#title9 strong{display:block;color:#f5fbff;text-transform:uppercase;font-size:clamp(28px,min(6vw,6.6vh),53px);font-weight:680;letter-spacing:.115em;line-height:1.16;margin-top:8px}
-#coast10{width:111%;align-self:center;position:relative;overflow:hidden;aspect-ratio:4.54;height:auto;margin:clamp(14px,4.1vh,40px) 0 15px;mask-image:linear-gradient(90deg,transparent,#000 13%,#000 87%,transparent)}
-#coast10 img{position:absolute;left:0;top:50%;width:100%;height:auto;transform:translateY(-38%);opacity:.98;filter:brightness(1.6)}
-#runway9{height:5px;width:100%;position:relative;margin:0 auto;border-radius:20px;background:#8fb7ca3d;box-shadow:0 1px 3px #0001 inset}
-#fill9{position:absolute;inset:0;border-radius:inherit;transform-origin:left center;transform:scaleX(0);background:linear-gradient(90deg,#40acc6,#9ef7e0);box-shadow:0 0 12px #63e7cf38;transition:transform .19s ease-out}
-#stats10{display:flex;justify-content:space-between;align-items:center;margin-top:12px;gap:12px}
-#percent9{font-size:clamp(20px,3vw,27px);font-weight:580;font-variant-numeric:tabular-nums;color:#c6f6ec;letter-spacing:-.03em}
-#phase9{color:#d1e4ee;line-height:1.4;text-align:left;font-size:clamp(12px,1.6vw,15px)}
-#actions10{min-height:68px;padding-top:16px}
-#actions9{display:flex;flex-wrap:wrap;justify-content:center;gap:9px}
-#actions9 button{border-radius:24px;min-height:37px;font-size:13px;font-weight:600;padding:8px 18px;cursor:pointer;background:#16364a;border:1px solid #8ccfdb4a}
-#actions9 button:hover{background:#27566b}
-#actions9 #again9,#actions9 #base9{background:var(--mint);color:#08293c}
-#actions9 #again9:has(+ #base9:not([hidden])){background:#153348;color:white}
-#mark9{position:absolute;bottom:5vh;left:0;right:0;font-size:10px;font-weight:550;letter-spacing:1.8px;color:#90b1c3;text-transform:uppercase}
-body.waiting9:not(.studying) #heroCanvas{visibility:hidden!important;pointer-events:none}
-body.waiting9:not(.studying) #world,body.waiting9:not(.studying) .panel,body.waiting9:not(.studying) #pilotBtn,body.waiting9:not(.studying) #toggle{pointer-events:none}
-body.waiting9 #error{display:none}
-body.waiting9 #studioPanel{z-index:72}
-body.waiting9.studying #heroCanvas{z-index:71}
-body.waiting9.studying #studio{z-index:70}
-#faceMoods{position:absolute;top:5vh;left:50%;transform:translateX(-50%);white-space:nowrap;pointer-events:auto}
-#faceMoods button{font-size:12px;padding:7px 12px}
-@media(max-width:720px){#launch10{width:84vw}#faceMoods{top:12vh}#faceMoods button{font-size:10px;padding:4px 7px}#actions9 button{padding:7px 12px;font-size:12px}#mark9{font-size:9px}#coast10{margin-bottom:10px}}
-@media(max-width:620px) and (orientation:portrait){#faceMoods{top:23vh}}
-@media(max-height:520px){#coast10{width:min(100%,94vh);height:auto;margin:12px 0 9px}#mark9{display:none}#title9 strong{font-size:25px}#faceMoods{top:3vh}#launch10{padding:15px 0 0}#actions10{min-height:60px;padding-top:12px}}
-@media(prefers-reduced-motion:reduce){#fill9{transition:none}}
-</style>
-<div id="boarding" aria-label="Caricamento del volo">
- <div id="launch10">
-  <div id="title9"><small>Bacoli</small><strong>Super Josi</strong></div>
-  <div id="coast10"><svg viewBox="0 0 560 122" aria-hidden="true" fill="none" stroke="#adf4e3" stroke-width="1.5"><path d="M0 94H560M18 100h93m310 1h100m-420 7h69m188 2h53m-186-5h66M116 94q39-23 74-23l18-14 25-2 17-11 38 3 21 11 23-2 35 17 45 4 43 17M246 45l3-24h11l3 24m-17-24h17m-14-2v-6l5-4 6 4v6M119 94l78-15 33-11 36-2 46 8 37 2 28 8 74 10" /><path d="M262 16L486 3 481 34Z" fill="#ffdc8130" stroke="none"/><circle cx="254" cy="16" r="3" fill="#ffda77" stroke="none"/></svg></div>
-  <div id="runway9" role="progressbar" aria-label="Preparazione del volo" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0"><div id="fill9"></div></div>
-  <div id="stats10"><div id="phase9" role="status">Avvio del simulatore…</div><div id="percent9">0%</div></div>
-  <div id="actions10"><div id="actions9" hidden><button id="again9">Riprova</button><button id="base9" hidden>Usa mappa base</button><button id="studio9">Pilota 3D</button></div></div>
-  <div id="mark9">Piazza Marconi　 ·　 Bacoli　 ·　 0.9.5-B</div>
- </div>
-</div>
-<script>document.body.classList.add('waiting9')</script>
-<div id="world"></div><style>
-#landmarks93{position:fixed;inset:0;pointer-events:none;z-index:2;overflow:hidden;font-family:Consolas,'Lucida Console','Courier New',monospace}
-body.waiting9 #landmarks93,body.studying #landmarks93,body:has(#config:not([style*="display: none"])) #landmarks93{display:none}
-#landmarks93 .label93{position:absolute;left:0;top:0;width:max-content;max-width:min(260px,68vw);color:#ff4055;will-change:transform,opacity}
-#landmarks93 .face93{padding:7px 11px 8px 11px;background:linear-gradient(115deg,#190309f7,#1b050bcb);border:1px solid #ff1d406e;border-left:2px solid #ff2742;box-shadow:0 0 12px #42021352;clip-path:polygon(0 0,calc(100% - 9px) 0,100% 9px,100% 100%,0 100%)}
-#landmarks93 .info93{font-size:10px;font-weight:600;line-height:1.32;letter-spacing:1.4px;color:#ff9b9f;display:flex;justify-content:space-between;gap:14px;text-transform:uppercase;margin-bottom:3px}
-#landmarks93 .info93 span:last-child{letter-spacing:.3px;white-space:nowrap}
-#landmarks93 .red93{display:block;color:#ff4858;text-shadow:0 0 7px #ff001f9c;font-size:clamp(13px,1.05vw,16px);letter-spacing:.055em;font-weight:700;line-height:1.15;text-transform:uppercase}
-#landmarks93 .wire93{position:absolute;left:0;top:0;height:1.5px;transform-origin:0 50%;background:#ff435a;box-shadow:0 0 4px #ff092e,0 1px 2px #28010c}
-#landmarks93 .wire93:after{content:'';position:absolute;right:-4px;top:-4px;width:7px;height:7px;border:1.5px solid #ff445b;transform:rotate(45deg);background:#590518;box-shadow:0 0 4px #ff092e}
-#landmarks93 .wire93:before{content:'';position:absolute;right:-1px;top:-1px;width:3px;height:3px;background:#ffe8e5;z-index:1}
-#sitesMenu93{display:flex;align-items:center;gap:5px;margin:9px 0 6px}
-#sitesMenu93 select{min-width:0;flex:1;font-size:12px;padding:8px 5px;color:#ffd2d4;border-color:#ff365761;background:#240916}
-#sitesMenu93 button{font-size:12px;padding:8px;background:#501126;color:#ffe4e5;border-color:#ff365793}
-#sitesMenu93 button:disabled{opacity:.6}
-#nav .source93{display:block;padding:7px 0 4px;font-size:10px;line-height:1.4}
-#nav .source93 a{color:#ff9aa6}
-@media(max-width:740px),(max-height:530px){
- #landmarks93 .label93{max-width:min(215px,62vw)}
- #landmarks93 .info93{font-size:9px;letter-spacing:.6px}
- #landmarks93 .face93{padding:5px 8px}
- #landmarks93 .red93{font-size:12px}
-}
-</style>
-<div id="landmarks93" aria-hidden="true"></div>
-<canvas id="heroCanvas" aria-hidden="true"></canvas><div id="armorFx"></div><div id="bootNotice" role="status"></div><details class="panel" id="arsenal"><summary>Armamentario · <span id="armorName">Solar</span></summary><div id="armorGrid"><button class="armorChoice" data-armor="0"><b class="jColor">J</b><span>Solar · cremisi e oro</span></button><button class="armorChoice" data-armor="1"><b class="jColor">J</b><span>Aero · titanio e blu</span></button><button class="armorChoice" data-armor="2"><b class="jColor">J</b><span>Regal · avorio e oro</span></button><button class="armorChoice" data-armor="3"><b class="jColor">J</b><span>Stealth · grafite e rosso</span></button></div><small id="armorStatus">Seleziona un’armatura o apri Pilota 3D per ruotarla.</small></details><div class="panel" id="hud"><img id="portrait" alt="J" src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 42 42'%3E%3Crect width='42' height='42' fill='%23091927'/%3E%3Cpath fill='none' stroke='%23ffdc83' stroke-width='5' d='M14 9H32M26 9V25A7 7 0 0 1 12 25'/%3E%3C/svg%3E"><h1>BACOLI · SUPER JOSI</h1><div id="metrics"><span><small>QUOTA · M</small><b id="alt8">180</b></span><span><small>VEL. · KM/H</small><b id="speed8">0</b></span><span><small>ROTTA</small><b id="bearing8">000°</b></span></div><div id="rail8"><i id="bar8"></i></div><span id="coords"></span><span id="flightMode">SOSPENSIONE</span><span id="renderState">Grafica Cesium</span></div><section class="panel" id="nav"><details><summary>Destinazione / pilota automatico</summary><div id="sitesMenu93"><select aria-label="Luoghi di Bacoli" id="place93"><option value="">Luoghi di Bacoli</option></select><button id="go93" disabled>Vola</button></div><button id="hqB" style="width:100%;margin:5px 0;color:#ffdf91">Rientra al Municipio · Piazza Marconi</button><input id="address" placeholder="Via, numero civico" aria-label="Via e numero civico"><input id="town" value="Bacoli" aria-label="Comune"><button id="search">Cerca</button> <button id="cancelNav">Annulla volo</button><div id="navmsg">Cerca un indirizzo, poi seleziona il risultato.</div><div id="results"></div><small>Ricerca: Photon / © OpenStreetMap contributors</small><small class="source93">Cartografia · <a target="_blank" rel="noopener" href="https://openfreemap.org/">OpenFreeMap</a> · <a target="_blank" rel="noopener" href="https://www.openstreetmap.org/copyright">© OpenStreetMap</a></small></details></section><button id="toggle">Impostazioni</button><section class="panel" id="config"><h1>Configurazione volo</h1><button id="pilotInfo" class="inspectButton">Pilota 3D　·　Prova il volo</button><p>Google 3D · Bacoli</p><button id="load" hidden>Riprova Google 3D</button><p id="status">Avvio del motore grafico… Se questo messaggio non cambia, apri il file in un browser completo con JavaScript attivo.</p><details id="help8" open><summary>Comandi di volo</summary>
-<p><b>W/S</b> avanti e indietro · <b>A/D</b> di lato · <b>Q/E</b> virata · <b>Spazio/Ctrl</b> quota · <b>Shift</b> turbo.</p>
-<p>Rilascia i tasti per rallentare. Premi <b>F</b> o <b>Frena</b> per fermarti rapidamente.</p>
-<p><b>C</b> cambia angolo · <b>V</b> soggettiva · <b>P</b> pilota 3D e demo · <b>R</b> riparti.</p>
-<p>Le scritte rosse in volo durano pochi secondi. I rombi sulla mappa indicano i luoghi di Bacoli. Scegline uno in <b>Destinazione</b> e premi <b>Vola</b>.</p><p><b>M</b> mostra o nasconde lo stradario. Il nome indica la strada più vicina entro 175 m. Tocca <b>N</b> per bloccare il nord o le quattro parentesi per ingrandire. <b>Esc</b> riduce la mappa. La linea tratteggiata indica il volo diretto verso la destinazione.</p><p>In terza persona trascina sul paesaggio per ruotare la visuale. Usa la rotellina per lo zoom e il doppio clic per tornare dietro al pilota.</p>
-<small>La quota è sul livello del mare. Le collisioni con edifici e terreno sono disattivate.</small></details><label><input id="remember" type="checkbox" checked> Ricorda le preferenze su questo browser</label><label><input type="checkbox" id="labels93" checked> Nomi dei luoghi in volo</label><label><input id="audioOn" type="checkbox" checked> Audio ambientale</label><label>Volume <input id="audioVol" type="range" min="0" max="100" value="22"></label><button id="forget">Cancella impostazioni salvate</button><p><small id="storageInfo"></small></p><button id="close">Inizia / chiudi</button></section><div id="touch" class="panel"><button data-k="KeyQ">↶</button><button data-k="KeyW">↑</button><button data-k="KeyE">↷</button><button data-k="KeyA">←</button><button data-k="KeyS">↓</button><button data-k="KeyD">→</button><button id="brake8" data-k="KeyF" title="F · Frenata rapida">Frena · F</button></div><div class="panel" id="vertical"><button data-k="Space">+ Quota</button><button data-k="ControlLeft">− Quota</button><button data-k="ShiftLeft">Turbo</button><button id="view">Visuale</button><button id="angleBtn" title="C · Cambia angolazione">Angolo</button><button id="reset">Riparti</button></div><div id="error"></div><style>
-#visor92{--red:#ff3349;--pale:#ffc8cb;--ink:#180810;position:fixed;bottom:40px;right:127px;width:clamp(268px,22vw,344px);z-index:3;isolation:isolate;color:#fff4f3;user-select:none;filter:drop-shadow(0 3px 10px #08011070) drop-shadow(0 0 4px #ff1b3738);font:500 13px/1.2 system-ui,sans-serif}
-#visor92[hidden],body.waiting9 #visor92,body.studying #visor92,body:has(#config:not([style*="display: none"])) #visor92{display:none!important}
-#visor92 .rim92{background:linear-gradient(125deg,#ff858eaa,#ff273e80 23%,#ae163c40 54%,#ff384d90 90%);padding:1px;clip-path:polygon(15px 0,100% 0,100% calc(100% - 15px),calc(100% - 15px) 100%,0 100%,0 15px)}
-#visor92 .glass92{background:linear-gradient(130deg,#200612c7,#110811d4 58%,#280711cd);clip-path:polygon(15px 0,100% 0,100% calc(100% - 15px),calc(100% - 15px) 100%,0 100%,0 15px)}
-#visor92 button{background:transparent;color:inherit;padding:0;min-width:32px;height:32px;display:grid;place-items:center;cursor:pointer;border:none;border-radius:4px;box-shadow:none}
-#visor92 button:hover,#visor92 button:focus-visible{background:#ff34502e;color:white;outline:1px solid #ff7785;outline-offset:-2px}
-#visor92 svg{width:17px;height:17px;stroke:currentColor;fill:none;stroke-width:1.75;stroke-linecap:round;stroke-linejoin:round;flex-shrink:0}
-#visor92 .map92{position:relative;overflow:hidden;background:radial-gradient(ellipse at 50% 53%,#540d1f65,#16071299)}
-#mapCanvas92{display:block;width:100%;height:clamp(164px,13.3vw,216px)}
-#visor92 .map92:after{position:absolute;content:"";inset:0;pointer-events:none;box-shadow:0 0 25px 3px #100008b0 inset;background:repeating-linear-gradient(0deg,#ff637905,#ff637905 1px,transparent 1px,transparent 4px)}
-#visor92 .map92:before{content:"";position:absolute;top:0;bottom:0;left:calc(50% - 18px);width:36px;border-block:2px solid #ff5263;box-shadow:0 6px 6px -6px #ff2847 inset,0 -6px 6px -6px #ff2847 inset;pointer-events:none;z-index:1}
-#visor92 .strip92{display:flex;align-items:center;gap:3px;padding:1px 5px 1px 12px;background:linear-gradient(90deg,#ff203c25,#ff203c08);border-top:1px solid #ff44526b}
-#visor92 .loc92{flex:1;min-width:0;padding:7px 0}
-#visor92 .caption92{font:600 9px/1.2 system-ui,sans-serif;letter-spacing:1.45px;text-transform:uppercase;color:#ff8995;display:flex;gap:7px;align-items:center}
-#visor92 .caption92:before{content:'';width:5px;height:5px;background:#ff4557;box-shadow:0 0 6px 1px #ff0e38;border-radius:50%}
-#street92{font:650 15px/1.2 system-ui,sans-serif;display:block;margin-top:3px;overflow-wrap:anywhere;letter-spacing:-.2px;text-shadow:0 0 12px #ff405057}
-#visor92 .sources92{font:9.5px/1.3 system-ui,sans-serif;color:#fec1c8b8;padding:1px 10px 6px 12px;text-align:left;background:#ff203c0d}
-#visor92 a{white-space:nowrap;color:inherit;text-decoration:none}
-#visor92 a:hover{text-decoration:underline}
-#visor92 #north92{position:absolute;z-index:2;top:7px;left:7px;min-width:34px;height:34px;color:#ffdbd9;border:1px solid #ff405364;background:#1a050dda;border-radius:50%;font:bold 10px/1 system-ui}
-#north92 svg{width:27px;height:27px;position:absolute;inset:0;margin:auto;stroke:none;filter:drop-shadow(0 0 2px #ff223e)}
-#visor92 #north92 svg{width:30px;height:30px;stroke:none}
-#dist92{position:absolute;right:7px;top:8px;color:#ffe1a3;background:#270912e6;border:1px solid #ffb77473;padding:4px 7px;border-radius:4px;font:600 11px/1.1 ui-monospace,monospace}
-#scale92{position:absolute;bottom:7px;left:9px;font:600 10px/1.2 ui-monospace,monospace;text-align:center;border:1px solid #ff7285;border-top:none;padding-bottom:1px;color:#ffced0;text-shadow:0 1px 3px black;background:#1a050d94;white-space:nowrap;pointer-events:none}
-#visor92 .plus92{display:none;position:absolute;right:8px;bottom:9px;z-index:2;background:#200611ef;border:1px solid #ff374a74;border-radius:5px}
-#visor92.large92 .plus92{display:grid}
-#visor92 .plus92 button{font:500 19px/1 system-ui}
-#visor92 .plus92 #auto92{font:600 10px/1 system-ui;color:#ff969e}
-#visor92.large92{width:min(490px,calc(100vw - 150px));z-index:5}
-#visor92.large92 #mapCanvas92{height:min(380px,calc(100dvh - 160px))}
-#visor92 .shrink92,#visor92.large92 .expand92,#visor92.fold92 .map92,#visor92.fold92 .sources92,#visor92.fold92 #expand92,#visor92.fold92 .foldIcon92,#visor92:not(.fold92) .showIcon92{display:none}
-#visor92.fold92 .strip92{border:none}
-#visor92.large92 .shrink92{display:block}
-#visor92.fold92{width:min(264px,26vw)}
-@media(max-width:1020px){
- #visor92{right:117px;width:244px}#mapCanvas92{height:154px}
- #visor92.fold92{width:222px}
- #street92{font-size:13px}
-}
-@media(max-width:900px),(max-height:560px){
- #vertical{grid-template-columns:repeat(2,auto);bottom:32px}
- #vertical button{font-size:12px;padding:5px 8px;min-height:34px}
- #visor92{right:9px;bottom:166px;width:222px}
- #mapCanvas92{height:142px}
- #visor92 .caption92{font-size:8px;letter-spacing:.95px}
- #visor92 .sources92{padding-left:9px;padding-right:6px;font-size:9px}
- #visor92 .strip92{padding-left:9px;gap:0}
- #visor92.large92{width:min(440px,calc(100vw - 18px))}
- #visor92.large92 #mapCanvas92{height:min(330px,calc(100dvh - 285px))}
-}
-@media(max-width:600px){
- #visor92{width:min(227px,61vw);bottom:163px}
- #visor92.fold92{width:192px}
- #mapCanvas92{height:124px}
- #visor92 .sources92{font-size:8px}
- #visor92 .caption92{letter-spacing:.6px}
- #visor92.large92 .sources92{font-size:10px}
- #visor92.large92{bottom:165px}
- #visor92.large92 #mapCanvas92{height:clamp(135px,calc(100dvh - 405px),310px)}
- #visor92:not(.large92) #street92{font-size:12px}
- #visor92 .loc92{padding:6px 0}
-}
-@media(max-height:560px){
- #visor92{right:177px;bottom:32px;width:210px}
- #visor92.fold92{width:180px}
- #visor92.large92{right:8px;bottom:28px;width:min(420px,calc(100vw - 24px))}
- #visor92.large92 #mapCanvas92{height:min(280px,calc(100dvh - 120px))}
- #mapCanvas92{height:122px}
-}
-@media(max-width:520px) and (max-height:560px){
- #visor92{right:8px;bottom:150px}
- #visor92.fold92{width:158px}
-}
-</style>
-<aside id="visor92" hidden aria-label="Stradario di volo">
- <div class="rim92"><div class="glass92">
-  <div class="map92" id="drawing92">
-   <canvas id="mapCanvas92" aria-label="Strade vicine, posizione e rotta di volo"></canvas>
-   <button id="north92" type="button" aria-pressed="false" aria-label="Tieni il nord in alto" title="Tieni il nord in alto"><svg viewBox="0 0 32 32"><path fill="#ff5964" d="M16 0 21 9 16 7 11 9Z"/><path fill="#ff9d9e" opacity=".55" d="M16 31 19 25 13 25Z"/></svg>N</button>
-   <span id="dist92" hidden></span><span id="scale92"></span>
-   <div class="plus92">
-    <button id="plus92" aria-label="Avvicina" title="Avvicina">+</button>
-    <button id="auto92" aria-label="Zoom automatico" title="Zoom automatico">Auto</button>
-    <button id="minus92" aria-label="Allontana" title="Allontana">−</button>
-   </div>
-  </div>
-  <div class="strip92">
-   <div class="loc92"><div class="caption92" id="where92">Stradario</div><span id="street92" role="status">Bacoli</span></div>
-   <button id="expand92" title="Ingrandisci mappa" aria-label="Ingrandisci mappa" aria-expanded="false">
-    <svg class="expand92" viewBox="0 0 20 20"><path d="M3 8V3H8M12 3H17V8M17 12V17H12M8 17H3V12"/></svg>
-    <svg class="shrink92" viewBox="0 0 20 20"><path d="M8 3V8H3M12 3V8H17M3 12H8V17M17 12H12V17"/></svg>
-   </button>
-   <button id="fold92" title="Nascondi mappa (M)" aria-label="Nascondi mappa" aria-expanded="true" aria-controls="drawing92">
-    <svg class="foldIcon92" viewBox="0 0 20 20"><path d="M4 7 10 13 16 7"/></svg>
-    <svg class="showIcon92" viewBox="0 0 20 20"><path d="M2 5 7 3 13 5 18 3V15L13 17 7 15 2 17ZM7 3V15M13 5V17"/></svg>
-   </button>
-  </div>
-  <div class="sources92"><a href="https://openfreemap.org/" target="_blank" rel="noopener">OpenFreeMap</a> <a href="https://openmaptiles.org/" target="_blank" rel="noopener">© OpenMapTiles</a> <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">© OpenStreetMap</a></div>
- </div></div>
-</aside>
-
-<!-- Street network, named roads, coast and place data. OpenFreeMap 20261214_190122_pt, z14 x8829–8834 y6152–6156.
-Derived database © OpenStreetMap contributors, ODbL 1.0, https://opendatacommons.org/licenses/odbl/1-0/
-© OpenMapTiles, OpenFreeMap. The database is provided here in machine-readable JSON.
-Keys x-y in Web Mercator, 4096 units per tile. r = road [rank,coordinates], n = [name,rank,coordinates], w = water polygons, p = [place,x,y]. -->
-<script type="application/json" id="streetData92">{% include strade-01.txt %}{% include strade-02.txt %}{% include strade-03.txt %}{% include strade-04.txt %}</script>
-<script>{% include minimappa-01.txt %}</script>
+<!doctype html><html lang="it"><meta charset=utf-8><meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no"><meta http-equiv="Content-Security-Policy" content="connect-src 'none'; img-src data: blob:; default-src 'self' 'unsafe-inline' blob: data:"><title>Bacoli 3D · Super Josi</title>
 <style>
-body{overflow:hidden;background:#0a1422}button,summary{cursor:pointer}
-#hud{min-width:254px}#nav{top:146px;width:255px}#arsenal{width:218px;top:106px;right:14px}#arsenal[open]{width:min(338px,93vw)}
-#bootNotice{top:auto;bottom:40px;left:50%;transform:translateX(-50%)}
-#config{max-height:calc(100dvh - 26px);font-size:13px;width:min(338px,94vw);padding:19px}
-#config select{max-width:100%}#config>h1{color:#f5fbff;font-size:19px}#config #close,.inspectButton{border-color:#84e6ec;background:#9be7e9;color:#092332;font-weight:650}
-#config #close{width:100%;margin-top:5px}
-#status{color:#b4edec}#pilotBtn{position:fixed;right:14px;top:59px;z-index:4;width:218px;letter-spacing:.3px}
-#config:not([style*="display: none"])~#pilotBtn{display:none}
-#toggle{width:218px;right:14px}
-#config .inspectButton{width:100%;background:#213f53;color:#c5ffff;border-color:#52818c}
-#config p{margin:10px 0}#heroCanvas{left:50%;top:51%;transform:translate(-50%,-50%)}#nav summary{font-weight:600}
-#studio{position:fixed;inset:0;z-index:20;color:#eff8ff;isolation:isolate;background:radial-gradient(ellipse at 50% 40%,#486277 0%,#20374b 38%,#0d1a2a 74%,#091424 100%);font-family:system-ui,sans-serif}
-#studio::before{content:'';position:absolute;inset:0;pointer-events:none;background-image:linear-gradient(90deg,#acdfff08 1px,transparent 1px),linear-gradient(#acdfff08 1px,transparent 1px);background-size:54px 54px;mask-image:linear-gradient(to bottom,#000,transparent 39%,transparent 65%,#000)}
-#studio[hidden]{display:none}
-body.studying #heroCanvas{z-index:21;display:block!important;pointer-events:auto;cursor:grab;touch-action:none;left:50%!important;top:50%!important}
-body.studying #heroCanvas:active{cursor:grabbing}body.studying #studio{z-index:20}
-#studioPanel{position:fixed;inset:0;pointer-events:none;z-index:22;display:none}body.studying #studioPanel{display:block}
-#studioPanel button{pointer-events:auto;font:600 13px system-ui;min-height:40px;padding:8px 16px;white-space:nowrap;background:#102537e0;border-radius:22px;border:1px solid #97cfe738;transition:background .15s}
-#studioPanel button:is(:hover,:focus-visible){background:#35556b}
-#studioPanel button[aria-pressed=true]{color:#102334;background:#acf0f0}
-#studioHead{position:absolute;top:4.5vh;left:4vw}#studioHead small,#stageMeta small{display:block;font:600 11px system-ui;letter-spacing:2.6px;color:#99e1e9;text-transform:uppercase}
-#studioHead h2{margin:6px 0;font-size:clamp(22px,3vw,42px);line-height:1.04;font-weight:540;letter-spacing:-.04em}
-#exitStudio{position:absolute;top:4.5vh;right:4vw}
-#studioBottom{position:absolute;bottom:4vh;width:100%;display:grid;justify-items:center;gap:12px}
-#studioBottom span{font-size:12px;color:#b1c9db;text-align:center;text-shadow:0 1px 5px #0b1822}
-#studioModes{display:flex;gap:4px;padding:5px;background:#081729b0;backdrop-filter:blur(16px);border:1px solid #a1deff30;border-radius:30px}
-#studioModes button{background:transparent;border-color:transparent}
-#studioTools{display:grid;gap:7px;position:absolute;right:4vw;top:47%;transform:translateY(-50%)}
-#studioTools button{width:42px;padding:4px;font-size:19px}
-#studioSuits{position:absolute;left:4vw;top:47%;transform:translateY(-50%);display:grid;gap:10px}
-#studioSuits button{width:39px;height:39px;padding:6px;border:1px solid #7899aa;box-shadow:0 2px 6px #05152466}
-#studioSuits button[aria-pressed=true]{outline:2px solid #cff9ff;outline-offset:3px;background:#102537}
-#studioSuits i{display:block;border-radius:50%;height:100%;background:linear-gradient(130deg,var(--s) 45%,var(--t) 46%,var(--t) 57%,var(--s) 58%);box-shadow:inset 3px 4px 8px #ffffff42,inset -2px -3px 6px #0008}
-#stageMeta{position:absolute;left:4vw;bottom:5vh;font-size:18px}#stageMeta small{margin-bottom:4px}
-#flightMode{font-size:10px;font-weight:650;color:#a6f1ef;letter-spacing:1px;margin-top:3px;display:block}
-#renderState{display:none}#error{max-width:70vw}
-@media(max-width:850px){#stageMeta{display:none}#studioTools{right:12px}#studioSuits{left:12px}}
-@media(max-width:620px),(max-height:560px){
- #hud{top:8px;left:8px;padding:9px;min-width:0;width:186px}#hud h1{font-size:9px;letter-spacing:1px}#portrait{display:none}#metrics{gap:9px}#metrics b{font-size:18px}#metrics small,#coords,#flightMode{font-size:9px}#nav{left:8px;top:121px;width:185px;padding:9px}#nav:has(details[open]){width:min(290px,86vw)}
- #nav summary,#arsenal summary{font-size:11px}#toggle,#pilotBtn,#arsenal{width:142px;font-size:12px;right:8px;padding:8px}#toggle{top:8px}#pilotBtn{top:48px}#arsenal{top:89px}#arsenal[open]{max-height:68vh}#arsenal:not([open]) summary{font-size:10px}
- #touch,#vertical{padding:4px;gap:3px;bottom:32px}#touch{grid-template-columns:repeat(3,38px)}#vertical button,#touch button{font-size:12px;min-height:34px;padding:6px}
- #studioPanel button{padding:6px 10px;font-size:12px;min-height:34px}#studioTools button{font-size:17px;width:34px}#studioSuits button{width:32px;height:32px;padding:4px}#studioHead small{font-size:9px;letter-spacing:1.4px}#studioBottom{bottom:3vh;gap:6px}#studioBottom span{font-size:10px}#studioHead,#exitStudio{top:3vh}
-}
-@media(max-height:500px){#studioBottom span{display:none}#studioSuits{gap:6px}#studioTools,#studioSuits{top:50%}#studioHead h2{font-size:17px}#config{top:7px}}
-#hud>br{display:none}#hud{line-height:1.25}#hud #coords{display:block;margin-top:3px}#nav{top:148px}#config #close{position:sticky;bottom:0;box-shadow:0 -8px 14px #0f1f30}#config{padding:14px}#studioBottom span{background:#102233ad;padding:4px 12px;border-radius:20px}#stageMeta{color:#e6f4ff;text-shadow:0 1px 5px #0c202a}
-@media(max-width:620px),(max-height:560px){#nav{top:119px}#hud{padding:8px}#config{top:8px;max-height:calc(100dvh - 16px)}}
-@media(max-width:620px) and (orientation:portrait){#studioSuits,#studioTools{display:flex;left:50%;right:auto;transform:translateX(-50%);gap:12px}#studioSuits{top:15vh}#studioTools{top:auto;bottom:19vh}#studioHead h2{font-size:21px}}
+*{box-sizing:border-box}body{margin:0;overflow:hidden;background:#103241;color:white;font:14px system-ui;user-select:none;touch-action:none}canvas{display:block}#world{width:100vw;height:100dvh}#heroCanvas{position:fixed;left:50%;top:54%;transform:translate(-50%,-50%);pointer-events:none}
+.box,button{background:#092330e8;border:1px solid #ffffff35;border-radius:16px;box-shadow:0 6px 26px #03182626;color:white}header,footer,aside,#nav,#tips,#copy,#pad{position:fixed}header{top:18px;left:18px;padding:13px 18px}small{font:bold 10px monospace;letter-spacing:2px;color:#7ce6d0}h1{font-size:23px;margin:2px 0 0;letter-spacing:-1px}button{font:600 13px system-ui;padding:10px 14px;cursor:pointer;border-radius:11px}button:hover,button.on,button:active{color:#102d38;background:#ffe198}aside{right:18px;top:18px;overflow:hidden;padding:7px}#radar{width:190px;height:190px;border-radius:11px}#copy{right:15px;bottom:6px;font-size:10px;text-shadow:0 1px 4px #000;background:#092330bd;padding:2px 5px}a{color:inherit}#nav{left:18px;top:109px;display:grid;gap:5px}#nav button{text-align:left}footer{left:18px;bottom:22px;padding:12px 18px}#info{font:600 15px monospace;margin:5px 0}#tips{bottom:23px;right:18px;padding:10px 15px;line-height:1.75;font-size:12px}#pad{display:none}#status{position:fixed;left:50%;top:20px;transform:translateX(-50%);padding:10px 15px;max-width:45%;text-align:center}#curtain{position:fixed;inset:0;background:linear-gradient(125deg,#092333,#205b64);display:grid;place-items:center;text-align:center;padding:24px}#curtain[hidden]{display:none}#curtain h1{font-size:clamp(42px,8vw,95px);letter-spacing:-.06em}#curtain p{color:#bbdcd9}
+@media(pointer:coarse),(max-width:820px){#tips{display:none}#pad{display:flex;bottom:28px;left:8px;right:8px;justify-content:space-between;pointer-events:none}#pad div{display:grid;grid-template-columns:repeat(3,44px);gap:3px;pointer-events:auto}#pad button{padding:10px 0;font-size:16px}#radar{width:105px;height:105px}header,aside{top:8px}header{left:8px;padding:7px 10px}aside{right:8px}h1{font-size:18px}#nav{left:8px;top:70px;gap:3px}#nav button{padding:6px 9px;font-size:11px}footer{left:8px;bottom:126px;padding:6px 9px}#info{font-size:11px}#status{top:auto;bottom:125px;left:auto;right:8px;transform:none;padding:7px;font-size:11px}}
+@media(max-height:500px){#nav{grid-template-columns:1fr 1fr}#status{top:8px;bottom:auto;left:42%;right:auto}footer{bottom:122px}}
 </style>
-<style>#hud{min-width:257px;width:257px}
-#hud h1{margin-bottom:7px}
-#portrait{height:31px;width:31px}
-#metrics{display:grid;grid-template-columns:1fr 1.15fr .7fr;gap:8px;clear:both}
-#metrics small{font-size:9px;white-space:nowrap;letter-spacing:1px}
-#metrics b{font-size:23px}
-#bearing8{color:#c9e8fb}
-#rail8,#demoTrack{height:3px;overflow:hidden;border-radius:4px;background:#b9daf52a}
-#rail8{margin:6px 0}
-#bar8,#demoMeter{display:block;width:100%;height:100%;transform-origin:left center;transform:scaleX(0);background:#8de6da}
-#hud #flightMode{margin-top:5px;font-size:10px;line-height:1.1;white-space:nowrap}
-#nav{top:168px;width:257px}
-#touch #brake8{grid-column:1/-1;color:#ffcb98;min-height:34px;background:#402f2bca;border-color:#ffc69055;font-weight:600}
-#touch button.held,#vertical button.held,#touch #brake8.held{background:#a7eceb;color:#11243a}
-#world canvas{cursor:grab}#world canvas:active{cursor:grabbing}
-#help8{font-size:12px;line-height:1.5;color:#d4e4ee;margin:9px 0}
-#help8 b{color:#98e6ed}#help8 summary{font-weight:600}
-#help8 p{margin:6px 0}#demo8{position:absolute;top:5vh;left:50%;transform:translateX(-50%);min-width:210px;text-align:center;padding:11px 18px;font:600 12px system-ui;letter-spacing:1px;color:#c1eeee;background:#102234b0;border-radius:10px}
-#demoTrack{margin-top:7px}
-#demoInfo{font-variant-numeric:tabular-nums}
-#studioModes button[data-mode="4"]{color:#b4eeea}
-#studioModes button[data-mode="4"][aria-pressed=true]{color:#102334}
-@media(max-width:740px),(max-height:560px){
- #hud{width:187px;min-width:0;padding:9px;top:8px;left:8px}#hud #portrait{display:none}
- #hud h1{font-size:9px;letter-spacing:1px;margin-bottom:6px}
- #metrics{gap:4px}#metrics b{font-size:18px}#metrics small{font-size:8px;letter-spacing:.3px}
- #hud #coords,#hud #flightMode{font-size:8px}#nav{top:130px;width:187px;left:8px}
- #nav summary{font-size:11px}#nav:has(details[open]){width:min(270px,90vw);z-index:5}
- #demo8{top:13%;font-size:10px;padding:8px;min-width:185px}
- #touch #brake8{min-height:30px}
-}
-@media(max-width:740px) and (orientation:landscape){#demo8{top:4%}}
-@media(max-width:620px) and (orientation:portrait){
- #demo8{top:24%}#studioModes button{font-size:11px;padding:5px 8px}#studioModes{gap:1px}
-}
-@media(max-width:365px){#studioModes button{padding:5px 6px}#hud{width:159px}#toggle,#pilotBtn,#arsenal:not([open]){width:128px}}
-@media(max-height:500px){
- #nav{top:127px;padding:7px}#nav summary{font-size:10px}
- #vertical{grid-template-columns:repeat(2,auto);bottom:29px}#vertical button,#touch button,#touch #brake8{min-height:29px;padding:4px}
- #demo8{top:4%}#touch{bottom:29px}#stageMeta{display:none}
-}
-</style><button id="pilotBtn" class="inspectButton">Pilota 3D　↗</button>
-<style>
-#studio{background:radial-gradient(ellipse at 50% 34%,#466776 0,#173345 40%,#091727 74%,#060f19)}
-#studioHead h2{font-weight:770;letter-spacing:-.05em;font-size:clamp(23px,3.8vw,60px);margin:7px 0}
-#studioHead small{color:#a7e6dc;font-weight:650;letter-spacing:.24em}
-#studioPanel #exitStudio{background:#ffdf91;color:#172131;border:1px solid #ffebc1;font-weight:750;border-radius:30px;padding:12px 21px;box-shadow:0 6px 24px #040c1b40}
-#studioPanel #exitStudio:hover{background:#fff1b7}
-#jSuit{font:600 11px system-ui;letter-spacing:.24em;color:#ffdc8d;text-transform:uppercase}
-#stageMeta #poseLabel{font-weight:600}
-#studioModes{max-width:97vw;justify-content:center}
-#studioPanel #studioModes button{white-space:nowrap}
-#coast10 svg{width:100%;height:100%}
-#studioBottom{pointer-events:none}
-#studioPanel #studioModes button[aria-pressed=true]{background:#ffdf91;color:#101c29}
-.jColor{display:block;color:#ffde8a;font:900 48px/1.45 system-ui;text-align:center;background:linear-gradient(125deg,#2c0710,#9a1931,#330617);border-radius:8px}
-[data-armor="1"] .jColor{background:linear-gradient(125deg,#152535,#4b7093,#162942)}
-[data-armor="2"] .jColor{background:linear-gradient(125deg,#544330,#958267,#614433)}
-[data-armor="3"] .jColor{background:linear-gradient(125deg,#030711,#303844,#080d12)}
-@media(max-width:650px){#studioPanel #studioModes button{font-size:clamp(9px,2.7vw,12px);padding:5px 1.55vw}#studioModes{gap:0;padding:3px}#studioBottom span{font-size:10px}#studioHead small{font-size:8px}#studioPanel #exitStudio{padding:9px 13px}#jSuit{font-size:9px}#studioSuits button{width:30px;height:30px}#studioBottom{bottom:4.5vh}}
-</style><div id="studio" hidden></div>
-<div id="studioPanel" role="dialog" aria-modal="true" aria-label="Anteprima pilota">
- <div id="demo8" hidden><div id="demoInfo"></div><div id="demoTrack"><i id="demoMeter"></i></div></div><div id="faceMoods" hidden><button data-mood="0">Sorriso</button> <button data-mood="1">Concentrazione</button> <button data-mood="2">Attesa</button></div><div id="studioHead"><small>FLY BACOLI　 /　 01</small><h2 id="suitTitle">Super Josi</h2><span id="jSuit">Solar</span></div>
- <button id="exitStudio">←　Torna al volo</button>
- <div id="studioSuits" aria-label="Scegli armatura"></div>
- <div id="studioTools"><button id="closer" aria-label="Avvicina" title="Avvicina">+</button><button id="farther" aria-label="Allontana" title="Allontana">−</button><button id="center" aria-label="Ripristina inquadratura" title="Ripristina inquadratura">↺</button></div>
- <div id="stageMeta"><small>Assetto</small><div id="poseLabel">Sospensione</div></div>
- <div id="studioBottom"><span>Trascina per ruotare　·　+ e − per lo zoom</span>
- <div id="studioModes"><button data-mode="5">Busto</button><button data-mode="0">Intero</button><button data-mode="1">In volo</button><button data-mode="2">Turbo</button><button data-mode="3">Volto</button><button data-mode="4">▷ Demo</button></div></div>
-</div>
-<img id="skinAtlas" hidden alt="" src="data:image/webp;base64,{% include josi-01.txt %}"><script>{% include threejs-01.txt %}{% include threejs-02.txt %}{% include threejs-03.txt %}{% include threejs-04.txt %}{% include threejs-05.txt %}{% include threejs-06.txt %}{% include threejs-07.txt %}</script><script>{% include volo-01.txt %}</script><script>
-
-window.bacoliGo=function(){
-load9.begin('base');
-const statusEl=document.getElementById("status"); const loadBtn=document.getElementById("load"); loadBtn.onclick=()=>{statusEl.textContent="Motore grafico non ancora disponibile. Controlla Internet e usa un browser completo (Chrome, Edge o Safari), non l’anteprima del file."};
-function loadScript(url){return new Promise((resolve,reject)=>{const s=document.createElement("script");s.src=url;const timer=setTimeout(()=>{s.remove();reject(new Error("Timeout CDN"));},9500);s.onload=()=>{clearTimeout(timer);resolve()};s.onerror=()=>{clearTimeout(timer);reject(new Error("CDN non raggiungibile"))};document.head.appendChild(s)})}
-(async()=>{window.CESIUM_BASE_URL="https://cesium.com/downloads/cesiumjs/releases/1.123/Build/Cesium/";try{await loadScript(window.CESIUM_BASE_URL+"Cesium.js")}catch(e){window.CESIUM_BASE_URL="https://cdn.jsdelivr.net/npm/cesium@1.123.0/Build/Cesium/";document.querySelector('link[rel="stylesheet"]').href=window.CESIUM_BASE_URL+"Widgets/widgets.css";await loadScript(window.CESIUM_BASE_URL+"Cesium.js")}if(!window.Cesium)throw Error("Cesium non disponibile");
-await (async()=>{if(!window.Cesium){document.getElementById('error').textContent='Cesium non caricato: controlla la connessione.';return;}const C=Cesium,$=id=>document.getElementById(id);let target=null,marker=null; let lat=40.80114,lon=14.07918,h=180,heading=0,first=false,tiles=[],busy=false;const keys=new Set();// For local HTML the simple 16×16 ellipsoid grids can be built on the page.
-// Keep the original ion terrain provider and all streamed 3D tiles independent.
-function baseTerrain(){
- const terrain=new C.EllipsoidTerrainProvider();
- if(location.origin!=='https://coniame.github.io'&&typeof C.HeightmapTerrainData?.prototype?._createMeshSync==='function'){
-  const request=terrain.requestTileGeometry.bind(terrain);
-  terrain.requestTileGeometry=(...args)=>request(...args).then(data=>{
-   data.createMesh=async options=>data._createMeshSync(options);return data
-  })
+<canvas id="world"></canvas><canvas id="heroCanvas"></canvas>
+<header class="box"><small>CAMPI FLEGREI　/　01</small><h1>Bacoli · Super Josi</h1></header>
+<aside class="box"><canvas id="radar" width="380" height="380"></canvas></aside><div id="nav"></div>
+<div class="box" id="status">Volo libero</div>
+<footer class="box"><small id="phase">IN VOLO</small><div id="info"></div><span id="suit"></span></footer>
+<div id="tips" class="box">W S　Avanza / arretra　 ·　 A D　Sposta　 ·　 ← →　Gira<br>↑ ↓　Quota　 ·　 Maiusc　Turbo　 ·　 Spazio　Frena<br>Trascina per guardarti intorno　 ·　 C　Visuale　 ·　 R　Riparti</div>
+<div id="pad"><div><button data-k="ArrowLeft">↶</button><button data-k="KeyW">▲</button><button data-k="ArrowRight">↷</button><button data-k="KeyA">◀</button><button data-k="KeyS">▼</button><button data-k="KeyD">▶</button></div><div><button data-k="KeyC">◉</button><button data-k="ArrowUp">+ m</button><button data-k="ShiftLeft">⚡</button><button data-k="KeyR">↺</button><button data-k="ArrowDown">− m</button><button data-k="Space">■</button></div></div>
+<div id="copy">Scenario indicativo · <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">© OpenStreetMap contributors</a> · OpenFreeMap</div>
+<div id="curtain"><div><small>SUPER JOSI　 /　 VOLO OFFLINE</small><h1>Bacoli 3D</h1><p id="msg">Preparazione della costa e del centro storico…</p></div></div>
+<img hidden id="skinAtlas" src="data:image/webp;base64,{% include josi-01.txt %}">
+<script id="roads" type="application/json">{% include strade-01.txt %}{% include strade-02.txt %}{% include strade-03.txt %}{% include strade-04.txt %}</script>
+<script>{% include threejs-01.txt %}{% include threejs-02.txt %}{% include threejs-03.txt %}{% include threejs-04.txt %}{% include threejs-05.txt %}{% include threejs-06.txt %}{% include threejs-07.txt %}</script><script>
+{% include pilota.txt %}
+{% include golfo.txt %}
+const el=id=>document.getElementById(id),mode=0,load9={fail(s){el('curtain').hidden=false;el('msg').textContent=s}};
+window.onerror=(s)=>load9.fail(String(s));
+function launch(){
+ const T=FlightKit.T,render=new T.WebGLRenderer({canvas:el('world'),antialias:true}),camera=new T.PerspectiveCamera(61,1,.65,7800);
+ const m=golfo(JSON.parse(el('roads').textContent),T),pilot=createPilot(el('heroCanvas')),motion=new FlightDynamics(),pos={},keys=new Set(),buttons=[];
+ let goal=null,orbit=0,pitch=.41,first=false,idx=0,drag=null,last=0;
+ function reset(){Object.assign(pos,{lat:m.poi[0].lat,lon:m.poi[0].lon,h:98});motion.reset();motion.heading=-2.56;goal=null;orbit=0;pitch=.47;first=false}
+ reset();
+ function button(name,fn){const b=document.createElement('button');b.textContent=name;b.onclick=()=>{fn();b.blur()};el('nav').append(b);return b}
+ for(const [i,p] of m.poi.entries())buttons.push(button('0'+(i+1)+'　'+p.name,()=>{goal=goal===p?null:p;orbit=0;keys.clear()}));
+ button('Cambia armatura',()=>idx=(idx+1)%4);
+ function resize(){render.setPixelRatio(Math.min(1.45,devicePixelRatio));render.setSize(innerWidth,innerHeight,false);camera.aspect=innerWidth/innerHeight;camera.updateProjectionMatrix()}
+ resize();window.addEventListener('resize',resize);
+ function down(k){
+  if(k==='KeyR')reset();else if(k==='KeyC'){first=!first;orbit=0}
+  else {keys.add(k);goal=null}
  }
- return terrain
-}
-const viewer=new C.Viewer('world',{terrainProvider:baseTerrain(),baseLayer:false,animation:false,timeline:false,geocoder:false,homeButton:false,sceneModePicker:false,baseLayerPicker:false,navigationHelpButton:false,fullscreenButton:false,selectionIndicator:false,infoBox:false,showRenderLoopErrors:false});const scene=viewer.scene;
-scene.renderError.addEventListener(()=>{if(load9.waiting)load9.fail("Errore di rendering della mappa. Controlla WebGL e riprova.");else $('error').textContent="Errore grafico. Ricarica la pagina."});
-viewer.useBrowserRecommendedResolution=false;viewer.resolutionScale=1;scene.msaaSamples=4;scene.fog.enabled=true;scene.fog.density=0.00012;scene.fog.minimumBrightness=0.15;scene.globe.enableLighting=true;scene.globe.showGroundAtmosphere=true;if(scene.skyAtmosphere){scene.skyAtmosphere.show=true;scene.skyAtmosphere.perFragmentAtmosphere=true;}scene.highDynamicRange=true;scene.screenSpaceCameraController.enableInputs=false;scene.globe.depthTestAgainstTerrain=false;const osm=viewer.imageryLayers.addImageryProvider(new C.OpenStreetMapImageryProvider({url:'https://tile.openstreetmap.org/'}));let cameraMode=0;
-const motion=new FlightDynamics();
-const lens={yaw:0,pitch:0,zoom:1,zoomNow:1,lag:0,tilt:0,free:false,pointer:null,lagYaw:0};
-const stageCanvas=viewer.canvas;
-function centerCamera(){
- Object.assign(lens,{yaw:0,pitch:0,zoom:1,free:false,pointer:null});
-}
-function stepCamera(){
- cameraMode=lens.free?0:(cameraMode+1)%3;centerCamera();if(first)toggleView()
-}
-function reset(){
- keys.clear();cameraMode=0;camOrbit=0;centerCamera();
- Object.assign(lens,{lag:0,tilt:0,lagYaw:0,zoomNow:1});
- labels93?.reset?.();motion.reset();stopNav('Volo manuale');lat=40.80114;lon=14.07918;h=180;heading=0;
-}
-stageCanvas.style.touchAction='none';
-stageCanvas.addEventListener('pointerdown',e=>{
- if(first||inspecting||e.button!==0||lens.pointer!==null)return;
- lens.pointer=e.pointerId;lens.mx=e.clientX;lens.my=e.clientY;stageCanvas.setPointerCapture(e.pointerId)
-});
-stageCanvas.addEventListener('pointermove',e=>{
- if(first||e.pointerId!==lens.pointer)return;
- const x=e.clientX-lens.mx,y=e.clientY-lens.my;
- if(!lens.free&&Math.hypot(x,y)<3)return;
- if(!lens.free){lens.free=true;lens.yaw=camOrbit}
- lens.yaw+=x*.008;lens.pitch=bound(lens.pitch+y*.006,-.29,.89);
- lens.mx=e.clientX;lens.my=e.clientY;
-});
-for(const event of ['pointerup','lostpointercapture','pointercancel'])stageCanvas.addEventListener(event,e=>{if(e.pointerId===lens.pointer)lens.pointer=null});
-stageCanvas.addEventListener('dblclick',()=>{cameraMode=0;centerCamera()});
-stageCanvas.addEventListener('wheel',e=>{
- if(first||inspecting||e.ctrlKey)return;
- e.preventDefault();lens.zoom=bound(lens.zoom*Math.exp(e.deltaY*.001),.74,1.52)
-},{passive:false});
-$('angleBtn').onclick=stepCamera;
-function toggleView(){first=!first;}function hide(){ $('config').style.display='none';$('toggle').style.display='block';} $('close').onclick=()=>{hide();startAudio();savePrefs()};$('toggle').onclick=()=>{$('config').style.display='block';$('toggle').style.display='none'};$('view').onclick=toggleView;$('reset').onclick=reset;
-window.addEventListener('keydown',e=>{if(['INPUT','SELECT','TEXTAREA'].includes(e.target.tagName))return;if(['Space','ControlLeft','ControlRight','ArrowUp','ArrowDown','ArrowLeft','ArrowRight'].includes(e.code))e.preventDefault();if(e.ctrlKey&&e.code==='KeyP')return;if(!e.repeat&&e.code==='KeyV')toggleView();if(!e.repeat&&e.code==='KeyR'&&!e.ctrlKey&&!e.metaKey)reset();if(!e.repeat&&!e.ctrlKey&&!e.metaKey&&e.code==='KeyC')stepCamera();if(e.code==='KeyF'&&!e.repeat&&!e.ctrlKey&&!e.metaKey)motion.halt();
- if(!(e.code==='KeyF'&&(e.ctrlKey||e.metaKey)))keys.add(e.code)});window.addEventListener('keyup',e=>keys.delete(e.code));window.addEventListener('blur',()=>keys.clear());document.querySelectorAll('[data-k]').forEach(b=>{b.addEventListener('pointerdown',e=>{e.preventDefault();b.setPointerCapture(e.pointerId);keys.add(b.dataset.k);if(b.dataset.k==='KeyF')motion.halt()});for(const evt of ['pointerup','pointercancel','lostpointercapture'])b.addEventListener(evt,()=>keys.delete(b.dataset.k))});
-let radar92=null,labels93=null;
-let cameraReady9=false;
-load9.bind({
- scene, suit:()=>activeArmor,cameraReady:()=>cameraReady9,
- focus:tile=>tile.rectangle&&C.Rectangle.contains(tile.rectangle,C.Cartographic.fromDegrees(lon,lat)),
- warm(){applyQuality();viewer.useDefaultRenderLoop=true},
- enter(){
-  $('bootNotice').textContent=load9.source==='base'?$('status').textContent:'';
-  const noticeGen=load9.generation;
-  setTimeout(()=>{if(noticeGen===load9.generation)$('bootNotice').textContent=''},7000);
-  keys.clear();last=performance.now();tick();
-  const id=load9.generation;
-  setTimeout(()=>{if(!load9.waiting&&id===load9.generation)applyQuality()},800)
- },
- useBase(){busy=false;startMap94('base')}
-});
-$('load').onclick=()=>startMap94('google');
-async function startMap94(source){
- if(busy)return;
- $('load').hidden=source!=='base'||location.origin!=='https://coniame.github.io';
- keys.clear();busy=true;$('load').disabled=true;
- if(master&&ac)master.gain.setTargetAtTime(0,ac.currentTime,.04);
- const id=load9.begin(source);
- const current=()=>load9.generation===id;
- $('status').textContent='Caricamento in corso…';
- try{
-
-  for(const x of tiles)scene.primitives.remove(x);
-  tiles=[];scene.globe.show=source!=='google';
-  if(!(scene.terrainProvider instanceof C.EllipsoidTerrainProvider))scene.terrainProvider=baseTerrain();
-  osm.show=source!=='google';
-  let set=null;
-  if(source==='google'){
-   const resource=await C.IonResource.fromAssetId(2275207,{
-    server:'https://fly-monte-ion.coniamep.workers.dev/',accessToken:''
-   });
-   if(!current())return;
-   set=await C.Cesium3DTileset.fromUrl(resource,{maximumScreenSpaceError:20,dynamicScreenSpaceError:true,foveatedScreenSpaceError:true,cacheBytes:536870912,maximumCacheOverflowBytes:536870912,showCreditsOnScreen:true});
-   if(!current()){set.destroy();return}
-   scene.globe.show=false;
-  }
-  if(set){scene.primitives.add(set);tiles.push(set);applyQuality()}
-  $('status').textContent=source==='google'?'Scenario Google 3D attivo.':location.origin!=='https://coniame.github.io'?'Mappa di base attiva · Piazza Marconi, Bacoli.':'Google 3D non disponibile. Mappa base attiva.';
-  load9.watch(source,set)
- }catch(e){
-  if(!current())return;
-  if(source==='google'){busy=false;return startMap94('base')}
-  load9.fail('Mappa non disponibile. Verifica la connessione e riprova.')
- }finally{
-  if(current()){busy=false;$('load').disabled=false}
+ window.addEventListener('keydown',e=>{if(!e.ctrlKey&&!e.metaKey&&/^(Key[WASDCR]|Arrow(Up|Down|Left|Right)|Shift(Left|Right)|Space)$/.test(e.code)){e.preventDefault();if(!e.repeat)down(e.code)}});
+ window.addEventListener('keyup',e=>keys.delete(e.code));window.addEventListener('blur',()=>{keys.clear();drag=null});
+ for(const b of document.querySelectorAll('[data-k]')){
+  b.onpointerdown=e=>{b.setPointerCapture(e.pointerId);down(b.dataset.k)};
+  b.onlostpointercapture=()=>keys.delete(b.dataset.k)
  }
-};
-const quality=document.createElement('select');quality.innerHTML='<option value=16>Fluido</option><option value=8>Bilanciato</option><option value=4 selected>Alta definizione</option><option value=2>Ultra (più dati)</option>';quality.style.width='100%';const qlabel=document.createElement('div');qlabel.textContent='Qualità paesaggio 3D';$('load').before(qlabel,quality);function applyQuality(){
- const quick=load9.waiting,q=quick?20:Number(quality.value);
- for(const x of tiles){x.maximumScreenSpaceError=q;x.dynamicScreenSpaceError=q>=8;x.foveatedScreenSpaceError=q>=8}
- viewer.resolutionScale=quick?Math.min(.78,.87/(window.devicePixelRatio||1)):(q===2?1.25:1);
- scene.msaaSamples=quick?1:4;
- scene.globe.maximumScreenSpaceError=quick?4:2;
- scene.globe.preloadSiblings=!quick
-}
-quality.onchange=()=>{applyQuality();savePrefs()};
-const storageKey='fly-bacoli.preferences';
-function savePrefs(){try{if(!$('remember').checked){localStorage.removeItem(storageKey);return}localStorage.setItem(storageKey,JSON.stringify({quality:quality.value,labels:$('labels93').checked,audio:$('audioOn').checked,volume:$('audioVol').value,town:$('town').value,armor:activeArmor}));$('storageInfo').textContent='Preferenze memorizzate su questo browser.'}catch(e){$('storageInfo').textContent='Memoria locale non disponibile: usa sempre lo stesso browser e percorso del file.'}}
-let prefs={};try{prefs=JSON.parse(localStorage.getItem(storageKey)||'{}')||{}}catch(e){};
-if('token' in Object(prefs)||'source' in Object(prefs)){
- delete prefs.token;delete prefs.source;
- try{localStorage.setItem(storageKey,JSON.stringify(prefs))}catch{}
-}
-if(['16','8','4','2'].includes(prefs.quality))quality.value=prefs.quality;if(typeof prefs.labels==='boolean')$('labels93').checked=prefs.labels;if(typeof prefs.audio==='boolean')$('audioOn').checked=prefs.audio;if(prefs.volume!=null)$('audioVol').value=prefs.volume;if(prefs.town)$('town').value=prefs.town;
-for(const id of ['remember','labels93','audioOn','audioVol','town'])$(id).addEventListener('change',savePrefs);$('forget').onclick=()=>{try{localStorage.removeItem(storageKey)}catch(e){} $('remember').checked=false;$('storageInfo').textContent='Preferenze cancellate.'};applyQuality();
-function stopNav(msg){target=null;if(marker){viewer.entities.remove(marker);marker=null}if(msg)$('navmsg').textContent=msg;}
-$('cancelNav').onclick=()=>stopNav('Volo manuale');
-const choice93=$('place93'),go93=$('go93');
-for(const cat of new Set(sites93.map(p=>p.category))){
- const g=document.createElement('optgroup');g.label=cat;
- for(const p of sites93.filter(p=>p.category===cat).sort((a,b)=>a.name.localeCompare(b.name,'it'))){
-  g.append(new Option(p.name+(p.approx?' (zona indicativa)':''),String(p.id)))
+ const w=el('world');w.onpointerdown=e=>{w.setPointerCapture(e.pointerId);drag=[e.clientX,e.clientY,orbit,pitch]};
+ w.onpointermove=e=>{if(drag){orbit=drag[2]+(drag[0]-e.clientX)*.009;pitch=bound(drag[3]+(e.clientY-drag[1])*.006,.04,1.35)}};
+ w.onlostpointercapture=()=>drag=null;w.ondblclick=()=>{pitch=.43;orbit=0};
+ const chart=document.createElement('canvas');chart.width=chart.height=960;
+ const g=chart.getContext('2d'),ctx=el('radar').getContext('2d');
+ g.fillStyle='#284e48';g.fillRect(0,0,960,960);g.translate(480,480);g.scale(.25,.25);
+ function line(a){g.moveTo(a[0],a[1]);for(let i=2;i<a.length;i+=2)g.lineTo(a[i],a[i+1])}
+ g.fillStyle='#103146';for(const rings of m.water){g.beginPath();rings.forEach(line);g.fill('evenodd')}
+ g.strokeStyle='#b8ceba99';for(const [k,a] of m.paths){g.beginPath();line(a);g.lineWidth=2+k*1.6;g.stroke()}
+ function map(x,z,dir){
+  ctx.fillStyle='#103146';ctx.fillRect(0,0,380,380);ctx.drawImage(chart,-290-x*.25,-290-z*.25);
+  ctx.font='bold 21px system-ui';ctx.textAlign='center';ctx.fillStyle='#fff';ctx.fillText('N',190,25);
+  m.poi.forEach(({p:[u,v]},i)=>{const a=190+(u-x)*.25,b=190+(v-z)*.25;ctx.beginPath();ctx.arc(a,b,15,0,7);ctx.fillStyle=goal===m.poi[i]?'#ff8b67':'#ffdf95';ctx.fill();ctx.fillStyle='#102736';ctx.fillText(i+1,a,b+7)});
+  ctx.save();ctx.translate(190,190);ctx.rotate(dir);ctx.fillStyle='#7dffde';ctx.strokeStyle='#103146';ctx.lineWidth=3;ctx.beginPath();ctx.moveTo(0,-17);ctx.lineTo(12,13);ctx.lineTo(0,8);ctx.lineTo(-12,13);ctx.closePath();ctx.fill();ctx.stroke();ctx.restore()
  }
- choice93.append(g)
+ const key=k=>+keys.has(k);
+ function frame(now){
+  const dt=Math.min(.09,(now-last)/1000);last=now;
+  const control={f:key('KeyW')-key('KeyS'),s:key('KeyD')-key('KeyA'),r:key('ArrowRight')-key('ArrowLeft'),v:key('ArrowUp')-key('ArrowDown'),boost:key('ShiftLeft')||key('ShiftRight'),brake:key('Space')};
+  if(motion.advance(dt,control,pos,goal))goal=null;
+  pos.lat=bound(pos.lat,40.789,40.805);pos.lon=bound(pos.lon,14.064,14.086);
+  const [x,z]=m.local(pos.lat,pos.lon),floor=Math.max(0,m.H(x,z)),min=20+floor;
+  pos.h=bound(pos.h,min,330);
+  const dir=motion.heading+orbit,dx=Math.sin(dir),dz=-Math.cos(dir),back=first?0:12;
+  camera.position.set(x-dx*back,pos.h+back*Math.tan(pitch),z-dz*back);
+  camera.lookAt(x+dx*10,pos.h-10*Math.tan(pitch),z+dz*10);
+  m.clock.value=now*.001;render.render(m.scene,camera);
+  el('heroCanvas').hidden=first;
+  if(!first)pilot.draw({...control,now,dt,motion,orbit,idx,viewPitch:pitch,viewScale:1.16});
+  map(x,z,dir);
+  const dist=p=>Math.hypot(p.p[0]-x,p.p[1]-z);
+  const near=m.poi.slice().sort((a,b)=>dist(a)-dist(b))[0];
+  const edge=pos.lat===40.789||pos.lat===40.805||pos.lon===14.064||pos.lon===14.086;
+  el('status').textContent=goal?'Rotta · '+goal.name+'　'+Math.round(dist(goal))+' m':edge?'Limite area · scegli una tappa':dist(near)<125?near.name:'Volo libero';
+  buttons.forEach((b,i)=>b.classList.toggle('on',goal===m.poi[i]));
+  el('phase').textContent=goal?'PILOTA AUTOMATICO':motion.phase;
+  el('info').textContent=Math.round(motion.ground*3.6)+' km/h　 '+Math.round(pos.h-floor)+' m AGL';
+  el('suit').textContent=['Solar','Aero','Regal','Stealth'][idx]+'　·　'+(first?'Soggettiva':'Super Josi');
+  requestAnimationFrame(frame)
+ }
+ el('curtain').hidden=true;requestAnimationFrame(frame)
 }
-$('hqB').onclick=()=>{choice93.value='0';choice93.onchange();go93.click()};
-choice93.onchange=()=>{
- go93.disabled=choice93.value==='';
- const p=sites93[+choice93.value];
- if(!go93.disabled)$('navmsg').textContent=p.name+(p.approx?' · posizione indicativa':'')
-};
-go93.onclick=()=>{
- if(!choice93.value)return;
- const p=sites93[+choice93.value];
- stopNav();target={lat:p.lat,lon:p.lon,label:p.name,siteId:p.id};
- $('results').replaceChildren();$('navmsg').textContent='Pilota automatico · '+p.name;
- $('nav').querySelector('details').open=false;startAudio()
-};
-
-async function searchAddress(){const addr=$('address').value.trim(),town=$('town').value.trim()||'Bacoli';if(!addr){$('navmsg').textContent='Inserisci una via e, se disponibile, il civico.';return}const btn=$('search');if(btn.disabled)return;btn.disabled=true;$('results').replaceChildren();$('navmsg').textContent='Ricerca in corso…';try{const u=new URL('https://photon.komoot.io/api/');u.search=new URLSearchParams({q:addr+', '+town+', Italia',lat:'40.80114',lon:'14.07918',limit:'8'});const res=await fetch(u,{signal:AbortSignal.timeout(12000)});if(!res.ok)throw Error('Servizio non disponibile ('+res.status+')');const data=await res.json();let count=0;for(const item of data.features||[]){const [x,y]=item.geometry.coordinates,p=item.properties||{};if(x<13.75||x>14.4||y<40.65||y>40.98)continue;const label=[p.street||p.name,p.housenumber,p.city||p.district||p.county].filter(Boolean).join(' · ');const b=document.createElement('button');b.textContent=label+(p.housenumber?'':' — posizione indicativa');b.onclick=()=>{stopNav();target={lat:y,lon:x,label};marker=viewer.entities.add({position:C.Cartesian3.fromDegrees(x,y,Math.max(h,220)),point:{pixelSize:12,color:C.Color.GOLD,disableDepthTestDistance:Number.POSITIVE_INFINITY},label:{text:label,font:'14px sans-serif',pixelOffset:new C.Cartesian2(0,-22),disableDepthTestDistance:Number.POSITIVE_INFINITY}});$('results').replaceChildren();$('navmsg').textContent='Pilota automatico: '+label;startAudio()};$('results').append(b);count++} $('navmsg').textContent=count?'Seleziona il risultato. Controlla che il civico coincida.':'Nessun risultato in zona. Prova senza civico o modifica il comune.'}catch(e){$('navmsg').textContent='Ricerca non riuscita: '+e.message}finally{btn.disabled=false}}$('search').onclick=searchAddress;$('address').addEventListener('keydown',e=>{if(e.key==='Enter'){e.preventDefault();searchAddress()}});
-let ac=null,master=null,nextBreath=0,nextCar=0,lastEffort=0;
-function startAudio(){if(!ac){try{ac=new (window.AudioContext||window.webkitAudioContext)();master=ac.createGain();master.connect(ac.destination)}catch(e){return}}if(ac.state==='suspended')ac.resume().catch(()=>{});}
-document.addEventListener('pointerdown',startAudio,{once:true});$('audioOn').addEventListener('change',startAudio);
-function sound(kind){if(!ac||ac.state!=='running'||!$('audioOn').checked)return;let t=ac.currentTime,d=kind==='car'?3:kind==='effort'?.55:1.15;let buf=ac.createBuffer(1,Math.floor(ac.sampleRate*d),ac.sampleRate),a=buf.getChannelData(0),smooth=0;for(let i=0;i<a.length;i++){smooth=.80*smooth+.20*(Math.random()*2-1);a[i]=smooth}let n=ac.createBufferSource(),filter=ac.createBiquadFilter(),g=ac.createGain();n.buffer=buf;filter.type='bandpass';filter.frequency.value=kind==='car'?150:kind==='effort'?450:720;filter.Q.value=.7;n.connect(filter);filter.connect(g);g.connect(master);g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(kind==='car'?.12:kind==='effort'?.30:.20,t+d*.30);g.gain.exponentialRampToValueAtTime(.001,t+d);n.start(t);n.stop(t+d);if(kind!=='breath'){let o=ac.createOscillator(),og=ac.createGain();o.type='triangle';o.frequency.setValueAtTime(kind==='car'?75:120,t);o.frequency.exponentialRampToValueAtTime(kind==='car'?45:78,t+d);og.gain.setValueAtTime(.001,t);og.gain.linearRampToValueAtTime(kind==='car'?.025:.045,t+d*.3);og.gain.exponentialRampToValueAtTime(.001,t+d);o.connect(og);og.connect(master);o.start(t);o.stop(t+d)}}
-let pose=0,camOrbit=0,bodyBank=0,prevMoving=false;function pivot(axis,angle,center){const q=C.Quaternion.fromAxisAngle(axis,angle),mat=C.Matrix3.fromQuaternion(q),v=C.Matrix3.multiplyByVector(mat,center,new C.Cartesian3());return new C.TranslationRotationScale(C.Cartesian3.subtract(center,v,new C.Cartesian3()),q,new C.Cartesian3(1,1,1));}
-const armorNames=["Solar \u00b7 cremisi e oro", "Aero \u00b7 titanio e blu", "Regal \u00b7 avorio e oro", "Stealth \u00b7 grafite e rosso"];let activeArmor=window.bacoliSuit??0,swapStart=-1,swapTo=activeArmor,swapApplied=false;function armorUI(){ $('armorName').textContent=armorNames[activeArmor].split(' · ')[0];document.querySelectorAll('.armorChoice').forEach(b=>b.classList.toggle('active',Number(b.dataset.armor)===activeArmor));}armorUI();document.querySelectorAll('.armorChoice').forEach(b=>b.onclick=()=>{let idx=Number(b.dataset.armor);if(idx===activeArmor||swapStart>=0)return;startAudio();swapStart=performance.now();swapTo=idx;swapApplied=false;$('arsenal').open=false;$('armorStatus').textContent='Trasformazione in corso…';$('armorFx').classList.remove('fire');void $('armorFx').offsetWidth;$('armorFx').classList.add('fire');});window.addEventListener("pointerdown",startAudio,{once:true});let idleSince=performance.now(),nextGlance=performance.now()+22000,glanceStart=-1;function smooth(x){x=Math.max(0,Math.min(1,x));return x*x*(3-2*x)};hide();
-startMap94(location.origin==='https://coniame.github.io'?'google':'base');
-readSuit=()=>activeArmor;
-chooseSuit=i=>{swapStart=-1;$('armorFx').classList.remove('fire');activeArmor=i;armorUI();savePrefs()};
-clearControls=()=>{keys.clear();if(master&&ac)master.gain.setTargetAtTime(0,ac.currentTime,.05)};
-netReady=true;
-
-const flightButtons=[...document.querySelectorAll('[data-k]')];
-let last=performance.now();
-document.addEventListener('visibilitychange',()=>{last=performance.now();keys.clear()});
-function tick(){let now=performance.now(),dt=bound((now-last)/1000,0,.25);last=now;if(load9.waiting&&cameraReady9)return;
-const paused=!load9.waiting&&(inspecting||document.hidden);
-if(paused){
- if(viewer.useDefaultRenderLoop){viewer.useDefaultRenderLoop=false;tick.resumeViewer=true}
- requestAnimationFrame(tick);return
-}
-if(tick.resumeViewer){viewer.useDefaultRenderLoop=true;tick.resumeViewer=false;dt=0}
-const key=code=>keys.has(code)?1:0;
-const inputs={
- f:Math.max(key('KeyW'),key('ArrowUp'))-Math.max(key('KeyS'),key('ArrowDown')),
- s:key('KeyD')-key('KeyA'),r:Math.max(key('KeyE'),key('ArrowRight'))-Math.max(key('KeyQ'),key('ArrowLeft')),
- v:key('Space')-Math.max(key('ControlLeft'),key('ControlRight')),
- boost:!!(key('ShiftLeft')||key('ShiftRight')),brake:!!key('KeyF')
-};
-if(target&&(inputs.f||inputs.s||inputs.r||inputs.v||inputs.brake||motion.hard))stopNav('Pilota automatico disattivato. Controllo manuale.');
-const locationNow={lat,lon,h};
-const arrived=motion.advance(dt,inputs,locationNow,target);
-({lat,lon,h}=locationNow);heading=motion.heading;
-if(arrived)stopNav('Destinazione raggiunta. Sei in volo sopra il punto selezionato.');
-if(target){
- const d=Math.hypot((target.lat-lat)*111320,(target.lon-lon)*111320*Math.cos(lat*Math.PI/180));
- $('navmsg').textContent='In volo verso '+target.label+' · '+Math.round(d)+' m';
-}
-const moving=motion.ground>.1,boost=motion.hot>.1;
-const f=moving?Math.cos(motion.relative):0,s=moving?Math.sin(motion.relative):0;
-const v=motion.up/Math.max(15.6,Math.abs(motion.up)),r=motion.spin/1.3;
-let p=C.Cartesian3.fromDegrees(lon,lat,h);
-pose=-motion.fly*(1.535-.82*motion.grade)+motion.brake*.19;bodyBank=-motion.roll;
-for(const btn of flightButtons)btn.classList.toggle('held',keys.has(btn.dataset.k));
-if(moving||v||r)idleSince=now;if(moving||v||r){glanceStart=-1;nextGlance=now+22000;}if(now>=nextGlance&&glanceStart<0&&!first&&swapStart<0){glanceStart=now;nextGlance=now+35000+Math.random()*18000;}let glance=0;if(glanceStart>=0){let a=(now-glanceStart)/1000;glance=first?0:smooth(a/.9)*smooth((3.3-a)/.9);if(a>=3.3)glanceStart=-1;}const orbitTarget=lens.free?lens.yaw:[0,Math.PI/2,Math.PI][cameraMode];
-camOrbit+=wrapAngle(orbitTarget-camOrbit)*(-Math.expm1(-(lens.free?13:7)*dt));
-lens.zoomNow=follow(lens.zoomNow,lens.zoom,8,dt);
-lens.lagYaw=follow(lens.lagYaw,-motion.spin*.12*motion.fly,6,dt);
-lens.tilt=follow(lens.tilt,lens.pitch,10,dt);
-lens.lag=follow(lens.lag,.085*motion.hot+.04*motion.push-.045*motion.brake,4,dt);
-const orbit=camOrbit+lens.lagYaw;
-const rear=Math.max(0,Math.cos(orbit));
-const elev=bound(.236+rear*(.132+.113*motion.fly)-.21*motion.grade*motion.fly*Math.cos(orbit)+lens.tilt,-.53,1.33);
-const roll=-motion.roll*(first?.115:.074)*Math.cos(first?0:orbit);
-const zoomFactor=lens.zoomNow*(1+lens.lag);
- let bodyLook=glance*2.35; if(swapStart>=0){let elapsed=now-swapStart;if(!swapApplied&&elapsed>=650){activeArmor=swapTo;armorUI();savePrefs();swapApplied=true;}if(elapsed>=1650){swapStart=-1;$('armorFx').classList.remove('fire');$('armorStatus').textContent='Armatura attiva: '+armorNames[activeArmor];}}if(!load9.waiting&&ac&&master){master.gain.setTargetAtTime($('audioOn').checked?Number($('audioVol').value)/100:0,ac.currentTime,.12);if(now>nextBreath){sound('breath');nextBreath=now+12000+Math.random()*16000}if(now>nextCar&&h<350){sound('car');nextCar=now+18000+Math.random()*26000}if((moving&&!prevMoving||v>0)&&now-lastEffort>9000){sound('effort');lastEffort=now}}prevMoving=moving;const frame=C.Transforms.eastNorthUpToFixedFrame(p),camHeading=heading+orbit;
-const radius=10.76*zoomFactor,horizontal=radius*Math.cos(elev);
-const cameraHeight=Math.max(1.3-h,radius*Math.sin(elev));
-const offset=first?new C.Cartesian3(0,0,1.7):new C.Cartesian3(-Math.sin(camHeading)*horizontal,-Math.cos(camHeading)*horizontal,cameraHeight);
-const dest=C.Matrix4.multiplyByPoint(frame,offset,new C.Cartesian3());
-viewer.camera.setView({destination:dest,orientation:{heading:first?heading:camHeading,pitch:first?bound(-.08+.68*motion.grade,-1.34,1.34):-Math.atan2(cameraHeight,horizontal),roll}});
-if(viewer.camera.frustum.fov!==undefined)viewer.camera.frustum.fov=(60+motion.hot*6+motion.push*2)*Math.PI/180;
-cameraReady9=true;
-if(load9.waiting)return;
-if(swapStart>=0){const xy=scene.cartesianToCanvasCoordinates(p);if(xy){$('armorFx').style.left=xy.x+'px';$('armorFx').style.top=xy.y+'px'}}
-if(pilot&&!first){
- canvas.style.display='block';
- try{pilot.draw({now,dt,idx:activeArmor,f,s,r,v,boost,glance,orbit,motion,viewPitch:Math.atan2(cameraHeight,horizontal),viewScale:zoomFactor,viewRoll:roll,swap:swapStart>=0?Math.sin(Math.PI*(now-swapStart)/1650):0})}
- catch(e){failPilot(e)}
-}else canvas.style.display='none';
-const displayMode=first?'SOGGETTIVA':lens.free?'LIBERA':['','LATO','FRONTE'][cameraMode];
-$('flightMode').textContent=(displayMode?displayMode+' · ':'')+motion.phase;
-const kmh=Math.round(motion.speed*3.6);
-$('alt8').textContent=Math.round(h);$('speed8').textContent=kmh;
-$('bearing8').textContent=String((Math.round((heading+motion.relative)*180/Math.PI)+360)%360).padStart(3,'0')+'°';
-$('bar8').style.transform='scaleX('+bound(motion.speed/85,0,1)+')';
-$('bar8').style.background=motion.brake>.28?'#ffb56e':motion.hot>.2?'#73bbff':'#8de6da';
-if(labels93!==false){
- try{labels93??=createLabels93(scene,C);labels93(now,lat,lon,h,target)}
- catch(e){console.warn("Luoghi in volo",e);$('landmarks93').hidden=true;labels93=false}
-}
-if(radar92!==false){
- try{radar92??=createRadar92();radar92(now,lat,lon,h,heading,target)}
- catch(err){console.warn("Stradario non disponibile",err);$('visor92').hidden=true;radar92=false}
-}
-$('coords').textContent=lat.toFixed(5)+' N · '+lon.toFixed(5)+' E';requestAnimationFrame(tick);}tick();})();})().catch(e=>{load9.fail(/webgl/i.test(String(e?.message))?'WebGL non disponibile. Attiva l’accelerazione grafica nel browser e riavvialo.':'Mappa non disponibile. Controlla Internet o apri Pilota 3D.');statusEl.textContent='Impossibile avviare il motore grafico: '+e.message+'. Apri il file con Chrome, Edge o Safari, verifica Internet e WebGL.';document.getElementById('error').textContent='Mappa non disponibile. Puoi comunque aprire Pilota 3D.';});
-};
-if(pilot){
- try{const a=JSON.parse(localStorage.getItem('fly-bacoli.preferences')||'{}').armor;if(Number.isInteger(a)&&a>=0&&a<4)studioSuit=a}catch(e){}
- visitStudio()
-}else{load9.fail('Per Super Josi serve WebGL 2. Attiva l’accelerazione grafica nel browser e riaprilo.')}
+setTimeout(()=>{try{launch()}catch(e){load9.fail('Avvio non riuscito. Verifica WebGL 2 e accelerazione grafica. '+e.message)}},80)
 </script></html>
