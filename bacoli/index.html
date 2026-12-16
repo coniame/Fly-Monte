@@ -1385,7 +1385,7 @@ body.waiting9.studying #studio{z-index:70}
   <div id="runway9" role="progressbar" aria-label="Preparazione del volo" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0"><div id="fill9"></div></div>
   <div id="stats10"><div id="phase9" role="status">Avvio del simulatore…</div><div id="percent9">0%</div></div>
   <div id="tileB"></div><div id="actions10"><div id="actions9" hidden><a style="color:#aff4e4" href="https://coniame.github.io/Fly-Monte/bacoli/offline/">Scenario offline</a> <button id="again9">Riprova</button><button id="base9" hidden>Usa mappa base</button><button id="studio9">Pilota 3D</button></div></div>
-  <div id="mark9">Bacoli　 ·　 250 m　 ·　 1.8.2-B</div>
+  <div id="mark9">Bacoli　 ·　 250 m　 ·　 1.8.3-B</div>
  </div>
 </div>
 <script>document.body.classList.add('waiting9')</script>
@@ -1436,7 +1436,7 @@ body.waiting9 #landmarks93,body.studying #landmarks93,body:has(#config:not([styl
 <label><input id="flashes180" type="checkbox" checked> Lampi durante i temporali</label><label><input id="lights173" type="checkbox" checked> Luci notturne di strade, auto e barche</label><label><input id="traffic171" type="checkbox" checked> Traffico sulle strade</label><label><input id="gulls172" type="checkbox" checked> Gabbiani in volo</label><label><input id="marine172" type="checkbox" checked> Onde, gabbiani e motoscafi</label><label><input id="boats170" type="checkbox" checked> Barche e scie sul mare</label><label><input id="wind122" type="checkbox" checked> Rumore del vento</label>
 <small>X attiva o disattiva insieme scie e velocità.</small>
 <div><button type="button" id="light122">PC meno potente</button><button type="button" id="full122">Tutto attivo</button></div>
-<small id="hint122" role="status">Su PC meno potenti puoi disattivare gli effetti e ridurre il dettaglio 3D.</small></fieldset><label><input id="audioOn" type="checkbox" checked> Audio del gioco</label><label>Volume <input id="audioVol" type="range" min="0" max="100" value="22"></label><button type="button" id="test157">Attiva e prova audio</button><small id="state157" role="status"></small><button id="forget">Cancella impostazioni salvate</button><p><small id="storageInfo"></small></p><button id="close">Inizia / chiudi</button></section><div id="touch" class="panel"><div id="pad182" aria-label="Joystick di volo" role="group"><svg viewBox="0 0 100 100" fill="none" stroke="#efffff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="50" cy="50" r="30" opacity=".32" stroke-dasharray="1 7"/><path d="M44 13L50 7L56 13 M44 87L50 93L56 87 M13 44L7 50L13 56 M87 44L93 50L87 56"/></svg><i id="knob182"></i></div><button data-k="KeyQ">↶</button><button data-k="KeyW">↑</button><button data-k="KeyE">↷</button><button data-k="KeyA">←</button><button data-k="KeyS">↓</button><button data-k="KeyD">→</button><button id="brake8" data-k="KeyF" title="F · Frenata rapida">Frena · F</button></div><div class="panel" id="vertical"><button data-k="Space">+ Quota</button><button data-k="ControlLeft">− Quota</button><button data-k="ShiftLeft">Turbo</button><button id="view">Visuale</button><button id="angleBtn" title="C · Cambia angolazione">Angolo</button><button id="reset">Riparti</button><button type="button" id="land130">Atterra · L</button></div><div id="error"></div><style>
+<small id="life183" style="display:block;color:#a6f2de"></small><small id="hint122" role="status">Su PC meno potenti puoi disattivare gli effetti e ridurre il dettaglio 3D.</small></fieldset><label><input id="audioOn" type="checkbox" checked> Audio del gioco</label><label>Volume <input id="audioVol" type="range" min="0" max="100" value="22"></label><button type="button" id="test157">Attiva e prova audio</button><small id="state157" role="status"></small><button id="forget">Cancella impostazioni salvate</button><p><small id="storageInfo"></small></p><button id="close">Inizia / chiudi</button></section><div id="touch" class="panel"><div id="pad182" aria-label="Joystick di volo" role="group"><svg viewBox="0 0 100 100" fill="none" stroke="#efffff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="50" cy="50" r="30" opacity=".32" stroke-dasharray="1 7"/><path d="M44 13L50 7L56 13 M44 87L50 93L56 87 M13 44L7 50L13 56 M87 44L93 50L87 56"/></svg><i id="knob182"></i></div><button data-k="KeyQ">↶</button><button data-k="KeyW">↑</button><button data-k="KeyE">↷</button><button data-k="KeyA">←</button><button data-k="KeyS">↓</button><button data-k="KeyD">→</button><button id="brake8" data-k="KeyF" title="F · Frenata rapida">Frena · F</button></div><div class="panel" id="vertical"><button data-k="Space">+ Quota</button><button data-k="ControlLeft">− Quota</button><button data-k="ShiftLeft">Turbo</button><button id="view">Visuale</button><button id="angleBtn" title="C · Cambia angolazione">Angolo</button><button id="reset">Riparti</button><button type="button" id="land130">Atterra · L</button></div><div id="error"></div><style>
 #visor92{--red:#ff3349;--pale:#ffc8cb;--ink:#180810;position:fixed;bottom:40px;right:127px;width:clamp(268px,22vw,344px);z-index:3;isolation:isolate;color:#fff4f3;user-select:none;filter:drop-shadow(0 3px 10px #08011070) drop-shadow(0 0 4px #ff1b3738);font:500 13px/1.2 system-ui,sans-serif}
 #visor92[hidden],body.waiting9 #visor92,body.studying #visor92,body:has(#config:not([style*="display: none"])) #visor92{display:none!important}
 #visor92 .rim92{background:linear-gradient(125deg,#ff858eaa,#ff273e80 23%,#ae163c40 54%,#ff384d90 90%);padding:1px;clip-path:polygon(15px 0,100% 0,100% calc(100% - 15px),calc(100% - 15px) 100%,0 100%,0 15px)}
@@ -7795,20 +7795,22 @@ $('full122').onclick=()=>effects122(true);
 $('shade12').checked=true;
 for(const id of ['flashes180','cine174','lights173','gulls172','marine172','traffic171','boats170','jet122','wind122','cinema12','shade12','remember','labels93','audioOn','audioVol','town'])$(id).addEventListener('change',savePrefs);$('forget').onclick=()=>{try{localStorage.removeItem(storageKey)}catch(e){} $('remember').checked=false;$('storageInfo').textContent='Preferenze cancellate.'};applyQuality();
 function stopNav(msg){if(tourB)viewer.camera.cancelFlight();target=null;if(marker){viewer.entities.remove(marker);marker=null}if(msg)$('navmsg').textContent=msg;}
-for(const [name,y,x,bearing] of [
+for(const [name,y,x,bearing,altitude=350] of [
+ ['Barche e gabbiani',40.8016,14.084,85,125],['Traffico · Via Roma',40.80285,14.07932,4,126],
  ['Baia',40.8145,14.0726,163],['Miseno',40.78445,14.0851,151],
  ['Fusaro',40.81971,14.05825,245],['Cappella',40.80098,14.0561,205],['Torregaveta',40.8099,14.0459,266]]){
  const btn=document.createElement('button');btn.textContent=name;btn.type='button';
  btn.onclick=()=>{
+  if(document.body.classList.contains('open180'))$('menu180').click();
   stopNav('Sorvolo · '+name+' · F per interrompere');keys.clear();motion.reset();centerCamera();first=false;cameraMode=0;camOrbit=0;
   $('nav').querySelector('details').open=false;
-  const yaw=C.Math.toRadians(bearing),end=C.Cartesian3.fromDegrees(x,y,350);
+  const yaw=C.Math.toRadians(bearing),end=C.Cartesian3.fromDegrees(x,y,altitude);
   const duration=bound(C.Cartesian3.distance(end,viewer.camera.positionWC)/170,6,32);
   const flight=tourB={name,last:C.Cartesian3.clone(viewer.camera.positionWC)};
   function finish(ok){
    if(tourB!==flight)return;
    const q=viewer.camera.positionCartographic;
-   lat=ok?y:C.Math.toDegrees(q.latitude);lon=ok?x:C.Math.toDegrees(q.longitude);h=ok?346:q.height;
+   lat=ok?y:C.Math.toDegrees(q.latitude);lon=ok?x:C.Math.toDegrees(q.longitude);h=ok?altitude-4:q.height;
    heading=ok?yaw:viewer.camera.heading;motion.reset();motion.heading=heading;
    tourB=null;prevB=null;lastMoveB=performance.now();$('navmsg').textContent=ok?'Arrivo · '+name:'Volo manuale';scene.requestRender()
   }
@@ -9520,7 +9522,7 @@ function beginJ(){
  if(!firstJ)return;firstJ=false;
  if(runJ==='free'){
   lat=homeJ.lat;lon=homeJ.lon;first=false;prevB=null;
-  h=roofHeightJ();riseJ();motion.heading=heading=3.67;
+  h=roofHeightJ();riseJ();motion.heading=heading=1.46;
   ground12=floor130=load9.source==='base'?0:h-2.4;groundSeen=performance.now();
   follow141=$('shade12').checked?1:0;gap141=h-ground12;
   $('taskJ').hidden=true;return
@@ -9565,7 +9567,7 @@ const traffic171=[["Via Giulio Cesare", [[14.0607619, 40.8182588], [14.0604669, 
   if(k)length+=Math.hypot((x-pts[k-1][0])*84200,(y-pts[k-1][1])*111150);
   return {x,y,d:length}
  });
- const n=Math.max(2,Math.round(length/200));
+ const n=Math.max(2,Math.round(length/105));
  return {name,line,length,cars:Array.from({length:n},(_,k)=>({phase:(k+.37)/n,dir:k%2?-1:1,paint:['#c03731','#d8e0de','#29699e','#f6f1dc','#535765','#dbab48'][(i+k)%6],parts:[],next:0}))}
 });
 let last171=-1,clock171=0,broken171=false;
@@ -9596,19 +9598,31 @@ function drive171(now){
    const f=(c.phase+clock171*speed/r.length)%1,d=(c.dir>0?f:1-f)*r.length;
    if(d<9||d>r.length-9)continue;
    const [x,y]=point171(r,d),range=Math.hypot((x-lon)*84200,(y-lat)*111150);
-   if(range<820)group.push({c,r,d,x,y,range})
+   if(range<820){
+    const forward=(x-lon)*84200*Math.sin(heading)+(y-lat)*111150*Math.cos(heading);
+    group.push({c,r,d,x,y,range:range+(forward<0?180:0)})
+   }
   }
  });
  group.sort((a,b)=>a.range-b.range);
- const visible=new Set();let dirty=false;
+ const visible=new Set();let dirty=false,probes=2;
  for(const {c,r,d,x,y} of group){
-  if(visible.size>=(innerWidth<750?6:10))break;
+  if(visible.size>=(innerWidth<750?9:14))break;
   const [a,b]=point171(r,d-3*c.dir),[e,f]=point171(r,d+3*c.dir);
   const ang=Math.atan2((f-b)*111150,(e-a)*84200),cs=Math.cos(ang),sn=Math.sin(ang);
   const X=x+1.23*sn/84200,Y=y-1.23*cs/111150;
   if(!landAt(X,Y))continue;
   if(now>=c.next||c.source!==load9.source){
-   const height=offset=>load9.source==='google'?tiles[0]?.getHeight?.(C.Cartographic.fromDegrees(X+cs*offset/84200,Y+sn*offset/111150)):0;
+   const height=offset=>{
+    if(load9.source!=='google')return 0;
+    const px=X+cs*offset/84200,py=Y+sn*offset/111150,point=C.Cartographic.fromDegrees(px,py);
+    let z;
+    try{z=tiles[0]?.getHeight?.(point)}catch{}
+    if(!Number.isFinite(z)&&scene.sampleHeightSupported&&probes>0){
+     probes--;try{z=scene.sampleHeight(point,c.parts,.2)}catch{}
+    }
+    return z
+   };
    const back=height(-2),front=height(2);
    if(!Number.isFinite(back+front)||Math.abs(front-back)>1.16)continue;
    const z=(front+back)/2;
@@ -9639,7 +9653,7 @@ function drive171(now){
  if(dirty)scene.requestRender()
 }
 
-const routes170=[[14.091,40.804,.0048,.004,6],[14.090,40.798,.0022,.0018,9],[14.072,40.784,.0065,.0021,8],[14.058,40.785,.004,.0024,6],[14.085,40.817,.005,.0028,7],[14.098,40.794,.003,.006,10]];
+const routes170=[[14.084,40.8016,.001,.0013,8],[14.085,40.8016,.0018,.0013,10],[14.091,40.804,.0048,.004,6],[14.090,40.798,.0022,.0018,9],[14.072,40.784,.0065,.0021,8],[14.058,40.785,.004,.0024,6],[14.085,40.817,.005,.0028,7],[14.098,40.794,.003,.006,10]];
 let fleet170=[],stamp170=-1,broken170=false;
 function clear170(){
  for(const b of fleet170)for(const e of b.parts)viewer.entities.remove(e);
@@ -9656,7 +9670,7 @@ function sea170(now){
   const {x,y,a,b,v,i,parts}=boat;
   boat.t+=dt*v/Math.hypot(a*84200*Math.sin(boat.t),b*111150*Math.cos(boat.t));
   const X=x+a*Math.cos(boat.t),Y=y+b*Math.sin(boat.t);
-  if(Math.hypot((lon-X)*84200,(lat-Y)*111150)>1950||!landAt(X,Y)){
+  if(Math.hypot((lon-X)*84200,(lat-Y)*111150)>1950||landAt(X,Y)){
    if(parts.length){parts.forEach(e=>viewer.entities.remove(e));parts.length=0;dirty=true}
    continue
   }
@@ -9695,8 +9709,8 @@ function sea170(now){
  if(dirty)scene.requestRender()
 }
 
-const coves172=[[14.084,40.801],[14.0828,40.8092],[14.073,40.787],[14.065,40.7878],[14.087,40.7908],[14.075,40.817],[14.086,40.7968]];
-const birds172=coves172.flatMap(([x,y],k)=>[0,1,2].map(n=>({x,y,n,angle:k+n*1.98,parts:[]})));
+const coves172=[[14.08065,40.80135],[14.08335,40.8015],[14.084,40.801],[14.0828,40.8092],[14.073,40.787],[14.065,40.7878],[14.087,40.7908],[14.075,40.817],[14.086,40.7968]];
+const birds172=coves172.flatMap(([x,y],k)=>[0,1,2].map(n=>({x,y,n,high:k===0,angle:k+n*1.98,parts:[]})));
 let stamp172=-1,coastTime172=0,shore172=999,next172=0,audio172=null,failed172=false;
 function mute172(){
  if(audio172){const a=audio172;audio172=null;
@@ -9768,8 +9782,8 @@ function coast172(now){
   const {x,y,n,parts}=b,r=38+n*18;
   b.angle+=dt*(8+n)/r;
   const X=x+r*Math.cos(b.angle)/84200,Y=y+r*.85*Math.sin(b.angle)/111150;
-  const Z=sea+23+n*16+6*Math.sin(b.angle*2.7),d=Math.hypot((X-lon)*84200,(Y-lat)*111150,h-Z);
-  if(!$('gulls172').checked||d>530||innerWidth<750&&n===2){
+  const Z=sea+(b.high?132:23)+n*16+6*Math.sin(b.angle*2.7),d=Math.hypot((X-lon)*84200,(Y-lat)*111150,h-Z);
+  if(!$('gulls172').checked||d>680||innerWidth<750&&n===2&&!b.high){
    if(parts.length){parts.forEach(e=>viewer.entities.remove(e));parts.length=0;dirty=true}
    continue
   }
@@ -9778,6 +9792,8 @@ function coast172(now){
   const beat=(t+n*.89)%5,flap=Math.sin(t*19+n)*.63*ramp(0,.35,beat)*(1-ramp(1.52,2.06,beat)),bank=.19+.12*Math.sin(b.angle);
   let k=0;
   function shape(dx,dy,dz,roll,l,w,z,color){
+   const size=1+1.25*ramp(45,235,d);
+   dx*=size;dy*=size;dz*=size;l*=size;w*=size;z*=size;
    const pos=C.Cartesian3.fromDegrees(X+(dx*cs-dy*sn)/84200,Y+(dy*cs+dx*sn)/111150,Z+dz);
    const rot=C.Transforms.headingPitchRollQuaternion(pos,new C.HeadingPitchRoll(-theta,0,roll));
    if(!parts[k])parts.push(viewer.entities.add({position:pos,orientation:rot,ellipsoid:{radii:new C.Cartesian3(l,w,z),slicePartitions:10,stackPartitions:6,material:C.Color.fromCssColorString(color)}}));
@@ -10054,6 +10070,11 @@ try{drive171(now)}catch(e){broken171=true;for(const r of traffic171)for(const c 
 try{sea170(now)}catch(e){broken170=true;clear170();console.warn("Barche",e)}
 try{lights173(now)}catch(e){broken173=true;if(lamps173)lamps173.show=false;console.warn("Luci",e)}
 try{coast172(now)}catch(e){failed172=true;mute172();for(const b of birds172)b.parts.forEach(o=>viewer.entities.remove(o));console.warn("Costa",e)}
+if($('config').style.display!=='none'&&now>(tick.life183||0)){
+ tick.life183=now+500;
+ const count=(id,list,err)=>!$(id).checked?'OFF':err?'errore':list.filter(o=>o.parts.length).length;
+ $('life183').textContent='Modelli attivi in zona · Auto '+count('traffic171',traffic171.flatMap(r=>r.cars),broken171)+' · Barche '+count('boats170',fleet170,broken170)+' · Gabbiani '+count('gulls172',birds172,failed172)
+}
 if(swapStart>=0){const xy=scene.cartesianToCanvasCoordinates(p);if(xy){$('armorFx').style.left=xy.x+'px';$('armorFx').style.top=xy.y+'px'}}
 if(pilot&&!first){
  canvas.style.display='block';
