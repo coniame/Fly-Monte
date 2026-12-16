@@ -335,7 +335,7 @@ function createPilot(canvas){
  [0x145383,0x0b2548,0x78eee1,0x0c2442,0x0a5266,0x79eee0],
  [0xebe2cb,0x773143,0xe5ae48,0x522333,0x841737,0xf0c678],
  [0x242636,0x101324,0xb0b9cf,0x10111a,0x141321,0x98425b]];
- const trunk=[[-.164,.085,.081],[-.113,.158,.103],[-.048,.154,.118],[.009,.143,.109],[.07,.142,.104],[.137,.154,.107],[.204,.176,.117],[.268,.202,.128],[.33,.218,.135],[.384,.215,.129],[.412,.194,.115],[.439,.15,.096],[.46,.096,.081],[.47,.077,.075]];
+ const trunk=[[-.164,.085,.081],[-.113,.158,.103],[-.048,.154,.118],[.009,.143,.109],[.07,.142,.104],[.137,.154,.107],[.204,.176,.117],[.268,.202,.128],[.33,.218,.135],[.384,.215,.129],[.412,.206,.115],[.43,.178,.105],[.443,.132,.096],[.46,.096,.081],[.47,.077,.075]];
  const G=k=>Math.exp(-k*k);
  function surf(x,y,extra=0){
   const [,w,d]=interp(trunk,y),a=abs(x),r=a/w;
@@ -343,14 +343,15 @@ function createPilot(canvas){
   const sternum=G(a/.013);
   const pec=.032*G((a-.089)/.089)*G((y-.324+.04*a)/.062)*(1-.66*sternum);
   const lower=.008*G((y-.263-.55*(a-.06)**2)/.011)*G((a-.085)/.09);
-  const collar=.008*G((y-.405+.12*a)/.014)*G((a-.084)/.083);
+  const collar=.009*G((y-.404+.021*sin(16*a))/.013)*G((a-.096)/.092);
+  const axilla=.016*G((a-.167)/.046)*G((y-.333-.55*(a-.13))/.051);
   let core=0;
   for(const [cy,width,depth] of [[.23,.046,.014],[.167,.048,.016],[.104,.044,.014],[.043,.038,.009]]){
    const f=(a-width)/width,b=(y-cy+.095*a)/.033;
    core+=depth*Math.exp(-.84*(f*f*f*f+b*b*b*b))
   }
   const oblique=.012*G((a-.104-.19*(y-.12))/.026)*G((y-.14)/.096);
-  return base+extra+(pec-lower+collar+core+oblique-.003*sternum*G((y-.194)/.174))*clamp((1-r)*5)
+  return base+extra+(pec+axilla-lower+collar+core+oblique-.003*sternum*G((y-.194)/.174))*clamp((1-r)*5)
  }
  mesh(chest,grid(112,100,(u,v)=>{
   const y=mix(-.164,.47,v),[,w,d]=interp(trunk,y),t=(u-.5)*2*pi,x=w*sin(t);
@@ -410,8 +411,16 @@ function createPilot(canvas){
  const accents=[];
  for(const s of [-1,1]){
   const arm=group(chest,s*.212,.363,0),elbow=group(arm,0,-.307,0),wrist=group(elbow,0,-.266,0);
-  const upper=[[-.333,.003,.004,0,0],[-.304,.046,.048,0,0],[-.266,.051,.055,0,-.002],[-.216,.061,.067,0,.001],[-.162,.065,.072,0,.005],[-.11,.065,.068,0,0],[-.068,.073,.076,s*.004,0],[-.02,.087,.089,s*.004,0],[.019,.083,.086,-s*.005,0],[.056,.059,.063,-s*.013,0],[.078,.002,.003,-s*.022,0]];
-  muscle(arm,suitCloth,upper,(y,a,b)=>1+.18*G((y+.177)/.062)*G((b-1)/.32)+.14*G((y+.148)/.078)*G((b+1)/.46)-.056*G((y+.093+.014*b)/.016)+.05*G((y+.016)/.052)*a*s);
+  const upper=[[-.333,.003,.004,0,0],[-.304,.046,.048,0,0],[-.266,.051,.055,0,-.002],[-.224,.058,.064,-s*.002,0],[-.17,.063,.071,-s*.001,.003],[-.118,.062,.069,s*.002,0],[-.082,.064,.071,s*.003,0],[-.04,.074,.082,0,0],[.001,.081,.088,-s*.009,0],[.032,.073,.078,-s*.022,0],[.054,.054,.06,-s*.039,0],[.067,.028,.034,-s*.06,0],[.071,.001,.002,-s*.072,0]];
+  function armShape(y,a,b){
+   const lateral=a*s;
+   const deltoid=.087*G((y+.033+.043*lateral)/.05)*G((lateral-.7)/.63);
+   const biceps=.21*G((y+.18)/.067)*G((b-1)/.34);
+   const triceps=.16*G((y+.16)/.084)*G((b+1)/.46);
+   const fold=.045*G((y+.089+.035*lateral)/.019)*G((b-.75)/.48);
+   return 1+deltoid+biceps+triceps-fold
+  }
+  muscle(arm,suitCloth,upper,armShape);
   const designBands=Array.from({length:4},()=>group(arm));accents.push(designBands);
   for(let n=0;n<4;n++){
    const band=designBands[n];
@@ -420,7 +429,7 @@ function createPilot(canvas){
     mesh(band,grid(44,4,(u,v)=>{
      const t=(u-.5)*2*pi,a=sin(t),b=cos(t),y=low+v*(n===3?.021:.005)+(n===1?.018:.007)*a*s;
      const [,w,d,cx,cz]=interp(upper,y);
-     const k=1.026+.18*G((y+.177)/.062)*G((b-1)/.32)+.14*G((y+.148)/.078)*G((b+1)/.46)-.056*G((y+.093+.014*b)/.016)+.05*G((y+.016)/.052)*a*s;
+     const k=armShape(y,a,b)+.026;
      return [cx+w*a*k,y,cz+d*b*k]
     }),n===3?sideCloth:trim)
    }
