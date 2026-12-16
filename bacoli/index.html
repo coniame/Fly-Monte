@@ -1385,7 +1385,7 @@ body.waiting9.studying #studio{z-index:70}
   <div id="runway9" role="progressbar" aria-label="Preparazione del volo" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0"><div id="fill9"></div></div>
   <div id="stats10"><div id="phase9" role="status">Avvio del simulatore…</div><div id="percent9">0%</div></div>
   <div id="tileB"></div><div id="actions10"><div id="actions9" hidden><a style="color:#aff4e4" href="https://coniame.github.io/Fly-Monte/bacoli/offline/">Scenario offline</a> <button id="again9">Riprova</button><button id="base9" hidden>Usa mappa base</button><button id="studio9">Pilota 3D</button></div></div>
-  <div id="mark9">Bacoli　 ·　 250 m　 ·　 1.7.0-B</div>
+  <div id="mark9">Bacoli　 ·　 250 m　 ·　 1.7.1-B</div>
  </div>
 </div>
 <script>document.body.classList.add('waiting9')</script>
@@ -1433,7 +1433,7 @@ body.waiting9 #landmarks93,body.studying #landmarks93,body:has(#config:not([styl
 <label><input id="shade12" type="checkbox" checked> Ombra sulla terraferma</label><small>Attiva a ogni avvio. In volo la visuale da dietro include il punto d’ombra. Trascina per guardarti intorno.</small>
 <label><input id="jet122" type="checkbox" checked> Scie dai polsi</label>
 <label><input id="cinema12" type="checkbox" checked> Velocità e campo visivo</label>
-<label><input id="boats170" type="checkbox" checked> Barche e scie sul mare</label><label><input id="wind122" type="checkbox" checked> Rumore del vento</label>
+<label><input id="traffic171" type="checkbox" checked> Traffico sulle strade</label><label><input id="boats170" type="checkbox" checked> Barche e scie sul mare</label><label><input id="wind122" type="checkbox" checked> Rumore del vento</label>
 <small>X attiva o disattiva insieme scie e velocità.</small>
 <div><button type="button" id="light122">PC meno potente</button><button type="button" id="full122">Tutto attivo</button></div>
 <small id="hint122" role="status">Su PC meno potenti puoi disattivare gli effetti e ridurre il dettaglio 3D.</small></fieldset><label><input id="audioOn" type="checkbox" checked> Audio del gioco</label><label>Volume <input id="audioVol" type="range" min="0" max="100" value="22"></label><button type="button" id="test157">Attiva e prova audio</button><small id="state157" role="status"></small><button id="forget">Cancella impostazioni salvate</button><p><small id="storageInfo"></small></p><button id="close">Inizia / chiudi</button></section><div id="touch" class="panel"><button data-k="KeyQ">↶</button><button data-k="KeyW">↑</button><button data-k="KeyE">↷</button><button data-k="KeyA">←</button><button data-k="KeyS">↓</button><button data-k="KeyD">→</button><button id="brake8" data-k="KeyF" title="F · Frenata rapida">Frena · F</button></div><div class="panel" id="vertical"><button data-k="Space">+ Quota</button><button data-k="ControlLeft">− Quota</button><button data-k="ShiftLeft">Turbo</button><button id="view">Visuale</button><button id="angleBtn" title="C · Cambia angolazione">Angolo</button><button id="reset">Riparti</button><button type="button" id="land130">Atterra · L</button></div><div id="error"></div><style>
@@ -7519,7 +7519,7 @@ window.addEventListener('keydown',e=>{
  }
 });
 const storageKey='fly-bacoli.preferences';
-function savePrefs(){try{if(!$('remember').checked){localStorage.removeItem(storageKey);return}localStorage.setItem(storageKey,JSON.stringify({sky142:true,time140:time140.value,weather140:weather140.value,boats:$('boats170').checked,jet:$('jet122').checked,wind:$('wind122').checked,cinema:$('cinema12').checked,quality:quality.value,labels:$('labels93').checked,audio:$('audioOn').checked,volume:$('audioVol').value,town:$('town').value,armor:activeArmor}));$('storageInfo').textContent='Preferenze memorizzate su questo browser.'}catch(e){$('storageInfo').textContent='Memoria locale non disponibile: usa sempre lo stesso browser e percorso del file.'}}
+function savePrefs(){try{if(!$('remember').checked){localStorage.removeItem(storageKey);return}localStorage.setItem(storageKey,JSON.stringify({sky142:true,time140:time140.value,weather140:weather140.value,traffic:$('traffic171').checked,boats:$('boats170').checked,jet:$('jet122').checked,wind:$('wind122').checked,cinema:$('cinema12').checked,quality:quality.value,labels:$('labels93').checked,audio:$('audioOn').checked,volume:$('audioVol').value,town:$('town').value,armor:activeArmor}));$('storageInfo').textContent='Preferenze memorizzate su questo browser.'}catch(e){$('storageInfo').textContent='Memoria locale non disponibile: usa sempre lo stesso browser e percorso del file.'}}
 let prefs={};try{prefs=JSON.parse(localStorage.getItem(storageKey)||'{}')||{}}catch(e){};
 if('token' in Object(prefs)||'source' in Object(prefs)){
  delete prefs.token;delete prefs.source;
@@ -7527,6 +7527,7 @@ if('token' in Object(prefs)||'source' in Object(prefs)){
 }
 if(['16','8','4','2'].includes(prefs.quality)){quality.value=prefs.quality;if(quality.value==='16')viewer.resolutionScale=.75}if(typeof prefs.labels==='boolean')$('labels93').checked=prefs.labels;if(typeof prefs.audio==='boolean')$('audioOn').checked=prefs.audio;if(prefs.volume!=null)$('audioVol').value=prefs.volume;if(prefs.town)$('town').value=prefs.town;
 $('cinema12').checked=prefs.cinema??true;
+$('traffic171').checked=prefs.traffic??quality.value!=='16';
 $('boats170').checked=prefs.boats??quality.value!=='16';
 $('jet122').checked=prefs.jet??prefs.cinema??true;
 $('wind122').checked=prefs.wind??true;
@@ -7652,7 +7653,7 @@ function rain140(g,w,h,now){
 function effects122(on){
  if(on){time140.value='auto';weather140.value='auto';light140(0,performance.now(),true)}
  if(!on){time140.value='day';weather140.value='clear';resetSky140();light140(0,performance.now(),true)}
- for(const id of ['shade12','jet122','cinema12','wind122','boats170'])$(id).checked=on;
+ for(const id of ['shade12','jet122','cinema12','wind122','boats170','traffic171'])$(id).checked=on;
  quality.value=on?'4':'16';quality.onchange();
  $('hint122').textContent=on?'Effetti attivi e dettaglio 3D adattivo.':'Effetti disattivati e qualità 3D su Fluido.';
 }
@@ -7660,7 +7661,7 @@ $('light122').onclick=()=>effects122(false);
 $('full122').onclick=()=>effects122(true);
 
 $('shade12').checked=true;
-for(const id of ['boats170','jet122','wind122','cinema12','shade12','remember','labels93','audioOn','audioVol','town'])$(id).addEventListener('change',savePrefs);$('forget').onclick=()=>{try{localStorage.removeItem(storageKey)}catch(e){} $('remember').checked=false;$('storageInfo').textContent='Preferenze cancellate.'};applyQuality();
+for(const id of ['traffic171','boats170','jet122','wind122','cinema12','shade12','remember','labels93','audioOn','audioVol','town'])$(id).addEventListener('change',savePrefs);$('forget').onclick=()=>{try{localStorage.removeItem(storageKey)}catch(e){} $('remember').checked=false;$('storageInfo').textContent='Preferenze cancellate.'};applyQuality();
 function stopNav(msg){if(tourB)viewer.camera.cancelFlight();target=null;if(marker){viewer.entities.remove(marker);marker=null}if(msg)$('navmsg').textContent=msg;}
 for(const [name,y,x,bearing] of [
  ['Baia',40.8145,14.0726,163],['Miseno',40.78445,14.0851,151],
@@ -9324,6 +9325,80 @@ function missionJ(dt){
 }
 let last=performance.now();
 document.addEventListener('visibilitychange',()=>{last=performance.now();keys.clear()});
+const traffic171=[["Via Giulio Cesare", [[14.0607619, 40.8182588], [14.0604669, 40.8182223], [14.0591526, 40.8177554], [14.0570498, 40.8170896], [14.0542227, 40.8162452], [14.0535843, 40.8160462], [14.0530801, 40.815823], [14.0524203, 40.8153642], [14.0518838, 40.814946], [14.0516531, 40.8147105], [14.0514922, 40.8144751], [14.0514064, 40.8142721], [14.0513688, 40.8140731], [14.0513796, 40.8132895]]], ["Via Fusaro", [[14.0590507, 40.8266863], [14.0592384, 40.8259962], [14.0593618, 40.8257324], [14.0594959, 40.8254969], [14.0598124, 40.8250626], [14.0599036, 40.8247297], [14.059968, 40.8246039], [14.0604669, 40.8239828], [14.0611589, 40.8231587], [14.0618885, 40.8222575], [14.0620816, 40.8220018], [14.0620279, 40.8218638], [14.0617222, 40.8213482], [14.0611911, 40.8204998], [14.0608799, 40.8199801], [14.0608263, 40.8197487], [14.0608102, 40.8195052]]], ["Via Mercato di Sabato", [[14.0599358, 40.8022697], [14.0595871, 40.8025621], [14.0591955, 40.8029316], [14.0587449, 40.8033093], [14.0583748, 40.8038168], [14.0579134, 40.8042879], [14.0577793, 40.8044097], [14.0564972, 40.8054938], [14.0562075, 40.805705], [14.0549415, 40.8062653], [14.0543193, 40.806582], [14.0527689, 40.8074104], [14.0514976, 40.808324], [14.0513527, 40.8085148]]], ["Viale Olimpico", [[14.0664107, 40.7966576], [14.0634763, 40.7992241], [14.0618134, 40.8006454]]], ["Via W. A. Mozart", [[14.0779871, 40.8022291], [14.0774024, 40.8022332], [14.0772682, 40.8022535], [14.0771717, 40.8023103], [14.0771019, 40.8025215], [14.0770805, 40.80296], [14.0770537, 40.8030088], [14.0769947, 40.803021], [14.0767586, 40.8030413], [14.0767103, 40.8030331], [14.0766513, 40.8030047], [14.0764797, 40.8027854], [14.0755355, 40.8022454], [14.0754443, 40.8022169], [14.0753424, 40.8022494], [14.0752566, 40.8022982], [14.0748811, 40.8025418], [14.0746236, 40.8027448], [14.0746504, 40.8029357], [14.0748811, 40.803496], [14.0748489, 40.8036788], [14.0746665, 40.8038899], [14.0741515, 40.8041904], [14.0740013, 40.8043853], [14.0739584, 40.8046614], [14.0737116, 40.8047589], [14.0733147, 40.8047833], [14.0727031, 40.8047589], [14.0719199, 40.8049335], [14.0714747, 40.8051325], [14.0710348, 40.8051812], [14.0709651, 40.8052096], [14.0706646, 40.8054005], [14.070552, 40.8055588], [14.0705466, 40.8056116], [14.0705734, 40.8058471]]], ["Via Roma", [[14.0795803, 40.8004586], [14.0796661, 40.8008282], [14.0797144, 40.8009662], [14.0799505, 40.8013033], [14.07987, 40.8015632], [14.0795267, 40.8022575], [14.079414, 40.8024403], [14.0793657, 40.8025499], [14.0793228, 40.802692], [14.0793443, 40.8046655], [14.0794301, 40.8051365], [14.0794516, 40.8053436], [14.0794462, 40.8054248]]], ["Via Bellavista", [[14.0705734, 40.8058471], [14.070611, 40.806176], [14.07067, 40.8065455], [14.0708846, 40.8072967], [14.0708899, 40.8074185], [14.0708846, 40.8076378], [14.0708685, 40.807853], [14.0707719, 40.8085026], [14.0706164, 40.8092132], [14.0702623, 40.8100252], [14.0701658, 40.8101511], [14.0700477, 40.8102485], [14.0698332, 40.8103987], [14.0697205, 40.8105165], [14.0696239, 40.8106505], [14.0695542, 40.8108291], [14.0690982, 40.8122136], [14.0689534, 40.8124857], [14.0685242, 40.8132002], [14.0684062, 40.8134114], [14.0683311, 40.8137037], [14.0682292, 40.8143289]]], ["Via Castello", [[14.0754551, 40.8119903], [14.0755463, 40.8119172], [14.0756267, 40.8118888], [14.0757233, 40.8118726], [14.078148, 40.8119335], [14.0781963, 40.8119254], [14.0782392, 40.8119051], [14.0782714, 40.8118726], [14.0782875, 40.811836], [14.0782875, 40.8117954], [14.0782714, 40.8117589], [14.0782338, 40.8117305], [14.0781909, 40.8117102], [14.0767157, 40.8115356], [14.0766138, 40.8115112], [14.0763402, 40.8112636], [14.0763241, 40.8112067], [14.0763348, 40.8111783], [14.0763563, 40.8111539], [14.0764207, 40.8111255], [14.0764582, 40.8111255], [14.0768766, 40.8112311], [14.0771288, 40.8112798], [14.0774238, 40.8112839], [14.0777832, 40.8112595], [14.0779334, 40.8111864], [14.0780461, 40.811024], [14.0781748, 40.8105449], [14.0782607, 40.810281], [14.0784001, 40.8101227], [14.0795481, 40.8094162], [14.0797412, 40.8092862], [14.0799344, 40.8091117], [14.0801811, 40.8087868], [14.0802455, 40.8086569], [14.080267, 40.8085595], [14.0802509, 40.8084214], [14.0800899, 40.8081006], [14.0795642, 40.8072155], [14.0792906, 40.8066267], [14.079355, 40.8060095], [14.0793979, 40.8057009]]], ["Via Risorgimento", [[14.0793979, 40.8057009], [14.079296, 40.8055669], [14.0790224, 40.8053192], [14.0787542, 40.8048807], [14.0785933, 40.8042594], [14.0784913, 40.8040036], [14.0779871, 40.8022291], [14.0771663, 40.7997033], [14.0772897, 40.7993581], [14.077279, 40.7990251], [14.0771878, 40.7987653], [14.0770054, 40.7981033], [14.0765548, 40.7967754]]], ["Via Miseno", [[14.0783465, 40.7963165], [14.0783787, 40.7963043], [14.0787166, 40.7960403], [14.0787649, 40.7959753], [14.0787917, 40.7959063], [14.0788186, 40.7956667], [14.078722, 40.7944443], [14.078722, 40.7943428], [14.0787327, 40.7941316], [14.0788722, 40.7935752], [14.0788829, 40.7934615], [14.0788561, 40.7933478], [14.0788078, 40.79323], [14.0782768, 40.7925193]]], ["Via Lido Miliscola", [[14.0668076, 40.7892661], [14.0668881, 40.7892133], [14.0669793, 40.7891889], [14.0722847, 40.7886894], [14.0746558, 40.7884132], [14.074806, 40.7884213], [14.0749347, 40.7884538], [14.0774506, 40.7896398], [14.0776545, 40.7897697]]], ["Via Lungolago", [[14.0783465, 40.7963165], [14.0782285, 40.7963165], [14.0781105, 40.7963043], [14.0779388, 40.7963165], [14.077751, 40.7963652], [14.0771985, 40.7965601], [14.0767425, 40.7967023], [14.0765548, 40.7967754], [14.0762812, 40.7968525], [14.0756589, 40.7969541], [14.0752888, 40.7969662], [14.0749294, 40.7969541], [14.0747416, 40.7969216], [14.074468, 40.7968363], [14.0742534, 40.7967429], [14.0741462, 40.7966779], [14.0734005, 40.7960728], [14.0733147, 40.79602], [14.0731859, 40.7959713], [14.0730894, 40.795955], [14.0718073, 40.7958901], [14.0716088, 40.7958576], [14.0712172, 40.7957723], [14.0707988, 40.7956626], [14.0704608, 40.7955611], [14.0701604, 40.7954352], [14.0699083, 40.7952931], [14.0693557, 40.7949276], [14.0691948, 40.7948626], [14.068948, 40.7947854]]]].map(([name,pts],i)=>{
+ let length=0;
+ const line=pts.map(([x,y],k)=>{
+  if(k)length+=Math.hypot((x-pts[k-1][0])*84200,(y-pts[k-1][1])*111150);
+  return {x,y,d:length}
+ });
+ const n=Math.max(2,Math.round(length/200));
+ return {name,line,length,cars:Array.from({length:n},(_,k)=>({phase:(k+.37)/n,dir:k%2?-1:1,paint:['#c03731','#d8e0de','#29699e','#f6f1dc','#535765','#dbab48'][(i+k)%6],parts:[],next:0}))}
+});
+let last171=-1,clock171=0,broken171=false;
+function point171(r,d){
+ let a=r.line[0];
+ for(let k=1;k<r.line.length;k++){
+  const b=r.line[k];
+  if(d<=b.d){
+   const f=Math.min(1,Math.max(0,(d-a.d)/Math.max(.001,b.d-a.d)));
+   return [a.x+(b.x-a.x)*f,a.y+(b.y-a.y)*f]
+  }
+  a=b
+ }
+ return [a.x,a.y]
+}
+function remove171(c){
+ for(const e of c.parts)viewer.entities.remove(e);
+ c.parts.length=0;c.next=0;c.z=null
+}
+function drive171(now){
+ if(broken171||now-last171<50)return;
+ clock171+=last171<0?0:Math.min(.2,(now-last171)/1000);last171=now;
+ const active=$('traffic171').checked&&h<900;
+ const group=[];
+ if(active)traffic171.forEach((r,i)=>{
+  const speed=7.1+i%4;
+  for(const c of r.cars){
+   const f=(c.phase+clock171*speed/r.length)%1,d=(c.dir>0?f:1-f)*r.length;
+   if(d<9||d>r.length-9)continue;
+   const [x,y]=point171(r,d),range=Math.hypot((x-lon)*84200,(y-lat)*111150);
+   if(range<820)group.push({c,r,d,x,y,range})
+  }
+ });
+ group.sort((a,b)=>a.range-b.range);
+ const visible=new Set();let dirty=false;
+ for(const {c,r,d,x,y} of group){
+  if(visible.size>=(innerWidth<750?6:10))break;
+  const [a,b]=point171(r,d-3*c.dir),[e,f]=point171(r,d+3*c.dir);
+  const ang=Math.atan2((f-b)*111150,(e-a)*84200),cs=Math.cos(ang),sn=Math.sin(ang);
+  const X=x+1.23*sn/84200,Y=y-1.23*cs/111150;
+  if(!landAt(X,Y))continue;
+  if(now>=c.next||c.source!==load9.source){
+   const height=offset=>load9.source==='google'?tiles[0]?.getHeight?.(C.Cartographic.fromDegrees(X+cs*offset/84200,Y+sn*offset/111150)):0;
+   const back=height(-2),front=height(2);
+   if(!Number.isFinite(back+front)||Math.abs(front-back)>1.16)continue;
+   const z=(front+back)/2;
+   if(c.parts.length&&Math.abs(z-c.z)>1.6)continue;
+   c.z=z;c.slope=Math.atan2(front-back,4);c.next=now+190;c.source=load9.source;c.at=now;c.dirX=X;c.dirY=Y
+  }
+  visible.add(c);dirty=true;
+  const z=c.z+Math.tan(c.slope)*((X-c.dirX)*84200*cs+(Y-c.dirY)*111150*sn);
+  const rot=C.Transforms.headingPitchRollQuaternion(C.Cartesian3.fromDegrees(X,Y,z),new C.HeadingPitchRoll(-ang,c.slope,0));
+  let part=0;
+  function box(dx,dz,l,w,t,color){
+   const pos=C.Cartesian3.fromDegrees(X+dx*cs/84200,Y+dx*sn/111150,z+dz+dx*Math.sin(c.slope));
+   if(!c.parts[part])c.parts.push(viewer.entities.add({position:pos,orientation:rot,box:{dimensions:new C.Cartesian3(l,w,t),material:C.Color.fromCssColorString(color)}}));
+   else{c.parts[part].position=pos;c.parts[part].orientation=rot}
+   part++
+  }
+  box(0,.63,4.24,1.87,.74,c.paint);box(-.13,1.19,2.52,1.64,.53,'#253541');box(-.22,1.49,2.08,1.66,.105,c.paint);
+  for(const side of [-1,1])box(side*1.35,.33,.68,1.92,.56,'#1c1e23');
+  box(2.13,.77,.055,1.52,.13,'#fffada');box(-2.13,.78,.055,1.56,.14,'#f53029')
+ }
+ for(const r of traffic171)for(const c of r.cars)if(c.parts.length&&!visible.has(c)){remove171(c);dirty=true}
+ if(dirty)scene.requestRender()
+}
+
 const routes170=[[14.091,40.804,.0048,.004,6],[14.090,40.798,.0022,.0018,9],[14.072,40.784,.0065,.0021,8],[14.058,40.785,.004,.0024,6],[14.085,40.817,.005,.0028,7],[14.098,40.794,.003,.006,10]];
 let fleet170=[],stamp170=-1,broken170=false;
 function clear170(){
@@ -9475,6 +9550,7 @@ scene.requestRender();}
  cameraReady9=true;
 if(load9.waiting)return;
 light140(dt,now);
+try{drive171(now)}catch(e){broken171=true;for(const r of traffic171)for(const c of r.cars)remove171(c);console.warn("Traffico",e)}
 try{sea170(now)}catch(e){broken170=true;clear170();console.warn("Barche",e)}
 if(swapStart>=0){const xy=scene.cartesianToCanvasCoordinates(p);if(xy){$('armorFx').style.left=xy.x+'px';$('armorFx').style.top=xy.y+'px'}}
 if(pilot&&!first){
