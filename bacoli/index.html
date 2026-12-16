@@ -1385,7 +1385,7 @@ body.waiting9.studying #studio{z-index:70}
   <div id="runway9" role="progressbar" aria-label="Preparazione del volo" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0"><div id="fill9"></div></div>
   <div id="stats10"><div id="phase9" role="status">Avvio del simulatore…</div><div id="percent9">0%</div></div>
   <div id="tileB"></div><div id="actions10"><div id="actions9" hidden><a style="color:#aff4e4" href="https://coniame.github.io/Fly-Monte/bacoli/offline/">Scenario offline</a> <button id="again9">Riprova</button><button id="base9" hidden>Usa mappa base</button><button id="studio9">Pilota 3D</button></div></div>
-  <div id="mark9">Bacoli　 ·　 250 m　 ·　 1.7.4-B</div>
+  <div id="mark9">Bacoli　 ·　 250 m　 ·　 1.7.5-B</div>
  </div>
 </div>
 <script>document.body.classList.add('waiting9')</script>
@@ -2291,6 +2291,8 @@ body.civic150 #heroCanvas{transform:translate(-50%,-50%) scale(.48);z-index:33;d
 #civic150.parking155 #pins150 button:after{height:7px}
 #civic150.parking155 #view150{top:12%;right:5px}
 @media(max-width:680px){#civic150.parking155 #view150{top:18%}}
+#civic150 #pins150 button.picked175{background:#08775a;border-color:#94ffe1}
+#civic150 #pins150 button[hidden]{display:none}
 #pins150 button:after{content:'';position:absolute;left:50%;top:100%;width:2px;height:12px;background:#ffdd88}
 #civic150 #pins150 button.done{background:#147859;border-color:#94ffe1;pointer-events:none}
 #civic150 #pins150 button:disabled:not(.done){opacity:.6}
@@ -8349,10 +8351,11 @@ function town150(id){
   obj(cash,0xe1ffc9,0,.024,-.092,.244,.013,.244,3);
   obj(cash,0x236741,0,.032,-.092,.129,.009,.129,3);bake(cash)
  }else{
-  for(const x of [-10.8,10.8])for(let i=-3;i<=3;i++)obj(fixed,white,x,.023,i,2,.025,.51);
-  obj(fixed,0x292f33,0,.034,1.83,16,.059,1.21);
-  for(let i=0;i<5;i++){
-   const x=(i-2)*3.2,p=group(S,x,.068,1.83);patch.push(p);
+  for(const x of [-13.4,13.4])for(let i=-3;i<=3;i++)obj(fixed,white,x,.023,i,2,.025,.51);
+  obj(fixed,0x292f33,0,.034,1.83,22.4,.059,1.21);
+  auto(25,-2,0x285583,Math.PI);auto(25,-2,0xefede1,Math.PI);
+  for(let i=0;i<7;i++){
+   const x=(i-3)*3.2,p=group(S,x,.068,1.83);patch.push(p);
    obj(p,0x505d65,0,.015,0,3.17,.063,1.12);
    const asphaltTile=p.children[0];asphaltTile.material=asphaltTile.material.clone();mats.set('tile'+i,asphaltTile.material);
    const broken=group(p);marks.push(broken);
@@ -8381,7 +8384,7 @@ function town150(id){
   obj(r,0x79b9cd,-.24,1.94,0,1.51,.7,1.48,1);
   obj(r,amber,-.24,2.57,0,1.82,.15,1.79);
   obj(r,0xff6419,-.24,2.77,0,.23,.26,.23,2);
-  obj(fixed,0x303b43,0,.008,1.83,16,.008,1.2)
+  obj(fixed,0x303b43,0,.008,1.83,22.4,.008,1.2)
  }
  bake(fixed);
  return {T,S,eye,bins,crew,vehicles,marks,patch,waste,cones,planted,work,drums,dispose(){
@@ -8392,7 +8395,7 @@ function town150(id){
 const cases150=[
  ['Acchiappa l’incivile','Via Lido Miliscola',14.069632,40.788939,-.12367,'Un solo lancio. Da quale auto è uscito il sacchetto nero?'],
  ['Acchiappa il parcheggiatore abusivo','Lungolago · Via Miseno',14.078196,40.795055,-.06,'Individua chi riceve una banconota dal finestrino. Un solo scambio.'],
- ['Una strada a regola d’arte','Via Risorgimento',14.077577,40.800966,-1.81216,'Ispeziona la traccia della fibra e fai ripristinare il manto.']
+ ['Fibra, asfalto da rifare','Via Risorgimento',14.077577,40.800966,-1.81216,'Un solo sorvolo. Ricorda i tre tratti con buche e ghiaia su sette.']
 ];
 let job150=null,renderer150=null;
 const saved150=i=>{try{return Number(localStorage.getItem('josi.civica.'+i))||0}catch{return 0}};
@@ -8445,6 +8448,7 @@ function capture160(j,m,cam){
  let p;
  if(j.id===0&&j.phase==='tail'&&j.t>=j.throwAt+.18)p=m.waste[0].position;
  if(j.id===1&&j.phase==='watch155'&&m.waste[0].visible&&j.t>=j.pay+.10)p=m.waste[0].position;
+ if(j.phase==='review175'&&!j.points)p=m.patch[j.faults[1]].position;
  if(j.id===2&&j.phase==='roller'&&j.t>=2.15)p=m.work[0].position;
  if(!p)return;
  try{
@@ -8466,14 +8470,14 @@ function title160(it){
  return [
   it.ok?'BECCATO L’ENNESIMO INCIVILE':'RIFIUTI DAL FINESTRINO, SEGNALATA L’AUTO SBAGLIATA',
   it.ok?'LUNGOLAGO, SCOPERTO UN PARCHEGGIATORE ABUSIVO':'SOSTA ABUSIVA, RESTA IGNOTO CHI HA INCASSATO',
-  'FIBRA, MULTA ALLA DITTA E ASFALTO RIPRISTINATO'
+  it.ok?'FIBRA, MULTA ALLA DITTA E ASFALTO RIPRISTINATO':'SCAVI PER LA FIBRA, SERVE UN NUOVO SOPRALLUOGO'
  ][it.id]
 }
 function subtitle162(it){
  return [
   it.ok?'A Bacoli non si scherza.':'Miliscola, il primo riscontro scagiona l’automobilista segnalato.',
   it.ok?'Una banconota passata dal finestrino tradisce l’uomo che riscuoteva il denaro.':'Via Miseno, lo scambio di denaro tra le auto sfugge ai controlli.',
-  'Riaperta via Risorgimento dopo il rifacimento di tre tratti della carreggiata.'
+  it.ok?'Riaperta via Risorgimento dopo il rifacimento di tre tratti della carreggiata.':'Via Risorgimento, ancora da verificare le condizioni del manto stradale.'
  ][it.id]
 }
 function story160(it){
@@ -8483,6 +8487,7 @@ function story160(it){
  if(it.id===1)return it.ok?
  'BACOLI — Si è avvicinato al finestrino di un’auto in sosta in via Miseno e ha ritirato una banconota. Il sindaco Josi Gerardo Della Ragione ha assistito allo scambio ed è riuscito a riconoscere il parcheggiatore tra le persone presenti sul Lungolago.':
  'BACOLI — Una banconota è passata di mano nel parcheggio di via Miseno. Tra le persone che si muovevano da un’auto all’altra è stata indicata quella sbagliata. Nessun provvedimento nei confronti della persona segnalata.';
+ if(!it.ok)return 'BACOLI — Il primo controllo dopo la posa della fibra non ha individuato tutti gli avvallamenti. Prima di contestare i lavori alla ditta servirà una seconda ispezione.';
  return 'BACOLI — In tre punti di via Risorgimento lo scavo per la posa della fibra era stato ricoperto male. Dopo il sopralluogo del sindaco Josi Gerardo Della Ragione è scattata la sanzione per la ditta. Gli operai sono tornati sul posto e hanno steso e compattato il nuovo asfalto.'
 }
 const praise162=[
@@ -8491,6 +8496,7 @@ const praise162=[
  'Il merito del sindaco è stato quello di seguire il cantiere anche dopo la multa, fino alla posa dell’ultimo strato di asfalto. A beneficiarne sono soprattutto i tanti ciclisti e motociclisti che percorrono ogni giorno via Risorgimento.'
 ];
 function result162(it){
+ if(it.id===2&&it.subject)return 'Tratti danneggiati · '+it.subject+'. ';
  if(it.id===0)return 'Auto corretta · '+colors151[it.subject]+'. ';
  if(it.id===1)return 'Persona corretta · n. '+(it.subject+1)+'. ';
  return ''
@@ -8499,8 +8505,8 @@ function openLive160(j,auto=false){
  if(j!==job150||!j.issue160)return;
  live160=j;show160('issue',j.issue160,true);
  if(auto&&!j.home){
-  j.autoRead160=21.2;
-  const b=document.createElement('button');b.id='count160';b.textContent='Volo tra 20 s · Resta qui';
+  j.autoRead160=11.2;
+  const b=document.createElement('button');b.id='count160';b.textContent='Volo tra 10 s · Resta qui';
   b.onclick=()=>{j.autoRead160=0;b.remove()};desk160.querySelector('nav').append(b)
  }
 }
@@ -8820,7 +8826,7 @@ function move152(j,t){
   v.position.set(a.x,.08,a.z);v.rotation.y=-Math.atan2(b.z-a.z,b.x-a.x)
  })
 }
-let next155=1;
+let next155=2;
 function sense151(dt){
  if(runJ!=='free'||target||verticalJ||tourB||mode130!=='air'||!$('auto151').checked||$('config').style.display!=='none'||$('arsenal').open||load9.waiting){
   if(cue151){reset151();wait151=15}
@@ -8844,13 +8850,10 @@ function begin150(id,home,automatic=false){
  const j=job150={id,home,model,x,y,a,clock:0,t:0,phase:'arrival',points:100,angle:0,want:0,focus:0,zoom:1,
   pause:false,pins:[],wrong:new Set(),found:new Set(),
   fov:viewer.camera.frustum.fov,fxaa:scene.postProcessStages.fxaa.enabled,alt:id===2?29:6,elapsed:0};
- if(id===2){
-  const n=Math.floor(Math.random()*5);j.faults=[n,(n+2)%5,(n+3)%5];model.marks.forEach((v,k)=>v.visible=j.faults.includes(k));
-  model.cones.forEach(c=>c.visible=false);model.work[0].visible=false
- }
- if(id<2){
-  next155=1-id;j.warm=true;
-  if(id===0)Object.assign(j,traffic154());else setup155(j);
+ if(id===2)setup175(j);
+ {
+  next155=(id+1)%3;j.warm=true;
+  if(id===0)Object.assign(j,traffic154());else if(id===1)setup155(j);
   wait151=720+480*Math.random();model.waste.forEach(o=>o.visible=false);
   if(automatic){
    const cam=viewer.camera,from=C.Cartesian3.clone(cam.positionWC),to=C.Cartesian3.fromDegrees(x-.00045,y-.0011,155);
@@ -8864,7 +8867,7 @@ function begin150(id,home,automatic=false){
  $('pause150').textContent='Pausa';$('pause150').disabled=false;
  $('step150').textContent='Avvicinamento';$('log150').textContent='';$('progress150').style.width='0%';
  $('text150').textContent='Josi è in arrivo. Osserva la zona dall’alto.';$('actions150').replaceChildren();
- $('score150').textContent=id<2?'In palio · 100 punti':'100 / 100';canvas.style.opacity='0';
+ $('score150').textContent='In palio · 100 punti';canvas.style.opacity='0';
  viewer.camera.frustum.fov=Math.PI/3;
  startAudio()
 }
@@ -9068,32 +9071,84 @@ function start150(){
   try{localStorage.setItem('josi.last155',JSON.stringify([last155,shirt155]))}catch{}
   say150('Osserva · Un solo scambio','Segui la banconota verde. Chi la prende dal finestrino?',[],20);
  }else{
-  j.phase='road';
-  say150('01 / 03 · Verifica','Segna i tre tratti con ghiaia e avvallamenti. I tratti grigi e uniformi sono integri.',[],0);
-  for(let i=0;i<5;i++)pin150(i+1,()=>[(i-2)*3.2,.9,1.83],b=>{
-   b.disabled=true;
-   if(!j.faults.includes(i)){note150('Tratto già asfaltato correttamente.',10);return}
-   b.textContent='✓';b.classList.add('done');j.found.add(i);m.cones[i].visible=true;
-   note150('Difetto documentato · '+j.found.size+'/3');$('progress150').style.width=j.found.size*15+'%';
-   if(j.found.size===3){
-    clearPins150();say150('02 / 03 · Verbale','Tre difetti rilevati dopo la posa della fibra. Quale intervento richiedi alla ditta?',[
-     ['Solo segnaletica',()=>note150('Le strisce non eliminano gli avvallamenti.',5)],
-     ['Sanzione e ripristino',()=>{j.phase='order';j.t=0;j.next=0;m.crew.forEach(v=>v.visible=true);order150()}]],45)
-   }
-  },'Ispeziona tratto '+(i+1))
+  j.phase='scan175';$('leave150').disabled=true;
+  say150('Un solo passaggio','Memorizza i numeri dei tre tratti con ghiaia e buche.',[],10);
+  pin150('1',()=>[j.slot*3.2-9.6,.4,.65],()=>{},'Tratto in esame');
+  j.pins[0].b.disabled=true;stepRoad175(j)
  }
 }
-function order150(){
- const j=job150,m=j.model,steps=['Prepara il fondo','Stendi l’asfalto','Compatta col rullo'];
- const list=[1,2,0].filter(i=>i>=j.next).map(i=>[steps[i],()=>{
-  if(i!==j.next){note150('Prima di continuare scegli «'+steps[j.next]+'».',5);return}
-  j.next++;
-  if(i===0)m.marks.forEach((o,k)=>{if(o.visible){o.scale.y=.25;m.patch[k].children[0].material.color.setHex(0x333139)}});
-  if(i===1){m.marks.forEach(o=>o.visible=false);m.patch.forEach(p=>p.children[0].material.color.setHex(0x262b30));m.work[0].visible=true}
-  if(i===2){j.phase='roller';j.t=0;say150('03 / 03 · Compattazione','Segui il rullo fino alla riapertura della strada.',[],87);return}
-  order150()
- }]);
- say150('03 / 03 · Cantiere','Sanzione registrata nella simulazione. Dirigi i lavori nella sequenza corretta.',list,55+12*j.next)
+let last175='';
+try{last175=localStorage.getItem('josi.road175')||''}catch{}
+function setup175(j){
+ const m=j.model;
+ const faults=mix155([0,1,2,3,4,5,6]);
+ j.faults=faults.slice(0,3).sort();
+ if(j.faults.join()===last175){j.faults[0]=faults[3];j.faults.sort()}
+ last175=j.faults.join();
+ try{localStorage.setItem('josi.road175',last175)}catch{}
+ j.subject=j.faults.map(i=>i+1).join(' · ');
+ j.focus=j.mx=-9.6;j.scale=j.zoom=.45;
+ m.marks.concat(m.cones,m.work,m.vehicles).forEach(o=>o.visible=false);
+ $('turn150').disabled=true
+}
+function choose175(j){
+ j.phase='select175';clearPins150();
+ say150('Indica i tre tratti','Tocca tre numeri. Tocca di nuovo per correggere.',[['Conferma',()=>confirm175(j)]],70);
+ j.model.patch.forEach((p,i)=>{
+  pin150(i+1,()=>[p.position.x,.5,1.83],b=>{
+   if(j.phase!=='select175')return;
+   if(j.found.has(i))j.found.delete(i);
+   else if(j.found.size<3)j.found.add(i);
+   else{$('log150').textContent='Deseleziona prima un numero.';return}
+   b.classList.toggle('picked175',j.found.has(i));b.setAttribute('aria-pressed',String(j.found.has(i)));
+   $('log150').textContent='Selezionati · '+j.found.size+' / 3'
+  },'Tratto '+(i+1))
+ })
+}
+function confirm175(j){
+ if(j.pause||j.phase!=='select175')return;
+ if(j.found.size!==3){$('log150').textContent='Mancano '+(3-j.found.size)+' selezioni.';return}
+ const m=j.model,n=j.faults.filter(i=>j.found.has(i)).length;
+ j.phase='review175';j.t=0;j.points=n===3?100:0;
+ j.pins.forEach(({b},i)=>{
+  const bad=j.faults.includes(i);m.marks[i].visible=m.cones[i].visible=bad;
+  j.pins[i].where=()=>[m.patch[i].position.x,.5,.75];b.disabled=true;b.hidden=!bad&&!j.found.has(i);
+  b.classList.remove('picked175');b.classList.toggle('done',bad);
+  if(!bad)b.textContent='×'
+ });
+ $('score150').textContent=j.points+' / 100';fx153(j,j.points?'cheer':'boo');
+ say150(n+' su 3 · '+(j.points?'Sanzione alla ditta':'Verifica incompleta'),j.points?'La ditta deve ripristinare la strada.':'Guarda i coni. I tratti danneggiati erano '+j.subject+'.',[],82)
+}
+function stepRoad175(j){
+ const m=j.model,t=j.t;
+ if(j.phase==='scan175'){
+  const pos=bound((t-.85)/1.05,0,6);
+  j.focus=(pos-3)*3.2;j.slot=Math.round(pos);
+  j.pins[0].b.textContent=j.slot+1;
+  $('step150').textContent='Tratto '+(j.slot+1)+' / 7';
+  $('progress150').style.width=10+7*t+'%';
+  m.marks.forEach((o,i)=>o.visible=j.faults.includes(i)&&Math.abs(i-pos)<.48);
+  m.vehicles.forEach((o,i)=>{o.position.x=25+30*i-10*t;o.visible=Math.abs(o.position.x)<24});
+  if(t>=8){j.phase='overview175';j.t=0;clearPins150();j.focus=0;j.zoom=1;
+   m.marks.concat(m.vehicles).forEach(o=>o.visible=false);
+   say150('Fine del sorvolo','Dove hai visto i tre difetti?',[],68)}
+ }else if(j.phase==='overview175'&&t>=1.1)choose175(j);
+ else if(j.phase==='review175'&&t>=2.8){
+  clearPins150();
+  if(!j.points){j.phase='end';edition160(j,false);return}
+  j.phase='roller';j.t=0;m.crew.forEach(o=>o.visible=true);
+  m.work[0].visible=true;m.work[0].position.x=-13;
+  say150('Lavori in corso','Gli operai stendono il nuovo asfalto. Il rullo lo compatta.',[],85)
+ }else if(j.phase==='roller'){
+  const x=-13+27*ramp(0,5,t);m.work[0].position.x=x;
+  m.drums.forEach(o=>o.rotation.y=-x/.535);
+  m.patch.forEach((p,i)=>{
+   if(p.position.x<x+2){m.marks[i].visible=false;p.children[0].material.color.setHex(0x262b30)}
+   if(p.position.x<x-1.1){p.children[0].material.color.setHex(0x394550);m.cones[i].visible=false}
+  });
+  $('progress150').style.width=85+14*ramp(0,5,t)+'%';
+  if(t>5.2){m.crew.concat(m.work).forEach(o=>o.visible=false);done150('Asfalto ripristinato. Via Risorgimento riaperta al traffico.')}
+ }
 }
 function animate150(j){
  const m=j.model,t=j.t;
@@ -9132,19 +9187,13 @@ function animate150(j){
    say150('Una sola risposta','Da quale auto è uscito il sacchetto? Scegli anche se hai un dubbio.',colors151.map((c,i)=>[c,()=>answer151(i)]),72);
    colors151.forEach((c,i)=>pin150('ABC'[i],()=>[m.vehicles[i].position.x,2.22,m.vehicles[i].position.z],()=>answer151(i),c))
   }
- }else if(j.id===1){parking155(j)
- }else if(j.phase==='roller'){
-  const x=-9+23*ramp(0,5,t);m.work[0].position.x=x;
-  m.patch.forEach((p,i)=>{if(p.position.x<x-1.1){p.children[0].material.color.setHex(0x394550);m.cones[i].visible=false}});
-  if(t>5.2){m.crew.forEach(v=>v.visible=false);m.work[0].visible=false;done150('Sanzione simulata e asfalto ripristinato. La strada è di nuovo percorribile.')}
- }
+ }else if(j.id===1){parking155(j)}else stepRoad175(j)
 }
-
 function pause150(){
  const j=job150;if(!j||j.phase==='end')return;
  j.pause=!j.pause;if(j.pause)stop153(j,true);$('pause150').textContent=j.pause?'Riprendi':'Pausa';
  $('pins150').hidden=j.pause;$('actions150').hidden=j.pause;
- $('turn150').disabled=j.pause;
+ $('turn150').disabled=j.pause||j.id===2;
  if(j.pause){j.oldText=$('text150').textContent;$('text150').textContent='Missione in pausa. Premi Riprendi per continuare.'}
  else $('text150').textContent=j.oldText
 }
@@ -9156,6 +9205,9 @@ window.addEventListener('keydown',e=>{
  e.stopImmediatePropagation();
  if(['Escape','Space','KeyC','Digit1','Digit2','Digit3','Digit4','Digit5'].includes(e.code))e.preventDefault();
  if(e.repeat)return;
+ if(job150.phase==='select175'&&!job150.pause&&(/^Digit[1-7]$/.test(e.code)||e.code==='Enter')){
+  e.preventDefault();if(e.code==='Enter')confirm175(job150);else job150.pins[+e.code[5]-1].b.click();return
+ }
  if(job150.phase==='choice'&&/^Key[ABC]$/.test(e.code)){e.preventDefault();answer151('ABC'.indexOf(e.code[3]));return}
  if(job150.phase==='pick155'&&!job150.pause){
   const j=job150;
@@ -9182,7 +9234,7 @@ function frame150(now,dt){
   if(j.autoRead160){
    j.autoRead160=Math.max(0,j.autoRead160-dt);
    if(j.autoRead160<=0){leaveDesk160();return}
-   $('count160').textContent='Volo tra '+Math.min(20,Math.ceil(j.autoRead160))+' s · Resta qui'
+   $('count160').textContent='Volo tra '+Math.min(10,Math.ceil(j.autoRead160))+' s · Resta qui'
   }
   return
  }
@@ -9220,14 +9272,14 @@ function frame150(now,dt){
  const fov=viewer.camera.frustum.fovy;
  const approach=ramp(0,3.35,j.clock);
  j.angle=follow(j.angle,j.want,5,dt);
- const fit=j.id===1?Math.max(13.45,ratio*(h<510?13.9:h<670?12.4:10.45)):Math.max(j.id===2?10.3:14.5,7.6*ratio)*(h<490?1.27:1);
+ const fit=j.id===1?Math.max(13.45,ratio*(h<510?13.9:h<670?12.4:10.45)):Math.max(j.id===2?13:14.5,7.6*ratio)*(h<490?1.27:1);
  const desiredX=j.phase==='arrival'&&j.id===0?-25:j.focus;
- j.mx=follow(j.mx??desiredX,desiredX,j.phase==='tail'?24:3.6,dt);
+ j.mx=follow(j.mx??desiredX,desiredX,j.phase==='tail'?24:j.phase==='scan175'?18:3.6,dt);
  j.scale=follow(j.scale??1,j.zoom,3,dt);
  const distance=fit/(ratio*Math.tan(fov/2))*j.scale+165*(1-approach)**2;
  const pitch=(j.id===1?1.21:j.id===2?.99:.76)+.13*(1-approach);
  const yaw=j.angle,sz=Math.sin(yaw),cz=Math.cos(yaw);
- const focusZ=j.id===1?0:j.id===0?.85:.95;
+ const focusZ=j.id===1?0:j.id===0?.85:1.83;
  const cx=j.mx+distance*Math.cos(pitch)*sz,cy=.35+distance*Math.sin(pitch),cz0=focusZ+distance*Math.cos(pitch)*cz;
  const origin=C.Cartesian3.fromDegrees(j.x,j.y,j.alt),frame=C.Transforms.eastNorthUpToFixedFrame(origin);
  const sa=Math.sin(j.a),ca=Math.cos(j.a);
@@ -9247,7 +9299,7 @@ function frame150(now,dt){
   const watch=j.id<2;
   canvas.style.left=(watch?15:w<680?12:10)+'%';canvas.style.top=(h<490?33:28)+'%';canvas.style.opacity=String(ramp(.1,.8,j.clock));
   pilot.draw({now,dt,idx:activeArmor,f:watch||j.phase==='arrival'?1:0,orbit:watch?-Math.PI/2:1.04,viewPitch:watch?0:.25,viewScale:1.04,gaze151:watch?(j.gaze??Math.atan2(.2*h,.35*w)):null});
-  if(j.id===1){canvas.style.left='5%';canvas.style.top='18%';canvas.style.opacity=String(1-ramp(1.9,3.3,j.clock))}
+  if(j.id!==0){canvas.style.left='5%';canvas.style.top='18%';canvas.style.opacity=String(1-ramp(1.9,3.3,j.clock))}
   if(watch){
    const [px,py]=pilot.headScreen151(),v=new m.T.Vector3(j.mx,1.2,1.79).project(cam);
    j.gaze=Math.atan2((.5-.5*v.y)*h-py,Math.max(1,(.5+.5*v.x)*w-px))
