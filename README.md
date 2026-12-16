@@ -1,23 +1,11 @@
-# Monte Free Flight · 0.9.4
+# Fly Bacoli · Super Josi
 
-[Apri il simulatore](https://coniame.github.io/Fly-Monte/)
+Variante di Monte Free Flight 0.9.4. La schermata iniziale permette di ruotare il pilota, cambiare armatura e osservare il movimento dei capelli in sospensione, in volo e in modalità Turbo. Il volto usa una fotografia frontale applicata alla geometria 3D.
 
-Sorvola Monte di Procida dal centro del paese al porto di Acquamorta e all’isolotto di San Martino. Servono Internet e un browser con WebGL.
+## Avvio
 
-## Primo volo
+Dalla cartella del progetto esegui `python3 build.py` (su Windows `py build.py`). Apri **Fly_Bacoli_Super_Josi.html** in un browser con WebGL 2 e accelerazione grafica. Il file index.html è il sorgente per Jekyll.
 
-La versione web prova ad avviare Google 3D automaticamente, senza chiedere credenziali ai visitatori. Se il paesaggio non arriva, parte la mappa base. Da **Impostazioni** puoi riprovare il caricamento del 3D, regolare il dettaglio e consultare i comandi.
+Premi **Vola su Bacoli** per partire sopra il lago Miseno. Con **P** puoi tornare al pilota. La mappa richiede Internet. Il file locale apre la cartografia di base. La modalità Google 3D è configurata per il dominio coniame.github.io tramite il Worker esistente. Nessun token personale è incorporato.
 
-Usa **W/S** per avanzare o arretrare, **A/D** per spostarti di lato, **Q/E** per virare e **Spazio/Ctrl** per cambiare quota. **F** frena, **C** cambia la visuale e **M** mostra lo stradario.
-
-## Versione locale
-
-Esegui `python3 build.py` dalla cartella del progetto oppure `py build.py` su Windows. Apri `Monte_Free_Flight_v094.html` nel browser. Per mantenere l’accesso 3D riservato al sito, la copia aperta da disco usa la mappa base. La versione 0.9.3 resta disponibile nella cronologia del progetto.
-
-## Pubblicazione e configurazione
-
-GitHub Pages usa Jekyll con il ramo main e la cartella principale. Il contenuto di `_includes/` viene inserito nel modello `index.html`.
-
-Il Worker in `_worker/` accetta dal sito la richiesta di avvio del solo asset Google 3D 2275207. Il segreto `CESIUM_ION_TOKEN` va impostato su Cloudflare, mai nel repository. Usare un token Cesium ion dedicato alla sola lettura di questo asset. Il browser riceve le credenziali necessarie per le tessere cartografiche. I consumi rientrano nella quota del titolare del progetto.
-
-Il controllo dell’origine e il limite locale di otto avvii per minuto e IP riducono le richieste ripetute. Non garantiscono un tetto globale. La configurazione Wrangler consente di aggiungere il limite Cloudflare per punto di presenza.
+Le posizioni dei 12 luoghi sono indicative. Il branch è indipendente dalla versione pubblicata di Monte. La demo del personaggio è una simulazione grafica.

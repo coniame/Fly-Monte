@@ -1,6 +1,1 @@
-title: Monte Free Flight
-lang: it
-exclude:
-  - README.md
-  - build.py
-  - Monte_Free_Flight_v094.html
+exclude: [README.md, build.py, Fly_Bacoli_Super_Josi.html]

@@ -93,7 +93,7 @@ class FlightDynamics{
  }
 }
 
-/* Monte Free Flight 0.9.4 — anatomical flight rig. Metres, +Y up, +Z forward. */
+/* Fly Bacoli 0.9.4-B — anatomical flight rig. Metres, +Y up, +Z forward. */
 function createPilot(canvas){
  const {T,RoomEnvironment,RoundedBoxGeometry,mergeGeometries}=FlightKit;
  const pi=Math.PI,sin=Math.sin,cos=Math.cos,abs=Math.abs,clamp=x=>Math.max(0,Math.min(1,x)),mix=(a,b,t)=>a+(b-a)*t;
@@ -216,18 +216,18 @@ function createPilot(canvas){
  // UV landmarks measured on the supplied pilot's reinterpreted frontal texture.
  let skinReady=false;
  const portrait=new T.TextureLoader().load(document.getElementById('skinAtlas').src,()=>{skinReady=true},undefined,()=>{load9.fail('Impossibile leggere la texture del volto.')});portrait.colorSpace=T.SRGBColorSpace;portrait.anisotropy=4;
- const face=mat(0xffffff,0,.62,{map:portrait,bumpMap:portrait,bumpScale:.00020});
+ const face=mat(0xffffff,0,.62,{map:portrait,bumpMap:portrait,bumpScale:.000055});
  const weights=[];
  const outline=[[0,1,1,-.012],[15,111,30,-.012],[45,189,49,-.011],[95,270,66,-.01],[170,350,83,-.009],[265,418,97,-.007],[370,459,104,-.005],[462,476,106,-.004],[555,478,102,-.003],[670,464,101,-.004],[748,448,98,-.004],[820,437,93,.001],[918,416,83,.009],[1015,381,67,.022],[1075,348,54,.034],[1130,270,44,.044],[1180,173,29,.056],[1200,76,15,.063],[1208,1,1,.064]];
  const skull=grid(136,128,(u,v)=>{
   const py=(1-v)*1208,a=(u-.5)*2*pi,[,w,d,cz]=interp(outline,py),x=sin(a)*w,ax=abs(x),c=cos(a);
   function gauss(x0,y0,dx,dy){return Math.exp(-(((ax-x0)/dx)**2+((py-y0)/dy)**2))}
   let z=cz+d*.001*Math.sign(c)*Math.pow(abs(c),c<0?1:.72);
-  if(c>0)z+=clamp(c*4)*(.020*gauss(0,645,68,155)+.026*gauss(0,740,77,57)+.011*gauss(96,747,54,39)-.006*gauss(72,781,40,18)
+  if(c>0)z+=clamp(c*4)*(.018*gauss(0,645,68,155)+.020*gauss(0,740,77,57)+.011*gauss(96,747,54,39)-.006*gauss(72,781,40,18)
    +.007*gauss(205,470,173,55)-.009*gauss(210,555,127,59)+.007*gauss(208,552,65,28)+.009*gauss(303,680,119,89)
    +.010*gauss(0,850,222,101)+.005*gauss(0,912,174,23)-.003*gauss(0,889,201,10)+.013*gauss(0,1081,191,85)-.003*gauss(280,829,46,74));
   weights.push(clamp((c-.13)/.37)*clamp(py/70)*clamp((1208-py)/57));
-  return [x*.000171,(740-py)*.000193,z,(624+x)/1254,1-py/1254]
+  return [x*.000190,(740-py)*.000193,z,(624+x)/1254,1-py/1254]
  });
  skull.setAttribute('maskFace',new T.Float32BufferAttribute(weights,1));
  // Facial blend shapes are defined in the same landmark space as the facial scan.
@@ -244,13 +244,20 @@ function createPilot(canvas){
  }
  skull.morphTargetsRelative=true;
  skull.morphAttributes.position=targetShapes.map(arr=>new T.Float32BufferAttribute(arr,3));
+ // Map the original portrait on the sculpt, keeping expression targets in rig space.
+ const marksJ=[[0,116,363,.21],[208,171,364,.25],[390,242,364,.235],[470,271,365,.225],[554,295,365,.221],[686,332,365,.243],[747,346,365,.25],[814,362,365,.25],[889,384,365,.266],[1020,428,365,.27],[1120,467,365,.28],[1208,490,365,.28]];
+ for(let i=0;i<uv.count;i++){
+  const x=uv.getX(i)*1254-624,y=(1-uv.getY(i))*1254;
+  const [,row,centre,k]=interp(marksJ,y);
+  uv.setXY(i,(centre+k*x)/822,1-(row-.005*x)/660)
+ }
  const eyelids={value:0};
  face.onBeforeCompile=s=>{
   s.uniforms.uLid=eyelids;
   s.vertexShader='attribute float maskFace; varying float vFace;\n'+s.vertexShader.replace('#include <begin_vertex>','#include <begin_vertex>\nvFace=maskFace;');
   s.fragmentShader='varying float vFace; uniform float uLid;\n'+s.fragmentShader.replace('#include <map_fragment>',`
   #include <map_fragment>
-  vec2 texel=vec2(vMapUv.x,1.-vMapUv.y)*1254.;
+  vec2 photo=vec2(vMapUv.x*822.,(1.-vMapUv.y)*660.); vec2 texel=vec2(624.+(photo.x-365.)/.221,554.+(photo.y-295.)/.285);
   float leftEye=step(texel.x,614.);
   float center=mix(837.,399.,leftEye);
   float xEye=(texel.x-center)/119.;
@@ -260,14 +267,111 @@ function createPilot(canvas){
   float upper=-30.+lid*39.;
   float lower=26.-lid*17.;
   float region=(1.-smoothstep(27.,46.,abs(yEye)))*span;
-  vec3 skinSample=texture2D(map,vec2(vMapUv.x,vMapUv.y+(yEye*.74+41.)/1254.)).rgb;
+  vec3 skinSample=texture2D(map,vec2(vMapUv.x,vMapUv.y+(yEye*.74+41.)*.285/660.)).rgb;
   float cover=region*max(1.-smoothstep(upper-2.,upper+1.,yEye),smoothstep(lower-1.,lower+2.,yEye))*smoothstep(0.,.26,uLid);
   float lash=(1.-smoothstep(1.,4.,abs(yEye-upper)))*span*lid;
   diffuseColor.rgb=mix(diffuseColor.rgb,skinSample*(1.-.17*smoothstep(-29.,10.,yEye)),cover);
   diffuseColor.rgb*=1.-.65*lash;
-  diffuseColor.rgb=mix(vec3(.41,.146,.069),diffuseColor.rgb*.84,smoothstep(0.,1.,vFace));
+  diffuseColor.rgb=mix(vec3(.41,.146,.069),diffuseColor.rgb*.72,smoothstep(0.,1.,vFace));
   `).replaceAll('bumpScale *','vFace * bumpScale *');
  };
+ // Super Josi. Crown and flowing, tapered locks share the moving head frame.
+ function createMane(){
+  let seedJ=81672;
+  const rand=()=>((seedJ=Math.imul(seedJ,1664525)+1013904223>>>0)/4294967296);
+  const brown=mat(0x21171a,.025,.51,{side:T.DoubleSide});
+  const line=a=>205+43*(1-cos(a*3.4)) + 487*clamp((abs(a)-.57)/.99)+128*clamp(abs(a)-1.51);
+  const crownPoint=(a,y,puff)=>{
+   const [,w,d,z]=interp(outline,y),cs=cos(a);
+   return [sin(a)*w*.00019*(1+puff),.026+((740-y)*.000193-.026)*(1+puff),z+d*.001*Math.sign(cs)*Math.pow(abs(cs),cs<0?1:.72)*(1+puff)]
+  };
+  mesh(head,grid(100,30,(u,v)=>{
+   const a=(u-.5)*2*pi;
+   return crownPoint(a,(1-v)*line(a),.108+.019*sin(a*22+v*3)+.020*cos(12*a-v*4))
+  }),brown);
+  // Individual ring sections are elliptical. A single indexed mesh keeps the draw cost low.
+  const N=innerWidth<600?112:158, R=28,K=6, locks=[],indices=[],rgb=[],points=new Float32Array(N*(R+1)*K*3);
+  const shades=[0x160f12,0x211718,0x2d1f1b,0x3e2d25,0x241919,0x171318,0x302423];
+  for(let n=0;n<N;n++){
+   const sign=n%2?1:-1,q=(Math.floor(n/2)+rand())/(N/2),a=sign*(.79+q*2.35);
+   const phi=rand()*6.28, fringe=q<.13, fine=n%4===0, width=(fine?.0021:.0086)*(.62+rand()*.65);
+   const end=fringe?446:545+q*183+rand()*74, sweep=rand()*.055;
+   const length=.41+rand()*.16+q*.087-(fringe?.035:0),puff=.13+rand()*.136;
+   const color=new T.Color(shades[Math.floor(rand()*shades.length)]);
+   const scalp=[];
+   for(let j=0;j<=9;j++){
+    const u=j/9;
+    const ang=a+sign*(.13*sin(pi*u+phi)*sin(pi*u)-.6*(1-u)**3);
+    const y=18+(end-18)*u**1.63;
+    const c=crownPoint(ang,y,puff+.025*sin(8*u+phi));
+    if(q<.43){
+     const root=crownPoint(sign*.05,228-196*q/.43,.132);
+     const f=(1-u)**4;
+     for(let k=0;k<3;k++)c[k]=mix(c[k],root[k],f);
+     c[1]+=.012*sin(pi*u);
+    }
+    scalp.push(c);
+   }
+   const base=n*(R+1)*K;
+   for(let j=0;j<=R;j++)for(let k=0;k<K;k++){
+    const f=(k===1||k===4?1.38:.79)*(.76+.35*j/R);
+    rgb.push(color.r*f,color.g*f,color.b*f);
+    const v=base+j*K+k,w=base+j*K+(k+1)%K;
+    if(j<R)indices.push(v,w,v+K,v+K,w,w+K)
+   }
+   locks.push({a,sign,phi,width,scalp,length,sweep,fringe,base,centres:scalp.concat(Array.from({length:R-9},()=>[0,0,0]))})
+  }
+  const geo=new T.BufferGeometry(),attr=new T.Float32BufferAttribute(points,3);
+  geo.setAttribute('position',attr);geo.setAttribute('color',new T.Float32BufferAttribute(rgb,3));geo.setIndex(indices);
+  const hair=mesh(head,geo,mat(0xffffff,.02,.425,{vertexColors:true,side:T.DoubleSide}));
+  hair.userData.soft=true;hair.frustumCulled=false;
+  const tau=pi*2, ringX=Array.from({length:K},(_,k)=>cos(k*tau/K)),ringY=ringX.map((_,k)=>sin(k*tau/K));
+  let gust=0,tilt=0;
+  return (t,dt,fly,hot,roll,brake,waiting,instant,speed)=>{
+   const air=waiting?.09:clamp(.84*fly+.09*hot+.07*speed);
+   const response=instant?1:1-Math.exp(-7*Math.min(dt,.1));
+   gust+=(air-gust)*response;tilt+=(roll-tilt)*response;
+   const flow=waiting?.065:.88*fly+.12*gust,wind=t*(2.5)+.46*sin(t*1.6);
+   for(const L of locks){
+    const {centres:c,a,phi,width,base,sign,length,sweep,fringe}=L;
+    const root=c[9],sa=sin(a),ca=cos(a),offset=phi*.17;
+    for(let j=10;j<=R;j++){
+     const v=(j-9)/(R-9),m=v*v,h=1-Math.exp(-v*5),wave=wind-6.1*v+offset+a*.55;
+     // Head pitches back relative to the body in flight, so -Z becomes the trailing direction.
+     const pitch=flow*1.52+.16+.095*sin(wave)+.05*hot-.065*brake;
+     const lateral=(.070+.076*flow)*sin(wave)+.021*cos(t*4.4-9*v+a*2)-.20*tilt;
+     const curl=.014*sin(13*v+phi-t*2.6)+.008*sin(22*v+phi+t*2);
+     let x=root[0]+sa*h*(.054+sweep+.045*flow)+lateral*m+curl*h;
+     let y=root[1]-length*v*cos(pitch)+m*(.044+.06*flow)*sin(wave*1.27+phi*.28);
+     let z=root[2]-length*v*sin(pitch)-(.077+.045*flow)*h+.018*h*cos(12*v+phi-t*3);
+     if(fringe){x+=sign*.035*h;z+=.033*h*(1-flow)}
+     // Deflect locks around the raised shoulder guards and the back of the collar.
+     const angle=1.39*fly,cs=cos(angle),sn=sin(angle);
+     y+=h*flow*(.173-.028*ca+.024*sin(wave));
+     const cy=cs*y+sn*z,cz=-sn*y+cs*z;
+     const pushBack=clamp((-cy-.033)/.125)*Math.max(0,cz+.219+.012*cos(phi)+.018*flow);
+     y+=sn*pushBack;z-=cs*pushBack;
+     c[j][0]=x;c[j][1]=y;c[j][2]=z
+    }
+    let nx=cos(a),ny=0,nz=-sin(a);
+    for(let j=0;j<=R;j++){
+     const p=c[j],prev=c[Math.max(0,j-1)],next=c[Math.min(R,j+1)];
+     let dx=next[0]-prev[0],dy=next[1]-prev[1],dz=next[2]-prev[2];
+     const inv=1/(Math.hypot(dx,dy,dz)||1);dx*=inv;dy*=inv;dz*=inv;
+     const dp=nx*dx+ny*dy+nz*dz;nx-=dx*dp;ny-=dy*dp;nz-=dz*dp;
+     const scale=1/(Math.hypot(nx,ny,nz)||1);nx*=scale;ny*=scale;nz*=scale;
+     const bx=dy*nz-dz*ny,by=dz*nx-dx*nz,bz=dx*ny-dy*nx;
+     const w=width*(.32+.68*clamp(j/4))*(.026+.974*Math.pow(1-(j/R)**4,.71));
+     for(let k=0;k<K;k++){
+      const b=ringX[k]*w,d=ringY[k]*w*.54;
+      attr.setXYZ(base+j*K+k,p[0]+b*nx+d*bx,p[1]+b*ny+d*by,p[2]+b*nz+d*bz);
+     }
+    }
+   }
+   attr.needsUpdate=true;geo.computeVertexNormals()
+  }
+ }
+ const windHair=createMane();
  const faceMesh=mesh(head,skull,face);
  function expression(t,focus,impatient,smile){
   const cycle=t%9.4;
@@ -277,7 +381,7 @@ function createPilot(canvas){
   blend[0]=focus;blend[1]=impatient;blend[2]=smile;blend[3]=eyelids.value
  }
  for(const side of [-1,1]){
-  const ear=group(head,side*.079,-.002,-.006);ear.rotation.y=side*1.19;ear.rotation.z=-side*.13;
+  const ear=group(head,side*.088,-.002,-.006);ear.rotation.y=side*1.19;ear.rotation.z=-side*.13;
   ball(ear,skin,0,0,0,.014,.031,.011);ball(ear,earShadow,0,.002,.009,.010,.022,.003);
   const helix=ring(ear,skin,0,.003,.009,.012,.003);helix.scale.y=1.88;ball(ear,skin,-side*.003,-.003,.012,.005,.012,.003);
  }
@@ -354,11 +458,26 @@ function createPilot(canvas){
    strip(hip,rim,s,[.019,-.082,.143],[.144,-.037,.101],.01);
    panel(hip,shade,[[.015,-.069,.14],[.139,-.043,.106],[.149,-.119,.094],[.06,-.166,.104]],s,.009,true)
   }
-  const r=shadow?.033:aero?.038:regal?.046:.05;
-  disc(p,carbon,0,.322,.181,r+.016,.026);ring(p,rim,0,.322,.198,r+.008,.006);
-  disc(p,shadow?ruby:gold,0,.322,.198,r,.011);ring(p,light,0,.322,.205,r-.006,.004);
-  disc(p,light,0,.322,.206,r*.69,.009);disc(p,shadow||aero?light:white,0,.322,.211,r*.44,.005);
-  for(let i=0;i<8;i++){const a=i*pi/4;ball(p,steel,sin(a)*(r+.008),.322+cos(a)*(r+.008),.203,.003,.003,.003,8)}
+  // Bevelled obsidian breastplate and a continuous raised gold typeform.
+  const contour=[[-.127,.403],[-.103,.424],[.103,.424],[.127,.403],[.106,.266],[.054,.211],[0,.186],[-.054,.211],[-.106,.266]];
+  function crest(m,k,z){
+   panel(p,m,contour.map(([x,y])=>[x*k,.315+(y-.315)*k,z-.009*(x/.13)**2]),1,.004)
+  }
+  crest(rim,1,.185);crest(night,.948,.194);
+  const mark=mat(0xffdb74,.63,.235,{emissive:0xff9f22,emissiveIntensity:.39});
+  const edge=mat(0xffefb8,.52,.18,{emissive:0xffd686,emissiveIntensity:.56});
+  function hook(m,w,z){
+   const geo=grid(4,38,(u,v)=>{
+    const step=v*38,off=(u-.5)*w;
+    let x,y;
+    if(step<=10){x=.037+off;y=.383-step*.0093}
+    else{const a=(step-10)/28*pi; x=-.013+(.05+off)*cos(a);y=.290-(.05+off)*sin(a)}
+    return [x,y,z+.004*(1-Math.pow(2*u-1,4))]
+   },true);
+   mesh(p,geo,m);
+   box(p,m,.016,.385,z,.138+(w-.038),w*.85,.009,.003);
+  }
+  hook(steel,.052,.203);hook(edge,.044,.210);hook(mark,.035,.217);
  }
  function limbSuit(s,arm,elbow,leg,knee){
   for(let i=0;i<4;i++){
@@ -583,6 +702,7 @@ function createPilot(canvas){
    if(exhaust){exhaust.visible=!waiting;exhaust.scale.y=.25+.68*fly+.55*throttle+.07*sin(t*38);exhaust.position.y=-.134-.11*exhaust.scale.y}
   }
   for(const cape of fabric)if(cape.id===idx)cape.update(t,waiting?0:fly,waiting?0:lean,waiting?0:braking,waiting);
+  windHair(t,dt,fly,throttle,lean,braking,waiting,instant,clamp((motion?.speed??0)/85));
   const effort=waiting?.27*check:close?(mood===1?1:0):clamp(.47*fly+.49*throttle+braking*.44);
   expression(t,effort,waiting?clamp(check*.68+bored):close&&mood===2?1:braking*.49,waiting?0:close&&mood===0?.8:(1-effort)*(.3+.23*sin(t*.9)));
   watchHand.rotation.z=-t*.8;
@@ -613,11 +733,13 @@ function createPilot(canvas){
   let focus=new T.Vector3(0,inspect?-.105*(1-fly):-.14-.05*fly,inspect?0:-.12*fly);
   let dist=inspect?Math.max(4.23, mix(1.78,4.05,fly)/camera.aspect)/zoom:(5.52-.41*fly)*viewScale;
   if(inspect&&!motion&&!close&&h<670)dist*=1.11;
+  if(inspect&&mode===1)dist=Math.max(2.94,3.54/camera.aspect)/zoom;
   if(inspect&&motion){
    const fit=w<=620&&w<h?9.8:h<600?5.95:5.48;
    dist=Math.max(fit,4.05/camera.aspect)/zoom
   }
-  if(inspect&&close){head.getWorldPosition(focus);focus.y+=.036;dist=Math.max(.87,.53/camera.aspect)/zoom}
+  if(inspect&&close){head.getWorldPosition(focus);focus.y-=.012;dist=Math.max(1.03,.60/camera.aspect)/zoom}
+  if(inspect&&mode===5){chest.getWorldPosition(focus);focus.y+=.352;dist=Math.max(1.69,1.08/camera.aspect)/zoom}
   if(waiting){focus.set(0,-.232,.008);a=.28;e=.091;dist=3.74}
   camera.position.set(sin(a)*cos(e),sin(e),cos(a)*cos(e)).multiplyScalar(dist).add(focus);camera.lookAt(focus);if(!inspect)camera.rotateZ(-viewRoll);
   renderer.render(scene,camera);
@@ -742,7 +864,7 @@ const load9=(()=>{
   else if(errors>1&&elapsed>3000)write('Alcune parti della mappa non sono disponibili. Puoi riprovare.');
   else if(!tracking)write(sceneName==='google'?'Connessione a Google 3D tramite Cesium ion…':'Connessione allo scenario…');
   else if(sceneName==='google')write('Caricamento del paesaggio 3D…');
-  else write(sceneName==='osm'?'Caricamento del terreno e degli edifici…':'Caricamento della mappa di Monte di Procida…')
+  else write(sceneName==='osm'?'Caricamento del terreno e degli edifici…':'Caricamento della mappa di Bacoli…')
  }
  $('again9').onclick=()=>location.reload();
  $('base9').onclick=()=>{if(engine)engine.useBase()};
@@ -755,7 +877,7 @@ const load9=(()=>{
  requestAnimationFrame(step);
  return {get waiting(){return waiting},get generation(){return generation},get source(){return sceneName},begin,bind,watch,fail};
 })();
-let pilot=null,inspecting=false,mode=1,angle=0,elevation=0,zoom=1,drag=null,studioSuit=0,netReady=false,focusBefore=null;
+let pilot=null,inspecting=false,mode=5,angle=0,elevation=0,zoom=1,drag=null,studioSuit=0,netReady=false,focusBefore=null;
 let readSuit=()=>studioSuit,chooseSuit=i=>{studioSuit=i},clearControls=()=>{};
 function failPilot(e){
  console.warn('Grafica pilota',e);pilot=null;canvas.style.display='none';
@@ -763,7 +885,7 @@ function failPilot(e){
  byId('renderState').style.display='block';byId('renderState').textContent='Modalità compatibile';
 }
 const demoFlight=new FlightDynamics();
-let demoTime=0,demoPosition={lat:40.798,lon:14.054,h:180};
+let demoTime=0,demoPosition={lat:40.79344,lon:14.07219,h:180};
 function demoStep(dt){
  demoTime+=dt;
  if(demoTime>=13.5){demoTime=0;demoFlight.reset()}
@@ -781,14 +903,14 @@ document.querySelectorAll('[data-mood]').forEach(b=>b.onclick=()=>faceChoice(+b.
 function setMode(m){
  byId('faceMoods').hidden=m!==3;
  demoTime=0;demoFlight.reset();byId('demo8').hidden=m!==4;
- if(m===4){demoPosition={lat:40.798,lon:14.054,h:180};justOpened=true}
+ if(m===4){demoPosition={lat:40.79344,lon:14.07219,h:180};justOpened=true}
 
- mode=m;angle=[.4,1.8,2.18,.06,2.22][m];elevation=[.07,.27,.39,.01,.31][m];zoom=1;
- byId('poseLabel').textContent=['Sospensione','Volo orizzontale','Spinta massima','Primo piano','Prova di volo'][m];
+ mode=m;angle=[.4,.91,2.18,.06,2.22,.16][m];elevation=[.07,-.17,.39,.01,.31,.072][m];zoom=1;
+ byId('poseLabel').textContent=['Sospensione','Volo orizzontale','Spinta massima','Primo piano','Dimostrazione','Busto'][m];
  document.querySelectorAll('[data-mode]').forEach(b=>b.setAttribute('aria-pressed',+b.dataset.mode===m))
 }
 function paintSuits(){
- byId('suitTitle').textContent=['Solar','Aero','Regal','Stealth'][studioSuit];
+ byId('suitTitle').textContent='Super Josi';byId('jSuit').textContent=['Solar','Aero','Regal','Stealth'][studioSuit];
  Array.from(byId('studioSuits').children).forEach((b,i)=>b.setAttribute('aria-pressed',i===studioSuit))
 }
 let studioLast=0,justOpened=false;
@@ -801,14 +923,14 @@ function displayStudio(now){
 }
 function visitStudio(){
  if(!pilot||inspecting)return;
- byId('exitStudio').textContent=load9.waiting?'←　Indietro':'←　Torna al volo';
- focusBefore=document.activeElement;clearControls();studioSuit=readSuit();paintSuits();setMode(1);inspecting=true;justOpened=true;
+ byId('exitStudio').textContent=!window.bacoliStarted?'Vola su Bacoli　↗':load9.waiting?'←　Indietro':'←　Torna al volo';
+ focusBefore=document.activeElement;clearControls();studioSuit=readSuit();paintSuits();setMode(5);inspecting=true;justOpened=true;
  byId('studio').hidden=false;document.body.classList.add('studying');byId('exitStudio').focus();
  requestAnimationFrame(displayStudio)
 }
 function leaveStudio(){
  if(!inspecting)return;inspecting=false;drag=null;document.body.classList.remove('studying');byId('studio').hidden=true;
- canvas.style.display='none';chooseSuit(studioSuit);clearControls();focusBefore?.focus({preventScroll:true})
+ canvas.style.display='none';chooseSuit(studioSuit);clearControls();focusBefore?.focus({preventScroll:true});if(!window.bacoliStarted){window.bacoliSuit=studioSuit;window.bacoliStarted=true;window.bacoliGo()}
 }
 byId('pilotBtn').onclick=byId('pilotInfo').onclick=visitStudio;byId('exitStudio').onclick=leaveStudio;
 for(const b of document.querySelectorAll('[data-mode]'))b.onclick=()=>setMode(+b.dataset.mode);
