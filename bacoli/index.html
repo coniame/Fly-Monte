@@ -1385,7 +1385,7 @@ body.waiting9.studying #studio{z-index:70}
   <div id="runway9" role="progressbar" aria-label="Preparazione del volo" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0"><div id="fill9"></div></div>
   <div id="stats10"><div id="phase9" role="status">Avvio del simulatore…</div><div id="percent9">0%</div></div>
   <div id="tileB"></div><div id="actions10"><div id="actions9" hidden><a style="color:#aff4e4" href="https://coniame.github.io/Fly-Monte/bacoli/offline/">Scenario offline</a> <button id="again9">Riprova</button><button id="base9" hidden>Usa mappa base</button><button id="studio9">Pilota 3D</button></div></div>
-  <div id="mark9">Bacoli　 ·　 250 m　 ·　 1.8.3-B</div>
+  <div id="mark9">Bacoli　 ·　 250 m　 ·　 1.8.4-B</div>
  </div>
 </div>
 <script>document.body.classList.add('waiting9')</script>
@@ -6387,6 +6387,23 @@ three/build/three.module.js:
 */
 
 </script><script>
+const mobile184=matchMedia('(pointer:coarse)').matches||/iPhone|iPad|iPod/.test(navigator.userAgent);
+const boot184=(()=>{
+ const key='bacoli.start184',forced=new URLSearchParams(location.search).get('lite')==='1';
+ let safe=forced,stamp=Date.now(),timer;
+ function clear(){try{if(localStorage.getItem(key)===String(stamp))localStorage.removeItem(key)}catch{}}
+ function mark(){
+  if(!mobile184)return;
+  stamp=Date.now();try{localStorage.setItem(key,String(stamp))}catch{}
+ }
+ if(mobile184&&!forced){
+  try{const age=stamp-Number(localStorage.getItem(key));safe=age>=0&&age<150000}catch{}
+  if(!safe)mark();else try{stamp=Number(localStorage.getItem(key))}catch{}
+ }
+ window.addEventListener('pagehide',clear);
+ return {safe,mark,ready(){clearTimeout(timer);timer=setTimeout(clear,20000)}}
+})();
+const low184=mobile184||boot184.safe;
 // Flight dynamics in the local north/east/up frame, metres and seconds.
 const bound=(x,min,max)=>Math.min(max,Math.max(min,x));
 const wrapAngle=a=>Math.atan2(Math.sin(a),Math.cos(a));
@@ -6485,7 +6502,7 @@ class FlightDynamics{
 function createPilot(canvas){
  const {T,RoomEnvironment,RoundedBoxGeometry,mergeGeometries}=FlightKit;
  const pi=Math.PI,sin=Math.sin,cos=Math.cos,abs=Math.abs,clamp=x=>Math.max(0,Math.min(1,x)),mix=(a,b,t)=>a+(b-a)*t;
- const renderer=new T.WebGLRenderer({canvas,alpha:true,antialias:true,premultipliedAlpha:true});
+ const renderer=new T.WebGLRenderer({canvas,alpha:true,antialias:!low184,premultipliedAlpha:true});
  renderer.setClearColor(0,0);renderer.outputColorSpace=T.SRGBColorSpace;renderer.toneMapping=T.ACESFilmicToneMapping;renderer.toneMappingExposure=1.04;
  renderer.shadowMap.enabled=false;renderer.shadowMap.type=T.PCFSoftShadowMap;
  const scene=new T.Scene(),camera=new T.PerspectiveCamera(36,1,.02,30);
@@ -7183,7 +7200,7 @@ const load9=(()=>{
     const globe=scene.globe,visible=globe._surface?._tilesToRender;
     if(visible){
      let painted=0,sharp=0,level=-1,near=-1;
-     const minLevel=elapsed<18000?14:12;
+     const minLevel=boot184.safe?11:elapsed<18000?14:12;
      for(const tile of visible){
       let z=-1;
       for(const q of tile.data?.imagery||[]){
@@ -7229,7 +7246,7 @@ const load9=(()=>{
    else if(now>=finish)reveal();
    return
   }
-  if(sceneName==='google'&&!good&&engine&&elapsed>75000){
+  if(sceneName==='google'&&!good&&engine&&elapsed>(low184?32000:75000)){
    write('Google 3D non disponibile. Avvio della mappa base…');engine.useBase();return
   }
   if(elapsed>8000||errors>1)actions(true);
@@ -7429,16 +7446,16 @@ function bacoliChart(){
 const online=location.origin==='https://coniame.github.io';
 if(online){C.Ion.defaultServer='https://fly-monte-ion.coniamep.workers.dev/';C.Ion.defaultAccessToken=''}
 const viewer=new C.Viewer('world',{skyBox:false,skyAtmosphere:false,shadows:false,msaaSamples:1,creditContainer:$('creditsB'),terrainProvider:baseTerrain(),baseLayer:false,animation:false,timeline:false,geocoder:false,homeButton:false,sceneModePicker:false,baseLayerPicker:false,navigationHelpButton:false,fullscreenButton:false,selectionIndicator:false,infoBox:false,showRenderLoopErrors:false});const scene=viewer.scene;
-if(online)scene.globe.show=false;
+if(online&&!boot184.safe)scene.globe.show=false;
 viewer.camera.setView({destination:C.Cartesian3.fromDegrees(lon,lat,departure140),orientation:{heading:0,pitch:-.78,roll:0}});
 let stage140=null,failed140=false;
 scene.renderError.addEventListener(()=>{if(stage140?.enabled&&!failed140){
  failed140=true;resetSky140();viewer.useDefaultRenderLoop=true;return
  }if(load9.waiting)load9.fail("Errore di rendering della mappa. Controlla WebGL e riprova.");else $('error').textContent="Errore grafico. Ricarica la pagina."});
-viewer.useBrowserRecommendedResolution=true;viewer.resolutionScale=scaleB0();scene.msaaSamples=1;scene.postProcessStages.fxaa.enabled=true;
+viewer.useBrowserRecommendedResolution=true;viewer.resolutionScale=scaleB0();scene.msaaSamples=1;scene.postProcessStages.fxaa.enabled=!low184;
 scene.fog.enabled=false;scene.globe.enableLighting=false;scene.globe.showGroundAtmosphere=false;if(scene.skyAtmosphere)scene.skyAtmosphere.show=false;
 scene.highDynamicRange=false;viewer.shadows=false;scene.backgroundColor=C.Color.fromCssColorString('#83b9d8');scene.requestRenderMode=true;scene.maximumRenderTimeChange=Infinity;
-scene.screenSpaceCameraController.enableInputs=false;scene.globe.depthTestAgainstTerrain=false;const osm=viewer.imageryLayers.addImageryProvider(bacoliChart());osm.show=!online;let cameraMode=0;
+scene.screenSpaceCameraController.enableInputs=false;scene.globe.depthTestAgainstTerrain=false;const osm=viewer.imageryLayers.addImageryProvider(bacoliChart());osm.show=!online||boot184.safe;let cameraMode=0;
 const motion=new FlightDynamics();
 function googleOptions(){return optionsB()}
 let inMotionB=true,tourB=null,lastMoveB=0,lastHudB=0,prevB=null;
@@ -7452,10 +7469,10 @@ scene.postRender.addEventListener(()=>{
  const now=performance.now();perfB.first||=now;if(visibleB)perfB.google||=now;
  perfB.visible=visibleB;visibleB=0;framesB++
 });
-function scaleB0(){return (navigator.deviceMemory||4)<=2||innerWidth*innerHeight>2400000 ? .75 : .85}
+function scaleB0(){if(low184)return .65;return (navigator.deviceMemory||4)<=2||innerWidth*innerHeight>2400000 ? .75 : .85}
 function optionsB(){
  const ram=navigator.deviceMemory||4,mb=1048576,low=ram<=2;
- return {maximumScreenSpaceError:22,dynamicScreenSpaceError:true,foveatedScreenSpaceError:true,foveatedTimeDelay:.22,cullRequestsWhileMoving:true,preloadFlightDestinations:true,preloadWhenHidden:false,cacheBytes:(low?128:ram<=4?256:512)*mb,maximumCacheOverflowBytes:(low?64:ram<=4?128:192)*mb,showCreditsOnScreen:true,enableCollision:false}
+ return {maximumScreenSpaceError:22,dynamicScreenSpaceError:true,foveatedScreenSpaceError:true,foveatedTimeDelay:.22,cullRequestsWhileMoving:true,preloadFlightDestinations:!low184,preloadWhenHidden:false,cacheBytes:(low184?80:low?128:ram<=4?256:512)*mb,maximumCacheOverflowBytes:(low184?24:low?64:ram<=4?128:192)*mb,showCreditsOnScreen:true,enableCollision:false}
 }
 function tuneB(moving,force=false){
  if(!force&&inMotionB===moving&&tuneB.quick===load9.waiting)return;tuneB.quick=load9.waiting;
@@ -7463,7 +7480,7 @@ function tuneB(moving,force=false){
  const preset=load9.waiting?'16':quality.value;
  stableB=performance.now();slowB=fastB=0;
  const q=moving?({'16':24,'8':22,'4':20,'2':16}[preset]||20):({'16':12,'8':11,'4':10,'2':8}[preset]||10);
- for(const x of tiles)x.maximumScreenSpaceError=q;
+ for(const x of tiles)x.maximumScreenSpaceError=low184?Math.max(q,load9.waiting?36:moving?28:20):q;
  scene.requestRender()
 }
 let debugB=new URLSearchParams(location.search).has('debug');
@@ -7478,7 +7495,7 @@ setInterval(()=>{
  const now=performance.now(),dt=now-sampleB,set=tiles[0];
  fpsB=framesB*1000/dt;sampleB=now;framesB=0;
  if(!load9.waiting&&!inspecting&&!document.hidden&&dt<1750&&now-changedB>2400&&now-stableB>1100){
-  const mode=quality.value, cap=mode==='16'?.8:mode==='8'?.9:1;
+  const mode=quality.value, cap=low184?.75:mode==='16'?.8:mode==='8'?.9:1;
   let next=viewer.resolutionScale;
   if(inMotionB&&scene.requestRenderMode&&fpsB>0){
    slowB=fpsB<38?slowB+1:0;fastB=fpsB>54?fastB+1:0;
@@ -7561,7 +7578,7 @@ load9.bind({
  warm(){applyQuality();viewer.useDefaultRenderLoop=true},
  enter(){
   $('bootNotice').textContent=load9.source==='base'?$('status').textContent:'';
-  perfB.playable=performance.now();const noticeGen=load9.generation;
+  boot184.ready();perfB.playable=performance.now();const noticeGen=load9.generation;
   setTimeout(()=>{if(noticeGen===load9.generation)$('bootNotice').textContent=''},7000);
   keys.clear();last=performance.now();beginJ();light140(0,last,true);tick();
   const id=load9.generation;
@@ -7569,7 +7586,7 @@ load9.bind({
  },
  useBase(){busy=false;startMap94('base')}
 });
-$('load').onclick=()=>startMap94('google');
+$('load').onclick=()=>{boot184.mark();startMap94('google')};
 async function startMap94(source){
  if(busy)return;
  $('load').hidden=source!=='base'||location.origin!=='https://coniame.github.io';
@@ -7591,7 +7608,7 @@ async function startMap94(source){
    scene.globe.show=false;
   }
   if(set){trackB(set);scene.primitives.add(set);tiles.push(set);applyQuality()}
-  $('status').textContent=source==='google'?'Scenario Google 3D attivo.':location.origin!=='https://coniame.github.io'?'Carta locale di Bacoli · Strade e acque':'Google 3D non disponibile. Mappa base attiva.';
+  $('status').textContent=source==='google'?'Scenario Google 3D attivo.':location.origin!=='https://coniame.github.io'?'Carta locale di Bacoli · Strade e acque':'Mappa leggera attiva. Puoi riattivare Google 3D nelle impostazioni.';
   load9.watch(source,set)
  }catch(e){
   if(!current())return;
@@ -7606,7 +7623,7 @@ const quality=document.createElement('select');quality.innerHTML='<option value=
 }
 quality.setAttribute('aria-label','Qualità paesaggio 3D');
 quality.onchange=()=>{
- viewer.resolutionScale=({'16':.75,'8':.85,'4':scaleB0(),'2':1})[quality.value];
+ viewer.resolutionScale=low184?.7:({'16':.75,'8':.85,'4':scaleB0(),'2':1})[quality.value];
  resetSamplesB();applyQuality();savePrefs()
 };
 const readoutB=document.createElement('button');
@@ -7652,7 +7669,7 @@ if('token' in Object(prefs)||'source' in Object(prefs)){
  delete prefs.token;delete prefs.source;
  try{localStorage.setItem(storageKey,JSON.stringify(prefs))}catch{}
 }
-if(['16','8','4','2'].includes(prefs.quality)){quality.value=prefs.quality;if(quality.value==='16')viewer.resolutionScale=.75}if(typeof prefs.labels==='boolean')$('labels93').checked=prefs.labels;if(typeof prefs.audio==='boolean')$('audioOn').checked=prefs.audio;if(prefs.volume!=null)$('audioVol').value=prefs.volume;if(prefs.town)$('town').value=prefs.town;
+if(['16','8','4','2'].includes(prefs.quality)){quality.value=prefs.quality;if(quality.value==='16'&&!low184)viewer.resolutionScale=.75}if(typeof prefs.labels==='boolean')$('labels93').checked=prefs.labels;if(typeof prefs.audio==='boolean')$('audioOn').checked=prefs.audio;if(prefs.volume!=null)$('audioVol').value=prefs.volume;if(prefs.town)$('town').value=prefs.town;
 $('cinema12').checked=prefs.cinema??true;
 $('flashes180').checked=prefs.flashes180??!matchMedia('(prefers-reduced-motion: reduce)').matches;
 $('cine174').checked=prefs.cine174??(prefs.cinema!==false&&!matchMedia('(prefers-reduced-motion: reduce)').matches);
@@ -7704,6 +7721,7 @@ function skyStep142(dt){
  return {cloud:rainAmount142+.81*factor('cloud')+.32*factor('mist'),mist:factor('mist')+.44*rainAmount142}
 }
 function light140(dt,now,instant=false){
+ if(boot184.safe&&load9.source==='base'){rainAmount142=0;stormLevel180=0;return}
  const t=time140.value,w=weather140.value,auto=t==='cycle';
  if(auto)cycle140=(cycle140+Math.min(dt,.25)/480)%1;
  const sky142=skyStep142(Math.min(.25,dt));
@@ -8112,7 +8130,7 @@ status157();
 function sound(kind,level=1){if(!ac||ac.state!=='running'||!$('audioOn').checked)return;let t=ac.currentTime,d=kind==='car'?3:kind==='effort'?.55:1.15;let buf=ac.createBuffer(1,Math.floor(ac.sampleRate*d),ac.sampleRate),a=buf.getChannelData(0),smooth=0;for(let i=0;i<a.length;i++){smooth=.80*smooth+.20*(Math.random()*2-1);a[i]=smooth}let n=ac.createBufferSource(),filter=ac.createBiquadFilter(),g=ac.createGain();n.buffer=buf;filter.type='bandpass';filter.frequency.value=kind==='car'?150:kind==='effort'?450:720;filter.Q.value=.7;n.connect(filter);filter.connect(g);g.connect(master);g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(kind==='car'?.12*level:kind==='effort'?.30:.20,t+d*.30);g.gain.exponentialRampToValueAtTime(.001,t+d);n.start(t);n.stop(t+d);if(kind!=='breath'){let o=ac.createOscillator(),og=ac.createGain();o.type='triangle';o.frequency.setValueAtTime(kind==='car'?75:120,t);o.frequency.exponentialRampToValueAtTime(kind==='car'?45:78,t+d);og.gain.setValueAtTime(.001,t);og.gain.linearRampToValueAtTime(kind==='car'?.025*level:.045,t+d*.3);og.gain.exponentialRampToValueAtTime(.001,t+d);o.connect(og);og.connect(master);o.start(t);o.stop(t+d)}}
 let pose=0,camOrbit=0,bodyBank=0,prevMoving=false;function pivot(axis,angle,center){const q=C.Quaternion.fromAxisAngle(axis,angle),mat=C.Matrix3.fromQuaternion(q),v=C.Matrix3.multiplyByVector(mat,center,new C.Cartesian3());return new C.TranslationRotationScale(C.Cartesian3.subtract(center,v,new C.Cartesian3()),q,new C.Cartesian3(1,1,1));}
 const armorNames=["Vesuvio \u00b7 scarlatto e oro", "Maestrale \u00b7 blu e acquamarina", "Aurora \u00b7 avorio e oro", "Eclisse \u00b7 antracite e argento"];let activeArmor=window.bacoliSuit??0,swapStart=-1,swapTo=activeArmor,swapApplied=false;function armorUI(){ $('armorName').textContent=armorNames[activeArmor].split(' · ')[0]+(window.josiLook160?' / '+window.josiSkins160[window.josiLook160]:'');document.querySelectorAll('.armorChoice').forEach(b=>b.classList.toggle('active',Number(b.dataset.armor)===activeArmor));}armorUI();savePrefs();document.querySelectorAll('.armorChoice').forEach(b=>b.onclick=()=>{let idx=Number(b.dataset.armor);if(idx===activeArmor||swapStart>=0)return;startAudio();swapStart=performance.now();swapTo=idx;swapApplied=false;$('arsenal').open=false;$('armorStatus').textContent='Trasformazione in corso…';$('armorFx').classList.remove('fire');void $('armorFx').offsetWidth;$('armorFx').classList.add('fire');});window.addEventListener("pointerdown",startAudio,{once:true});let idleSince=performance.now(),nextGlance=performance.now()+22000,glanceStart=-1;function smooth(x){x=Math.max(0,Math.min(1,x));return x*x*(3-2*x)};hide();
-hide();startMap94(location.origin==='https://coniame.github.io'?'google':'base');
+hide();startMap94(online&&!boot184.safe?'google':'base');
 readSuit=()=>activeArmor;
 chooseSuit=i=>{swapStart=-1;$('armorFx').classList.remove('fire');activeArmor=i;armorUI();savePrefs();saveJ()};
 const pad182=$('pad182'),knob182=$('knob182'),option182=$('option182');
@@ -9021,7 +9039,7 @@ function begin150(id,home,automatic=false){
  try{
   model=town150(id);
   if(!renderer150){
-   renderer150=new FlightKit.T.WebGLRenderer({canvas:$('street150'),alpha:true,antialias:true});
+   renderer150=new FlightKit.T.WebGLRenderer({canvas:$('street150'),alpha:true,antialias:!low184});
    renderer150.setClearColor(0,0);renderer150.outputColorSpace=FlightKit.T.SRGBColorSpace
   }
  }catch(e){console.warn(e);model?.dispose();$('infoJ').textContent='Scena 3D non disponibile. Riavvia il gioco con WebGL 2.';return}
@@ -9465,7 +9483,7 @@ function frame150(now,dt){
  const dest=C.Matrix4.multiplyByPoint(frame,new C.Cartesian3(ca*cx+sa*cz0,sa*cx-ca*cz0,cy),new C.Cartesian3());
  viewer.camera.setView({destination:dest,orientation:{heading:-j.a-yaw,pitch:-pitch,roll:0}});scene.requestRender();
  if(j.size!==w+'x'+h){
-  j.size=w+'x'+h;renderer150.setPixelRatio(Math.min(1.5,devicePixelRatio||1));renderer150.setSize(w,h,false)
+  j.size=w+'x'+h;renderer150.setPixelRatio(Math.min(low184?1:1.5,devicePixelRatio||1));renderer150.setSize(w,h,false)
  }
  cam.aspect=ratio;cam.fov=fov*180/Math.PI;cam.updateProjectionMatrix();cam.position.set(cx,cy,cz0);cam.lookAt(j.mx,.35,focusZ);
  renderer150.render(m.S,cam);capture160(j,m,cam);
@@ -9588,7 +9606,7 @@ function remove171(c){
  c.parts.length=0;c.next=0;c.z=null
 }
 function drive171(now){
- if(broken171||now-last171<50)return;
+ if(broken171||now-last171<(low184?95:50))return;
  clock171+=last171<0?0:Math.min(.2,(now-last171)/1000);last171=now;
  const active=$('traffic171').checked&&h<900;
  const group=[];
@@ -9605,9 +9623,9 @@ function drive171(now){
   }
  });
  group.sort((a,b)=>a.range-b.range);
- const visible=new Set();let dirty=false,probes=2;
+ const visible=new Set();let dirty=false,probes=low184?0:2;
  for(const {c,r,d,x,y} of group){
-  if(visible.size>=(innerWidth<750?9:14))break;
+  if(visible.size>=(low184?4:innerWidth<750?9:14))break;
   const [a,b]=point171(r,d-3*c.dir),[e,f]=point171(r,d+3*c.dir);
   const ang=Math.atan2((f-b)*111150,(e-a)*84200),cs=Math.cos(ang),sn=Math.sin(ang);
   const X=x+1.23*sn/84200,Y=y-1.23*cs/111150;
@@ -9617,7 +9635,7 @@ function drive171(now){
     if(load9.source!=='google')return 0;
     const px=X+cs*offset/84200,py=Y+sn*offset/111150,point=C.Cartographic.fromDegrees(px,py);
     let z;
-    try{z=tiles[0]?.getHeight?.(point)}catch{}
+    try{z=tiles[0]?.getHeight?.(point,scene)}catch{}
     if(!Number.isFinite(z)&&scene.sampleHeightSupported&&probes>0){
      probes--;try{z=scene.sampleHeight(point,c.parts,.2)}catch{}
     }
@@ -9662,7 +9680,7 @@ function clear170(){
 function sea170(now){
  if(broken170)return;
  if(!$('boats170').checked){if(fleet170.length)clear170();return}
- if(now-stamp170<39)return;
+ if(now-stamp170<(low184?95:39))return;
  const dt=stamp170<0?0:Math.min(.2,(now-stamp170)/1000);stamp170=now;
  if(!fleet170.length)fleet170=routes170.map(([x,y,a,b,v],i)=>({x,y,a,b,v,i,t:i*2.4,parts:[],sample:0}));
  let dirty=false;
@@ -9670,7 +9688,7 @@ function sea170(now){
   const {x,y,a,b,v,i,parts}=boat;
   boat.t+=dt*v/Math.hypot(a*84200*Math.sin(boat.t),b*111150*Math.cos(boat.t));
   const X=x+a*Math.cos(boat.t),Y=y+b*Math.sin(boat.t);
-  if(Math.hypot((lon-X)*84200,(lat-Y)*111150)>1950||landAt(X,Y)){
+  if(Math.hypot((lon-X)*84200,(lat-Y)*111150)>(low184?740:1950)||landAt(X,Y)){
    if(parts.length){parts.forEach(e=>viewer.entities.remove(e));parts.length=0;dirty=true}
    continue
   }
@@ -9678,8 +9696,8 @@ function sea170(now){
    boat.source=load9.source;boat.sample=now+1950+i*83;
    let z=0;
    if(boat.source==='google'){
-    try{z=tiles[0]?.getHeight?.(C.Cartographic.fromDegrees(X,Y))}catch{z=undefined}
-    if(!Number.isFinite(z)&&scene.sampleHeightSupported)try{z=scene.sampleHeight(C.Cartographic.fromDegrees(X,Y),parts,.2)}catch{}
+    try{z=tiles[0]?.getHeight?.(C.Cartographic.fromDegrees(X,Y),scene)}catch{z=undefined}
+    if(!low184&&!Number.isFinite(z)&&scene.sampleHeightSupported)try{z=scene.sampleHeight(C.Cartographic.fromDegrees(X,Y),parts,.2)}catch{}
    }
    if(Number.isFinite(z)&&z>=-15&&z<75)boat.z=z
   }
@@ -9774,7 +9792,7 @@ function mix172(now,gull,sea){
  }
 }
 function coast172(now){
- if(failed172||now-stamp172<42)return;
+ if(failed172||now-stamp172<(low184?80:42))return;
  const dt=stamp172<0?0:Math.min(.2,(now-stamp172)/1000);stamp172=now;coastTime172+=dt;
  const t=coastTime172,sea=load9.source==='google'?46:0;
  let closest=9999,dirty=false;
@@ -9783,7 +9801,7 @@ function coast172(now){
   b.angle+=dt*(8+n)/r;
   const X=x+r*Math.cos(b.angle)/84200,Y=y+r*.85*Math.sin(b.angle)/111150;
   const Z=sea+(b.high?132:23)+n*16+6*Math.sin(b.angle*2.7),d=Math.hypot((X-lon)*84200,(Y-lat)*111150,h-Z);
-  if(!$('gulls172').checked||d>680||innerWidth<750&&n===2&&!b.high){
+  if(!$('gulls172').checked||d>(low184?440:680)||low184&&n===2||innerWidth<750&&n===2&&!b.high){
    if(parts.length){parts.forEach(e=>viewer.entities.remove(e));parts.length=0;dirty=true}
    continue
   }
@@ -9870,7 +9888,7 @@ function lights173(now){
   if(p.range>1300)break;
   if(p.source!==load9.source){p.source=load9.source;p.next=0;p.z=undefined}
   if(now>=p.next&&budget>0){
-   const z=p.source==='google'?tiles[0]?.getHeight?.(C.Cartographic.fromDegrees(p.x,p.y)):0;
+   const z=p.source==='google'?tiles[0]?.getHeight?.(C.Cartographic.fromDegrees(p.x,p.y),scene):0;
    p.next=now+(Number.isFinite(z)?4100:1200);budget--;
    p.z=Number.isFinite(z)&&landAt(p.x,p.y)?z:undefined
   }
@@ -10066,14 +10084,16 @@ scene.requestRender();}
 if(load9.waiting)return;
 light140(dt,now);
 try{lightning180(dt)}catch(e){hush180();storm180.wait=60}
-try{drive171(now)}catch(e){broken171=true;for(const r of traffic171)for(const c of r.cars)remove171(c);console.warn("Traffico",e)}
-try{sea170(now)}catch(e){broken170=true;clear170();console.warn("Barche",e)}
-try{lights173(now)}catch(e){broken173=true;if(lamps173)lamps173.show=false;console.warn("Luci",e)}
-try{coast172(now)}catch(e){failed172=true;mute172();for(const b of birds172)b.parts.forEach(o=>viewer.entities.remove(o));console.warn("Costa",e)}
+const age184=now-perfB.playable;
+const life184=!boot184.safe||load9.source==='google';
+if(life184&&(!low184||age184>8000))try{drive171(now)}catch(e){broken171=true;for(const r of traffic171)for(const c of r.cars)remove171(c);console.warn("Traffico",e)}
+if(life184&&(!low184||age184>4000))try{sea170(now)}catch(e){broken170=true;clear170();console.warn("Barche",e)}
+if(life184&&(!low184||age184>11000))try{lights173(now)}catch(e){broken173=true;if(lamps173)lamps173.show=false;console.warn("Luci",e)}
+if(life184&&(!low184||age184>6000))try{coast172(now)}catch(e){failed172=true;mute172();for(const b of birds172)b.parts.forEach(o=>viewer.entities.remove(o));console.warn("Costa",e)}
 if($('config').style.display!=='none'&&now>(tick.life183||0)){
  tick.life183=now+500;
  const count=(id,list,err)=>!$(id).checked?'OFF':err?'errore':list.filter(o=>o.parts.length).length;
- $('life183').textContent='Modelli attivi in zona · Auto '+count('traffic171',traffic171.flatMap(r=>r.cars),broken171)+' · Barche '+count('boats170',fleet170,broken170)+' · Gabbiani '+count('gulls172',birds172,failed172)
+ $('life183').textContent=!life184?'Mappa leggera · animazioni ambientali sospese': 'Modelli attivi in zona · Auto '+count('traffic171',traffic171.flatMap(r=>r.cars),broken171)+' · Barche '+count('boats170',fleet170,broken170)+' · Gabbiani '+count('gulls172',birds172,failed172)
 }
 if(swapStart>=0){const xy=scene.cartesianToCanvasCoordinates(p);if(xy){$('armorFx').style.left=xy.x+'px';$('armorFx').style.top=xy.y+'px'}}
 if(pilot&&!first){
