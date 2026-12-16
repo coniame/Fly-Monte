@@ -1385,7 +1385,7 @@ body.waiting9.studying #studio{z-index:70}
   <div id="runway9" role="progressbar" aria-label="Preparazione del volo" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0"><div id="fill9"></div></div>
   <div id="stats10"><div id="phase9" role="status">Avvio del simulatore…</div><div id="percent9">0%</div></div>
   <div id="tileB"></div><div id="actions10"><div id="actions9" hidden><a style="color:#aff4e4" href="https://coniame.github.io/Fly-Monte/bacoli/offline/">Scenario offline</a> <button id="again9">Riprova</button><button id="base9" hidden>Usa mappa base</button><button id="studio9">Pilota 3D</button></div></div>
-  <div id="mark9">Bacoli　 ·　 600 m　 ·　 1.0.3-B</div>
+  <div id="mark9">Bacoli　 ·　 600 m　 ·　 1.1.0-B</div>
  </div>
 </div>
 <script>document.body.classList.add('waiting9')</script>
@@ -1423,7 +1423,7 @@ body.waiting9 #landmarks93,body.studying #landmarks93,body:has(#config:not([styl
 <p><b>W/S</b> avanti e indietro · <b>A/D</b> di lato · <b>Q/E</b> virata · <b>Spazio/Ctrl</b> quota · <b>Shift</b> turbo.</p>
 <p>Rilascia i tasti per rallentare. Premi <b>F</b> o <b>Frena</b> per fermarti rapidamente.</p>
 <p><b>C</b> cambia angolo · <b>V</b> soggettiva · <b>P</b> pilota 3D e demo · <b>R</b> riparti.</p>
-<p>Le scritte rosse in volo durano pochi secondi. I rombi sulla mappa indicano i luoghi di Bacoli. Scegline uno in <b>Destinazione</b> e premi <b>Vola</b>.</p><p><b>M</b> mostra o nasconde lo stradario. Il nome indica la strada più vicina entro 175 m. Tocca <b>N</b> per bloccare il nord o le quattro parentesi per ingrandire. <b>Esc</b> riduce la mappa. La linea tratteggiata indica il volo diretto verso la destinazione.</p><p>In terza persona trascina sul paesaggio per ruotare la visuale. Usa la rotellina per lo zoom e il doppio clic per tornare dietro al pilota.</p>
+<p>Le scritte rosse in volo durano pochi secondi. I rombi sulla mappa indicano i luoghi di Bacoli. Scegline uno in <b>Destinazione</b> e premi <b>Vola</b>.</p><p><b>J</b> da fermo in terza persona, Super Josi si volta verso di te. <b>M</b> mostra o nasconde lo stradario. Il nome indica la strada più vicina entro 175 m. Tocca <b>N</b> per bloccare il nord o le quattro parentesi per ingrandire. <b>Esc</b> riduce la mappa. La linea tratteggiata indica il volo diretto verso la destinazione.</p><p>In terza persona trascina sul paesaggio per ruotare la visuale. Usa la rotellina per lo zoom e il doppio clic per tornare dietro al pilota.</p>
 <small>La quota è sul livello del mare. Le collisioni con edifici e terreno sono disattivate.</small></details><label><input id="remember" type="checkbox" checked> Ricorda le preferenze su questo browser</label><label><input type="checkbox" id="labels93" checked> Nomi dei luoghi in volo</label><label><input id="audioOn" type="checkbox" checked> Audio ambientale</label><label>Volume <input id="audioVol" type="range" min="0" max="100" value="22"></label><button id="forget">Cancella impostazioni salvate</button><p><small id="storageInfo"></small></p><button id="close">Inizia / chiudi</button></section><div id="touch" class="panel"><button data-k="KeyQ">↶</button><button data-k="KeyW">↑</button><button data-k="KeyE">↷</button><button data-k="KeyA">←</button><button data-k="KeyS">↓</button><button data-k="KeyD">→</button><button id="brake8" data-k="KeyF" title="F · Frenata rapida">Frena · F</button></div><div class="panel" id="vertical"><button data-k="Space">+ Quota</button><button data-k="ControlLeft">− Quota</button><button data-k="ShiftLeft">Turbo</button><button id="view">Visuale</button><button id="angleBtn" title="C · Cambia angolazione">Angolo</button><button id="reset">Riparti</button></div><div id="error"></div><style>
 #visor92{--red:#ff3349;--pale:#ffc8cb;--ink:#180810;position:fixed;bottom:40px;right:127px;width:clamp(268px,22vw,344px);z-index:3;isolation:isolate;color:#fff4f3;user-select:none;filter:drop-shadow(0 3px 10px #08011070) drop-shadow(0 0 4px #ff1b3738);font:500 13px/1.2 system-ui,sans-serif}
 #visor92[hidden],body.waiting9 #visor92,body.studying #visor92,body:has(#config:not([style*="display: none"])) #visor92{display:none!important}
@@ -2206,7 +2206,7 @@ body.studying #heroCanvas:active{cursor:grabbing}body.studying #studio{z-index:2
 @media(max-width:720px){#studioPanel #studioModes button{padding:4px 6px;font-size:10px;min-height:26px}#studioModes{max-width:330px}#studioBottom span{display:none}#studioBottom{bottom:3vh}}
 </style><div id="studio" hidden></div>
 <div id="studioPanel" role="dialog" aria-modal="true" aria-label="Anteprima pilota">
- <div id="demo8" hidden><div id="demoInfo"></div><div id="demoTrack"><i id="demoMeter"></i></div></div><div id="faceMoods" hidden><button data-mood="0">Sorriso</button> <button data-mood="1">Concentrazione</button> <button data-mood="2">Attesa</button></div><div id="studioHead"><small>BACOLI　 /　 COSTUMI</small><h2 id="suitTitle">Super Josi</h2><span id="jSuit">Vesuvio</span></div>
+ <div id="demo8" hidden><div id="demoInfo"></div><div id="demoTrack"><i id="demoMeter"></i></div></div><div id="faceMoods" hidden><button data-mood="0">Sorriso</button> <button data-mood="1">Concentrazione</button> <button data-mood="2">Attesa</button> <button data-mood="3">Curiosità</button></div><div id="studioHead"><small>BACOLI　 /　 COSTUMI</small><h2 id="suitTitle">Super Josi</h2><span id="jSuit">Vesuvio</span></div>
  <button hidden id="flySuitJ">Vola con questo costume →</button><button id="exitStudio">←　Torna al volo</button>
  <div id="studioSuits" aria-label="Scegli costume"></div>
  <div id="studioTools"><button id="closer" aria-label="Avvicina" title="Avvicina">+</button><button id="farther" aria-label="Allontana" title="Allontana">−</button><button id="center" aria-label="Ripristina inquadratura" title="Ripristina inquadratura">↺</button></div>
@@ -6267,7 +6267,7 @@ function createPilot(canvas){
  });
  skull.setAttribute('maskFace',new T.Float32BufferAttribute(weights,1));
  // Facial blend shapes are defined in the same landmark space as the facial scan.
- const targetShapes=[[],[],[],[]],uv=skull.attributes.uv;
+ const targetShapes=[[],[],[],[],[]],uv=skull.attributes.uv;
  for(let i=0;i<uv.count;i++){
   const x=uv.getX(i)*1254-624,y=(1-uv.getY(i))*1254,ax=abs(x),q=Math.sign(x),mask=weights[i];
   const G=(a,b,w,h)=>Math.exp(-(((ax-a)/w)**2+((y-b)/h)**2))*mask;
@@ -6276,7 +6276,8 @@ function createPilot(canvas){
   targetShapes[0].push(-q*.003*brow,-.005*brow-.004*tip-.009*lip-.002*cheek,.002*jaw+.002*brow-.001*lip);
   targetShapes[1].push(q*.0015*cheek,.007*brow+.003*tip-.004*jaw-.005*lip,.001*cheek-.002*jaw);
   targetShapes[2].push(q*.0018*lip,.0045*lip+.0019*cheek-.0015*jaw,.001*cheek+.0008*lip);
-  targetShapes[3].push(0,-.002*eye,.0017*eye)
+  targetShapes[3].push(0,-.002*eye,.0017*eye);
+  targetShapes[4].push(q*.001*lip,(q>0?.006:-.001)*brow+(q<0?.003:.0005)*lip,.0015*cheek)
  }
  skull.morphTargetsRelative=true;
  skull.morphAttributes.position=targetShapes.map(arr=>new T.Float32BufferAttribute(arr,3));
@@ -6409,12 +6410,13 @@ function createPilot(canvas){
  }
  const windHair=createMane();
  const faceMesh=mesh(head,skull,face);
- function expression(t,focus,impatient,smile){
-  const cycle=t%9.4;
+ function expression(t,focus,impatient,smile,curious,k){
+  const cycle=(t+.21*sin(.83*t)+.12*sin(1.37*t))%9.4;
   const pulse=(p,d)=>Math.exp(-(((cycle-p)/d)**2));
   eyelids.value=clamp(pulse(1.86,.091)+pulse(5.34,.102)+pulse(5.61,.083)+pulse(8.7,.095)+focus*.28);
   const blend=faceMesh.morphTargetInfluences;
-  blend[0]=focus;blend[1]=impatient;blend[2]=smile;blend[3]=eyelids.value
+  blend[0]+=(focus-blend[0])*k;blend[1]+=(impatient-blend[1])*k;
+  blend[2]+=(smile-blend[2])*k;blend[3]=eyelids.value;blend[4]+=(curious-blend[4])*k
  }
  for(const side of [-1,1]){
   const ear=group(head,side*.088,-.002,-.006);ear.rotation.y=side*1.19;ear.rotation.z=-side*.13;
@@ -6593,6 +6595,7 @@ function createPilot(canvas){
  }
  batch(body);
  let suit=-1,oldSize='',dive=0,turn=0,lean=0,climb=0,throttle=0;
+ let breathPhase=0,effortLag=0,trail=0,eyeTurn=0,faceAngle=0,wasLooking=false;
  let changedAt=-10,celebrate=0,lastAir=0;
  function setSuit(i,t){if(suit===i)return;if(suit>=0)changedAt=t;suit=i;
  for(const row of accents)row.forEach((g,k)=>g.visible=k===i);
@@ -6608,36 +6611,52 @@ function createPilot(canvas){
   lean=motion?motion.roll:follow(lean,0,6,dt);
   climb=motion?motion.grade:follow(climb,v,5,dt);
   throttle=motion?motion.hot:follow(throttle,boost?1:0,6,dt);
-  const idle=1-fly,breathe=sin(t*2.5),level=fly*(1.535-climb*.82+throttle*.032)-.19*braking;
-  yaw.rotation.y=turn+glance*2.39*idle;
+  const load=clamp(.24*fly+.56*throttle+.37*braking+.22*abs(lean));
+  effortLag+=(load-effortLag)*ease(load>effortLag?4:1.15);
+  breathPhase+=Math.min(.1,dt)*(1.78+1.65*effortLag);
+  trail+=(lean-trail)*ease(4.6);
+  if(glance>0&&!wasLooking)faceAngle=wrapAngle(pi-orbit-turn);
+  wasLooking=glance>0;
+  eyeTurn+=(glance-eyeTurn)*ease(10);
+  const idle=1-fly,breathe=sin(breathPhase),level=fly*(1.535-climb*.82+throttle*.032)-.19*braking;
+  const greet=eyeTurn*idle,curious=close?(mood===3?1:0):greet;
+  yaw.rotation.y=turn+greet*faceAngle*.78;
   bank.rotation.z=lean;body.rotation.x=level;
   yaw.position.y=idle*(.021*breathe+.006*sin(t*1.12))+fly*.007*sin(t*3);
   body.position.x=.009*idle*sin(t*1.42);
   body.scale.setScalar(1+swap*.035);
   chest.rotation.x=idle*.016*breathe-fly*.053-.044*braking;
-  chest.rotation.y=idle*.021*sin(t*1.24);
+  chest.rotation.y=idle*.021*sin(t*1.24)+.07*greet*faceAngle-.13*lean;
+  chest.rotation.z=-.09*trail;
+  neck.rotation.y=-.062*lean;
+  neck.rotation.z=0;
   neck.rotation.x=-fly*.46;neck.position.y=.49+.024*fly;neck.position.z=-.012*fly;
   head.rotation.x=-fly*.93+.022*breathe*idle+.048*braking;
-  head.rotation.y=glance*.49*idle+.025*sin(t*1.9)+(motion?.look??0);
-  head.rotation.z=-lean*.38;
+  head.rotation.y=.15*greet*faceAngle+.025*sin(t*1.9)+(motion?.look??0);
+  head.rotation.x+=.035*curious*sin(t*3.1)-.105*greet-.035*push;
+  head.rotation.z=-lean*.38+.105*curious;
   for(const {s:q,arm,elbow,wrist,leg,knee,ankle} of limbs){
-   const balance=q*lean;
+   const balance=q*lean,inside=Math.max(0,q*trail),outside=Math.max(0,-q*trail);
+   arm.position.y=.363+.004*breathe*idle+.012*inside;
+   arm.position.z=.024*q*trail-.014*push;
+   wrist.rotation.y=q*(.14*idle+.29*fly+.18*braking);
    arm.rotation.z=q*(mix(.156+.021*sin(t*2.1+q),.053,fly)+braking*.63+Math.max(0,balance)*.25);
    arm.rotation.x=mix(.085+.045*sin(t*2+q),.132+balance*.16,fly)-.41*braking;
-   elbow.rotation.x=mix(-.24,-.116,fly)-.24*braking;
+   elbow.rotation.x=mix(-.24,-.116,fly)-.24*braking-.17*inside-.035*idle*sin(breathPhase-.4);
    elbow.rotation.z=-q*(.038+.08*braking);
    wrist.rotation.z=q*(mix(-.055,0,fly)-.28*braking);
    wrist.rotation.x=-arm.rotation.x-elbow.rotation.x-1.11*braking;
    leg.rotation.z=q*(.071-.055*fly+.137*braking+.031*Math.abs(lean));
-   leg.rotation.x=-.085*idle+q*.036*sin(t*1.8)*idle-.045*fly-.255*braking+.068*balance;
-   knee.rotation.x=.143*idle+.081*fly+.31*braking+.12*Math.max(0,-balance);
-   ankle.rotation.x=.105*idle+fly*.34-.19*braking;
+   leg.rotation.x=-.12*inside-.075*idle*(q<0?1:0)-.085*idle+q*.036*sin(t*1.8)*idle-.045*fly-.255*braking+.068*balance;
+   knee.rotation.x=.16*inside+.095*idle*(q<0?1:0)+.143*idle+.081*fly+.31*braking+.12*Math.max(0,-balance);
+   ankle.rotation.x=.105*idle+fly*(.42+.1*throttle)-.19*braking+.065*outside;
+   ankle.rotation.z=-.09*trail;
   }
   // Seated rest pose. Elbows and knees rotate around their actual joint centres.
   const beat=waitTime%6.55;
   const check=waiting?ramp(1.1,1.92,beat)*(1-ramp(3.24,4.01,beat)):0;
   const bored=waiting?ramp(4.2,4.74,beat)*(1-ramp(5.63,6.37,beat)):0;
-  const breath=.5+.5*sin(t*2.39);
+  const breath=(.5+.5*breathe)*(1+.55*effortLag);
   chest.scale.set(1+.008*breath,1+.006*breath,1+.016*breath);
   if(waiting){
    yaw.position.set(0,0,0);body.position.x=0;body.scale.setScalar(1);
@@ -6678,7 +6697,9 @@ function createPilot(canvas){
   waveCape(t,dt,fly,clamp((motion?.speed??(boost?85:fly*35))/85),lean,braking,idx,instant);
   windHair(t,dt,fly,throttle,lean,braking,waiting,instant,clamp((motion?.speed??0)/85));
   const effort=waiting?.27*check:close?(mood===1?1:0):clamp(.47*fly+.49*throttle+braking*.44);
-  expression(t,effort*(1-pose),waiting?clamp(check*.68+bored):close&&mood===2?1:braking*.49,waiting?0:close&&mood===0?.72:pose?.76:(1-effort)*(.3+.23*sin(t*.9)));
+  expression(t,effort*(1-pose),waiting?clamp(check*.68+bored):close&&mood===2?1:braking*.49,
+   waiting?0:close?(mood===0?.82:mood===3?.24:0):pose?.76:clamp((1-effort)*(.24+.16*sin(t*.9))+.52*greet),
+   curious,ease(8));
   const w=innerWidth,h=innerHeight,diam=2*Math.round(Math.min(w*1.06,h*.91,520)/2);
   const dim=2*Math.round(Math.min(w*1.05,h*.754,572)/2),cw=waiting?dim:inspect?w:diam,ch=waiting?dim:inspect?h:diam,ratio=Math.min(devicePixelRatio||1,inspect?1.4:.9);
   const id=[cw,ch,ratio].join('/');
@@ -7179,6 +7200,9 @@ document.body.append(badgeB);badgeB.hidden=true;
 let badgeTimerB;
 window.addEventListener('keydown',e=>{
  if(e.repeat||e.ctrlKey||e.altKey||e.metaKey||load9.waiting||inspecting||introJ||!$('baseJ').hidden||e.target.closest?.('input,textarea,select,[contenteditable]'))return;
+ if(e.code==='KeyJ'&&!first&&swapStart<0&&motion.speed<.4&&glanceStart<0){
+  glanceStart=performance.now();nextGlance=glanceStart+35000
+ }
  if(e.code==='KeyI')showStatsB(!debugB);
  if(e.code==='KeyG'){
   quality.selectedIndex=(quality.selectedIndex+1)%quality.options.length;
