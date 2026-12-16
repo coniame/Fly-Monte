@@ -1385,7 +1385,7 @@ body.waiting9.studying #studio{z-index:70}
   <div id="runway9" role="progressbar" aria-label="Preparazione del volo" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0"><div id="fill9"></div></div>
   <div id="stats10"><div id="phase9" role="status">Avvio del simulatore…</div><div id="percent9">0%</div></div>
   <div id="tileB"></div><div id="actions10"><div id="actions9" hidden><a style="color:#aff4e4" href="https://coniame.github.io/Fly-Monte/bacoli/offline/">Scenario offline</a> <button id="again9">Riprova</button><button id="base9" hidden>Usa mappa base</button><button id="studio9">Pilota 3D</button></div></div>
-  <div id="mark9">Bacoli　 ·　 250 m　 ·　 1.5.6-B</div>
+  <div id="mark9">Bacoli　 ·　 250 m　 ·　 1.5.7-B</div>
  </div>
 </div>
 <script>document.body.classList.add('waiting9')</script>
@@ -1436,7 +1436,7 @@ body.waiting9 #landmarks93,body.studying #landmarks93,body:has(#config:not([styl
 <label><input id="wind122" type="checkbox" checked> Rumore del vento</label>
 <small>X attiva o disattiva insieme scie e velocità.</small>
 <div><button type="button" id="light122">PC meno potente</button><button type="button" id="full122">Tutto attivo</button></div>
-<small id="hint122" role="status">Su PC meno potenti puoi disattivare gli effetti e ridurre il dettaglio 3D.</small></fieldset><label><input id="audioOn" type="checkbox" checked> Audio ambientale</label><label>Volume <input id="audioVol" type="range" min="0" max="100" value="22"></label><button id="forget">Cancella impostazioni salvate</button><p><small id="storageInfo"></small></p><button id="close">Inizia / chiudi</button></section><div id="touch" class="panel"><button data-k="KeyQ">↶</button><button data-k="KeyW">↑</button><button data-k="KeyE">↷</button><button data-k="KeyA">←</button><button data-k="KeyS">↓</button><button data-k="KeyD">→</button><button id="brake8" data-k="KeyF" title="F · Frenata rapida">Frena · F</button></div><div class="panel" id="vertical"><button data-k="Space">+ Quota</button><button data-k="ControlLeft">− Quota</button><button data-k="ShiftLeft">Turbo</button><button id="view">Visuale</button><button id="angleBtn" title="C · Cambia angolazione">Angolo</button><button id="reset">Riparti</button><button type="button" id="land130">Atterra · L</button></div><div id="error"></div><style>
+<small id="hint122" role="status">Su PC meno potenti puoi disattivare gli effetti e ridurre il dettaglio 3D.</small></fieldset><label><input id="audioOn" type="checkbox" checked> Audio del gioco</label><label>Volume <input id="audioVol" type="range" min="0" max="100" value="22"></label><button type="button" id="test157">Attiva e prova audio</button><small id="state157" role="status"></small><button id="forget">Cancella impostazioni salvate</button><p><small id="storageInfo"></small></p><button id="close">Inizia / chiudi</button></section><div id="touch" class="panel"><button data-k="KeyQ">↶</button><button data-k="KeyW">↑</button><button data-k="KeyE">↷</button><button data-k="KeyA">←</button><button data-k="KeyS">↓</button><button data-k="KeyD">→</button><button id="brake8" data-k="KeyF" title="F · Frenata rapida">Frena · F</button></div><div class="panel" id="vertical"><button data-k="Space">+ Quota</button><button data-k="ControlLeft">− Quota</button><button data-k="ShiftLeft">Turbo</button><button id="view">Visuale</button><button id="angleBtn" title="C · Cambia angolazione">Angolo</button><button id="reset">Riparti</button><button type="button" id="land130">Atterra · L</button></div><div id="error"></div><style>
 #visor92{--red:#ff3349;--pale:#ffc8cb;--ink:#180810;position:fixed;bottom:40px;right:127px;width:clamp(268px,22vw,344px);z-index:3;isolation:isolate;color:#fff4f3;user-select:none;filter:drop-shadow(0 3px 10px #08011070) drop-shadow(0 0 4px #ff1b3738);font:500 13px/1.2 system-ui,sans-serif}
 #visor92[hidden],body.waiting9 #visor92,body.studying #visor92,body:has(#config:not([style*="display: none"])) #visor92{display:none!important}
 #visor92 .rim92{background:linear-gradient(125deg,#ff858eaa,#ff273e80 23%,#ae163c40 54%,#ff384d90 90%);padding:1px;clip-path:polygon(15px 0,100% 0,100% calc(100% - 15px),calc(100% - 15px) 100%,0 100%,0 15px)}
@@ -2254,7 +2254,13 @@ body:has(#baseJ:not([hidden])) :is(.panel,#toggle,#pilotBtn,#visor92,#landmarks9
 @media(min-width:800px){#baseJ{left:4vw;transform:translateY(-50%);width:min(36vw,390px)}}
 </style>
 <section hidden id="titleJ"><small>BACOLI　 /　 CAMPI FLEGREI</small><h1>SUPER <em>JOSI</em></h1><p>Il guardiano di Bacoli</p><button id="newJ">Nuova partita　→</button><button id="resumeJ">Continua</button><button id="freeJ">Volo libero</button><button id="suitsJ">Costumi</button></section>
-<button hidden id="skipJ">Salta il sorvolo　→</button><button hidden id="taskJ">Missioni</button>
+<style>
+#enable157{position:fixed;left:50%;transform:translateX(-50%);bottom:calc(18% + env(safe-area-inset-bottom,0px));z-index:91;background:#9be9dd;color:#062036;border:1px solid #fff9;border-radius:22px;min-height:44px;padding:8px 17px;font:700 14px system-ui;box-shadow:0 3px 16px #001c;touch-action:manipulation;white-space:nowrap}
+#enable157[hidden],body.waiting9 #enable157,body.studying #enable157,body:has(#config:not([style*="display: none"])) #enable157{display:none!important}
+#state157{display:block;margin:6px 0 12px;color:#a8e7fb}
+body.civic150 #enable157{bottom:auto;top:calc(17% + 24px)}
+@media(max-width:680px){#civic150 h2{font-size:clamp(12px,3.8vw,15px);line-height:1.13}}
+</style><button type="button" id="enable157" hidden>Attiva audio</button><button hidden id="skipJ">Salta il sorvolo　→</button><button hidden id="taskJ">Missioni</button>
 <style>
 #civicPick{margin:0 0 15px;border-bottom:1px solid #95d7ed33;padding-bottom:10px}
 #baseJ #civicPick button{background:#102f40;border:1px solid #77c7c34a;display:grid;grid-template-columns:30px 1fr;align-items:center;text-align:left;gap:8px;color:#edfaff;padding:11px 12px;margin:7px 0}
@@ -7796,9 +7802,95 @@ function paint12(now,dt,orbit){
 }
 
 let ac=null,master=null,nextBreath=0,nextCar=0,lastEffort=0;
-function startAudio(){if(!ac){try{ac=new (window.AudioContext||window.webkitAudioContext)();master=ac.createGain();master.connect(ac.destination)}catch(e){return}}if(ac.state==='suspended')ac.resume().catch(()=>{});}
-document.addEventListener('keydown',e=>{if(!e.repeat&&!e.metaKey&&!e.ctrlKey&&$('audioOn').checked&&ac?.state!=='running')startAudio()});
- document.addEventListener('pointerdown',startAudio,{once:true});$('audioOn').addEventListener('change',startAudio);
+const enable157=$('enable157'),test157=$('test157');
+const ios157=/iPad|iPhone|iPod/.test(navigator.userAgent)||(navigator.platform==='MacIntel'&&navigator.maxTouchPoints>1);
+if(ios157&&prefs.volume==null)$('audioVol').value='55';
+let primed157=false,failed157=false,probe157;
+function monitor157(ctx){
+ const mark=ctx.currentTime;
+ clearTimeout(probe157);
+ probe157=setTimeout(()=>{
+  if(ctx===ac&&!document.hidden&&ctx.state==='running'&&ctx.currentTime<=mark){
+   failed157=true;status157()
+  }
+ },1100)
+}
+function status157(){
+ const on=$('audioOn').checked&&Number($('audioVol').value)>0;
+ const ready=ac?.state==='running'&&!failed157;
+ enable157.hidden=!on||ready;
+ enable157.textContent=failed157?'Riprova audio':'Attiva audio';
+ $('state157').textContent=!on?'Audio disattivato':ready?'Audio attivo':failed157?'Tocca Riprova audio. Controlla volume e modalità Silenzioso.':'Tocca Attiva audio per sentire il gioco.';
+}
+function playSession157(){
+ try{if(navigator.audioSession&&navigator.audioSession.type!=='playback')navigator.audioSession.type='playback'}catch{}
+}
+function startAudio(gesture=false){
+ if(!$('audioOn').checked||!Number($('audioVol').value)||document.hidden)return;
+ try{
+  playSession157();
+  if(!ac||ac.state==='closed'){
+   const ctx=new (window.AudioContext||window.webkitAudioContext)();
+   ac=ctx;wind12=null;primed157=false;
+   master=ctx.createGain();master.gain.value=0;master.connect(ctx.destination);
+   ctx.onstatechange=()=>{if(ac!==ctx)return;if(ctx.state==='running')failed157=false;status157()}
+  }
+  const ctx=ac;
+  if(ctx.state!=='running'){
+   const result=ctx.resume();
+   result?.then(()=>{if(ctx===ac)status157()}).catch(()=>{if(ctx===ac){failed157=true;status157()}})
+  }
+  if(gesture===true&&(!primed157||ctx.state!=='running')){
+   const src=ctx.createBufferSource();src.buffer=ctx.createBuffer(1,128,ctx.sampleRate);
+   src.connect(ctx.destination);src.start(0);primed157=true;
+   nextBreath=nextCar=0;monitor157(ctx)
+  }
+  status157()
+ }catch{failed157=true;status157()}
+}
+function unlock157(e){
+ if(!e.isTrusted||e.repeat||e.metaKey||e.ctrlKey||e.target===enable157||e.target===test157)return;
+ if(!primed157||ac?.state!=='running')startAudio(true)
+}
+for(const type of ['touchend','pointerup','click','keydown'])window.addEventListener(type,unlock157,{capture:true,passive:true});
+function restore157(){
+ if(!document.hidden&&ac&&primed157){startAudio();monitor157(ac);status157()}
+}
+document.addEventListener('visibilitychange',restore157);
+window.addEventListener('pageshow',restore157);window.addEventListener('focus',restore157);
+function check157(event){
+ $('audioOn').checked=true;
+ if(Number($('audioVol').value)===0)$('audioVol').value='55';
+ savePrefs();
+ if(ac&&(event?.currentTarget===test157||failed157||ac.state==='closed'||ac.state==='interrupted'||(primed157&&ac.state==='suspended'))){
+  stop153(job150,true);ac.onstatechange=null;
+  try{ac.close().catch(()=>{})}catch{}
+  ac=null;master=null;wind12=null;primed157=false
+ }
+ failed157=false;startAudio(true);
+ if(!ac)return;
+ const ctx=ac,t=ctx.currentTime;
+ for(const [delay,hz] of [[0,523.25],[.16,783.99]]){
+  const tone=ctx.createOscillator(),gain=ctx.createGain(),at=t+.025+delay;
+  tone.frequency.value=hz;gain.gain.setValueAtTime(0,at);
+  gain.gain.linearRampToValueAtTime(.32*Number($('audioVol').value)/100,at+.018);
+  gain.gain.exponentialRampToValueAtTime(.0001,at+.28);
+  tone.connect(gain);gain.connect(ctx.destination);tone.start(at);tone.stop(at+.29)
+ }
+ setTimeout(()=>{if(ctx===ac&&!document.hidden){failed157=ctx.state!=='running'||ctx.currentTime<=t;status157()}},900)
+}
+enable157.onclick=test157.onclick=check157;
+function change157(){
+ if($('audioOn').checked&&Number($('audioVol').value)>0)startAudio(true);
+ else{
+  if(ac&&master)master.gain.setTargetAtTime(0,ac.currentTime,.02);
+  stop153(job150,true);
+  try{if(navigator.audioSession?.type==='playback')navigator.audioSession.type='auto'}catch{}
+ }
+ status157()
+}
+$('audioOn').addEventListener('change',change157);$('audioVol').addEventListener('input',change157);
+status157();
 function sound(kind){if(!ac||ac.state!=='running'||!$('audioOn').checked)return;let t=ac.currentTime,d=kind==='car'?3:kind==='effort'?.55:1.15;let buf=ac.createBuffer(1,Math.floor(ac.sampleRate*d),ac.sampleRate),a=buf.getChannelData(0),smooth=0;for(let i=0;i<a.length;i++){smooth=.80*smooth+.20*(Math.random()*2-1);a[i]=smooth}let n=ac.createBufferSource(),filter=ac.createBiquadFilter(),g=ac.createGain();n.buffer=buf;filter.type='bandpass';filter.frequency.value=kind==='car'?150:kind==='effort'?450:720;filter.Q.value=.7;n.connect(filter);filter.connect(g);g.connect(master);g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(kind==='car'?.12:kind==='effort'?.30:.20,t+d*.30);g.gain.exponentialRampToValueAtTime(.001,t+d);n.start(t);n.stop(t+d);if(kind!=='breath'){let o=ac.createOscillator(),og=ac.createGain();o.type='triangle';o.frequency.setValueAtTime(kind==='car'?75:120,t);o.frequency.exponentialRampToValueAtTime(kind==='car'?45:78,t+d);og.gain.setValueAtTime(.001,t);og.gain.linearRampToValueAtTime(kind==='car'?.025:.045,t+d*.3);og.gain.exponentialRampToValueAtTime(.001,t+d);o.connect(og);og.connect(master);o.start(t);o.stop(t+d)}}
 let pose=0,camOrbit=0,bodyBank=0,prevMoving=false;function pivot(axis,angle,center){const q=C.Quaternion.fromAxisAngle(axis,angle),mat=C.Matrix3.fromQuaternion(q),v=C.Matrix3.multiplyByVector(mat,center,new C.Cartesian3());return new C.TranslationRotationScale(C.Cartesian3.subtract(center,v,new C.Cartesian3()),q,new C.Cartesian3(1,1,1));}
 const armorNames=["Vesuvio \u00b7 scarlatto e oro", "Maestrale \u00b7 blu e acquamarina", "Aurora \u00b7 avorio e oro", "Eclisse \u00b7 antracite e argento"];let activeArmor=window.bacoliSuit??0,swapStart=-1,swapTo=activeArmor,swapApplied=false;function armorUI(){ $('armorName').textContent=armorNames[activeArmor].split(' · ')[0];document.querySelectorAll('.armorChoice').forEach(b=>b.classList.toggle('active',Number(b.dataset.armor)===activeArmor));}armorUI();savePrefs();document.querySelectorAll('.armorChoice').forEach(b=>b.onclick=()=>{let idx=Number(b.dataset.armor);if(idx===activeArmor||swapStart>=0)return;startAudio();swapStart=performance.now();swapTo=idx;swapApplied=false;$('arsenal').open=false;$('armorStatus').textContent='Trasformazione in corso…';$('armorFx').classList.remove('fire');void $('armorFx').offsetWidth;$('armorFx').classList.add('fire');});window.addEventListener("pointerdown",startAudio,{once:true});let idleSince=performance.now(),nextGlance=performance.now()+22000,glanceStart=-1;function smooth(x){x=Math.max(0,Math.min(1,x));return x*x*(3-2*x)};hide();
@@ -8212,8 +8304,8 @@ function town150(id){
 }
 
 const cases150=[
- ['Dal finestrino','Via Lido Miliscola',14.069632,40.788939,-.12367,'Un solo lancio. Da quale auto è uscito il sacchetto nero?'],
- ['Parcheggio abusivo','Lungolago · Via Miseno',14.078196,40.795055,-.06,'Individua chi riceve una banconota dal finestrino. Un solo scambio.'],
+ ['Acchiappa l’incivile','Via Lido Miliscola',14.069632,40.788939,-.12367,'Un solo lancio. Da quale auto è uscito il sacchetto nero?'],
+ ['Acchiappa il parcheggiatore abusivo','Lungolago · Via Miseno',14.078196,40.795055,-.06,'Individua chi riceve una banconota dal finestrino. Un solo scambio.'],
  ['Una strada a regola d’arte','Via Risorgimento',14.077577,40.800966,-1.81216,'Ispeziona la traccia della fibra e fai ripristinare il manto.']
 ];
 let job150=null,renderer150=null;
@@ -8244,8 +8336,12 @@ $('auto151').onchange=()=>{try{localStorage.setItem('josi.auto151',$('auto151').
 function reset151(){
  cue151=0;document.body.classList.remove('sense151');$('pulse151').hidden=$('signal151').hidden=true
 }
+function pan157(){
+ const g=ac.createGain();g.pan={value:0,setTargetAtTime(){}};return g
+}
 function bus153(j){
  if(!ac||ac.state!=='running'||!$('audioOn').checked)return null;
+ if(j.audio&&j.audio.context!==ac)stop153(j,true);
  if(!j.audio){j.audio=ac.createGain();j.audio.connect(ac.destination)}
  j.audio.gain.setTargetAtTime(Number($('audioVol').value)/100,ac.currentTime,.025);
  return j.audio
@@ -8257,7 +8353,7 @@ function chatter156(j){
  const sources=[],now=ac.currentTime;
  // Layer changing vowel resonances and short breaths into a wordless crowd.
  for(let i=0;i<10;i++){
-  const src=ac.createOscillator(),amp=ac.createGain(),pan=ac.createStereoPanner();
+  const src=ac.createOscillator(),amp=ac.createGain(),pan=(ac.createStereoPanner?ac.createStereoPanner():pan157());
   const base=(i%2?175:106)*(1+Math.random()*.32);
   src.type='sawtooth';src.connect(amp);amp.gain.value=0;
   pan.pan.value=i<2?(i?-.33:.33):Math.random()*1.8-.9;pan.connect(gain);
@@ -8300,7 +8396,7 @@ function motors153(j,time){
  const bus=bus153(j);if(!bus){stop153(j,true);return}
  const t=ac.currentTime;
  if(!j.engines)j.engines=j.order.map((rank,i)=>{
-  const o=ac.createOscillator(),g=ac.createGain(),filter=ac.createBiquadFilter(),pan=ac.createStereoPanner();
+  const o=ac.createOscillator(),g=ac.createGain(),filter=ac.createBiquadFilter(),pan=(ac.createStereoPanner?ac.createStereoPanner():pan157());
   o.type='sawtooth';filter.type='lowpass';filter.Q.value=1.6;g.gain.value=0;
   o.connect(filter);filter.connect(g);g.connect(pan);pan.connect(bus);o.start();return {o,g,filter,pan}
  });
@@ -8335,7 +8431,7 @@ function fx153(j,kind){
  const yay=kind==='cheer';
  for(let i=0;i<15;i++){
   const start=t+.21*Math.random(),dur=1.1+.92*Math.random(),hz=(yay?178:103)*(1+Math.random()*.84);
-  const o=ac.createOscillator(),g=ac.createGain(),p=ac.createStereoPanner();
+  const o=ac.createOscillator(),g=ac.createGain(),p=(ac.createStereoPanner?ac.createStereoPanner():pan157());
   p.pan.value=Math.random()*1.8-.9;p.connect(bus);
   o.type='sawtooth';o.frequency.setValueAtTime(hz,start);
   o.frequency.exponentialRampToValueAtTime(hz*(yay?1.64:1.13),start+.23);
@@ -8523,7 +8619,7 @@ function answer151(i){
  $('score150').textContent='+'+j.points+' punti';
  $('leave150').disabled=false;$('pause150').disabled=true;
  say150(ok?'Hai visto bene!':'Risposta sbagliata',(ok?'Esatto! ':'Fai più attenzione ai finestrini la prossima volta. ')+'Era l’auto '+colors151[j.subject]+'.',[[j.home?'Sala operativa':'Torna al volo',()=>close150()]],100);
- $('log150').textContent='Dal finestrino · Totale '+saved150('totale')+' punti'
+ $('log150').textContent='Acchiappa l’incivile · Totale '+saved150('totale')+' punti'
 }
 function mix155(list){
  for(let i=list.length-1;i>0;i--){const k=Math.floor(Math.random()*(i+1));[list[i],list[k]]=[list[k],list[i]]}
@@ -9017,7 +9113,7 @@ const aim141=eye141+(rig141.pitch-eye141)*fit141;
 const elev=aim141+(1.558-aim141)*topMix;
 const roll=-motion.roll*(first?.115:.074)*Math.cos(first?0:orbit);
 const zoomFactor=lens.zoomNow*(1+lens.lag);
- let bodyLook=glance*2.35; if(swapStart>=0){let elapsed=now-swapStart;if(!swapApplied&&elapsed>=650){activeArmor=swapTo;armorUI();savePrefs();saveJ();swapApplied=true;}if(elapsed>=1650){swapStart=-1;$('armorFx').classList.remove('fire');$('armorStatus').textContent='Costume attivo: '+armorNames[activeArmor];}}if(!load9.waiting&&ac&&master){master.gain.setTargetAtTime($('audioOn').checked?Number($('audioVol').value)/100:0,ac.currentTime,.12);if(now>nextBreath){sound('breath');nextBreath=now+12000+Math.random()*16000}if(now>nextCar&&h<350){sound('car');nextCar=now+18000+Math.random()*26000}if((moving&&!prevMoving||v>0)&&now-lastEffort>9000){sound('effort');lastEffort=now}}prevMoving=moving;const frame=C.Transforms.eastNorthUpToFixedFrame(p),camHeading=heading+orbit;
+ let bodyLook=glance*2.35; if(swapStart>=0){let elapsed=now-swapStart;if(!swapApplied&&elapsed>=650){activeArmor=swapTo;armorUI();savePrefs();saveJ();swapApplied=true;}if(elapsed>=1650){swapStart=-1;$('armorFx').classList.remove('fire');$('armorStatus').textContent='Costume attivo: '+armorNames[activeArmor];}}if(!load9.waiting&&ac?.state==="running"&&master){master.gain.setTargetAtTime($('audioOn').checked?Number($('audioVol').value)/100:0,ac.currentTime,.12);if(now>nextBreath){sound('breath');nextBreath=now+12000+Math.random()*16000}if(now>nextCar&&h<350){sound('car');nextCar=now+18000+Math.random()*26000}if((moving&&!prevMoving||v>0)&&now-lastEffort>9000){sound('effort');lastEffort=now}}prevMoving=moving;const frame=C.Transforms.eastNorthUpToFixedFrame(p),camHeading=heading+orbit;
 const changing=motion.speed>.12||Math.abs(motion.spin)>.003||!!lens.pointer||Math.abs(lens.zoomNow-lens.zoom)>.002||Math.abs(camOrbit-orbitTarget)>.003||!!tourB;
  if(changing)lastMoveB=now;
  tuneB(load9.waiting||now-lastMoveB<450);
