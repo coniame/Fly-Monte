@@ -335,76 +335,108 @@ function createPilot(canvas){
  [0x145383,0x0b2548,0x78eee1,0x0c2442,0x0a5266,0x79eee0],
  [0xebe2cb,0x773143,0xe5ae48,0x522333,0x841737,0xf0c678],
  [0x242636,0x101324,0xb0b9cf,0x10111a,0x141321,0x98425b]];
- const trunk=[[-.16,.092,.084],[-.116,.153,.102],[-.05,.156,.118],[.02,.148,.113],[.095,.148,.121],[.16,.163,.129],[.24,.194,.143],[.317,.217,.151],[.377,.215,.136],[.416,.188,.113],[.455,.114,.092],[.47,.077,.075]];
- shell(chest,suitCloth,trunk,.95);
+ const trunk=[[-.164,.085,.081],[-.113,.158,.103],[-.048,.154,.118],[.009,.143,.109],[.07,.142,.104],[.137,.154,.107],[.204,.176,.117],[.268,.202,.128],[.33,.218,.135],[.384,.215,.129],[.412,.194,.115],[.439,.15,.096],[.46,.096,.081],[.47,.077,.075]];
+ const G=k=>Math.exp(-k*k);
+ function surf(x,y,extra=0){
+  const [,w,d]=interp(trunk,y),a=abs(x),r=a/w;
+  const base=d*Math.sqrt(Math.max(0,1-r*r));
+  const sternum=G(a/.013);
+  const pec=.032*G((a-.089)/.089)*G((y-.324+.04*a)/.062)*(1-.66*sternum);
+  const lower=.008*G((y-.263-.55*(a-.06)**2)/.011)*G((a-.085)/.09);
+  const collar=.008*G((y-.405+.12*a)/.014)*G((a-.084)/.083);
+  let core=0;
+  for(const [cy,width,depth] of [[.23,.046,.014],[.167,.048,.016],[.104,.044,.014],[.043,.038,.009]]){
+   const f=(a-width)/width,b=(y-cy+.095*a)/.033;
+   core+=depth*Math.exp(-.84*(f*f*f*f+b*b*b*b))
+  }
+  const oblique=.012*G((a-.104-.19*(y-.12))/.026)*G((y-.14)/.096);
+  return base+extra+(pec-lower+collar+core+oblique-.003*sternum*G((y-.194)/.174))*clamp((1-r)*5)
+ }
+ mesh(chest,grid(112,100,(u,v)=>{
+  const y=mix(-.164,.47,v),[,w,d]=interp(trunk,y),t=(u-.5)*2*pi,x=w*sin(t);
+  return [x,y,cos(t)>0?surf(x,y):d*cos(t)*(1+.095*G((abs(x)-.096)/.06)*G((y-.32)/.11))]
+ }),suitCloth);
  shell(chest,sideCloth,[[.436,.116,.095],[.463,.086,.084],[.492,.071,.071]],.94);
  shell(chest,trim,[[.483,.075,.075],[.489,.073,.073]]);
  shell(chest,waist,[[-.037,.16,.122],[.007,.155,.119]],.94);
  for(const y of [-.036,.003])shell(chest,trim,[[y,.16,.124],[y+.005,.16,.124]],.94);
  ball(chest,trim,0,-.013,.124,.038,.028,.009);
- function surf(x,y,extra=0){
-  const [,w,d]=interp(trunk,y);return d*Math.pow(Math.max(.04,1-Math.pow(abs(x)/w,2.1)),.475)+extra
- }
  const front=group(chest);
  for(const side of [-1,1]){
-  for(const [m,w,delta] of [[sideCloth,.044,0],[trim,.006,-.022]]){
-   mesh(chest,grid(3,27,(u,v)=>{
-    const y=.009+.395*v,x=side*(interp(trunk,y)[1]*.83-.021*sin(pi*v)+w*(u-.5)+delta);
+  for(const [m,w,delta] of [[sideCloth,.034,0],[trim,.004,-.017]]){
+   mesh(chest,grid(6,54,(u,v)=>{
+    const y=.009+.395*v,x=side*(interp(trunk,y)[1]*.83-.014*sin(pi*v)+w*(u-.5)+delta);
     return [x,y,surf(x,y,.002)]
    }),m)
   }
  }
- const flag=[0x00874c,0xfffbec,0xb1001b].map(c=>knit(c));
- // Viewer's left is the wearer's right.
- for(let i=0;i<3;i++){
-  mesh(chest,grid(5,54,(u,v)=>{
-   const a=((u+i)/3-.5)*.084,x=.134-.286*v+a*.85,y=-.032+.458*v+a*.53;
-   return [x,y,surf(x,y,.009+.0013*cos(a*138))]
-  }),flag[i])
- }
- const knot=group(chest,.141,-.026,.061);knot.rotation.z=.18;
- for(let i=0;i<3;i++){ball(knot,flag[2-i],0,0,i*.006,.035-i*.009,.035-i*.009,.012)}
- for(const side of [-1,1])for(let i=0;i<3;i++)mesh(knot,grid(2,9,(u,v)=>[side*.036*v+((i+u)/3-.5)*.039,-.126*v,.009+.015*sin(v*3)]),flag[i]);
- // A flat double-stitched J, following the curvature of the torso.
- for(const [m,w,z] of [[ink,.061,.014],[thread,.045,.019]]){
-  mesh(front,grid(6,50,(u,v)=>{
-   const t=v*50,r=(u-.5)*w,a=Math.max(0,t-20)*pi/30;
-   const x=-.009+(.054+r)*cos(a),y=t<20?.384-t*.005:.284-(.054+r)*sin(a);
-   return [x,y,surf(x,y,z)]
+ // The emblem follows the fabric. The strap has its own surface and a rolled edge.
+ const emblem=(x,y,d)=>{
+  x=.65*x;y=.359+.65*(y-.302);
+  return [x,y,surf(x,y,d)]
+ };
+ for(const [m,w,z] of [[ink,.061,.0016],[thread,.045,.0028]]){
+  mesh(front,grid(10,64,(u,v)=>{
+   const t=v*64,r=(u-.5)*w,a=Math.max(0,t-24)*pi/40;
+   return emblem(-.009+(.054+r)*cos(a),t<24?.384-t*.1/24:.284-(.054+r)*sin(a),z)
   }),m);
-  mesh(front,grid(14,3,(u,v)=>{const x=.01+(u-.5)*(.101+w),y=.383+(v-.5)*w*.77;return [x,y,surf(x,y,z+.0008)]}),m)
+  mesh(front,grid(32,7,(u,v)=>emblem(.01+(u-.5)*(.101+w),.383+(v-.5)*w*.77,z+.0006)),m)
  }
- // Two woven borders keep the red stripe legible on a red suit.
- for(const d of [-1,1])mesh(chest,grid(2,54,(u,v)=>{
-   const a=d*(.042+u*.004),x=.134-.286*v+a*.85,y=-.032+.458*v+a*.53;
-   return [x,y,surf(x,y,.009+.0013*cos(a*138))]
- }),ink)
+ const sash=group(chest),flag=[0x007842,0xfffcf1,0xb1001b].map(c=>knit(c));
+ function ribbon(a,v){
+  const x=.136-.294*v-.051*sin(pi*v)+a*.82,y=-.028+.461*v+a*.49;
+  let z=surf(x,y,.011+.0018*cos(112*a));
+  for(const b of [-.016,.016])z=Math.max(z,surf(x+b,y,.006));
+  const shoulder=1-((x+.214)/.093)**2-((y-.365)/.094)**2;
+  if(shoulder>0)z=Math.max(z,.098*Math.sqrt(shoulder)+.009);
+  if(y<.022)z=Math.max(z,.137*Math.sqrt(Math.max(.12,1-(x/.169)**2)));
+  return [x,y,z]
+ }
+ for(let i=0;i<3;i++)mesh(sash,grid(6,72,(u,v)=>ribbon(((u+i)/3-.5)*.074,v)),flag[i]);
+ for(const d of [-1,1]){
+  mesh(sash,grid(3,72,(u,v)=>ribbon(d*(.037+u*.0028),v)),ink);
+  mesh(sash,grid(2,72,(u,v)=>{const p=ribbon(d*.0398,v);p[2]-=u*.005;return p}),ink)
+ }
+ const knot=group(sash,.138,-.026,.092);knot.rotation.z=.18;
+ for(let i=0;i<3;i++){ball(knot,flag[2-i],0,0,i*.006,.032-i*.009,.032-i*.009,.011)}
+ for(const side of [-1,1])for(let i=0;i<3;i++)mesh(knot,grid(2,9,(u,v)=>[side*.036*v+((i+u)/3-.5)*.039,-.126*v,.009+.019*sin(v*3)]),flag[i]);
+ function muscle(node,m,profile,sculpt){
+  mesh(node,grid(44,48,(u,v)=>{
+   const y=mix(profile[0][0],profile.at(-1)[0],v),[,w,d,cx,cz]=interp(profile,y);
+   const phi=2*pi*(u-.5),a=sin(phi),b=cos(phi),k=sculpt(y,a,b);
+   return [cx+w*a*k,y,cz+d*b*k]
+  }),m)
+ }
  const accents=[];
  for(const s of [-1,1]){
   const arm=group(chest,s*.212,.363,0),elbow=group(arm,0,-.307,0),wrist=group(elbow,0,-.266,0);
-  ball(arm,suitCloth,0,.002,0,.077,.08,.083);
+  const upper=[[-.333,.003,.004,0,0],[-.304,.046,.048,0,0],[-.266,.051,.055,0,-.002],[-.216,.061,.067,0,.001],[-.162,.065,.072,0,.005],[-.11,.065,.068,0,0],[-.068,.073,.076,s*.004,0],[-.02,.087,.089,s*.004,0],[.019,.083,.086,-s*.005,0],[.056,.059,.063,-s*.013,0],[.078,.002,.003,-s*.022,0]];
+  muscle(arm,suitCloth,upper,(y,a,b)=>1+.18*G((y+.177)/.062)*G((b-1)/.32)+.14*G((y+.148)/.078)*G((b+1)/.46)-.056*G((y+.093+.014*b)/.016)+.05*G((y+.016)/.052)*a*s);
   const designBands=Array.from({length:4},()=>group(arm));accents.push(designBands);
   for(let n=0;n<4;n++){
    const band=designBands[n];
    for(let j=0;j<[1,2,3,1][n];j++){
-    const low=-.104-.015*j;
-    shell(band,n===3?sideCloth:trim,[[low,.072,.077,0,0,n===1?.03:.008],[low+(n===3?.035:.007),.073,.078,0,0,n===1?.03:.008]],.97)
+    const low=-.099-.012*j;
+    mesh(band,grid(44,4,(u,v)=>{
+     const t=(u-.5)*2*pi,a=sin(t),b=cos(t),y=low+v*(n===3?.021:.005)+(n===1?.018:.007)*a*s;
+     const [,w,d,cx,cz]=interp(upper,y);
+     const k=1.026+.18*G((y+.177)/.062)*G((b-1)/.32)+.14*G((y+.148)/.078)*G((b+1)/.46)-.056*G((y+.093+.014*b)/.016)+.05*G((y+.016)/.052)*a*s;
+     return [cx+w*a*k,y,cz+d*b*k]
+    }),n===3?sideCloth:trim)
    }
   }
-  shell(arm,suitCloth,[[-.313,.047,.05],[-.243,.056,.055],[-.16,.068,.074],[-.098,.067,.071],[-.03,.076,.078],[.018,.072,.077]],.98);
   ball(elbow,suitCloth,0,0,0,.05,.052,.054);
   shell(elbow,suitCloth,[[-.253,.037,.04],[-.16,.047,.049],[-.085,.06,.062],[-.026,.054,.056],[.012,.046,.048]],.96);
-  shell(elbow,bootCloth,[[-.277,.037,.04],[-.226,.041,.045],[-.102,.062,.066],[-.074,.063,.067]],.94);
-  shell(elbow,trim,[[-.095,.063,.067],[-.08,.065,.068]],.96);
+  muscle(elbow,bootCloth,[[-.277,.037,.04,0,0],[-.224,.042,.044,0,0],[-.157,.054,.056,-s*.004,0],[-.102,.064,.067,-s*.003,0],[-.074,.061,.065,0,0]],(y,a,b)=>1+.09*G((y+.137)/.044)*G((a*s-.56)/.47));
+  shell(elbow,trim,[[-.091,.066,.069],[-.079,.065,.068]],.96);
   ball(wrist,bootCloth,0,-.047,.001,.038,.066,.044);
   for(let i=0;i<4;i++)ball(wrist,bootCloth,.003,-.083,(i-1.5)*.019,.031,.033,.012,12);
   ball(wrist,bootCloth,-s*.025,-.054,.031,.017,.041,.019,14).rotation.x=.47;
   const leg=group(body,s*.089,-.088,0),knee=group(leg,0,-.416,0),ankle=group(knee,0,-.395,0);
-  ball(leg,sideCloth,0,.015,0,.088,.103,.106);
-  shell(leg,sideCloth,[[-.423,.055,.058],[-.363,.062,.069],[-.288,.072,.082],[-.153,.086,.099],[-.062,.087,.104],[.043,.08,.09]],.97);
+  muscle(leg,sideCloth,[[-.445,.008,.01,0,0],[-.409,.055,.059,0,0],[-.36,.06,.067,0,.003],[-.302,.069,.077,0,.004],[-.2,.081,.092,s*.003,.006],[-.118,.088,.102,0,.002],[-.049,.091,.106,0,0],[.024,.084,.093,0,0],[.086,.034,.04,0,0]],(y,a,b)=>1+.14*G((y+.224)/.112)*G((b-.99)/.2)+.18*G((y+.319)/.056)*G((a*s+.58)/.36)*Math.max(0,b)+.11*G((y+.204)/.097)*G((a*s-.82)/.33)+.09*G((y+.163)/.09)*G((b+1)/.43));
   ball(knee,sideCloth,0,0,.004,.058,.068,.066);
   shell(knee,sideCloth,[[-.371,.044,.044],[-.15,.064,.071,0,-.014],[-.06,.058,.061],[.01,.056,.06]],.95);
-  shell(knee,bootCloth,[[-.409,.049,.054],[-.317,.044,.055],[-.183,.063,.071,0,-.014],[-.113,.069,.077,0,-.01],[-.061,.064,.068]],.94);
+  muscle(knee,bootCloth,[[-.409,.049,.054,0,0],[-.319,.042,.046,0,0],[-.23,.049,.061,0,-.009],[-.163,.063,.078,-s*.003,-.014],[-.117,.067,.077,0,-.01],[-.061,.064,.068,0,0]],(y,a,b)=>1+.125*G((y+.155+.023*a*s)/.054)*G((b+.85)/.46)+.05*G(a/.26)*Math.max(0,b));
   shell(knee,trim,[[-.079,.066,.071],[-.064,.066,.071]]);
   ball(ankle,bootCloth,0,-.021,.04,.055,.062,.113);
   ball(ankle,waist,0,-.068,.046,.056,.022,.118);
