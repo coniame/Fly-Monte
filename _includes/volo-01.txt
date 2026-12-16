@@ -218,14 +218,14 @@ function createPilot(canvas){
  const portrait=new T.TextureLoader().load(document.getElementById('skinAtlas').src,()=>{skinReady=true},undefined,()=>{load9.fail('Impossibile leggere la texture del volto.')});portrait.colorSpace=T.SRGBColorSpace;portrait.anisotropy=4;
  const face=mat(0xffffff,0,.62,{map:portrait,bumpMap:portrait,bumpScale:.000055});
  const weights=[];
- const outline=[[0,1,1,-.012],[15,111,30,-.012],[45,189,49,-.011],[95,270,66,-.01],[170,350,83,-.009],[265,418,97,-.007],[370,459,104,-.005],[462,476,106,-.004],[555,478,102,-.003],[670,464,101,-.004],[748,448,98,-.004],[820,437,93,.001],[918,416,83,.009],[1015,381,67,.022],[1075,348,54,.034],[1130,270,44,.044],[1180,173,29,.056],[1200,76,15,.063],[1208,1,1,.064]];
+ const outline=[[0,1,1,-.012],[15,111,30,-.012],[45,189,49,-.011],[95,270,66,-.01],[170,350,83,-.009],[265,418,97,-.007],[370,459,104,-.005],[462,476,106,-.004],[555,484,103,-.003],[670,486,103,-.004],[748,481,101,-.004],[820,470,98,.001],[918,444,88,.009],[1015,396,72,.022],[1075,355,57,.034],[1130,270,44,.044],[1180,173,29,.056],[1200,76,15,.063],[1208,1,1,.064]];
  const skull=grid(136,128,(u,v)=>{
   const py=(1-v)*1208,a=(u-.5)*2*pi,[,w,d,cz]=interp(outline,py),x=sin(a)*w,ax=abs(x),c=cos(a);
   function gauss(x0,y0,dx,dy){return Math.exp(-(((ax-x0)/dx)**2+((py-y0)/dy)**2))}
   let z=cz+d*.001*Math.sign(c)*Math.pow(abs(c),c<0?1:.72);
-  if(c>0)z+=clamp(c*4)*(.018*gauss(0,645,68,155)+.020*gauss(0,740,77,57)+.011*gauss(96,747,54,39)-.006*gauss(72,781,40,18)
-   +.007*gauss(205,470,173,55)-.009*gauss(210,555,127,59)+.007*gauss(208,552,65,28)+.009*gauss(303,680,119,89)
-   +.010*gauss(0,850,222,101)+.005*gauss(0,912,174,23)-.003*gauss(0,889,201,10)+.013*gauss(0,1081,191,85)-.003*gauss(280,829,46,74));
+  if(c>0)z+=clamp(c*4)*(.013*gauss(0,643,82,160)+.016*gauss(0,729,97,74)+.008*gauss(96,747,62,47)-.006*gauss(72,781,40,18)
+   +.004*gauss(205,470,173,55)-.006*gauss(210,555,127,59)+.007*gauss(208,552,65,28)+.009*gauss(303,680,119,89)
+   +.012*gauss(0,850,232,114)+.005*gauss(0,912,174,23)-.003*gauss(0,889,201,10)+.009*gauss(0,1081,211,95)-.003*gauss(280,829,46,74));
   weights.push(clamp((c-.13)/.37)*clamp(py/70)*clamp((1208-py)/57));
   return [x*.000190,(740-py)*.000193,z,(624+x)/1254,1-py/1254]
  });
@@ -245,7 +245,7 @@ function createPilot(canvas){
  skull.morphTargetsRelative=true;
  skull.morphAttributes.position=targetShapes.map(arr=>new T.Float32BufferAttribute(arr,3));
  // Map the original portrait on the sculpt, keeping expression targets in rig space.
- const marksJ=[[0,116,363,.21],[208,171,364,.25],[390,242,364,.235],[470,271,365,.225],[554,295,365,.221],[686,332,365,.243],[747,346,365,.25],[814,362,365,.25],[889,384,365,.266],[1020,428,365,.27],[1120,467,365,.28],[1208,490,365,.28]];
+ const marksJ=[[0,116,363,.21],[208,171,364,.25],[390,242,364,.235],[470,271,365,.225],[554,295,365,.215],[686,332,365,.23],[747,346,365,.234],[814,362,365,.234],[889,384,365,.238],[1020,428,365,.249],[1120,467,365,.26],[1208,490,365,.26]];
  for(let i=0;i<uv.count;i++){
   const x=uv.getX(i)*1254-624,y=(1-uv.getY(i))*1254;
   const [,row,centre,k]=interp(marksJ,y);
@@ -257,7 +257,7 @@ function createPilot(canvas){
   s.vertexShader='attribute float maskFace; varying float vFace;\n'+s.vertexShader.replace('#include <begin_vertex>','#include <begin_vertex>\nvFace=maskFace;');
   s.fragmentShader='varying float vFace; uniform float uLid;\n'+s.fragmentShader.replace('#include <map_fragment>',`
   #include <map_fragment>
-  vec2 photo=vec2(vMapUv.x*822.,(1.-vMapUv.y)*660.); vec2 texel=vec2(624.+(photo.x-365.)/.221,554.+(photo.y-295.)/.285);
+  vec2 photo=vec2(vMapUv.x*822.,(1.-vMapUv.y)*660.); vec2 texel=vec2(624.+(photo.x-365.)/.215,554.+(photo.y-295.)/.285);
   float leftEye=step(texel.x,614.);
   float center=mix(837.,399.,leftEye);
   float xEye=(texel.x-center)/119.;
@@ -272,7 +272,7 @@ function createPilot(canvas){
   float lash=(1.-smoothstep(1.,4.,abs(yEye-upper)))*span*lid;
   diffuseColor.rgb=mix(diffuseColor.rgb,skinSample*(1.-.17*smoothstep(-29.,10.,yEye)),cover);
   diffuseColor.rgb*=1.-.65*lash;
-  diffuseColor.rgb=mix(vec3(.41,.146,.069),diffuseColor.rgb*.72,smoothstep(0.,1.,vFace));
+  diffuseColor.rgb=mix(vec3(.41,.146,.069),diffuseColor.rgb*.84,smoothstep(0.,1.,vFace));
   `).replaceAll('bumpScale *','vFace * bumpScale *');
  };
  // Super Josi. Crown and flowing, tapered locks share the moving head frame.
@@ -280,7 +280,7 @@ function createPilot(canvas){
   let seedJ=81672;
   const rand=()=>((seedJ=Math.imul(seedJ,1664525)+1013904223>>>0)/4294967296);
   const brown=mat(0x21171a,.025,.51,{side:T.DoubleSide});
-  const line=a=>205+43*(1-cos(a*3.4)) + 487*clamp((abs(a)-.57)/.99)+128*clamp(abs(a)-1.51);
+  const line=a=>185+38*(1-cos(a*3.4)) + 487*clamp((abs(a)-.57)/.99)+128*clamp(abs(a)-1.51);
   const crownPoint=(a,y,puff)=>{
    const [,w,d,z]=interp(outline,y),cs=cos(a);
    return [sin(a)*w*.00019*(1+puff),.026+((740-y)*.000193-.026)*(1+puff),z+d*.001*Math.sign(cs)*Math.pow(abs(cs),cs<0?1:.72)*(1+puff)]
@@ -290,13 +290,13 @@ function createPilot(canvas){
    return crownPoint(a,(1-v)*line(a),.108+.019*sin(a*22+v*3)+.020*cos(12*a-v*4))
   }),brown);
   // Individual ring sections are elliptical. A single indexed mesh keeps the draw cost low.
-  const N=innerWidth<600?112:158, R=28,K=6, locks=[],indices=[],rgb=[],points=new Float32Array(N*(R+1)*K*3);
+  const N=innerWidth<600?144:218, R=28,K=6, locks=[],indices=[],rgb=[],points=new Float32Array(N*(R+1)*K*3);
   const shades=[0x160f12,0x211718,0x2d1f1b,0x3e2d25,0x241919,0x171318,0x302423];
   for(let n=0;n<N;n++){
-   const sign=n%2?1:-1,q=(Math.floor(n/2)+rand())/(N/2),a=sign*(.79+q*2.35);
-   const phi=rand()*6.28, fringe=q<.13, fine=n%4===0, width=(fine?.0021:.0086)*(.62+rand()*.65);
-   const end=fringe?446:545+q*183+rand()*74, sweep=rand()*.055;
-   const length=.41+rand()*.16+q*.087-(fringe?.035:0),puff=.13+rand()*.136;
+   const sign=n%2?1:-1,q=(Math.floor(n/2)+rand())/(N/2),a=sign*(1.02+q*2.11);
+   const phi=rand()*6.28, fringe=q<.13, fine=n%4===0, width=(fine?.0017:.0056)*(.62+rand()*.65);
+   const end=fringe?520:545+q*183+rand()*74, sweep=rand()*.039;
+   const length=.41+rand()*.16+q*.087-(fringe?.035:0),puff=.109+rand()*.097;
    const color=new T.Color(shades[Math.floor(rand()*shades.length)]);
    const scalp=[];
    for(let j=0;j<=9;j++){
@@ -305,10 +305,10 @@ function createPilot(canvas){
     const y=18+(end-18)*u**1.63;
     const c=crownPoint(ang,y,puff+.025*sin(8*u+phi));
     if(q<.43){
-     const root=crownPoint(sign*.05,228-196*q/.43,.132);
+     const root=crownPoint(sign*.05,204-168*q/.43,.132);
      const f=(1-u)**4;
      for(let k=0;k<3;k++)c[k]=mix(c[k],root[k],f);
-     c[1]+=.012*sin(pi*u);
+     c[1]+=.006*sin(pi*u);
     }
     scalp.push(c);
    }
@@ -323,7 +323,7 @@ function createPilot(canvas){
   }
   const geo=new T.BufferGeometry(),attr=new T.Float32BufferAttribute(points,3);
   geo.setAttribute('position',attr);geo.setAttribute('color',new T.Float32BufferAttribute(rgb,3));geo.setIndex(indices);
-  const hair=mesh(head,geo,mat(0xffffff,.02,.425,{vertexColors:true,side:T.DoubleSide}));
+  const hair=mesh(head,geo,mat(0xffffff,.015,.57,{vertexColors:true,side:T.DoubleSide}));
   hair.userData.soft=true;hair.frustumCulled=false;
   const tau=pi*2, ringX=Array.from({length:K},(_,k)=>cos(k*tau/K)),ringY=ringX.map((_,k)=>sin(k*tau/K));
   let gust=0,tilt=0;
@@ -341,10 +341,10 @@ function createPilot(canvas){
      const pitch=flow*1.52+.16+.095*sin(wave)+.05*hot-.065*brake;
      const lateral=(.070+.076*flow)*sin(wave)+.021*cos(t*4.4-9*v+a*2)-.20*tilt;
      const curl=.014*sin(13*v+phi-t*2.6)+.008*sin(22*v+phi+t*2);
-     let x=root[0]+sa*h*(.054+sweep+.045*flow)+lateral*m+curl*h;
+     let x=root[0]+sa*h*(.023+sweep+.067*flow)+lateral*m+curl*h;
      let y=root[1]-length*v*cos(pitch)+m*(.044+.06*flow)*sin(wave*1.27+phi*.28);
      let z=root[2]-length*v*sin(pitch)-(.077+.045*flow)*h+.018*h*cos(12*v+phi-t*3);
-     if(fringe){x+=sign*.035*h;z+=.033*h*(1-flow)}
+     if(fringe){x+=sign*.017*h;z+=.033*h*(1-flow)}
      // Deflect locks around the raised shoulder guards and the back of the collar.
      const angle=1.39*fly,cs=cos(angle),sn=sin(angle);
      y+=h*flow*(.173-.028*ca+.024*sin(wave));
@@ -885,7 +885,7 @@ function failPilot(e){
  byId('renderState').style.display='block';byId('renderState').textContent='Modalità compatibile';
 }
 const demoFlight=new FlightDynamics();
-let demoTime=0,demoPosition={lat:40.79344,lon:14.07219,h:180};
+let demoTime=0,demoPosition={lat:40.80114,lon:14.07918,h:180};
 function demoStep(dt){
  demoTime+=dt;
  if(demoTime>=13.5){demoTime=0;demoFlight.reset()}
@@ -903,7 +903,7 @@ document.querySelectorAll('[data-mood]').forEach(b=>b.onclick=()=>faceChoice(+b.
 function setMode(m){
  byId('faceMoods').hidden=m!==3;
  demoTime=0;demoFlight.reset();byId('demo8').hidden=m!==4;
- if(m===4){demoPosition={lat:40.79344,lon:14.07219,h:180};justOpened=true}
+ if(m===4){demoPosition={lat:40.80114,lon:14.07918,h:180};justOpened=true}
 
  mode=m;angle=[.4,.91,2.18,.06,2.22,.16][m];elevation=[.07,-.17,.39,.01,.31,.072][m];zoom=1;
  byId('poseLabel').textContent=['Sospensione','Volo orizzontale','Spinta massima','Primo piano','Dimostrazione','Busto'][m];
