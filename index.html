@@ -46,7 +46,7 @@ body.waiting9.studying #studio{z-index:70}
   <div id="runway9" role="progressbar" aria-label="Preparazione del volo" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0"><div id="fill9"></div></div>
   <div id="stats10"><div id="phase9" role="status">Avvio del simulatore…</div><div id="percent9">0%</div></div>
   <div id="tileB"></div><div id="actions10"><div id="actions9" hidden><a style="color:#aff4e4" href="https://coniame.github.io/Fly-Monte/bacoli/offline/">Scenario offline</a> <button id="again9">Riprova</button><button id="base9" hidden>Usa mappa base</button><button id="studio9">Pilota 3D</button></div></div>
-  <div id="mark9">Bacoli　 ·　 600 m　 ·　 1.0.1-B</div>
+  <div id="mark9">Bacoli　 ·　 600 m　 ·　 1.0.2-B</div>
  </div>
 </div>
 <script>document.body.classList.add('waiting9')</script>
@@ -368,7 +368,7 @@ window.bacoliGo=function(){
 load9.begin('base');
 const statusEl=document.getElementById("status"); const loadBtn=document.getElementById("load"); loadBtn.onclick=()=>{statusEl.textContent="Motore grafico non ancora disponibile. Controlla Internet e usa un browser completo (Chrome, Edge o Safari), non l’anteprima del file."};
 function loadScript(url){return new Promise((resolve,reject)=>{const s=document.createElement("script");s.src=url;const timer=setTimeout(()=>{s.remove();reject(new Error("Timeout CDN"));},18000);s.onload=()=>{clearTimeout(timer);resolve()};s.onerror=()=>{clearTimeout(timer);reject(new Error("CDN non raggiungibile"))};document.head.appendChild(s)})}
-(async()=>{window.CESIUM_BASE_URL="https://cesium.com/downloads/cesiumjs/releases/1.123/Build/Cesium/";try{await loadScript(window.CESIUM_BASE_URL+"Cesium.js")}catch(e){window.CESIUM_BASE_URL="https://cdn.jsdelivr.net/npm/cesium@1.123.0/Build/Cesium/";document.querySelector('link[rel="stylesheet"]').href=window.CESIUM_BASE_URL+"Widgets/widgets.css";await loadScript(window.CESIUM_BASE_URL+"Cesium.js")}if(!window.Cesium)throw Error("Cesium non disponibile");
+(async()=>{window.CESIUM_BASE_URL="https://cesium.com/downloads/cesiumjs/releases/1.123/Build/Cesium/";if(!window.Cesium)try{await loadScript(window.CESIUM_BASE_URL+"Cesium.js")}catch(e){window.CESIUM_BASE_URL="https://cdn.jsdelivr.net/npm/cesium@1.123.0/Build/Cesium/";document.querySelector('link[rel="stylesheet"]').href=window.CESIUM_BASE_URL+"Widgets/widgets.css";await loadScript(window.CESIUM_BASE_URL+"Cesium.js")}if(!window.Cesium)throw Error("Cesium non disponibile");
 await (async()=>{if(!window.Cesium){document.getElementById('error').textContent='Cesium non caricato: controlla la connessione.';return;}const C=Cesium,$=id=>document.getElementById(id);let target=null,marker=null; let lat=40.80,lon=14.08,h=600,heading=0,first=false,tiles=[],busy=false;const keys=new Set();// For local HTML the simple 16×16 ellipsoid grids can be built on the page.
 // Keep the original ion terrain provider and all streamed 3D tiles independent.
 function baseTerrain(){
@@ -381,6 +381,49 @@ function baseTerrain(){
  }
  return terrain
 }
+function bacoliChart(){
+ const data=JSON.parse($('streetData92').textContent);
+ const chart=new C.UrlTemplateImageryProvider({url:'local/{z}/{x}/{y}',tilingScheme:new C.GeographicTilingScheme(),maximumLevel:16,credit:new C.Credit('Strade e acque © <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> · OpenFreeMap · OpenMapTiles',true)});
+ const cells=Object.entries(data).map(([id,t])=>{
+  const [x,y]=id.split('-').map(Number);
+  const path=(a,p)=>{p.moveTo(a[0],a[1]);for(let j=2;j<a.length;j+=2)p.lineTo(a[j],a[j+1])};
+  const roads=Array.from({length:5},()=>new Path2D()),water=new Path2D();
+  for(const [k,a] of t.r)path(a,roads[k]);
+  for(const poly of t.w)for(const a of poly){path(a,water);water.closePath()}
+  return {x,y,roads,water,n:t.n}
+ });
+ chart.requestImage=(x,y,z)=>{
+  const canvas=document.createElement('canvas');canvas.width=canvas.height=256;
+  const g=canvas.getContext('2d'),n=2**z,pi=Math.PI;
+  g.fillStyle='#567c8c';g.fillRect(0,0,256,256);
+  const row=j=>(.5-Math.atan(Math.sinh(pi*(1-2*j/16384)))/pi)*n*256-y*256;
+  const w=n/32;
+  for(const t of cells){
+   const l=t.x*w-x*256,b=row(t.y),h=row(t.y+1)-b;
+   if(l>256||l+w<0||b>256||b+h<0)continue;
+   g.save();g.translate(l,b);g.scale(w/4096,h/4096);g.beginPath();g.rect(-.5,-.5,4097,4097);g.clip();
+   g.fillStyle='#91b79d';g.fillRect(-1,-1,4098,4098);
+   g.fillStyle='#167994';g.fill(t.water,'evenodd');g.strokeStyle='#a5e5dd';g.lineWidth=4;g.stroke(t.water);
+   if(z>=10){
+    g.lineJoin=g.lineCap='round';
+    for(const border of [true,false])for(let i=0;i<5;i++){
+     g.lineWidth=Math.max([3,8,13,19,24][i],2300/w)+(border?4:0);
+     g.strokeStyle=border?'#678b7a':i>=3?'#ffe4a1':'#f5f4dd';g.stroke(t.roads[i])
+    }
+    if(z>=15)for(const [name,k,a] of t.n){
+     if(!name||k<2||a.length<4)continue;
+     const j=a.length-2,dx=a[j]-a[0],dy=a[j+1]-a[1];
+     if(Math.hypot(dx,dy)<name.length*15)continue;
+     g.save();g.translate((a[j]+a[0])/2,(a[j+1]+a[1])/2);g.rotate(Math.atan2(dy,dx)+(dx<0?pi:0));
+     g.font='bold 23px sans-serif';g.textAlign='center';g.lineWidth=5;g.strokeStyle='#f8f6df';g.fillStyle='#25434a';g.strokeText(name,0,6);g.fillText(name,0,6);g.restore()
+    }
+   }
+   g.restore()
+  }
+  return Promise.resolve(canvas)
+ };
+ return chart
+}
 const online=location.origin==='https://coniame.github.io';
 if(online){C.Ion.defaultServer='https://fly-monte-ion.coniamep.workers.dev/';C.Ion.defaultAccessToken=''}
 const viewer=new C.Viewer('world',{skyBox:false,skyAtmosphere:false,shadows:false,msaaSamples:1,creditContainer:$('creditsB'),terrainProvider:baseTerrain(),baseLayer:false,animation:false,timeline:false,geocoder:false,homeButton:false,sceneModePicker:false,baseLayerPicker:false,navigationHelpButton:false,fullscreenButton:false,selectionIndicator:false,infoBox:false,showRenderLoopErrors:false});const scene=viewer.scene;
@@ -390,7 +433,7 @@ scene.renderError.addEventListener(()=>{if(load9.waiting)load9.fail("Errore di r
 viewer.useBrowserRecommendedResolution=true;viewer.resolutionScale=scaleB0();scene.msaaSamples=1;scene.postProcessStages.fxaa.enabled=true;
 scene.fog.enabled=false;scene.globe.enableLighting=false;scene.globe.showGroundAtmosphere=false;if(scene.skyAtmosphere)scene.skyAtmosphere.show=false;
 scene.highDynamicRange=false;viewer.shadows=false;scene.backgroundColor=C.Color.fromCssColorString('#83b9d8');scene.requestRenderMode=true;scene.maximumRenderTimeChange=Infinity;
-scene.screenSpaceCameraController.enableInputs=false;scene.globe.depthTestAgainstTerrain=false;const osm=viewer.imageryLayers.addImageryProvider(new C.OpenStreetMapImageryProvider({url:'https://tile.openstreetmap.org/'}));osm.show=!online;let cameraMode=0;
+scene.screenSpaceCameraController.enableInputs=false;scene.globe.depthTestAgainstTerrain=false;const osm=viewer.imageryLayers.addImageryProvider(bacoliChart());osm.show=!online;let cameraMode=0;
 const motion=new FlightDynamics();
 function googleOptions(){return optionsB()}
 let inMotionB=true,tourB=null,lastMoveB=0,lastHudB=0,prevB=null;
@@ -517,7 +560,7 @@ async function startMap94(source){
    scene.globe.show=false;
   }
   if(set){trackB(set);scene.primitives.add(set);tiles.push(set);applyQuality()}
-  $('status').textContent=source==='google'?'Scenario Google 3D attivo.':location.origin!=='https://coniame.github.io'?'Mappa di base attiva · Piazza Marconi, Bacoli.':'Google 3D non disponibile. Mappa base attiva.';
+  $('status').textContent=source==='google'?'Scenario Google 3D attivo.':location.origin!=='https://coniame.github.io'?'Carta locale di Bacoli · Strade e acque':'Google 3D non disponibile. Mappa base attiva.';
   load9.watch(source,set)
  }catch(e){
   if(!current())return;

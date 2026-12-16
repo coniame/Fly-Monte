@@ -661,7 +661,7 @@ const load9=(()=>{
     const globe=scene.globe,visible=globe._surface?._tilesToRender;
     if(visible){
      let painted=0,sharp=0,level=-1,near=-1;
-     const minLevel=elapsed<6500?12:10;
+     const minLevel=elapsed<18000?14:12;
      for(const tile of visible){
       let z=-1;
       for(const q of tile.data?.imagery||[]){
