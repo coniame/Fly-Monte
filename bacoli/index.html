@@ -1385,7 +1385,7 @@ body.waiting9.studying #studio{z-index:70}
   <div id="runway9" role="progressbar" aria-label="Preparazione del volo" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0"><div id="fill9"></div></div>
   <div id="stats10"><div id="phase9" role="status">Avvio del simulatore…</div><div id="percent9">0%</div></div>
   <div id="tileB"></div><div id="actions10"><div id="actions9" hidden><a style="color:#aff4e4" href="https://coniame.github.io/Fly-Monte/bacoli/offline/">Scenario offline</a> <button id="again9">Riprova</button><button id="base9" hidden>Usa mappa base</button><button id="studio9">Pilota 3D</button></div></div>
-  <div id="mark9">Bacoli　 ·　 600 m　 ·　 1.2.3-B</div>
+  <div id="mark9">Bacoli　 ·　 600 m　 ·　 1.3.0-B</div>
  </div>
 </div>
 <script>document.body.classList.add('waiting9')</script>
@@ -1419,19 +1419,19 @@ body.waiting9 #landmarks93,body.studying #landmarks93,body:has(#config:not([styl
 }
 </style>
 <div id="landmarks93" aria-hidden="true"></div>
-<canvas id="heroCanvas" aria-hidden="true"></canvas><div id="armorFx"></div><div id="bootNotice" role="status"></div><details class="panel" id="arsenal"><summary>Costumi · <span id="armorName">Vesuvio</span></summary><div id="armorGrid"><button class="armorChoice" data-armor="0"><b class="jColor">J</b><span>Vesuvio · scarlatto e oro</span></button><button class="armorChoice" data-armor="1"><b class="jColor">J</b><span>Maestrale · blu e acquamarina</span></button><button class="armorChoice" data-armor="2"><b class="jColor">J</b><span>Aurora · avorio e oro</span></button><button class="armorChoice" data-armor="3"><b class="jColor">J</b><span>Eclisse · antracite e argento</span></button></div><small id="armorStatus">Seleziona un costume o apri Pilota 3D per ruotarlo.</small></details><div class="panel" id="hud"><img id="portrait" alt="J" src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 42 42'%3E%3Crect width='42' height='42' fill='%23091927'/%3E%3Cpath fill='none' stroke='%23ffdc83' stroke-width='5' d='M14 9H32M26 9V25A7 7 0 0 1 12 25'/%3E%3C/svg%3E"><h1>BACOLI · SUPER JOSI</h1><div id="metrics"><span><small>QUOTA · M</small><b id="alt8">180</b></span><span><small>VEL. · KM/H</small><b id="speed8">0</b></span><span><small>ROTTA</small><b id="bearing8">000°</b></span></div><div id="rail8"><i id="bar8"></i></div><span id="coords"></span><span id="flightMode">SOSPENSIONE</span><span id="renderState">Grafica Cesium</span></div><section class="panel" id="nav"><details><summary>Destinazione / pilota automatico</summary><div style="font-size:11px;color:#99e3d5;margin:10px 0 5px">SORVOLI · partenza diretta</div><div style="display:flex;flex-wrap:wrap;gap:4px;margin-bottom:8px" id="toursB"></div><div id="sitesMenu93"><select aria-label="Luoghi di Bacoli" id="place93"><option value="">Luoghi di Bacoli</option></select><button id="go93" disabled>Vola</button></div><button id="hqB" style="width:100%;margin:5px 0;color:#ffdf91">Rientra al Municipio · Piazza Marconi</button><input id="address" placeholder="Via, numero civico" aria-label="Via e numero civico"><input id="town" value="Bacoli" aria-label="Comune"><button id="search">Cerca</button> <button id="cancelNav">Annulla volo</button><div id="navmsg">Cerca un indirizzo, poi seleziona il risultato.</div><div id="results"></div><small>Ricerca: Photon / © OpenStreetMap contributors</small><small class="source93">Cartografia · <a target="_blank" rel="noopener" href="https://openfreemap.org/">OpenFreeMap</a> · <a target="_blank" rel="noopener" href="https://www.openstreetmap.org/copyright">© OpenStreetMap</a></small></details></section><button id="toggle">Impostazioni</button><section class="panel" id="config"><h1>Configurazione volo</h1><button id="pilotInfo" class="inspectButton">Pilota 3D　·　Prova il volo</button><p>Google 3D · Bacoli</p><button id="load" hidden>Riprova Google 3D</button><p id="status">Avvio del motore grafico… Se questo messaggio non cambia, apri il file in un browser completo con JavaScript attivo.</p><details id="help8" open><summary>Comandi di volo</summary>
+<canvas id="heroCanvas" aria-hidden="true"></canvas><div id="armorFx"></div><div id="bootNotice" role="status"></div><details class="panel" id="arsenal"><summary>Costumi · <span id="armorName">Vesuvio</span></summary><div id="armorGrid"><button class="armorChoice" data-armor="0"><b class="jColor">J</b><span>Vesuvio · scarlatto e oro</span></button><button class="armorChoice" data-armor="1"><b class="jColor">J</b><span>Maestrale · blu e acquamarina</span></button><button class="armorChoice" data-armor="2"><b class="jColor">J</b><span>Aurora · avorio e oro</span></button><button class="armorChoice" data-armor="3"><b class="jColor">J</b><span>Eclisse · antracite e argento</span></button></div><small id="armorStatus">Seleziona un costume o apri Pilota 3D per ruotarlo.</small></details><div class="panel" id="hud"><img id="portrait" alt="J" src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 42 42'%3E%3Crect width='42' height='42' fill='%23091927'/%3E%3Cpath fill='none' stroke='%23ffdc83' stroke-width='5' d='M14 9H32M26 9V25A7 7 0 0 1 12 25'/%3E%3C/svg%3E"><h1>BACOLI · SUPER JOSI</h1><div id="metrics"><span><small>QUOTA · M</small><b id="alt8">180</b></span><span><small>VEL. · KM/H</small><b id="speed8">0</b></span><span><small>SUOLO · M</small><b id="agl130">—</b></span><span><small>ROTTA</small><b id="bearing8">000°</b></span></div><div id="rail8"><i id="bar8"></i></div><span id="coords"></span><span id="flightMode">SOSPENSIONE</span><span id="renderState">Grafica Cesium</span></div><section class="panel" id="nav"><details><summary>Destinazione / pilota automatico</summary><div style="font-size:11px;color:#99e3d5;margin:10px 0 5px">SORVOLI · partenza diretta</div><div style="display:flex;flex-wrap:wrap;gap:4px;margin-bottom:8px" id="toursB"></div><div id="sitesMenu93"><select aria-label="Luoghi di Bacoli" id="place93"><option value="">Luoghi di Bacoli</option></select><button id="go93" disabled>Vola</button></div><button id="hqB" style="width:100%;margin:5px 0;color:#ffdf91">Rientra al Municipio · Piazza Marconi</button><input id="address" placeholder="Via, numero civico" aria-label="Via e numero civico"><input id="town" value="Bacoli" aria-label="Comune"><button id="search">Cerca</button> <button id="cancelNav">Annulla volo</button><div id="navmsg">Cerca un indirizzo, poi seleziona il risultato.</div><div id="results"></div><small>Ricerca: Photon / © OpenStreetMap contributors</small><small class="source93">Cartografia · <a target="_blank" rel="noopener" href="https://openfreemap.org/">OpenFreeMap</a> · <a target="_blank" rel="noopener" href="https://www.openstreetmap.org/copyright">© OpenStreetMap</a></small></details></section><button id="toggle">Impostazioni</button><section class="panel" id="config"><h1>Configurazione volo</h1><button id="pilotInfo" class="inspectButton">Pilota 3D　·　Prova il volo</button><p>Google 3D · Bacoli</p><button id="load" hidden>Riprova Google 3D</button><p id="status">Avvio del motore grafico… Se questo messaggio non cambia, apri il file in un browser completo con JavaScript attivo.</p><details id="help8" open><summary>Comandi di volo</summary>
 <p><b>W/S</b> avanti e indietro · <b>A/D</b> di lato · <b>Q/E</b> virata · <b>Spazio/Ctrl</b> quota · <b>Shift</b> turbo.</p>
 <p>Rilascia i tasti per rallentare. Premi <b>F</b> o <b>Frena</b> per fermarti rapidamente.</p>
 <p><b>C</b> cambia angolo · <b>V</b> soggettiva · <b>P</b> pilota 3D e demo · <b>R</b> riparti.</p>
 <p>Le scritte rosse in volo durano pochi secondi. I rombi sulla mappa indicano i luoghi di Bacoli. Scegline uno in <b>Destinazione</b> e premi <b>Vola</b>.</p><p><b>O</b> vista dall’alto e distanza dal suolo. Premi di nuovo per tornare alla visuale precedente.</p><p><b>J</b> da fermo in terza persona, Super Josi si volta verso di te. <b>M</b> mostra o nasconde lo stradario. Il nome indica la strada più vicina entro 175 m. Tocca <b>N</b> per bloccare il nord o le quattro parentesi per ingrandire. <b>Esc</b> riduce la mappa. La linea tratteggiata indica il volo diretto verso la destinazione.</p><p>In terza persona trascina sul paesaggio per ruotare la visuale. Usa la rotellina per lo zoom e il doppio clic per tornare dietro al pilota.</p>
-<small>La quota è sul livello del mare. Le collisioni con edifici e terreno sono disattivate.</small></details><label><input id="remember" type="checkbox" checked> Ricorda le preferenze su questo browser</label><label><input type="checkbox" id="labels93" checked> Nomi dei luoghi in volo</label><fieldset id="fx122"><legend>Effetti e prestazioni</legend>
-<label><input id="shade12" type="checkbox" checked> Ombra sulla terraferma</label>
+<small>Quota indica i metri sul livello del mare. Suolo indica la distanza dalla superficie rilevata. <b>L</b> atterra su un tetto o uno spazio piano, interrompe la discesa o fa decollare Josi. A terra usa <b>WASD</b> per camminare, <b>Q/E</b> per girarti e <b>Spazio</b> per decollare. Il controllo ostacoli dipende dalla geometria 3D caricata.</small></details><label><input id="remember" type="checkbox" checked> Ricorda le preferenze su questo browser</label><label><input type="checkbox" id="labels93" checked> Nomi dei luoghi in volo</label><fieldset id="fx122"><legend>Effetti e prestazioni</legend>
+<label><input id="shade12" type="checkbox" checked> Ombra sulla terraferma</label><small>Si riattiva a ogni avvio.</small>
 <label><input id="jet122" type="checkbox" checked> Scie dai polsi</label>
 <label><input id="cinema12" type="checkbox" checked> Velocità e campo visivo</label>
 <label><input id="wind122" type="checkbox" checked> Rumore del vento</label>
 <small>X attiva o disattiva insieme scie e velocità.</small>
 <div><button type="button" id="light122">PC meno potente</button><button type="button" id="full122">Tutto attivo</button></div>
-<small id="hint122" role="status">Su PC meno potenti puoi disattivare gli effetti e ridurre il dettaglio 3D.</small></fieldset><label><input id="audioOn" type="checkbox" checked> Audio ambientale</label><label>Volume <input id="audioVol" type="range" min="0" max="100" value="22"></label><button id="forget">Cancella impostazioni salvate</button><p><small id="storageInfo"></small></p><button id="close">Inizia / chiudi</button></section><div id="touch" class="panel"><button data-k="KeyQ">↶</button><button data-k="KeyW">↑</button><button data-k="KeyE">↷</button><button data-k="KeyA">←</button><button data-k="KeyS">↓</button><button data-k="KeyD">→</button><button id="brake8" data-k="KeyF" title="F · Frenata rapida">Frena · F</button></div><div class="panel" id="vertical"><button data-k="Space">+ Quota</button><button data-k="ControlLeft">− Quota</button><button data-k="ShiftLeft">Turbo</button><button id="view">Visuale</button><button id="angleBtn" title="C · Cambia angolazione">Angolo</button><button id="reset">Riparti</button></div><div id="error"></div><style>
+<small id="hint122" role="status">Su PC meno potenti puoi disattivare gli effetti e ridurre il dettaglio 3D.</small></fieldset><label><input id="audioOn" type="checkbox" checked> Audio ambientale</label><label>Volume <input id="audioVol" type="range" min="0" max="100" value="22"></label><button id="forget">Cancella impostazioni salvate</button><p><small id="storageInfo"></small></p><button id="close">Inizia / chiudi</button></section><div id="touch" class="panel"><button data-k="KeyQ">↶</button><button data-k="KeyW">↑</button><button data-k="KeyE">↷</button><button data-k="KeyA">←</button><button data-k="KeyS">↓</button><button data-k="KeyD">→</button><button id="brake8" data-k="KeyF" title="F · Frenata rapida">Frena · F</button></div><div class="panel" id="vertical"><button data-k="Space">+ Quota</button><button data-k="ControlLeft">− Quota</button><button data-k="ShiftLeft">Turbo</button><button id="view">Visuale</button><button id="angleBtn" title="C · Cambia angolazione">Angolo</button><button id="reset">Riparti</button><button type="button" id="land130">Atterra · L</button></div><div id="error"></div><style>
 #visor92{--red:#ff3349;--pale:#ffc8cb;--ink:#180810;position:fixed;bottom:40px;right:127px;width:clamp(268px,22vw,344px);z-index:3;isolation:isolate;color:#fff4f3;user-select:none;filter:drop-shadow(0 3px 10px #08011070) drop-shadow(0 0 4px #ff1b3738);font:500 13px/1.2 system-ui,sans-serif}
 #visor92[hidden],body.waiting9 #visor92,body.studying #visor92,body:has(#config:not([style*="display: none"])) #visor92{display:none!important}
 #visor92 .rim92{background:linear-gradient(125deg,#ff858eaa,#ff273e80 23%,#ae163c40 54%,#ff384d90 90%);padding:1px;clip-path:polygon(15px 0,100% 0,100% calc(100% - 15px),calc(100% - 15px) 100%,0 100%,0 15px)}
@@ -2152,7 +2152,7 @@ body.studying #heroCanvas:active{cursor:grabbing}body.studying #studio{z-index:2
 <style>#hud{min-width:257px;width:257px}
 #hud h1{margin-bottom:7px}
 #portrait{height:31px;width:31px}
-#metrics{display:grid;grid-template-columns:1fr 1.15fr .7fr;gap:8px;clear:both}
+#land130{grid-column:1/-1;color:#a6f9e7;border:1px solid #79e7d788;background:#153e44;font-weight:650}#hud #metrics{display:grid;grid-template-columns:1fr 1fr 1fr .83fr;gap:3px;clear:both}
 #metrics small{font-size:9px;white-space:nowrap;letter-spacing:1px}
 #metrics b{font-size:23px}
 #bearing8{color:#c9e8fb}
@@ -2174,7 +2174,7 @@ body.studying #heroCanvas:active{cursor:grabbing}body.studying #studio{z-index:2
 @media(max-width:740px),(max-height:560px){
  #hud{width:187px;min-width:0;padding:9px;top:8px;left:8px}#hud #portrait{display:none}
  #hud h1{font-size:9px;letter-spacing:1px;margin-bottom:6px}
- #metrics{gap:4px}#metrics b{font-size:18px}#metrics small{font-size:8px;letter-spacing:.3px}
+ #hud #metrics small{font-size:7px;letter-spacing:0}#hud #metrics b{font-size:15px}#metrics small{font-size:8px;letter-spacing:.3px}
  #hud #coords,#hud #flightMode{font-size:8px}#nav{top:130px;width:187px;left:8px}
  #nav summary{font-size:11px}#nav:has(details[open]){width:min(270px,90vw);z-index:5}
  #demo8{top:13%;font-size:10px;padding:8px;min-width:185px}
@@ -6701,7 +6701,8 @@ function createPilot(canvas){
   const up=motion?.up??0;
   const spring=inspect&&mode===7?.5+.5*sin(t*3):clamp(abs(up)/14)*idle;
   const fitting=clamp(1-(t-changedAt)/.76);
-  const pose=idle*(1-braking)*salute;
+  const planted=motion?.feet130||0,gait=motion?.walk130||0,phase130=motion?.step130||0,crouch=motion?.bend130||0;
+  const pose=idle*(1-braking)*salute*(1-planted);
   for(const {s,arm,elbow,leg,knee,ankle} of limbs){
    arm.rotation.z+=s*(pose*.60+spring*.36+fitting*.47);
    elbow.rotation.z-=s*pose*1.86;
@@ -6710,6 +6711,21 @@ function createPilot(canvas){
    leg.rotation.x-=spring*(s<0?.65:.19);
    knee.rotation.x+=spring*(s<0?1.06:.44);
    ankle.rotation.x+=spring*.21;
+  }
+  if(planted||crouch){
+   yaw.position.y*=1-planted;
+   yaw.position.y+=.023*gait*Math.abs(sin(phase130))-.17*crouch;
+   chest.rotation.x+=.34*crouch+.08*gait;
+   chest.rotation.y+=.085*gait*sin(phase130);
+   head.rotation.x-=.21*crouch;
+   for(const {s:q,arm,elbow,leg,knee,ankle} of limbs){
+    const stride=q*sin(phase130)*gait,lift=Math.max(0,q*cos(phase130))*gait;
+    leg.rotation.x=mix(leg.rotation.x,-.045-.41*stride-.26*lift,planted)-.64*crouch;
+    leg.rotation.z=mix(leg.rotation.z,q*.055,planted);
+    knee.rotation.x=mix(knee.rotation.x,.09+.48*lift,planted)+1.28*crouch;
+    ankle.rotation.x=mix(ankle.rotation.x,-leg.rotation.x-knee.rotation.x+.19*lift,planted);
+    arm.rotation.x+=.37*stride+.58*crouch;elbow.rotation.x-=.22*gait+.19*crouch
+   }
   }
   mantle.scale.x=1+.22*fitting+.075*pose;
   thread.emissiveIntensity=.33+1.6*fitting+.35*pose;
@@ -7155,7 +7171,7 @@ function centerCamera(){opening123=0;if(overhead)setTop(false);
 function stepCamera(){
  cameraMode=lens.free?0:(cameraMode+1)%3;centerCamera();if(first)toggleView()
 }
-function reset(){if(tourB)viewer.camera.cancelFlight();
+function reset(){stop130();if(tourB)viewer.camera.cancelFlight();
  keys.clear();cameraMode=0;camOrbit=0;centerCamera();
  Object.assign(lens,{lag:0,tilt:0,lagYaw:0,zoomNow:1});
  labels93?.reset?.();motion.reset();stopNav('Volo manuale');lat=40.80114;lon=14.07918;h=180;heading=0;
@@ -7257,8 +7273,9 @@ document.body.append(badgeB);badgeB.hidden=true;
 let badgeTimerB;
 window.addEventListener('keydown',e=>{
  if(e.repeat||e.ctrlKey||e.altKey||e.metaKey||load9.waiting||inspecting||introJ||!$('baseJ').hidden||e.target.closest?.('input,textarea,select,[contenteditable]'))return;
+ if(e.code==='KeyL'){toggle130();return}
  if(e.code==='KeyO')setTop(!overhead);
- if(e.code==='KeyJ'&&!first&&swapStart<0&&motion.speed<.4&&glanceStart<0){
+ if(e.code==='KeyJ'&&mode130==='air'&&!first&&swapStart<0&&motion.speed<.4&&glanceStart<0){
   glanceStart=performance.now();nextGlance=glanceStart+35000
  }
  if(e.code==='KeyX'){
@@ -7273,7 +7290,7 @@ window.addEventListener('keydown',e=>{
  }
 });
 const storageKey='fly-bacoli.preferences';
-function savePrefs(){try{if(!$('remember').checked){localStorage.removeItem(storageKey);return}localStorage.setItem(storageKey,JSON.stringify({jet:$('jet122').checked,wind:$('wind122').checked,cinema:$('cinema12').checked,shade:$('shade12').checked,quality:quality.value,labels:$('labels93').checked,audio:$('audioOn').checked,volume:$('audioVol').value,town:$('town').value,armor:activeArmor}));$('storageInfo').textContent='Preferenze memorizzate su questo browser.'}catch(e){$('storageInfo').textContent='Memoria locale non disponibile: usa sempre lo stesso browser e percorso del file.'}}
+function savePrefs(){try{if(!$('remember').checked){localStorage.removeItem(storageKey);return}localStorage.setItem(storageKey,JSON.stringify({jet:$('jet122').checked,wind:$('wind122').checked,cinema:$('cinema12').checked,quality:quality.value,labels:$('labels93').checked,audio:$('audioOn').checked,volume:$('audioVol').value,town:$('town').value,armor:activeArmor}));$('storageInfo').textContent='Preferenze memorizzate su questo browser.'}catch(e){$('storageInfo').textContent='Memoria locale non disponibile: usa sempre lo stesso browser e percorso del file.'}}
 let prefs={};try{prefs=JSON.parse(localStorage.getItem(storageKey)||'{}')||{}}catch(e){};
 if('token' in Object(prefs)||'source' in Object(prefs)){
  delete prefs.token;delete prefs.source;
@@ -7291,7 +7308,7 @@ function effects122(on){
 $('light122').onclick=()=>effects122(false);
 $('full122').onclick=()=>effects122(true);
 
-$('shade12').checked=prefs.shade??true;
+$('shade12').checked=true;
 for(const id of ['jet122','wind122','cinema12','shade12','remember','labels93','audioOn','audioVol','town'])$(id).addEventListener('change',savePrefs);$('forget').onclick=()=>{try{localStorage.removeItem(storageKey)}catch(e){} $('remember').checked=false;$('storageInfo').textContent='Preferenze cancellate.'};applyQuality();
 function stopNav(msg){if(tourB)viewer.camera.cancelFlight();target=null;if(marker){viewer.entities.remove(marker);marker=null}if(msg)$('navmsg').textContent=msg;}
 for(const [name,y,x,bearing] of [
@@ -7395,7 +7412,8 @@ function shadow12(g,now){
  if(h>500){shadowState='Scendi con Ctrl';return}
  const google=load9.source==='google';
  const east=111320*Math.cos(lat*Math.PI/180),north=111150;
- if(!google){ground12=0;lastGround12=-1e4}
+ if(mode130==='walk'){ground12=floor130;lastGround12=-1e4}
+ else if(!google){ground12=0;lastGround12=-1e4}
  else if(now-lastGround12>(motion.speed<.5?410:125)){
   lastGround12=now;
   const prior=Number.isFinite(ground12)?bound(h-ground12,0,240):0;
@@ -7404,11 +7422,18 @@ function shadow12(g,now){
   if(!Number.isFinite(height)&&scene.sampleHeightSupported){
    try{height=scene.sampleHeight(C.Cartographic.fromDegrees(lon+.205*prior/east,lat+.113*prior/north),undefined,.5)}catch{}
   }
-  if(!Number.isFinite(height)&&scene.pickPositionSupported&&topMix>.96){
+  if(!Number.isFinite(height)&&scene.pickPositionSupported){
    try{
     const probe=scene.cartesianToCanvasCoordinates(C.Cartesian3.fromDegrees(lon+.205*prior/east,lat+.113*prior/north,h-prior));
-    const hit=scene.pickPosition(probe||new C.Cartesian2(viewer.canvas.clientWidth*.5,viewer.canvas.clientHeight*.5));
-    if(hit)height=C.Cartographic.fromCartesian(hit).height
+    if(probe&&probe.x>=0&&probe.y>=0&&probe.x<viewer.canvas.clientWidth&&probe.y<viewer.canvas.clientHeight){
+     const hit=scene.pickPosition(probe);
+     if(hit){
+      const fix=C.Cartographic.fromCartesian(hit),dz=h-fix.height;
+      const dx=(C.Math.toDegrees(fix.longitude)-lon)*east-.205*dz;
+      const dy=(C.Math.toDegrees(fix.latitude)-lat)*north-.113*dz;
+      if(dz>0&&Math.hypot(dx,dy)<Math.max(1.5,dz*.26))height=fix.height
+     }
+    }
    }catch{}
   }
   if(Number.isFinite(height)){ground12=height;groundSeen=now}
@@ -7427,7 +7452,7 @@ function shadow12(g,now){
  const e=proj(x+1/east,y),n=proj(x,y+1/north);
  if(!e||!n)return;
  const metric=Math.max(Math.hypot(e.x-o.x,e.y-o.y),Math.hypot(n.x-o.x,n.y-o.y));
- const px=Math.min(220,Math.max(19,metric*1.32));
+ const px=Math.min(260,Math.max(19,metric*(1.32-.32*near130)));
  const scale=px/Math.max(.01,metric);
  if(!Number.isFinite(px)||metric<.5)return;
  e.x=o.x+(e.x-o.x)*scale;e.y=o.y+(e.y-o.y)*scale;
@@ -7508,6 +7533,156 @@ netReady=true;
 const flightButtons=[...document.querySelectorAll('[data-k]')];
 const homeJ=sites93[0],routeJ=[sites93[1],sites93[2],sites93.find(p=>p.short==='Castello di Baia'),homeJ];
 let introJ=0,verticalJ=null,firstJ=true,roofJ=85,scannedJ=0;
+let mode130='air',floor130,age130=0,from130=0,span130=0,step130=0,near130=0;
+let read130=-1e5,lastWalk130=-1e5,guard130=-1e5,blocked130=0,source130='';
+const foot130=.99;let wall130=null,walkDir130='';
+function tell130(msg){
+ badgeB.textContent=msg;badgeB.hidden=false;clearTimeout(badgeTimerB);
+ badgeTimerB=setTimeout(()=>badgeB.hidden=true,2300)
+}
+function sample130(x,y){
+ if(load9.source==='base')return 0;
+ let z;
+ try{if(scene.sampleHeightSupported)z=scene.sampleHeight(C.Cartographic.fromDegrees(x,y),undefined,.25)}catch{}
+ if(!Number.isFinite(z)&&scene.pickFromRay){
+  try{
+   const origin=C.Cartesian3.fromDegrees(x,y,Math.max(h+25,350));
+   const down=C.Cartesian3.negate(C.Ellipsoid.WGS84.geodeticSurfaceNormal(origin),new C.Cartesian3());
+   const hit=scene.pickFromRay(new C.Ray(origin,down),undefined,.25);
+   if(hit?.position)z=C.Cartographic.fromCartesian(hit.position).height
+  }catch{}
+ }
+ return Number.isFinite(z)&&z> -80&&z<1600?z:undefined
+}
+function footing130(x,y){
+ if(!landAt(x,y))return;
+ const z=sample130(x,y);
+ if(!Number.isFinite(z))return;
+ for(const [a,b] of [[.65,0],[-.65,0],[0,.65],[0,-.65]]){
+  const u=x+a/84200,v=y+b/111150;
+  if(!landAt(u,v))return;
+  const q=sample130(u,v);
+  if(!Number.isFinite(q)||Math.abs(q-z)>.42)return
+ }
+ return z
+}
+function stop130(){
+ mode130='air';wall130=null;blocked130=0;age130=step130=0;read130=guard130=-1e5;
+ motion.walk130=motion.bend130=motion.feet130=0;
+ $('land130').textContent='Atterra · L'
+}
+function stationary130(){
+ const dir=motion.heading;motion.reset();motion.heading=dir;keys.clear()
+}
+function launch130(){
+ stationary130();mode130='up';age130=0;from130=h;
+ $('land130').textContent='Decollo…'
+}
+function toggle130(){
+ if(load9.waiting||inspecting||introJ||verticalJ||tourB||!$('baseJ').hidden)return;
+ if(mode130==='up')return;
+ if(mode130==='walk'){launch130();return}
+ if(mode130==='down'){stop130();tell130('Discesa interrotta');return}
+ if(!landAt(lon,lat)){tell130('Cerca una zona sulla terraferma');return}
+ const z=footing130(lon,lat);
+ if(!Number.isFinite(z)){tell130('Cerca una superficie piana e libera');return}
+ if(h<z+.65){tell130('Sali prima di atterrare');return}
+ stopNav();stationary130();opening123=0;floor130=z;from130=h;
+ span130=bound(1.35+(h-z)/34,1.4,9);age130=0;mode130='down';
+ $('land130').textContent='Annulla · L';lastWalk130=-1e5
+}
+$('land130').onclick=toggle130;
+function obstacle130(pos,now){
+ if(load9.source==='base'||!scene.pickFromRay||motion.ground<.01||h>420)return false;
+ const d=Math.hypot((pos.lon-lon)*84200,(pos.lat-lat)*111150);
+ if(d<1e-5)return false;
+ const dx=(pos.lon-lon)*84200/d,dy=(pos.lat-lat)*111150/d;
+ const toward=wall130&&dx*wall130.x+dy*wall130.y>.8;
+ if(toward&&now<blocked130){
+  motion.n=motion.e=motion.speed=motion.ground=0;motion.phase='OSTACOLO';
+  return true
+ }
+ if(!toward&&now-guard130<95)return false;
+ guard130=now;wall130=null;
+ try{
+  const a=C.Cartesian3.fromDegrees(lon,lat,h),b=C.Cartesian3.fromDegrees(pos.lon,pos.lat,pos.h);
+  const ray=new C.Ray(a,C.Cartesian3.subtract(b,a,new C.Cartesian3()));
+  const hit=scene.pickFromRay(ray,undefined,.62);
+  if(hit?.position&&C.Cartesian3.distance(a,hit.position)<d+1.6+motion.speed*.16){
+   stationary130();stopNav();wall130={x:dx,y:dy};blocked130=now+350;motion.phase='OSTACOLO';
+   tell130('Ostacolo · Sali o cambia direzione');return true
+  }
+ }catch{}
+ return false
+}
+function stepGround130(dt,cmd,pos,now,locked){
+ dt=Math.min(.12,dt);
+ if(source130!==load9.source){source130=load9.source;stop130();floor130=undefined}
+ if(tourB||verticalJ){if(mode130!=='air')stop130();return false}
+ if(locked||load9.waiting)return false;
+ if(target&&mode130==='walk')launch130();
+ if(target&&mode130==='down')stop130();
+ if(mode130==='walk'&&cmd.v>0)launch130();
+ if(mode130==='down'&&(cmd.brake||cmd.v>0)){stop130();return false}
+ age130+=dt;
+ if(mode130==='down'){
+  if(now-lastWalk130>300||age130>=span130){
+   lastWalk130=now;
+   const next=age130>=span130?footing130(lon,lat):sample130(lon,lat);
+   if(!Number.isFinite(next)||next>pos.h+.4||Math.abs(next-floor130)>7){
+    stop130();tell130('Atterraggio sospeso · terreno incerto');return true
+   }
+   floor130=next
+  }
+  const u=ramp(0,span130,age130);pos.h=from130+(floor130+foot130-from130)*u;
+  motion.phase='ATTERRAGGIO';motion.bend130=.42*ramp(.82,1,u);motion.feet130=ramp(.72,1,u);
+  if(u>=1){mode130='walk';age130=0;$('land130').textContent='Decolla · L';tell130('A terra · WASD per camminare')}
+  return true
+ }
+ if(mode130==='up'){
+  const u=ramp(.26,1.68,age130);pos.h=from130+12*u;
+  motion.bend130=ramp(0,.25,age130)*(1-ramp(.25,.57,age130));
+  motion.feet130=1-ramp(.26,.65,age130);motion.phase='DECOLLO';
+  if(u>=1)stop130();
+  return true
+ }
+ if(mode130!=='walk')return false;
+ motion.heading=wrapAngle(motion.heading+cmd.r*1.65*dt);
+ const a=motion.heading,k=Math.hypot(cmd.f,cmd.s),speed=k&&!cmd.brake?(cmd.boost?3.2:1.75):0;
+ const d=dt*speed/(k||1);
+ const x=lon+d*(cmd.f*Math.sin(a)+cmd.s*Math.cos(a))/84200;
+ const y=lat+d*(cmd.f*Math.cos(a)-cmd.s*Math.sin(a))/111150;
+ let ok=now>=blocked130;
+ const dirKey=cmd.f+','+cmd.s;
+ if(walkDir130!==dirKey||now-lastWalk130>(speed?100:550)){
+  walkDir130=dirKey;
+  lastWalk130=now;
+  const u=x+(x-lon)*(.15/Math.max(.001,dt)),v=y+(y-lat)*(.15/Math.max(.001,dt));
+  const z=landAt(u,v)?sample130(u,v):undefined;
+  if(!Number.isFinite(z)||Math.abs(z-floor130)>.45){
+   if(speed)blocked130=now+110;ok=false
+  }else{floor130=z;blocked130=0;ok=true}
+ }
+ if(ok){pos.lon=x;pos.lat=y}
+ pos.h=follow(h,floor130+foot130,14,dt);
+ motion.ground=motion.speed=ok?speed:0;step130+=dt*motion.speed*4.55;
+ motion.feet130=1;motion.bend130=.42*(1-ramp(0,.33,age130));
+ motion.walk130=follow(motion.walk130||0,ok&&speed?1:0,12,dt);
+ motion.step130=step130;motion.relative=k?Math.atan2(cmd.s,cmd.f):motion.relative;
+ motion.phase=!ok&&speed?'BORDO O OSTACOLO':speed?'CAMMINATA':'A TERRA';
+ return true
+}
+function guardFlight130(pos,now){
+ if(obstacle130(pos,now)){pos.lon=lon;pos.lat=lat;pos.h=Math.max(h,pos.h);return}
+ if(now-read130>(motion.speed>.25?145:500)){
+  read130=now;floor130=sample130(pos.lon,pos.lat)
+ }
+ if(Number.isFinite(floor130)&&pos.h<floor130+1.45&&landAt(pos.lon,pos.lat)){
+  if(pos.h<floor130-1&&h>=floor130-1){pos.lon=lon;pos.lat=lat}
+  pos.h=floor130+1.45;motion.up=Math.max(0,motion.up);motion.phase='L · ATTERRA'
+ }
+}
+
 function saveJ(){
  if(runJ==='free')return;
  try{localStorage.setItem(slotJ,JSON.stringify({stage:stageJ,suit:activeArmor}))}catch{$('bootNotice').textContent='Salvataggio locale non disponibile'}
@@ -7570,7 +7745,9 @@ function movieJ(now){
 function missionJ(dt){
  if(verticalJ){
   const m=verticalJ;m.age+=dt;
-  const u=Math.min(1,m.age/(m.up?2.3:3.4));
+  const u=m.up?bound((m.age-.25)/2.05,0,1):Math.min(1,m.age/3.4);
+  motion.bend130=m.up?ramp(0,.24,m.age)*(1-ramp(.24,.58,m.age)):0;
+  motion.feet130=m.up?1-ramp(.24,.62,m.age):0;
   if(!m.up&&u<.65)m.end=roofHeightJ();
   h=m.start+(m.end-m.start)*u*u*(3-2*u);
   motion.phase=m.up?'DECOLLO':'ATTERRAGGIO';
@@ -7608,7 +7785,11 @@ const inputs={
 if(target&&(inputs.f||inputs.s||inputs.r||inputs.v||inputs.brake||motion.hard))stopNav('Pilota automatico disattivato. Controllo manuale.');
 if(tourB&&(inputs.f||inputs.s||inputs.r||inputs.v||inputs.brake||motion.hard))stopNav('Volo manuale');
 const locationNow={lat,lon,h};
-const arrived=!lockedJ&&!tourB&&motion.advance(dt,inputs,locationNow,target);
+const handled130=stepGround130(dt,inputs,locationNow,now,lockedJ);
+const free130=!lockedJ&&!tourB&&!handled130&&!load9.waiting;
+const arrived=free130&&motion.advance(dt,inputs,locationNow,target);
+if(free130)guardFlight130(locationNow,now);
+if(lockedJ&&verticalJ&&now-read130>420){read130=now;floor130=sample130(lon,lat)}
 if(tourB){
  const point=viewer.camera.positionCartographic;
  locationNow.lat=C.Math.toDegrees(point.latitude);locationNow.lon=C.Math.toDegrees(point.longitude);locationNow.h=point.height;
@@ -7629,7 +7810,7 @@ const v=motion.up/Math.max(15.6,Math.abs(motion.up)),r=motion.spin/1.3;
 let p=C.Cartesian3.fromDegrees(lon,lat,h);
 pose=-motion.fly*(1.535-.82*motion.grade)+motion.brake*.19;bodyBank=-motion.roll;
 for(const btn of flightButtons)btn.classList.toggle('held',keys.has(btn.dataset.k));
-if(moving||v||r)idleSince=now;if(moving||v||r){glanceStart=-1;nextGlance=now+22000;}if(now>=nextGlance&&glanceStart<0&&!first&&swapStart<0){glanceStart=now;nextGlance=now+35000+Math.random()*18000;}let glance=0;if(glanceStart>=0){let a=(now-glanceStart)/1000;glance=first?0:smooth(a/.9)*smooth((3.3-a)/.9);if(a>=3.3)glanceStart=-1;}const orbitTarget=lens.free?lens.yaw:[0,Math.PI/2,Math.PI][cameraMode];
+if(moving||v||r)idleSince=now;if(moving||v||r||mode130!=='air'){glanceStart=-1;nextGlance=now+22000;}if(now>=nextGlance&&glanceStart<0&&!first&&swapStart<0){glanceStart=now;nextGlance=now+35000+Math.random()*18000;}let glance=0;if(glanceStart>=0){let a=(now-glanceStart)/1000;glance=first?0:smooth(a/.9)*smooth((3.3-a)/.9);if(a>=3.3)glanceStart=-1;}const orbitTarget=lens.free?lens.yaw:[0,Math.PI/2,Math.PI][cameraMode];
 camOrbit+=wrapAngle(orbitTarget-camOrbit)*(-Math.expm1(-(lens.free?13:7)*dt));
 lens.zoomNow=follow(lens.zoomNow,lens.zoom,8,dt);
 lens.lagYaw=follow(lens.lagYaw,-motion.spin*.12*motion.fly,6,dt);
@@ -7640,11 +7821,12 @@ const rear=Math.max(0,Math.cos(orbit));
 if(first||lens.free||tourB||cameraMode||moving||!$('shade12').checked)opening123=0;
 const openingView=opening123>now;
 topMix=follow(topMix,overhead&&!tourB?1:openingView?ramp(0,1250,opening123-now):0,7,dt);
+near130=follow(near130,mode130==='walk'||mode130==='up'||mode130==='down'&&h-floor130<7?1:0,5,dt);
 const clearance123=Number.isFinite(ground12)?h-ground12:Infinity;
 const assist123=!first&&!tourB&&!lens.free&&!cameraMode&&$('shade12').checked&&clearance123>0&&clearance123<22&&landAt(lon,lat);
 low123=follow(low123,assist123?(1-ramp(11,22,clearance123))*(1-ramp(10,32,motion.speed)):0,3.8,dt);
 const normalElev=bound(.236+.41*bound((h-220)/380,0,1)+rear*(.132+.113*motion.fly)-.21*motion.grade*motion.fly*Math.cos(orbit)+lens.tilt,-.53,1.33);
-const aim123=normalElev+low123*Math.max(0,1.04-normalElev);
+const aim123=(normalElev+low123*Math.max(0,1.04-normalElev))*(1-near130)+near130*bound(.25+lens.tilt,.12,1.33);
 const elev=aim123+(1.558-aim123)*topMix;
 const roll=-motion.roll*(first?.115:.074)*Math.cos(first?0:orbit);
 const zoomFactor=lens.zoomNow*(1+lens.lag);
@@ -7652,9 +7834,10 @@ const zoomFactor=lens.zoomNow*(1+lens.lag);
 const changing=motion.speed>.12||Math.abs(motion.spin)>.003||!!lens.pointer||Math.abs(lens.zoomNow-lens.zoom)>.002||Math.abs(camOrbit-orbitTarget)>.003||!!tourB;
  if(changing)lastMoveB=now;
  tuneB(load9.waiting||now-lastMoveB<450);
-const radius=(10.76+low123*19*(1-topMix))*zoomFactor,horizontal=radius*Math.cos(elev);
+const walkRadius=bound(Math.max(innerWidth,innerHeight)*.866/(Math.min(innerWidth*1.06,innerHeight*.91,520)*.26),4.3,18);
+const radius=((10.76+low123*19*(1-topMix))*(1-near130)+near130*walkRadius)*zoomFactor,horizontal=radius*Math.cos(elev);
 const cameraHeight=Math.max(1.3-h,radius*Math.sin(elev));
-const offset=first?new C.Cartesian3(0,0,1.7):new C.Cartesian3(-Math.sin(camHeading)*horizontal,-Math.cos(camHeading)*horizontal,cameraHeight);
+const offset=first?new C.Cartesian3(0,0,1.7-near130*1.02):new C.Cartesian3(-Math.sin(camHeading)*horizontal,-Math.cos(camHeading)*horizontal,cameraHeight);
 const dest=C.Matrix4.multiplyByPoint(frame,offset,new C.Cartesian3());
 boostLens12=follow(boostLens12,$('cinema12').checked?motion.hot*5+motion.push*2:0,4,dt);
 const sig=[lat,lon,h,boostLens12*1e-3,camHeading,cameraHeight,horizontal,roll,motion.grade,first?1:0,motion.hot,motion.push];
@@ -7668,15 +7851,15 @@ if(load9.waiting)return;
 if(swapStart>=0){const xy=scene.cartesianToCanvasCoordinates(p);if(xy){$('armorFx').style.left=xy.x+'px';$('armorFx').style.top=xy.y+'px'}}
 if(pilot&&!first){
  canvas.style.display='block';
- try{pilot.draw({now,dt,idx:activeArmor,f,s,r,v,boost,glance,orbit,motion,viewPitch:Math.atan2(cameraHeight,horizontal),viewScale:zoomFactor*(1+.36*topMix+.23*low123*(1-topMix)),viewRoll:roll,swap:swapStart>=0?Math.sin(Math.PI*(now-swapStart)/1650):0})}
+ try{pilot.draw({now,dt,idx:activeArmor,f,s,r,v,boost,glance,orbit,motion,viewPitch:Math.atan2(cameraHeight,horizontal),viewScale:zoomFactor*(1+.36*topMix+.23*low123*(1-topMix)*(1-near130)),viewRoll:roll,swap:swapStart>=0?Math.sin(Math.PI*(now-swapStart)/1650):0})}
  catch(e){failPilot(e)}
 }else canvas.style.display='none';
 try{paint12(now,dt,orbit)}catch(err){if(!paint12.warned){console.warn('Effetti di volo',err);paint12.warned=true}}
 const displayMode=overhead&&!tourB?'DALL’ALTO · O':first?'SOGGETTIVA':lens.free?'LIBERA':['','LATO','FRONTE'][cameraMode];
 $('flightMode').textContent=(displayMode?displayMode+' · ':'')+(overhead&&!tourB?shadowState:motion.phase);
-const hint123=!first&&!overhead&&!tourB&&$('shade12').checked&&shadowState==='Ombra fuori campo';
-if(hint123)$('flightMode').textContent+=' · O per ombra';
+
 const kmh=Math.round(motion.speed*3.6);
+$('agl130').textContent=mode130==='walk'?'0':Number.isFinite(floor130)?String(Math.max(0,Math.round(h-floor130-foot130))):'—';
 $('alt8').textContent=Math.round(h);$('speed8').textContent=kmh;
 $('bearing8').textContent=String((Math.round((heading+motion.relative)*180/Math.PI)+360)%360).padStart(3,'0')+'°';
 $('bar8').style.transform='scaleX('+bound(motion.speed/85,0,1)+')';
