@@ -1385,7 +1385,7 @@ body.waiting9.studying #studio{z-index:70}
   <div id="runway9" role="progressbar" aria-label="Preparazione del volo" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0"><div id="fill9"></div></div>
   <div id="stats10"><div id="phase9" role="status">Avvio del simulatore…</div><div id="percent9">0%</div></div>
   <div id="tileB"></div><div id="actions10"><div id="actions9" hidden><a style="color:#aff4e4" href="https://coniame.github.io/Fly-Monte/bacoli/offline/">Scenario offline</a> <button id="again9">Riprova</button><button id="base9" hidden>Usa mappa base</button><button id="studio9">Pilota 3D</button></div></div>
-  <div id="mark9">Bacoli　 ·　 600 m　 ·　 1.2.1-B</div>
+  <div id="mark9">Bacoli　 ·　 600 m　 ·　 1.2.2-B</div>
  </div>
 </div>
 <script>document.body.classList.add('waiting9')</script>
@@ -1424,7 +1424,14 @@ body.waiting9 #landmarks93,body.studying #landmarks93,body:has(#config:not([styl
 <p>Rilascia i tasti per rallentare. Premi <b>F</b> o <b>Frena</b> per fermarti rapidamente.</p>
 <p><b>C</b> cambia angolo · <b>V</b> soggettiva · <b>P</b> pilota 3D e demo · <b>R</b> riparti.</p>
 <p>Le scritte rosse in volo durano pochi secondi. I rombi sulla mappa indicano i luoghi di Bacoli. Scegline uno in <b>Destinazione</b> e premi <b>Vola</b>.</p><p><b>O</b> vista dall’alto e distanza dal suolo. Premi di nuovo per tornare alla visuale precedente.</p><p><b>J</b> da fermo in terza persona, Super Josi si volta verso di te. <b>M</b> mostra o nasconde lo stradario. Il nome indica la strada più vicina entro 175 m. Tocca <b>N</b> per bloccare il nord o le quattro parentesi per ingrandire. <b>Esc</b> riduce la mappa. La linea tratteggiata indica il volo diretto verso la destinazione.</p><p>In terza persona trascina sul paesaggio per ruotare la visuale. Usa la rotellina per lo zoom e il doppio clic per tornare dietro al pilota.</p>
-<small>La quota è sul livello del mare. Le collisioni con edifici e terreno sono disattivate.</small></details><label><input id="remember" type="checkbox" checked> Ricorda le preferenze su questo browser</label><label><input type="checkbox" id="labels93" checked> Nomi dei luoghi in volo</label><label><input id="cinema12" type="checkbox" checked> Scie e velocità · X</label><label><input id="shade12" type="checkbox" checked> Ombra di Josi sulla terraferma</label><label><input id="audioOn" type="checkbox" checked> Audio ambientale</label><label>Volume <input id="audioVol" type="range" min="0" max="100" value="22"></label><button id="forget">Cancella impostazioni salvate</button><p><small id="storageInfo"></small></p><button id="close">Inizia / chiudi</button></section><div id="touch" class="panel"><button data-k="KeyQ">↶</button><button data-k="KeyW">↑</button><button data-k="KeyE">↷</button><button data-k="KeyA">←</button><button data-k="KeyS">↓</button><button data-k="KeyD">→</button><button id="brake8" data-k="KeyF" title="F · Frenata rapida">Frena · F</button></div><div class="panel" id="vertical"><button data-k="Space">+ Quota</button><button data-k="ControlLeft">− Quota</button><button data-k="ShiftLeft">Turbo</button><button id="view">Visuale</button><button id="angleBtn" title="C · Cambia angolazione">Angolo</button><button id="reset">Riparti</button></div><div id="error"></div><style>
+<small>La quota è sul livello del mare. Le collisioni con edifici e terreno sono disattivate.</small></details><label><input id="remember" type="checkbox" checked> Ricorda le preferenze su questo browser</label><label><input type="checkbox" id="labels93" checked> Nomi dei luoghi in volo</label><fieldset id="fx122"><legend>Effetti e prestazioni</legend>
+<label><input id="shade12" type="checkbox" checked> Ombra sulla terraferma</label>
+<label><input id="jet122" type="checkbox" checked> Scie dai polsi</label>
+<label><input id="cinema12" type="checkbox" checked> Velocità e campo visivo</label>
+<label><input id="wind122" type="checkbox" checked> Rumore del vento</label>
+<small>X attiva o disattiva insieme scie e velocità.</small>
+<div><button type="button" id="light122">PC meno potente</button><button type="button" id="full122">Tutto attivo</button></div>
+<small id="hint122" role="status">Su PC meno potenti puoi disattivare gli effetti e ridurre il dettaglio 3D.</small></fieldset><label><input id="audioOn" type="checkbox" checked> Audio ambientale</label><label>Volume <input id="audioVol" type="range" min="0" max="100" value="22"></label><button id="forget">Cancella impostazioni salvate</button><p><small id="storageInfo"></small></p><button id="close">Inizia / chiudi</button></section><div id="touch" class="panel"><button data-k="KeyQ">↶</button><button data-k="KeyW">↑</button><button data-k="KeyE">↷</button><button data-k="KeyA">←</button><button data-k="KeyS">↓</button><button data-k="KeyD">→</button><button id="brake8" data-k="KeyF" title="F · Frenata rapida">Frena · F</button></div><div class="panel" id="vertical"><button data-k="Space">+ Quota</button><button data-k="ControlLeft">− Quota</button><button data-k="ShiftLeft">Turbo</button><button id="view">Visuale</button><button id="angleBtn" title="C · Cambia angolazione">Angolo</button><button id="reset">Riparti</button></div><div id="error"></div><style>
 #visor92{--red:#ff3349;--pale:#ffc8cb;--ink:#180810;position:fixed;bottom:40px;right:127px;width:clamp(268px,22vw,344px);z-index:3;isolation:isolate;color:#fff4f3;user-select:none;filter:drop-shadow(0 3px 10px #08011070) drop-shadow(0 0 4px #ff1b3738);font:500 13px/1.2 system-ui,sans-serif}
 #visor92[hidden],body.waiting9 #visor92,body.studying #visor92,body:has(#config:not([style*="display: none"])) #visor92{display:none!important}
 #visor92 .rim92{background:linear-gradient(125deg,#ff858eaa,#ff273e80 23%,#ae163c40 54%,#ff384d90 90%);padding:1px;clip-path:polygon(15px 0,100% 0,100% calc(100% - 15px),calc(100% - 15px) 100%,0 100%,0 15px)}
@@ -2095,7 +2102,10 @@ body{overflow:hidden;background:#0a1422}button,summary{cursor:pointer}
 #hud{min-width:254px}#nav{top:146px;width:255px}#arsenal{width:218px;top:106px;right:14px}#arsenal[open]{width:min(338px,93vw)}
 #bootNotice{top:auto;bottom:40px;left:50%;transform:translateX(-50%)}
 #config{max-height:calc(100dvh - 26px);font-size:13px;width:min(338px,94vw);padding:19px}
-#config select{max-width:100%}#config>h1{color:#f5fbff;font-size:19px}#config #close,.inspectButton{border-color:#84e6ec;background:#9be7e9;color:#092332;font-weight:650}
+#fx122{border:1px solid #78ddd755;border-radius:12px;padding:8px 11px;margin:12px 0;min-width:0}
+#fx122 legend{color:#a7f3e7;padding:0 6px;font-weight:650}#fx122 label{display:block;margin:6px 0}
+#fx122 small{display:block;line-height:1.4;color:#bcd3de}#fx122>div{display:flex;gap:6px;margin:9px 0}
+#fx122 button{flex:1;font-size:12px;padding:7px 3px;white-space:normal}#config select{max-width:100%}#config>h1{color:#f5fbff;font-size:19px}#config #close,.inspectButton{border-color:#84e6ec;background:#9be7e9;color:#092332;font-weight:650}
 #config #close{width:100%;margin-top:5px}
 #status{color:#b4edec}#pilotBtn{position:fixed;right:14px;top:59px;z-index:4;width:218px;letter-spacing:.3px}
 #config:not([style*="display: none"])~#pilotBtn{display:none}
@@ -6987,7 +6997,7 @@ try{const bytes=Uint8Array.from(atob("H4sIANR5ImsA/+y9aZejSJIo+n1+RU596KnqqqkCLZ
 const code=await new Response(new Blob([bytes]).stream().pipeThrough(new DecompressionStream('gzip'))).text();
 const script=document.createElement('script');script.textContent=code;document.head.appendChild(script);script.remove()}catch(e){console.warn(e)}
 window.CESIUM_BASE_URL="https://cesium.com/downloads/cesiumjs/releases/1.123/Build/Cesium/";if(!window.Cesium)try{await loadScript(window.CESIUM_BASE_URL+"Cesium.js")}catch(e){window.CESIUM_BASE_URL="https://cdn.jsdelivr.net/npm/cesium@1.123.0/Build/Cesium/";const cssFallback=document.querySelector('link[rel="stylesheet"]');if(cssFallback)cssFallback.href=window.CESIUM_BASE_URL+"Widgets/widgets.css";await loadScript(window.CESIUM_BASE_URL+"Cesium.js")}if(!window.Cesium)throw Error("Cesium non disponibile");
-await (async()=>{if(!window.Cesium){document.getElementById('error').textContent='Cesium non caricato: controlla la connessione.';return;}const C=Cesium,$=id=>document.getElementById(id);let target=null,marker=null; let lat=40.80,lon=14.08,h=600,heading=0,first=false,tiles=[],busy=false;const keys=new Set();// For local HTML the simple 16×16 ellipsoid grids can be built on the page.
+await (async()=>{if(!window.Cesium){document.getElementById('error').textContent='Cesium non caricato: controlla la connessione.';return;}const C=Cesium,$=id=>document.getElementById(id);let target=null,marker=null; let lat=sites93[0].lat,lon=sites93[0].lon,h=190,heading=0,first=false,tiles=[],busy=false;const keys=new Set();// For local HTML the simple 16×16 ellipsoid grids can be built on the page.
 // Keep the original ion terrain provider and all streamed 3D tiles independent.
 function baseTerrain(){
  const terrain=new C.EllipsoidTerrainProvider();
@@ -7127,7 +7137,7 @@ const lens={yaw:0,pitch:0,zoom:1,zoomNow:1,lag:0,tilt:0,free:false,pointer:null,
 let overhead=false,topMix=0,priorFirst=false,shadowState='',groundSeen=-1e4;
 const topButton=document.createElement('button');
 topButton.textContent='Vista dall’alto · O';topButton.style.width='100%';
-$('shade12').parentElement.after(topButton);
+$('fx122').after(topButton);
 function setTop(on){
  if(on&&tourB)stopNav('Volo manuale');
  if(on&&!overhead){priorFirst=first;first=false}
@@ -7251,7 +7261,7 @@ window.addEventListener('keydown',e=>{
   glanceStart=performance.now();nextGlance=glanceStart+35000
  }
  if(e.code==='KeyX'){
-  $('cinema12').click();badgeB.textContent='Scie e velocità · '+($('cinema12').checked?'Sì':'No');
+  $('jet122').checked=$('cinema12').checked=!($('jet122').checked||$('cinema12').checked);savePrefs();badgeB.textContent='Scie e velocità · '+($('cinema12').checked?'Sì':'No');
   badgeB.hidden=false;clearTimeout(badgeTimerB);badgeTimerB=setTimeout(()=>badgeB.hidden=true,1400)
  }
  if(e.code==='KeyI')showStatsB(!debugB);
@@ -7262,16 +7272,26 @@ window.addEventListener('keydown',e=>{
  }
 });
 const storageKey='fly-bacoli.preferences';
-function savePrefs(){try{if(!$('remember').checked){localStorage.removeItem(storageKey);return}localStorage.setItem(storageKey,JSON.stringify({cinema:$('cinema12').checked,shade:$('shade12').checked,quality:quality.value,labels:$('labels93').checked,audio:$('audioOn').checked,volume:$('audioVol').value,town:$('town').value,armor:activeArmor}));$('storageInfo').textContent='Preferenze memorizzate su questo browser.'}catch(e){$('storageInfo').textContent='Memoria locale non disponibile: usa sempre lo stesso browser e percorso del file.'}}
+function savePrefs(){try{if(!$('remember').checked){localStorage.removeItem(storageKey);return}localStorage.setItem(storageKey,JSON.stringify({jet:$('jet122').checked,wind:$('wind122').checked,cinema:$('cinema12').checked,shade:$('shade12').checked,quality:quality.value,labels:$('labels93').checked,audio:$('audioOn').checked,volume:$('audioVol').value,town:$('town').value,armor:activeArmor}));$('storageInfo').textContent='Preferenze memorizzate su questo browser.'}catch(e){$('storageInfo').textContent='Memoria locale non disponibile: usa sempre lo stesso browser e percorso del file.'}}
 let prefs={};try{prefs=JSON.parse(localStorage.getItem(storageKey)||'{}')||{}}catch(e){};
 if('token' in Object(prefs)||'source' in Object(prefs)){
  delete prefs.token;delete prefs.source;
  try{localStorage.setItem(storageKey,JSON.stringify(prefs))}catch{}
 }
-if(['16','8','4','2'].includes(prefs.quality))quality.value=prefs.quality;if(typeof prefs.labels==='boolean')$('labels93').checked=prefs.labels;if(typeof prefs.audio==='boolean')$('audioOn').checked=prefs.audio;if(prefs.volume!=null)$('audioVol').value=prefs.volume;if(prefs.town)$('town').value=prefs.town;
-$('cinema12').checked=prefs.cinema??!matchMedia('(prefers-reduced-motion: reduce)').matches;
+if(['16','8','4','2'].includes(prefs.quality)){quality.value=prefs.quality;if(quality.value==='16')viewer.resolutionScale=.75}if(typeof prefs.labels==='boolean')$('labels93').checked=prefs.labels;if(typeof prefs.audio==='boolean')$('audioOn').checked=prefs.audio;if(prefs.volume!=null)$('audioVol').value=prefs.volume;if(prefs.town)$('town').value=prefs.town;
+$('cinema12').checked=prefs.cinema??true;
+$('jet122').checked=prefs.jet??prefs.cinema??true;
+$('wind122').checked=prefs.wind??true;
+function effects122(on){
+ for(const id of ['shade12','jet122','cinema12','wind122'])$(id).checked=on;
+ quality.value=on?'4':'16';quality.onchange();
+ $('hint122').textContent=on?'Effetti attivi e dettaglio 3D adattivo.':'Effetti disattivati e qualità 3D su Fluido.';
+}
+$('light122').onclick=()=>effects122(false);
+$('full122').onclick=()=>effects122(true);
+
 $('shade12').checked=prefs.shade??true;
-for(const id of ['cinema12','shade12','remember','labels93','audioOn','audioVol','town'])$(id).addEventListener('change',savePrefs);$('forget').onclick=()=>{try{localStorage.removeItem(storageKey)}catch(e){} $('remember').checked=false;$('storageInfo').textContent='Preferenze cancellate.'};applyQuality();
+for(const id of ['jet122','wind122','cinema12','shade12','remember','labels93','audioOn','audioVol','town'])$(id).addEventListener('change',savePrefs);$('forget').onclick=()=>{try{localStorage.removeItem(storageKey)}catch(e){} $('remember').checked=false;$('storageInfo').textContent='Preferenze cancellate.'};applyQuality();
 function stopNav(msg){if(tourB)viewer.camera.cancelFlight();target=null;if(marker){viewer.entities.remove(marker);marker=null}if(msg)$('navmsg').textContent=msg;}
 for(const [name,y,x,bearing] of [
  ['Baia',40.8145,14.0726,163],['Miseno',40.78445,14.0851,151],
@@ -7340,6 +7360,25 @@ function breeze12(speed){
  wind12.filter.frequency.setTargetAtTime(240+speed*1250+motion.hot*650,at,.13);
  wind12.gain.gain.setTargetAtTime($('audioOn').checked?speed*(.27+.12*motion.hot+.09*Math.abs(motion.roll)+.07*motion.brake):0,at,.13)
 }
+// Keep every contour clockwise in canvas coordinates for nonzero filling.
+function solidCape122(g,vertices){
+ const a=vertices.slice().sort((p,q)=>p[0]-q[0]||p[1]-q[1]);
+ function chain(arr){
+  const out=[];
+  for(const p of arr){
+   while(out.length>=2){
+    const u=out[out.length-2],v=out[out.length-1];
+    if((v[0]-u[0])*(p[1]-u[1])-(v[1]-u[1])*(p[0]-u[0])>0)break;
+    out.pop()
+   }
+   out.push(p)
+  }
+  out.pop();return out
+ }
+ const contour=chain(a).concat(chain(a.reverse()));
+ if(contour.length<3)return;
+ g.moveTo(...contour[0]);for(let i=1;i<contour.length;i++)g.lineTo(...contour[i]);g.closePath()
+}
 function shadow12(g,now){
  if(!pilot||tourB){shadowState='In attesa';return}
  if(!$('shade12').checked){shadowState='Ombra disattivata';return}
@@ -7389,30 +7428,35 @@ function shadow12(g,now){
  });
  g.save();g.fillStyle=g.strokeStyle='#101523';g.lineCap=g.lineJoin='round';
  g.beginPath();
- for(const [a,b,r] of [[0,1,.095],[1,2,.15],[3,4,.063],[4,5,.05],[9,10,.063],[10,11,.05],[6,7,.082],[7,8,.06],[12,13,.082],[13,14,.06]]){
+ for(const [a,b,r] of [[0,1,.107],[1,2,.155],[1,3,.093],[1,9,.093],[2,6,.092],[2,12,.092],[3,4,.063],[4,5,.05],[9,10,.063],[10,11,.05],[6,7,.082],[7,8,.06],[12,13,.082],[13,14,.06]]){
   const [x,y]=points[a],[u,v]=points[b],w=r*px,t=Math.atan2(v-y,u-x);
   g.moveTo(x+w*Math.sin(t),y-w*Math.cos(t));g.arc(u,v,w,t-Math.PI/2,t+Math.PI/2);g.arc(x,y,w,t+Math.PI/2,t+Math.PI*1.5);g.closePath()
  }
- g.moveTo(...points[3]);for(const i of [9,13,6])g.lineTo(...points[i]);g.closePath();
+
  const hem=(j,sign)=>[points[j][0]+sign*.24*(c*(e.x-o.x)-s*(n.x-o.x)),points[j][1]+sign*.24*(c*(e.y-o.y)-s*(n.y-o.y))];
- g.moveTo(...points[3]);g.lineTo(...points[9]);g.lineTo(...hem(14,-1));g.lineTo(...hem(8,1));g.closePath();
- g.globalAlpha=.74*(1-.55*ramp(35,240,gap));g.filter='blur('+Math.min(2.4,.45+px*.016)+'px)';g.fill();g.restore();
+ solidCape122(g,[points[1],points[2],points[3],points[9],points[6],points[12],points[7],points[13],points[8],points[14],hem(14,-1),hem(8,1)]);
+ g.globalAlpha=.74*(1-.55*ramp(35,240,gap));g.filter='blur('+Math.min(2.4,.45+px*.016)+'px)';g.fill('nonzero');g.restore();
  if(o.x>=0&&o.x<innerWidth&&o.y>=0&&o.y<innerHeight)shadowState=Math.max(1,Math.round(gap))+' m dal suolo'
 }
 function paint12(now,dt,orbit){
  const speed=ramp(3,72,motion.speed),power=ramp(12,65,motion.speed);
- try{breeze12(speed)}catch{}
+ if($('wind122').checked&&$('audioOn').checked){try{breeze12(speed)}catch{}}
+ else if(wind12&&!quiet12.muted){wind12.gain.gain.setTargetAtTime(0,ac.currentTime,.08);quiet12.muted=true}
+ const jetsOn=$('jet122').checked&&!first&&pilot,linesOn=$('cinema12').checked;
+ if((first||!$('shade12').checked)&&(!(jetsOn||linesOn)||power<.005||tourB)){
+  fx12.hidden=true;shadowState='Ombra disattivata';return
+ }
  const w=innerWidth,h=innerHeight,g=ink12;
  if(!g)return;
  if(fx12.width!==w||fx12.height!==h){fx12.width=w;fx12.height=h}
  fx12.hidden=false;g.clearRect(0,0,w,h);
  shadowState='';
  if(!first){try{shadow12(g,now)}catch(err){shadowState='Ombra non disponibile';if(!shadow12.warned){console.warn(err);shadow12.warned=true}}}
- if(!$('cinema12').checked||power<.005||tourB)return;
+ if(!(linesOn||jetsOn)||power<.005||tourB)return;
  phase12+=Math.min(.08,dt)*(.38+speed*.79);
  g.save();g.lineCap='round';
  const tint=['#ffcf89','#8af1ff','#fff3bf','#cfacff'][activeArmor]||'#fff';
- if(!first&&pilot){
+ if(jetsOn){
   const size=canvas.clientWidth;
   for(const [a,b] of pilot.jets()){
    const x=w*.5+a.x*size*.5,y=h*.51-a.y*size*.5;
@@ -7424,7 +7468,7 @@ function paint12(now,dt,orbit){
   }
  }
  const dir=first?1:Math.cos(orbit),side=first?0:Math.sin(orbit);
- for(let i=0;i<42;i++){
+ if(linesOn)for(let i=0;i<42;i++){
   const t=(phase12*(.71+i%5*.08)+i*.618)%1,angle=i*2.39996;
   const r=.33+.43*(dir<0?1-t:t),dx=Math.cos(angle)*w,dy=Math.sin(angle)*h;
   const x=w/2+r*dx+side*w*(.5-t)*.65,y=h/2+r*dy;
@@ -7438,7 +7482,8 @@ function paint12(now,dt,orbit){
 
 let ac=null,master=null,nextBreath=0,nextCar=0,lastEffort=0;
 function startAudio(){if(!ac){try{ac=new (window.AudioContext||window.webkitAudioContext)();master=ac.createGain();master.connect(ac.destination)}catch(e){return}}if(ac.state==='suspended')ac.resume().catch(()=>{});}
-document.addEventListener('pointerdown',startAudio,{once:true});$('audioOn').addEventListener('change',startAudio);
+document.addEventListener('keydown',e=>{if(!e.repeat&&!e.metaKey&&!e.ctrlKey&&$('audioOn').checked&&ac?.state!=='running')startAudio()});
+ document.addEventListener('pointerdown',startAudio,{once:true});$('audioOn').addEventListener('change',startAudio);
 function sound(kind){if(!ac||ac.state!=='running'||!$('audioOn').checked)return;let t=ac.currentTime,d=kind==='car'?3:kind==='effort'?.55:1.15;let buf=ac.createBuffer(1,Math.floor(ac.sampleRate*d),ac.sampleRate),a=buf.getChannelData(0),smooth=0;for(let i=0;i<a.length;i++){smooth=.80*smooth+.20*(Math.random()*2-1);a[i]=smooth}let n=ac.createBufferSource(),filter=ac.createBiquadFilter(),g=ac.createGain();n.buffer=buf;filter.type='bandpass';filter.frequency.value=kind==='car'?150:kind==='effort'?450:720;filter.Q.value=.7;n.connect(filter);filter.connect(g);g.connect(master);g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(kind==='car'?.12:kind==='effort'?.30:.20,t+d*.30);g.gain.exponentialRampToValueAtTime(.001,t+d);n.start(t);n.stop(t+d);if(kind!=='breath'){let o=ac.createOscillator(),og=ac.createGain();o.type='triangle';o.frequency.setValueAtTime(kind==='car'?75:120,t);o.frequency.exponentialRampToValueAtTime(kind==='car'?45:78,t+d);og.gain.setValueAtTime(.001,t);og.gain.linearRampToValueAtTime(kind==='car'?.025:.045,t+d*.3);og.gain.exponentialRampToValueAtTime(.001,t+d);o.connect(og);og.connect(master);o.start(t);o.stop(t+d)}}
 let pose=0,camOrbit=0,bodyBank=0,prevMoving=false;function pivot(axis,angle,center){const q=C.Quaternion.fromAxisAngle(axis,angle),mat=C.Matrix3.fromQuaternion(q),v=C.Matrix3.multiplyByVector(mat,center,new C.Cartesian3());return new C.TranslationRotationScale(C.Cartesian3.subtract(center,v,new C.Cartesian3()),q,new C.Cartesian3(1,1,1));}
 const armorNames=["Vesuvio \u00b7 scarlatto e oro", "Maestrale \u00b7 blu e acquamarina", "Aurora \u00b7 avorio e oro", "Eclisse \u00b7 antracite e argento"];let activeArmor=window.bacoliSuit??0,swapStart=-1,swapTo=activeArmor,swapApplied=false;function armorUI(){ $('armorName').textContent=armorNames[activeArmor].split(' · ')[0];document.querySelectorAll('.armorChoice').forEach(b=>b.classList.toggle('active',Number(b.dataset.armor)===activeArmor));}armorUI();savePrefs();document.querySelectorAll('.armorChoice').forEach(b=>b.onclick=()=>{let idx=Number(b.dataset.armor);if(idx===activeArmor||swapStart>=0)return;startAudio();swapStart=performance.now();swapTo=idx;swapApplied=false;$('arsenal').open=false;$('armorStatus').textContent='Trasformazione in corso…';$('armorFx').classList.remove('fire');void $('armorFx').offsetWidth;$('armorFx').classList.add('fire');});window.addEventListener("pointerdown",startAudio,{once:true});let idleSince=performance.now(),nextGlance=performance.now()+22000,glanceStart=-1;function smooth(x){x=Math.max(0,Math.min(1,x));return x*x*(3-2*x)};hide();
@@ -7474,7 +7519,7 @@ function panelJ(atHome){
  };
  $('backJ').textContent=atHome?'Decolla in volo libero':'Riprendi il volo';
  $('backJ').onclick=()=>{closeJ();if(atHome){runJ='free';riseJ()}};
- $('menuJ').onclick=()=>{saveJ();location.replace(location.pathname+location.search.replace('studio','menu'))}
+ $('menuJ').onclick=()=>{saveJ();const url=new URL(location.href);url.searchParams.delete('studio');url.searchParams.set('menu','1');location.replace(url.href)}
 }
 function closeJ(){$('baseJ').hidden=true;$('taskJ').hidden=false;keys.clear();last=performance.now()}
 function riseJ(){verticalJ={start:h,end:Math.max(h+65,158),age:0,up:true};motion.reset()}
@@ -7490,7 +7535,11 @@ $('skipJ').onclick=finishJ;
 $('taskJ').onclick=()=>panelJ(false);
 function beginJ(){
  if(!firstJ)return;firstJ=false;
- if(runJ==='free'){$('taskJ').hidden=false;return}
+ if(runJ==='free'){
+  lat=homeJ.lat;lon=homeJ.lon;first=false;prevB=null;
+  h=roofHeightJ();riseJ();motion.heading=heading=3.67;
+  $('taskJ').hidden=true;return
+ }
  saveJ();
  if(runJ==='resume'||matchMedia('(prefers-reduced-motion: reduce)').matches){finishJ();return}
  introJ=performance.now();document.body.classList.add('introJ');$('skipJ').hidden=false
@@ -7510,7 +7559,7 @@ function missionJ(dt){
   if(!m.up&&u<.65)m.end=roofHeightJ();
   h=m.start+(m.end-m.start)*u*u*(3-2*u);
   motion.phase=m.up?'DECOLLO':'ATTERRAGGIO';
-  if(u===1){verticalJ=null;if(!m.up)panelJ(true)}
+  if(u===1){verticalJ=null;if(!m.up)panelJ(true);else $('taskJ').hidden=false}
   return true
  }
  const d=routeJ[stageJ];
@@ -7621,7 +7670,13 @@ $('coords').textContent=lat.toFixed(5)+' N · '+lon.toFixed(5)+' E';}requestAnim
 };
 if(pilot){
  try{const a=JSON.parse(localStorage.getItem('fly-bacoli.preferences')||'{}').armor;if(Number.isInteger(a)&&a>=0&&a<4)studioSuit=a}catch(e){}
- if(new URLSearchParams(location.search).has('studio')){visitStudio();byId('exitStudio').textContent='← Menu'}else coverJ()
+ const entry=new URLSearchParams(location.search);
+ if(entry.has('studio')){visitStudio();byId('exitStudio').textContent='← Menu'}
+ else if(entry.has('menu'))coverJ();
+ else{
+  runJ='free';window.bacoliSuit=studioSuit;window.bacoliStarted=true;
+  byId('flySuitJ').hidden=true;window.bacoliGo()
+ }
 }else{load9.fail('Per Super Josi serve WebGL 2. Attiva l’accelerazione grafica nel browser e riaprilo.')}
 </script><template id="licenses">Copyright 2011-2022 CesiumJS Contributors
 
