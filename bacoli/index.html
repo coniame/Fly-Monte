@@ -1385,7 +1385,7 @@ body.waiting9.studying #studio{z-index:70}
   <div id="runway9" role="progressbar" aria-label="Preparazione del volo" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0"><div id="fill9"></div></div>
   <div id="stats10"><div id="phase9" role="status">Avvio del simulatore…</div><div id="percent9">0%</div></div>
   <div id="tileB"></div><div id="actions10"><div id="actions9" hidden><a style="color:#aff4e4" href="https://coniame.github.io/Fly-Monte/bacoli/offline/">Scenario offline</a> <button id="again9">Riprova</button><button id="base9" hidden>Usa mappa base</button><button id="studio9">Pilota 3D</button></div></div>
-  <div id="mark9">Bacoli　 ·　 250 m　 ·　 1.7.2-B</div>
+  <div id="mark9">Bacoli　 ·　 250 m　 ·　 1.7.3-B</div>
  </div>
 </div>
 <script>document.body.classList.add('waiting9')</script>
@@ -1433,7 +1433,7 @@ body.waiting9 #landmarks93,body.studying #landmarks93,body:has(#config:not([styl
 <label><input id="shade12" type="checkbox" checked> Ombra sulla terraferma</label><small>Attiva a ogni avvio. In volo la visuale da dietro include il punto d’ombra. Trascina per guardarti intorno.</small>
 <label><input id="jet122" type="checkbox" checked> Scie dai polsi</label>
 <label><input id="cinema12" type="checkbox" checked> Velocità e campo visivo</label>
-<label><input id="traffic171" type="checkbox" checked> Traffico sulle strade</label><label><input id="gulls172" type="checkbox" checked> Gabbiani in volo</label><label><input id="marine172" type="checkbox" checked> Onde, gabbiani e motoscafi</label><label><input id="boats170" type="checkbox" checked> Barche e scie sul mare</label><label><input id="wind122" type="checkbox" checked> Rumore del vento</label>
+<label><input id="lights173" type="checkbox" checked> Luci notturne di strade, auto e barche</label><label><input id="traffic171" type="checkbox" checked> Traffico sulle strade</label><label><input id="gulls172" type="checkbox" checked> Gabbiani in volo</label><label><input id="marine172" type="checkbox" checked> Onde, gabbiani e motoscafi</label><label><input id="boats170" type="checkbox" checked> Barche e scie sul mare</label><label><input id="wind122" type="checkbox" checked> Rumore del vento</label>
 <small>X attiva o disattiva insieme scie e velocità.</small>
 <div><button type="button" id="light122">PC meno potente</button><button type="button" id="full122">Tutto attivo</button></div>
 <small id="hint122" role="status">Su PC meno potenti puoi disattivare gli effetti e ridurre il dettaglio 3D.</small></fieldset><label><input id="audioOn" type="checkbox" checked> Audio del gioco</label><label>Volume <input id="audioVol" type="range" min="0" max="100" value="22"></label><button type="button" id="test157">Attiva e prova audio</button><small id="state157" role="status"></small><button id="forget">Cancella impostazioni salvate</button><p><small id="storageInfo"></small></p><button id="close">Inizia / chiudi</button></section><div id="touch" class="panel"><button data-k="KeyQ">↶</button><button data-k="KeyW">↑</button><button data-k="KeyE">↷</button><button data-k="KeyA">←</button><button data-k="KeyS">↓</button><button data-k="KeyD">→</button><button id="brake8" data-k="KeyF" title="F · Frenata rapida">Frena · F</button></div><div class="panel" id="vertical"><button data-k="Space">+ Quota</button><button data-k="ControlLeft">− Quota</button><button data-k="ShiftLeft">Turbo</button><button id="view">Visuale</button><button id="angleBtn" title="C · Cambia angolazione">Angolo</button><button id="reset">Riparti</button><button type="button" id="land130">Atterra · L</button></div><div id="error"></div><style>
@@ -7519,7 +7519,7 @@ window.addEventListener('keydown',e=>{
  }
 });
 const storageKey='fly-bacoli.preferences';
-function savePrefs(){try{if(!$('remember').checked){localStorage.removeItem(storageKey);return}localStorage.setItem(storageKey,JSON.stringify({sky142:true,time140:time140.value,weather140:weather140.value,traffic:$('traffic171').checked,gulls:$('gulls172').checked,marine:$('marine172').checked,boats:$('boats170').checked,jet:$('jet122').checked,wind:$('wind122').checked,cinema:$('cinema12').checked,quality:quality.value,labels:$('labels93').checked,audio:$('audioOn').checked,volume:$('audioVol').value,town:$('town').value,armor:activeArmor}));$('storageInfo').textContent='Preferenze memorizzate su questo browser.'}catch(e){$('storageInfo').textContent='Memoria locale non disponibile: usa sempre lo stesso browser e percorso del file.'}}
+function savePrefs(){try{if(!$('remember').checked){localStorage.removeItem(storageKey);return}localStorage.setItem(storageKey,JSON.stringify({sky142:true,time140:time140.value,weather140:weather140.value,lights:$('lights173').checked,traffic:$('traffic171').checked,gulls:$('gulls172').checked,marine:$('marine172').checked,boats:$('boats170').checked,jet:$('jet122').checked,wind:$('wind122').checked,cinema:$('cinema12').checked,quality:quality.value,labels:$('labels93').checked,audio:$('audioOn').checked,volume:$('audioVol').value,town:$('town').value,armor:activeArmor}));$('storageInfo').textContent='Preferenze memorizzate su questo browser.'}catch(e){$('storageInfo').textContent='Memoria locale non disponibile: usa sempre lo stesso browser e percorso del file.'}}
 let prefs={};try{prefs=JSON.parse(localStorage.getItem(storageKey)||'{}')||{}}catch(e){};
 if('token' in Object(prefs)||'source' in Object(prefs)){
  delete prefs.token;delete prefs.source;
@@ -7527,6 +7527,7 @@ if('token' in Object(prefs)||'source' in Object(prefs)){
 }
 if(['16','8','4','2'].includes(prefs.quality)){quality.value=prefs.quality;if(quality.value==='16')viewer.resolutionScale=.75}if(typeof prefs.labels==='boolean')$('labels93').checked=prefs.labels;if(typeof prefs.audio==='boolean')$('audioOn').checked=prefs.audio;if(prefs.volume!=null)$('audioVol').value=prefs.volume;if(prefs.town)$('town').value=prefs.town;
 $('cinema12').checked=prefs.cinema??true;
+$('lights173').checked=prefs.lights??quality.value!=='16';
 $('traffic171').checked=prefs.traffic??quality.value!=='16';
 $('gulls172').checked=prefs.gulls??quality.value!=='16';$('marine172').checked=prefs.marine??true;
 $('boats170').checked=prefs.boats??quality.value!=='16';
@@ -7590,7 +7591,7 @@ function light140(dt,now,instant=false){
  if(!stage140&&!failed140){
   try{
    if(!scene.context.depthTexture)throw Error('depth');
-   stage140=scene.postProcessStages.add(new C.PostProcessStage({name:'bacoli_atmosfera_140',fragmentShader:"uniform sampler2D colorTexture;\nuniform sampler2D depthTexture;\nuniform vec4 uMood;\nuniform vec3 uSun;\nin vec2 v_textureCoordinates;\nfloat hash140(vec2 p){\n vec3 a=fract(vec3(p.xyx)*vec3(.1031,.1030,.0973));\n a+=dot(a,a.yzx+33.33);\n return fract((a.x+a.y)*a.z);\n}\nfloat noise140(vec2 p){\n vec2 a=floor(p),b=fract(p);b=b*b*(3.-2.*b);\n return mix(mix(hash140(a),hash140(a+vec2(1.,0.)),b.x),mix(hash140(a+vec2(0.,1.)),hash140(a+1.),b.x),b.y);\n}\nvoid main(){\n vec2 uv=v_textureCoordinates;\n vec4 base=texture(colorTexture,uv);\n float depth=texture(depthTexture,uv).r;\n float night=uMood.x,warm=uMood.y,cloud=uMood.z,mist=uMood.w;\n vec3 horizon=mix(vec3(.78,.89,.97),vec3(.96,.50,.29),warm);\n horizon=mix(horizon,vec3(.10,.16,.28),night);\n horizon=mix(horizon,vec3(.65,.71,.76)*(1.-.73*night),cloud*.78);\n vec3 col=base.rgb;\n if(depth>=.9999999||depth==0.){\n  vec3 ray=normalize(czm_inverseViewRotation*(czm_inverseProjection*vec4(uv*2.-1.,1.,1.)).xyz);\n  vec3 up=normalize(czm_viewerPositionWC);\n  float alt=max(0.,dot(ray,up));\n  vec3 high=mix(vec3(.15,.43,.75),vec3(.28,.18,.39),warm);\n  high=mix(high,vec3(.012,.026,.079),night);\n  col=mix(horizon,high,smoothstep(0.,.77,pow(alt,.68)));\n  float disc=max(0.,dot(ray,uSun));\n  vec3 tint=mix(vec3(1.,.75,.41),vec3(.57,.74,1.),night);\n  col+=tint*(.25*pow(disc,25.)+.38*pow(disc,450.)+smoothstep(.99989,.99995,disc))*(1.-cloud);\n  if(night>.01){\n   vec2 stars=ray.xy*610.+ray.z*117.;\n   col+=vec3(.75,.85,1.)*night*smoothstep(.04,.26,alt)*step(.995,hash140(floor(stars)))*(1.-smoothstep(.0,.27,length(fract(stars)-.5)));\n  }\n  if(cloud>.01){\n   vec2 p=ray.xy*4./(.14+alt);\n   float n=.6*noise140(p)+.28*noise140(p*2.7)+.12*noise140(p*6.);\n   col=mix(col,vec3(.56,.62,.69)*(.75+.47*n)*(1.-.78*night),cloud*(.38+.62*smoothstep(.17,.68,n)));\n  }\n }else{\n  float l=dot(col,vec3(.2126,.7152,.0722));\n  col=mix(col,col*vec3(1.13,.77,.57)+vec3(.053,.012,.02),warm);\n  col=mix(col,col*vec3(.27,.40,.65)+vec3(.014,.028,.061),night);\n  col=mix(col,vec3(l)*vec3(.79,.88,.96)*(1.-.61*night),cloud*.47);\n  vec4 eye=czm_windowToEyeCoordinates(gl_FragCoord.xy,depth);\n  float dist=length(eye.xyz)/max(.000001,abs(eye.w));\n  float fog=1.-exp(-dist*(.000023+mist*.00077+cloud*.00013));\n  col=mix(col,horizon,min(.92,fog));\n }\n out_FragColor=vec4(clamp(col,0.,1.),base.a);\n}\n",uniforms:{uMood:()=>mood140,uSun:()=>sun140}}))
+   stage140=scene.postProcessStages.add(new C.PostProcessStage({name:'bacoli_atmosfera_140',fragmentShader:"uniform sampler2D colorTexture;\nuniform sampler2D depthTexture;\nuniform vec4 uMood;\nuniform vec3 uSun;\nin vec2 v_textureCoordinates;\nfloat hash140(vec2 p){\n vec3 a=fract(vec3(p.xyx)*vec3(.1031,.1030,.0973));\n a+=dot(a,a.yzx+33.33);\n return fract((a.x+a.y)*a.z);\n}\nfloat noise140(vec2 p){\n vec2 a=floor(p),b=fract(p);b=b*b*(3.-2.*b);\n return mix(mix(hash140(a),hash140(a+vec2(1.,0.)),b.x),mix(hash140(a+vec2(0.,1.)),hash140(a+1.),b.x),b.y);\n}\nvoid main(){\n vec2 uv=v_textureCoordinates;\n vec4 base=texture(colorTexture,uv);\n float depth=texture(depthTexture,uv).r;\n float night=uMood.x,warm=uMood.y,cloud=uMood.z,mist=uMood.w;\n vec3 horizon=mix(vec3(.78,.89,.97),vec3(.96,.50,.29),warm);\n horizon=mix(horizon,vec3(.10,.16,.28),night);\n horizon=mix(horizon,vec3(.65,.71,.76)*(1.-.73*night),cloud*.78);\n vec3 col=base.rgb;\n if(depth>=.9999999||depth==0.){\n  vec3 ray=normalize(czm_inverseViewRotation*(czm_inverseProjection*vec4(uv*2.-1.,1.,1.)).xyz);\n  vec3 up=normalize(czm_viewerPositionWC);\n  float alt=max(0.,dot(ray,up));\n  vec3 high=mix(vec3(.15,.43,.75),vec3(.28,.18,.39),warm);\n  high=mix(high,vec3(.012,.026,.079),night);\n  col=mix(horizon,high,smoothstep(0.,.77,pow(alt,.68)));\n  float disc=max(0.,dot(ray,uSun));\n  vec3 tint=mix(vec3(1.,.75,.41),vec3(.57,.74,1.),night);\n  col+=tint*(.25*pow(disc,25.)+.38*pow(disc,450.)+smoothstep(.99989,.99995,disc))*(1.-cloud);\n  if(night>.01){\n   vec2 stars=ray.xy*610.+ray.z*117.;\n   col+=vec3(.75,.85,1.)*night*smoothstep(.04,.26,alt)*step(.995,hash140(floor(stars)))*(1.-smoothstep(.0,.27,length(fract(stars)-.5)));\n  }\n  if(cloud>.01){\n   vec2 p=ray.xy*4./(.14+alt);\n   float n=.6*noise140(p)+.28*noise140(p*2.7)+.12*noise140(p*6.);\n   col=mix(col,vec3(.56,.62,.69)*(.75+.47*n)*(1.-.78*night),cloud*(.38+.62*smoothstep(.17,.68,n)));\n  }\n }else{\n  float l=dot(col,vec3(.2126,.7152,.0722));\n  col=mix(col,col*vec3(1.13,.77,.57)+vec3(.053,.012,.02),warm);\n  col=mix(col,col*vec3(.27,.40,.65)+vec3(.014,.028,.061),night);\n  col=mix(col,vec3(l)*vec3(.79,.88,.96)*(1.-.61*night),cloud*.47);\n  vec4 eye=czm_windowToEyeCoordinates(gl_FragCoord.xy,depth);\n  float dist=length(eye.xyz)/max(.000001,abs(eye.w));\n  float fog=1.-exp(-dist*(.000023+mist*.00077+cloud*.00013));\n  col=mix(col,horizon,min(.92,fog));\n  float signalLight=smoothstep(.86,.99,max(base.r,base.g))*smoothstep(.17,.48,max(base.r,base.g)-base.b);\n  col=mix(col,base.rgb,night*signalLight*.92);\n }\n out_FragColor=vec4(clamp(col,0.,1.),base.a);\n}\n",uniforms:{uMood:()=>mood140,uSun:()=>sun140}}))
   }catch{failed140=true}
  }
  if(failed140){
@@ -7654,7 +7655,7 @@ function rain140(g,w,h,now){
 function effects122(on){
  if(on){time140.value='auto';weather140.value='auto';light140(0,performance.now(),true)}
  if(!on){time140.value='day';weather140.value='clear';resetSky140();light140(0,performance.now(),true)}
- for(const id of ['shade12','jet122','cinema12','wind122','boats170','traffic171','gulls172','marine172'])$(id).checked=on;
+ for(const id of ['shade12','jet122','cinema12','wind122','boats170','traffic171','gulls172','marine172','lights173'])$(id).checked=on;
  quality.value=on?'4':'16';quality.onchange();
  $('hint122').textContent=on?'Effetti attivi e dettaglio 3D adattivo.':'Effetti disattivati e qualità 3D su Fluido.';
 }
@@ -7662,7 +7663,7 @@ $('light122').onclick=()=>effects122(false);
 $('full122').onclick=()=>effects122(true);
 
 $('shade12').checked=true;
-for(const id of ['gulls172','marine172','traffic171','boats170','jet122','wind122','cinema12','shade12','remember','labels93','audioOn','audioVol','town'])$(id).addEventListener('change',savePrefs);$('forget').onclick=()=>{try{localStorage.removeItem(storageKey)}catch(e){} $('remember').checked=false;$('storageInfo').textContent='Preferenze cancellate.'};applyQuality();
+for(const id of ['lights173','gulls172','marine172','traffic171','boats170','jet122','wind122','cinema12','shade12','remember','labels93','audioOn','audioVol','town'])$(id).addEventListener('change',savePrefs);$('forget').onclick=()=>{try{localStorage.removeItem(storageKey)}catch(e){} $('remember').checked=false;$('storageInfo').textContent='Preferenze cancellate.'};applyQuality();
 function stopNav(msg){if(tourB)viewer.camera.cancelFlight();target=null;if(marker){viewer.entities.remove(marker);marker=null}if(msg)$('navmsg').textContent=msg;}
 for(const [name,y,x,bearing] of [
  ['Baia',40.8145,14.0726,163],['Miseno',40.78445,14.0851,151],
@@ -9385,6 +9386,7 @@ function drive171(now){
   }
   visible.add(c);dirty=true;
   const z=c.z+Math.tan(c.slope)*((X-c.dirX)*84200*cs+(Y-c.dirY)*111150*sn);
+  c.light173=[X,Y,z,cs,sn];
   const rot=C.Transforms.headingPitchRollQuaternion(C.Cartesian3.fromDegrees(X,Y,z),new C.HeadingPitchRoll(-ang,c.slope,0));
   let part=0;
   function box(dx,dz,l,w,t,color){
@@ -9433,7 +9435,7 @@ function sea170(now){
   }
   const theta=Math.atan2(b*111150*Math.cos(boat.t),-a*84200*Math.sin(boat.t)),cs=Math.cos(theta),sn=Math.sin(theta);
   const height=boat.source==='google'?(boat.z??46):0;
-  boat.pos172=[X,Y,height];
+  boat.pos172=[X,Y,height];boat.angle173=theta;
   let k=0;
   function piece(dx,dy,dz,l,w,hue,color,alpha=1,angle=0,box=false){
    const pos=C.Cartesian3.fromDegrees(X+(dx*cs-dy*sn)/84200,Y+(dy*cs+dx*sn)/111150,height+dz);
@@ -9557,6 +9559,77 @@ function coast172(now){
  mix172(now,closest,sea)
 }
 
+let lamps173=null,bulb173=null,time173=-100,sweep173=0,broken173=false;
+const posts173=[];
+for(const r of traffic171)for(let d=15;d<r.length-9;d+=43){
+ const [x,y]=point171(r,d),[a,b]=point171(r,d+3);
+ const angle=Math.atan2((b-y)*111150,(a-x)*84200);
+ posts173.push({x,y,X:x+3.3*Math.sin(angle)/84200,Y:y-3.3*Math.cos(angle)/111150,next:0})
+}
+function glow173(){
+ const canvas=document.createElement('canvas');canvas.width=canvas.height=64;
+ const g=canvas.getContext('2d'),grad=g.createRadialGradient(32,32,0,32,32,32);
+ for(const [r,a] of [[0,1],[.105,1],[.19,.67],[.36,.27],[.65,.08],[1,0]])grad.addColorStop(r,'rgba(255,255,255,'+a+')');
+ g.fillStyle=grad;g.fillRect(0,0,64,64);return canvas
+}
+function lights173(now){
+ if(broken173||now-time173<48)return;
+ time173=now;
+ const power=$('lights173').checked?ramp(.08,.84,Math.max(mood140.x,.68*mood140.y)):0;
+ if(power<.015||h>1350){
+  if(lamps173?.show){lamps173.show=false;scene.requestRender()}
+  return
+ }
+ if(!lamps173){bulb173=glow173();lamps173=scene.primitives.add(new C.BillboardCollection({scene}))}
+ lamps173.show=true;
+ let index=0,changed=false;
+ function glow(x,y,z,color,size,alpha){
+  const pos=C.Cartesian3.fromDegrees(x,y,z);
+  const tint=C.Color.fromCssColorString(color).withAlpha(power*alpha);
+  let p=lamps173.length>index?lamps173.get(index):null;
+  if(!p){p=lamps173.add({position:pos,scaleByDistance:new C.NearFarScalar(45,1.7,1400,.36)});p.setImage("glow173",bulb173)}
+  p.position=pos;p.width=size;p.height=size;p.color=tint;p.show=true;index++
+ }
+ for(const r of traffic171)for(const car of r.cars){
+  if(!car.parts.length||!car.light173)continue;
+  const [x,y,z,cs,sn]=car.light173;
+  for(const s of [-1,1]){
+   for(const front of [-1,1]){
+    const len=2.2*front;
+    glow(x+(cs*len-sn*s*.64)/84200,y+(sn*len+cs*s*.64)/111150,z+.86+len*Math.sin(car.slope),front>0?'#ffffed':'#ff2412',front>0?16:12,1)
+   }
+  }
+  for(const d of [4,7,10])glow(x+d*cs/84200,y+d*sn/111150,z+.28+d*Math.sin(car.slope),'#ffe8ab',19+d,.41-d*.029)
+ }
+ for(const boat of fleet170){
+  if(!boat.parts.length||!boat.pos172)continue;
+  const [x,y,z]=boat.pos172,cs=Math.cos(boat.angle173),sn=Math.sin(boat.angle173);
+  glow(x,y,z+2.96,'#fff9e6',23,1);
+  for(const s of [-1,1])glow(x-s*sn*1.72/84200,y+s*cs*1.72/111150,z+1.42,s>0?'#ff291b':'#19ff86',14,1);
+  glow(x-4*cs/84200,y-4*sn/111150,z+1.12,'#fff4c2',13,.9)
+ }
+ if(now>=sweep173){
+  sweep173=now+620;
+  for(const p of posts173)p.range=Math.hypot((p.x-lon)*84200,(p.y-lat)*111150);
+  posts173.sort((a,b)=>a.range-b.range)
+ }
+ let budget=5;
+ for(const p of posts173.slice(0,innerWidth<750?42:90)){
+  if(p.range>1300)break;
+  if(p.source!==load9.source){p.source=load9.source;p.next=0;p.z=undefined}
+  if(now>=p.next&&budget>0){
+   const z=p.source==='google'?tiles[0]?.getHeight?.(C.Cartographic.fromDegrees(p.x,p.y)):0;
+   p.next=now+(Number.isFinite(z)?4100:1200);budget--;
+   p.z=Number.isFinite(z)&&landAt(p.x,p.y)?z:undefined
+  }
+  if(p.z==null)continue;
+  glow(p.X,p.Y,p.z+5.25,'#ffb744',17,1);
+  if(p.range<470)glow(p.x,p.y,p.z+.22,'#ffb952',34,.35)
+ }
+ for(let i=index;i<lamps173.length;i++)lamps173.get(i).show=false;
+ if(index||lamps173.length)scene.requestRender()
+}
+
 function tick(){let now=performance.now(),dt=bound((now-last)/1000,0,.25);last=now;if(load9.waiting&&cameraReady9)return;
 const paused=!load9.waiting&&(inspecting||document.hidden);
 if(cue151&&(paused||introJ||!$("baseJ").hidden)){reset151();wait151=15}
@@ -9655,6 +9728,7 @@ if(load9.waiting)return;
 light140(dt,now);
 try{drive171(now)}catch(e){broken171=true;for(const r of traffic171)for(const c of r.cars)remove171(c);console.warn("Traffico",e)}
 try{sea170(now)}catch(e){broken170=true;clear170();console.warn("Barche",e)}
+try{lights173(now)}catch(e){broken173=true;if(lamps173)lamps173.show=false;console.warn("Luci",e)}
 try{coast172(now)}catch(e){failed172=true;mute172();for(const b of birds172)b.parts.forEach(o=>viewer.entities.remove(o));console.warn("Costa",e)}
 if(swapStart>=0){const xy=scene.cartesianToCanvasCoordinates(p);if(xy){$('armorFx').style.left=xy.x+'px';$('armorFx').style.top=xy.y+'px'}}
 if(pilot&&!first){
