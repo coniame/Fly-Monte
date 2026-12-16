@@ -1385,7 +1385,7 @@ body.waiting9.studying #studio{z-index:70}
   <div id="runway9" role="progressbar" aria-label="Preparazione del volo" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0"><div id="fill9"></div></div>
   <div id="stats10"><div id="phase9" role="status">Avvio del simulatore…</div><div id="percent9">0%</div></div>
   <div id="tileB"></div><div id="actions10"><div id="actions9" hidden><a style="color:#aff4e4" href="https://coniame.github.io/Fly-Monte/bacoli/offline/">Scenario offline</a> <button id="again9">Riprova</button><button id="base9" hidden>Usa mappa base</button><button id="studio9">Pilota 3D</button></div></div>
-  <div id="mark9">Bacoli　 ·　 250 m　 ·　 1.5.0-B</div>
+  <div id="mark9">Bacoli　 ·　 250 m　 ·　 1.5.1-B</div>
  </div>
 </div>
 <script>document.body.classList.add('waiting9')</script>
@@ -1424,7 +1424,7 @@ body.waiting9 #landmarks93,body.studying #landmarks93,body:has(#config:not([styl
 <p>Rilascia i tasti per rallentare. Premi <b>F</b> o <b>Frena</b> per fermarti rapidamente.</p>
 <p><b>C</b> cambia angolo · <b>V</b> soggettiva · <b>P</b> pilota 3D e demo · <b>R</b> riparti.</p>
 <p>Le scritte rosse in volo durano pochi secondi. I rombi sulla mappa indicano i luoghi di Bacoli. Scegline uno in <b>Destinazione</b> e premi <b>Vola</b>.</p><p><b>T</b> cambia la luce, <b>B</b> cambia il meteo. <b>O</b> vista dall’alto e distanza dal suolo. Premi di nuovo per tornare alla visuale precedente.</p><p><b>J</b> da fermo in terza persona, Super Josi si volta verso di te. <b>M</b> mostra o nasconde lo stradario. Il nome indica la strada più vicina entro 175 m. Tocca <b>N</b> per bloccare il nord o le quattro parentesi per ingrandire. <b>Esc</b> riduce la mappa. La linea tratteggiata indica il volo diretto verso la destinazione.</p><p>In terza persona trascina sul paesaggio per ruotare la visuale. Usa la rotellina per lo zoom e il doppio clic per tornare dietro al pilota.</p>
-<small>Quota indica i metri sul livello del mare. Suolo indica la distanza dalla superficie rilevata. <b>L</b> atterra su un tetto o uno spazio piano, interrompe la discesa o fa decollare Josi. A terra usa <b>WASD</b> per camminare, <b>Q/E</b> per girarti e <b>Spazio</b> per decollare. Il controllo ostacoli dipende dalla geometria 3D caricata.</small></details><label><input id="remember" type="checkbox" checked> Ricorda le preferenze su questo browser</label><label><input type="checkbox" id="labels93" checked> Nomi dei luoghi in volo</label><fieldset id="sky140"><legend>Ora e meteo simulati</legend>
+<small>Quota indica i metri sul livello del mare. Suolo indica la distanza dalla superficie rilevata. <b>L</b> atterra su un tetto o uno spazio piano, interrompe la discesa o fa decollare Josi. A terra usa <b>WASD</b> per camminare, <b>Q/E</b> per girarti e <b>Spazio</b> per decollare. Il controllo ostacoli dipende dalla geometria 3D caricata.</small></details><label><input id="remember" type="checkbox" checked> Ricorda le preferenze su questo browser</label><label><input type="checkbox" id="labels93" checked> Nomi dei luoghi in volo</label><label><input type="checkbox" id="auto151" checked> Senso civico · missioni automatiche in volo libero</label><fieldset id="sky140"><legend>Ora e meteo simulati</legend>
 <label for="time140">Luce · T</label><select id="time140"><option value="auto" selected>Ora automatica</option><option value="day">Giorno</option><option value="sunset">Tramonto</option><option value="night">Notte</option><option value="dawn">Alba</option><option value="cycle">Ciclo di 8 minuti</option></select>
 <label for="weather140">Meteo · B</label><select id="weather140"><option value="auto" selected>Meteo automatico</option><option value="clear">Sereno</option><option value="cloud">Nuvoloso</option><option value="mist">Foschia</option><option value="rain">Pioggia</option></select>
 <small id="skyState142" style="grid-column:1/-1;color:#acf8eb"></small>
@@ -2293,7 +2293,19 @@ body.civic150 #heroCanvas{transform:translate(-50%,-50%) scale(.48);z-index:33;d
  #view150{right:4px;top:25%;display:flex}#bar150{margin-top:5px}
 }
 </style>
-<section hidden id="civic150" aria-label="Missioni civiche">
+<style>
+#pulse151,#signal151{position:fixed;pointer-events:none;z-index:85;transform:translate(-50%,-50%)}
+#signal151{left:50%;top:24%;color:#fff;font:bold 14px system-ui;letter-spacing:2px;background:#08243df2;padding:11px 20px;border:1px solid #68ecff;border-radius:22px;white-space:nowrap}
+#pulse151{width:55px;height:55px}
+#pulse151:before,#pulse151:after{content:'';position:absolute;inset:0;border-radius:50%;border:3px dashed #85faff;box-shadow:0 0 14px #2ce3ff;animation:wave151 1.4s ease-out infinite}
+#pulse151:after{animation-delay:-.7s;border-color:#ffc357}
+body.sense151 #heroCanvas{animation:sense151 1.4s ease-in-out infinite alternate}
+@keyframes wave151{to{transform:rotate(40deg) scale(3);opacity:0}}
+@keyframes sense151{from{filter:hue-rotate(15deg) drop-shadow(0 0 5px #ffae00)}to{filter:hue-rotate(184deg) saturate(1.7) drop-shadow(0 0 14px #53f5ff)}}
+@media(prefers-reduced-motion:reduce){#pulse151:before,#pulse151:after,body.sense151 #heroCanvas{animation:none;filter:drop-shadow(0 0 6px cyan)}}
+</style>
+<div id="pulse151" hidden></div><div id="signal151" hidden role="status">SENSO CIVICO · MILISCOLA</div>
+<section hidden id="civic150"  aria-label="Missioni civiche">
 <canvas id="street150"></canvas><div id="pins150"></div>
 <header><div><small id="zone150"></small><h2 id="title150"></h2></div><button id="leave150">Esci · Esc</button>
 <small id="step150"></small><span id="score150"></span></header>
@@ -6705,7 +6717,7 @@ function createPilot(canvas){
  for(const row of accents)row.forEach((g,k)=>g.visible=k===i);
  [suitCloth,sideCloth,trim,bootCloth,capeCloth,lining].forEach((m,j)=>m.color.setHex(design[i][j]));
  }
- function draw({now,dt,idx=0,f=0,s=0,v=0,r=0,boost=false,inspect=false,angle=0,elevation=.08,close=false,zoom=1,swap=0,glance=0,instant=false,orbit=0,motion=null,viewPitch=.32,viewScale=1,viewRoll=0,waiting=false,waitTime=0,mood=0}){
+ function draw({now,dt,idx=0,f=0,s=0,v=0,r=0,boost=false,inspect=false,angle=0,elevation=.08,close=false,zoom=1,swap=0,glance=0,instant=false,orbit=0,motion=null,viewPitch=.32,viewScale=1,viewRoll=0,waiting=false,waitTime=0,mood=0,gaze151=null}){
   setSuit(idx,now*.001);
   const sky=motion?.sky140,night=sky?.x||0,warm=sky?.y||0,overcast=sky?.z||0;
   key.color.setRGB(1-.65*night,.88-.48*warm-.37*night,.74-.57*warm+.26*night);
@@ -6821,6 +6833,10 @@ function createPilot(canvas){
   if(inspect&&mode===7)yaw.position.y+=.13-.26*spring;
   if(!inspect&&motion){if(motion.speed>18)lastAir=t;else if(lastAir>0&&motion.speed<.4&&t-lastAir<5){celebrate=t+2.25;lastAir=0}}
   waveCape(t,dt,fly,clamp((motion?.speed??(boost?85:fly*35))/85),lean,braking,idx,instant);
+  if(Number.isFinite(gaze151)){
+   yaw.rotation.y=bank.rotation.z=chest.rotation.y=neck.rotation.y=head.rotation.y=head.rotation.z=0;
+   head.rotation.x=gaze151-body.rotation.x-neck.rotation.x-chest.rotation.x
+  }
   windHair(t,dt,fly,throttle,lean,braking,waiting,instant,clamp((motion?.speed??0)/85));
   const effort=waiting?.27*check:close?(mood===1?1:0):clamp(.47*fly+.49*throttle+braking*.44);
   expression(t,effort*(1-pose),waiting?clamp(check*.68+bored):close&&mood===2?1:braking*.49,
@@ -6859,7 +6875,11 @@ function createPilot(canvas){
   }
   return out
  }
- return {draw,joints,jets,get textured(){return skinReady}}
+ function headScreen151(){
+  const v=head.getWorldPosition(new T.Vector3()).project(camera),r=canvas.getBoundingClientRect();
+  return [r.left+(1+v.x)*r.width/2,r.top+(1-v.y)*r.height/2]
+ }
+ return {draw,headScreen151,joints,jets,get textured(){return skinReady}}
 }
 
 const byId=id=>document.getElementById(id),canvas=byId('heroCanvas');
@@ -7956,7 +7976,13 @@ function town150(id){
   obj(p,dark,2.16,.52,0,.04,.22,.93);
   obj(p,white,-2.16,.62,0,.035,.15,.57);
   for(const side of [-1,1]){
-   obj(p,0x89b0be,.5,1.24,side*.841,1.05,.41,.026,1);
+   if(id===0&&side===1&&z>0){
+    obj(p,0x101923,.5,1.25,.844,1.05,.44,.03,1);
+    obj(p,0xc58a63,.39,1.24,.878,.22,.25,.19,3);
+    obj(p,0x261e1d,.36,1.34,.88,.25,.13,.2,3);
+    obj(p,silver,.5,1.045,.92,1.06,.035,.045)
+   }else obj(p,0x89b0be,.5,1.24,side*.841,1.05,.41,.026,1);
+   obj(p,0x577384,-.73,1.24,side*.841,.94,.41,.026,1);
    obj(p,color,-.12,1.25,side*.84,.098,.57,.065);
    obj(p,color,.92,1.09,side*.994,.26,.14,.21,1);
    obj(p,silver,.13,.9,side*.94,.22,.044,.036);
@@ -8002,21 +8028,19 @@ function town150(id){
   for(const color of [0xe84a35,0xf2bc35,0x2689c8])auto(0,1.79,color);
   auto(42,-1.85,0xf3efe6,Math.PI);
   const p=group(S);waste.push(p);
-  obj(p,white,0,0,0,.47,.74,.47,2);
-  obj(p,red,0,0,0,.486,.36,.486,2);
-  obj(p,0xf3d344,0,.38,0,.37,.11,.37,2);
-  obj(p,red,.06,.55,0,.046,.33,.046,2).rotation.z=-.29;
-  for(const color of [0x1d9659,0xf3b932,0x3789cf]){
-   const bin=group(S);bins.push(bin);bin.visible=false;
-   obj(bin,0x172b32,0,.18,0,1.08,.16,.9,1);
-   obj(bin,color,0,.84,0,1,1.35,.8,1);
-   obj(bin,dark,0,1.53,0,1.12,.1,.92,1);
-   obj(bin,color,0,1.58,-.26,1.14,.11,.44,1);
-   obj(bin,white,0,1.03,.41,.58,.24,.03);
-   for(const a of [-1,1])obj(bin,dark,a*.46,.16,-.27,.28,.14,.28,2).rotation.z=Math.PI/2;
-   bake(bin)
+  const bag=obj(p,0x090b10,0,0,0,1.05,.99,.94,3);
+  bag.material.roughness=.38;
+  const geo=bag.geometry=new T.SphereGeometry(.5,44,24),pos=geo.attributes.position;
+  for(let i=0;i<pos.count;i++){
+   const x=pos.getX(i),y=pos.getY(i),z=pos.getZ(i),theta=Math.atan2(z,x);
+   const r=(1-.85*y)*(.98+.072*Math.cos(11*theta+3*y)+.037*Math.sin(17*theta-4*y));
+   pos.setXYZ(i,x*r+.08*y,Math.max(-.43,y),z*r)
   }
+  geo.computeVertexNormals();
+  obj(p,0x191d24,.04,.48,0,.24,.14,.23,3);
+  for(const a of [-1,1])obj(p,0x10131a,.04+a*.10,.6,0,.17,.28,.14,3).rotation.z=-a*.76;
   const arm=group(S);waste.push(arm);
+  const shade=obj(S,0x23282c,0,.066,0,1,.022,.78,3);waste.push(shade);
   obj(arm,0x354251,0,0,.18,.21,.23,.43,1);obj(arm,0xe4ac87,0,0,.48,.19,.19,.31,1)
  }else if(id===1){
   obj(fixed,grass,0,-.12,-4.1,29,.28,12.1);
@@ -8083,7 +8107,7 @@ function town150(id){
 }
 
 const cases150=[
- ['Dal finestrino','Via Lido Miliscola',14.069632,40.788939,-.12367,'Segui tre auto e individua chi getta un bicchiere.'],
+ ['Dal finestrino','Via Lido Miliscola',14.069632,40.788939,-.12367,'Un solo lancio. Da quale auto è uscito il sacchetto nero?'],
  ['Il prato è di tutti','Viale Olimpico',14.064943,40.797941,2.28456,'Libera il prato e ricrea le aiuole.'],
  ['Una strada a regola d’arte','Via Risorgimento',14.077577,40.800966,-1.81216,'Ispeziona la traccia della fibra e fai ripristinare il manto.']
 ];
@@ -8100,7 +8124,7 @@ function choose150(atHome){
 }
 function close150(back=false){
  const j=job150;if(!j)return;
- $('pins150').hidden=false;$('actions150').hidden=false;$('turn150').disabled=false;
+ $('leave150').disabled=false;$('pins150').hidden=false;$('actions150').hidden=false;$('turn150').disabled=false;
  job150=null;document.body.classList.remove('civic150');$('civic150').hidden=true;
  $('pins150').replaceChildren();$('actions150').replaceChildren();j.model.dispose();
  canvas.style.removeProperty('left');canvas.style.removeProperty('top');canvas.style.removeProperty('opacity');
@@ -8109,7 +8133,28 @@ function close150(back=false){
  if(back||j.home)panelJ(j.home);else $('taskJ').hidden=false;
  scene.requestRender()
 }
-function begin150(id,home){
+let wait151=90+60*Math.random(),cue151=0;
+try{$('auto151').checked=localStorage.getItem('josi.auto151')!=='off'}catch{}
+$('auto151').onchange=()=>{try{localStorage.setItem('josi.auto151',$('auto151').checked?'on':'off')}catch{}};
+function reset151(){
+ cue151=0;document.body.classList.remove('sense151');$('pulse151').hidden=$('signal151').hidden=true
+}
+function sense151(dt){
+ if(runJ!=='free'||target||verticalJ||tourB||mode130!=='air'||!$('auto151').checked||$('config').style.display!=='none'||$('arsenal').open||load9.waiting){
+  if(cue151){reset151();wait151=15}
+  return false
+ }
+ if((wait151-=dt)>0)return false;
+ cue151+=dt;
+ document.body.classList.add('sense151');$('signal151').hidden=false;
+ const ring=$('pulse151'),pt=pilot?.headScreen151();
+ ring.hidden=!pt||first||overhead;
+ if(!ring.hidden){ring.style.left=pt[0]+'px';ring.style.top=pt[1]+'px'}
+ if(cue151<3)return false;
+ reset151();wait151=720+480*Math.random();begin150(0,false,true);return !!job150
+}
+function begin150(id,home,automatic=false){
+ reset151();
  if(tourB||verticalJ||mode130==='down'||mode130==='up'){tell130('Termina la manovra e riapri la sala');return}
  let model;
  try{
@@ -8128,13 +8173,20 @@ function begin150(id,home){
   model.cones.forEach(c=>c.visible=false);model.work[0].visible=false
  }
  if(id===1)model.work.forEach(o=>o.visible=false);
- if(id===0)model.waste.forEach(o=>o.visible=false);
+ if(id===0){
+  wait151=720+480*Math.random();model.waste.forEach(o=>o.visible=false);
+  if(automatic){
+   const cam=viewer.camera,from=C.Cartesian3.clone(cam.positionWC),to=C.Cartesian3.fromDegrees(x-.00045,y-.0011,155);
+   j.trip={from,to,heading:cam.heading,pitch:cam.pitch,span:bound(C.Cartesian3.distance(from,to)/490,4,9)}
+  }
+ }
+ $('street150').style.opacity='0';
  clearControls();quiet12();closeJ();$('taskJ').hidden=true;document.body.classList.add('civic150');$('civic150').hidden=false;
  $('title150').textContent=title;$('zone150').textContent='SIMULAZIONE  /  '+street;
  $('pause150').textContent='Pausa';$('pause150').disabled=false;
  $('step150').textContent='Avvicinamento';$('log150').textContent='';$('progress150').style.width='0%';
  $('text150').textContent='Josi è in arrivo. Osserva la zona dall’alto.';$('actions150').replaceChildren();
- $('score150').textContent='100 / 100';canvas.style.opacity='0';
+ $('score150').textContent=id===0?'In palio · 100 punti':'100 / 100';canvas.style.opacity='0';
  viewer.camera.frustum.fov=Math.PI/3;
  startAudio()
 }
@@ -8162,23 +8214,23 @@ function done150(text){
  say150('Intervento concluso · '+Math.floor(j.elapsed)+' s',text,[['Sala operativa',()=>close150(true)],['Rigioca',()=>{close150(true);begin150(j.id,j.home)}],['Fine',()=>close150()]],100);
  note150((saved?'Nuovo record · ':'')+j.points+' punti su 100');$('pause150').disabled=true
 }
+const colors151=['A · Rossa','B · Gialla','C · Blu'];
+function answer151(i){
+ const j=job150;if(!j||j.phase!=='choice'||j.pause)return;
+ const ok=i===j.subject;
+ j.phase='end';j.t=0;j.points=ok?100:0;clearPins150();
+ if(ok)try{localStorage.setItem('josi.civica.0','100');localStorage.setItem('josi.civica.totale',String(saved150('totale')+100))}catch{}
+ $('score150').textContent='+'+j.points+' punti';
+ $('leave150').disabled=false;$('pause150').disabled=true;
+ say150(ok?'Hai visto bene!':'Risposta sbagliata',(ok?'Esatto! ':'Fai più attenzione ai finestrini la prossima volta. ')+'Era l’auto '+colors151[j.subject]+'.',[[j.home?'Sala operativa':'Torna al volo',()=>close150()]],100);
+ $('log150').textContent='Dal finestrino · Totale '+saved150('totale')+' punti'
+}
 function start150(){
  const j=job150,m=j.model;j.t=0;
  if(j.id===0){
-  j.phase='tail';j.focus=-25;j.mx=-25;
-  say150('01 / 03 · Osserva','Da quale finestrino esce il bicchiere rosso e bianco? Guarda prima di scegliere.',[['Rivedi il passaggio',()=>{clearPins150();start150()}]]);
-  for(let i=0;i<3;i++)pin150('ABC'[i],()=>[m.vehicles[i].position.x,2.22,1.8],b=>{
-   if(j.t<j.throwAt+.18){note150('Aspetta di vedere il lancio.');return}
-   if(i!==j.subject){b.disabled=true;note150('Veicolo estraneo. Segui il percorso del bicchiere.',10);return}
-   j.caught=j.t;j.phase='cup';j.t=0;clearPins150();
-   say150('02 / 03 · Recupera','Auto individuata. Tocca il bicchiere sul bordo della strada.',[],38);
-   pin150('↓',()=>[j.drop,.74,3.54],()=>{
-    clearPins150();j.phase='bin';j.t=0;
-    m.bins.forEach((v,i)=>{v.visible=true;v.position.set(j.drop+(i-1)*3.2,0,5)});
-    ['Vetro','Plastica','Carta'].forEach((label,i)=>pin150('ABC'[i],()=>[m.bins[i].position.x,1.9,5],()=>$('actions150').children[i].click(),label));
-    say150('03 / 03 · Raccolta','Il bicchiere è un imballaggio di plastica vuoto. Scegli il contenitore indicato.',[['A · Vetro',()=>note150('Non è vetro.',5)],['B · Plastica',()=>{clearPins150();j.t=0;j.phase='recycle';say150('03 / 03 · Raccolta','Josi consegna il bicchiere al contenitore giallo.',[],92)}],['C · Carta',()=>note150('Il bicchiere è di plastica.',5)]],75)
-   },'Recupera il bicchiere')
-  },'Auto '+'ABC'[i])
+  j.phase='tail';j.focus=j.mx=-25;
+  $('leave150').disabled=true;
+  say150('Osserva · Un solo passaggio','Occhio ai finestrini delle tre auto colorate. Il lancio avverrà una sola volta.',[],22);
  }else if(j.id===1){
   j.phase='lawn';
   say150('01 / 03 · Controlla','Segna le tre auto sul prato. Lascia stare quelle negli stalli bianchi.',[],0);
@@ -8223,28 +8275,27 @@ function order150(){
 function animate150(j){
  const m=j.model,t=j.t;
  if(j.id===0){
-  const k=j.subject,dt=t-j.throwAt;
-  const travel=j.phase==='tail'?Math.min(t,j.throwAt+2.2):Math.min(j.caught||j.throwAt,j.throwAt+2.2)+(j.phase==='cup'?Math.min(t,3):3);
-  const x=-25+travel*5;
-  j.drop=-25+j.throwAt*5+(k-1)*8+2.95;
-  m.vehicles.forEach((v,i)=>v.position.x=i===3?39-travel*6:x+(i-1)*8);
-  const u=bound(dt/.85,0,1),p=m.waste[0],arm=m.waste[1];
-  arm.visible=j.phase==='tail'&&dt>-.65&&dt<.28;
-  arm.position.set(m.vehicles[k].position.x+.5,1.26,2.56);
-  p.visible=j.phase==='cup'||j.phase==='tail'&&dt>=0;
-  if(j.phase==='tail'){
-   p.position.set(j.drop-2.45*(1-u),.31+1.05*(1-u)+4.8*u*(1-u),3.12+.42*u);
-   p.rotation.z=u*Math.PI*2.5;
-   j.focus=x;j.zoom=1;
-   if(dt>=3.3){clearPins150();start150();note150('Rivedi il lancio. Cerca il bicchiere bicolore.')}
-  }else{
-   p.position.set(j.drop,.31,3.54);p.rotation.z=Math.PI/2;j.focus=j.drop;j.zoom=.53;
-   if(j.phase==='bin'){p.visible=true;p.position.set(j.drop-1,1.25,2.4);p.rotation.z=.42}
-   if(j.phase==='recycle'){
-    const a=ramp(0,1.5,t);p.visible=true;
-    p.position.set(j.drop-1+a,1.25+5.25*a*(1-a),2.4+2.62*a);p.rotation.z=.42+a*3;
-    if(t>1.5){p.visible=false;done150('Bicchiere recuperato. La pattuglia ha ricevuto la segnalazione e ha contestato la violazione nel gioco.')}
-   }
+  if(j.phase!=='tail')return;
+  const time=Math.min(t,j.throwAt+1.32),u=time-j.throwAt,k=j.subject,x=j.focus=-25+time*5;
+  m.vehicles.forEach((v,i)=>v.position.x=i===3?39-time*6:x+(i-1)*8);
+  const [p,arm,shade]=m.waste,wx=m.vehicles[k].position.x+.5;
+  arm.visible=u>-.55&&u<.32;
+  arm.position.set(wx,1.32,2.60);
+  arm.scale.z=.01+.99*(ramp(-.55,0,u)-ramp(0,.32,u));
+  arm.rotation.x=-.24*Math.sin(Math.PI*ramp(-.36,.16,u));
+  p.visible=u>-.39;shade.visible=u>=0;
+  const q=bound(u,0,.84),b=bound(u-.84,0,.31),f=ramp(-.39,0,u);
+  p.scale.setScalar(.52+.48*f);
+  p.position.set(wx-5*Math.max(0,u)+3.64*q+1.44*b-2*b*b,
+   1.24+.12*f+3.1*q-4.9*q*q+1.52*b-4.9*b*b,
+   2.61+.62*f+.72*q+.28*b);
+  p.rotation.set(-.65*q,.86*q,-.2*q+.25*b);
+  shade.position.set(p.position.x,.074,p.position.z);
+  shade.scale.x=1.28-.31*p.position.y;
+  if(u>=1.319){
+   j.phase='choice';j.t=0;
+   say150('Una sola risposta','Da quale auto è uscito il sacchetto? Scegli anche se hai un dubbio.',colors151.map((c,i)=>[c,()=>answer151(i)]),72);
+   colors151.forEach((c,i)=>pin150('ABC'[i],()=>[m.vehicles[i].position.x,2.22,1.79],()=>answer151(i),c))
   }
  }else if(j.id===1&&j.phase==='leave'){
   for(let i=1;i<=3;i++){
@@ -8281,7 +8332,8 @@ window.addEventListener('keydown',e=>{
  e.stopImmediatePropagation();
  if(['Escape','Space','KeyC','Digit1','Digit2','Digit3','Digit4','Digit5'].includes(e.code))e.preventDefault();
  if(e.repeat)return;
- if(e.code==='Escape')close150(true);
+ if(job150.phase==='choice'&&/^Key[ABC]$/.test(e.code)){e.preventDefault();answer151('ABC'.indexOf(e.code[3]));return}
+ if(e.code==='Escape')$('leave150').click();
  else if(e.code==='Space')pause150();
  else if(e.code==='KeyC')$('turn150').click();
  else if(/^Digit[1-5]$/.test(e.code)&&!job150.pause){
@@ -8293,6 +8345,16 @@ function frame150(now,dt){
  const j=job150;if(!j||j.pause)return;
  const m=j.model,cam=m.eye,w=innerWidth,h=innerHeight,ratio=w/h;
  dt=Math.min(.12,dt);j.clock+=dt;j.t+=dt;
+ if(j.trip){
+  const q=j.trip,u=ramp(0,q.span,j.clock),v=C.Cartesian3.lerp(q.from,q.to,u,new C.Cartesian3());
+  C.Cartesian3.multiplyByScalar(v,1+Math.sin(Math.PI*u)*180/6371000,v);
+  const a=-j.a-q.heading;
+  viewer.camera.setView({destination:v,orientation:{heading:q.heading+Math.atan2(Math.sin(a),Math.cos(a))*u,pitch:q.pitch-(q.pitch+.89)*u,roll:0}});
+  scene.requestRender();canvas.style.left='50%';canvas.style.top='53%';canvas.style.opacity=String(1-ramp(.84,1,u));
+  pilot?.draw({now,dt,idx:activeArmor,f:1,boost:true});
+  if(u>=1){j.trip=null;j.clock=j.t=0}
+  return
+ }
  if(j.phase==='arrival'){
   if(j.clock>.55&&now>(j.sampleAt||0)){
    j.sampleAt=now+440;
@@ -8300,7 +8362,7 @@ function frame150(now,dt){
    if(zs.length)j.alt=zs[Math.floor(zs.length/2)]+.24
   }
   if(j.clock>=3.4)start150();
- }else if(j.phase!=='end'){j.elapsed+=dt;animate150(j)}
+ }else if(j.phase!=='end'){j.elapsed+=dt;animate150(j)}else if(j.id===0&&j.t>5){close150();return}
  if(j.phase==='arrival'&&j.id===0)m.vehicles.forEach((v,i)=>v.position.x=i===3?39:-25+(i-1)*8);
  const fov=viewer.camera.frustum.fovy;
  const approach=ramp(0,3.35,j.clock);
@@ -8329,10 +8391,13 @@ function frame150(now,dt){
   pin.b.style.left=(.5+.5*v.x)*w+'px';pin.b.style.top=((.5-.5*v.y)*h-8)+'px'
  }
  if(pilot){
-  const fly=j.phase==='tail'||j.phase==='arrival'||j.phase==='recycle';
-  pilot.draw({now,dt,idx:activeArmor,f:fly?1:0,orbit:1.04,viewPitch:.25,viewScale:1.04});
-  const pickup=j.phase==='cup'?ramp(0,.9,j.t):j.phase==='bin'?1:j.phase==='recycle'?1-ramp(0,1.48,j.t):0;
-  canvas.style.left=((w<680?12:10)+pickup*21)+'%';canvas.style.top=((h<490?39:28)+pickup*9)+'%';canvas.style.opacity=String(ramp(.1,.8,j.clock))
+  const watch=j.id===0;
+  canvas.style.left=(watch?15:w<680?12:10)+'%';canvas.style.top=(h<490?33:28)+'%';canvas.style.opacity=String(ramp(.1,.8,j.clock));
+  pilot.draw({now,dt,idx:activeArmor,f:watch||j.phase==='arrival'?1:0,orbit:watch?-Math.PI/2:1.04,viewPitch:watch?0:.25,viewScale:1.04,gaze151:watch?(j.gaze??Math.atan2(.2*h,.35*w)):null});
+  if(watch){
+   const [px,py]=pilot.headScreen151(),v=new m.T.Vector3(j.mx,1.2,1.79).project(cam);
+   j.gaze=Math.atan2((.5-.5*v.y)*h-py,Math.max(1,(.5+.5*v.x)*w-px))
+  }
  }
 }
 
@@ -8412,6 +8477,7 @@ let last=performance.now();
 document.addEventListener('visibilitychange',()=>{last=performance.now();keys.clear()});
 function tick(){let now=performance.now(),dt=bound((now-last)/1000,0,.25);last=now;if(load9.waiting&&cameraReady9)return;
 const paused=!load9.waiting&&(inspecting||document.hidden);
+if(cue151&&(paused||introJ||!$("baseJ").hidden)){reset151();wait151=15}
 if(paused||introJ||!$('baseJ').hidden||load9.waiting)quiet12();
 if(paused){
  if(viewer.useDefaultRenderLoop){viewer.useDefaultRenderLoop=false;tick.resumeViewer=true}
@@ -8424,6 +8490,7 @@ if(job150){
   try{frame150(now,dt)}catch(err){console.warn('Missione',err);close150(true);$('infoJ').textContent='Scena interrotta. Puoi tornare al volo libero o riprovare.'}
   requestAnimationFrame(tick);return
  }
+ if(sense151(dt)){requestAnimationFrame(tick);return}
  const lockedJ=missionJ(dt);
 const key=code=>keys.has(code)?1:0;
 const inputs={
