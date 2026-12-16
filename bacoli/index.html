@@ -1385,7 +1385,7 @@ body.waiting9.studying #studio{z-index:70}
   <div id="runway9" role="progressbar" aria-label="Preparazione del volo" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0"><div id="fill9"></div></div>
   <div id="stats10"><div id="phase9" role="status">Avvio del simulatore…</div><div id="percent9">0%</div></div>
   <div id="tileB"></div><div id="actions10"><div id="actions9" hidden><a style="color:#aff4e4" href="https://coniame.github.io/Fly-Monte/bacoli/offline/">Scenario offline</a> <button id="again9">Riprova</button><button id="base9" hidden>Usa mappa base</button><button id="studio9">Pilota 3D</button></div></div>
-  <div id="mark9">Bacoli　 ·　 250 m　 ·　 1.5.5-B</div>
+  <div id="mark9">Bacoli　 ·　 250 m　 ·　 1.5.6-B</div>
  </div>
 </div>
 <script>document.body.classList.add('waiting9')</script>
@@ -8107,9 +8107,9 @@ function town150(id){
   const shade=obj(S,0x23282c,0,.066,0,1,.022,.78,3);waste.push(shade);
   obj(arm,0x354251,0,0,.18,.21,.23,.43,1);obj(arm,0xe4ac87,0,0,.48,.19,.19,.31,1)
  }else if(id===1){
-  obj(fixed,0x444a50,0,-.074,0,27,.19,15.2);
+  obj(fixed,0x444a50,0,-.074,0,24.4,.19,15.2);
   for(const s of [-1,1]){
-   obj(fixed,0xada799,0,.065,s*7.45,27,.21,.6,1);
+   obj(fixed,0xada799,0,.065,s*7.45,24.4,.21,.6,1);
    for(let c=-3;c<=3;c++){
     obj(fixed,0xd2cfc1,c*3.65,.031,s*4.05,.075,.012,5.25);
     obj(fixed,0xd2cfc1,c*3.65,.032,s*1.43,.44,.012,.08)
@@ -8118,7 +8118,7 @@ function town150(id){
     obj(fixed,0x32383b,x,.034,s*6.89,.7,.018,.32);
     for(let k=-2;k<=2;k++)obj(fixed,0x838991,x+.11*k,.047,s*6.89,.039,.014,.3)
    }
-   for(let i=0;i<8;i++)obj(fixed,0xdddacc,s*12.44,.038,(i-3.5)*.51,1.42,.012,.23);
+   for(let i=0;i<8;i++)obj(fixed,0xdddacc,s*11.87,.038,(i-3.5)*.51,.49,.012,.23);
    for(let x=-11;x<=11;x+=5.5)tree(fixed,x,s*8.74,.72)
   }
   for(const x of [-7,0,7]){
@@ -8213,14 +8213,14 @@ function town150(id){
 
 const cases150=[
  ['Dal finestrino','Via Lido Miliscola',14.069632,40.788939,-.12367,'Un solo lancio. Da quale auto è uscito il sacchetto nero?'],
- ['Parcheggio abusivo','Viale Olimpico',14.064943,40.797941,2.28456,'Individua chi riceve una banconota dal finestrino. Un solo scambio.'],
+ ['Parcheggio abusivo','Lungolago · Via Miseno',14.078196,40.795055,-.06,'Individua chi riceve una banconota dal finestrino. Un solo scambio.'],
  ['Una strada a regola d’arte','Via Risorgimento',14.077577,40.800966,-1.81216,'Ispeziona la traccia della fibra e fai ripristinare il manto.']
 ];
 let job150=null,renderer150=null;
 const saved150=i=>{try{return Number(localStorage.getItem('josi.civica.'+i))||0}catch{return 0}};
 function choose150(atHome){
  const root=$('civicPick');root.replaceChildren();
- const note=document.createElement('p');note.textContent='Tre simulazioni di fantasia sulla mappa di Bacoli. Veicoli, luoghi degli interventi e ditte sono inventati.';root.append(note);
+ const note=document.createElement('p');note.textContent='Tre simulazioni di fantasia sulla mappa di Bacoli. Persone, veicoli, ditte ed episodi sono inventati.';root.append(note);
  cases150.forEach(([title,street,x,y,a,brief],i)=>{
   const b=document.createElement('button'),best=saved150(i===1?"parking":i);
   b.innerHTML='<b>0'+(i+1)+'</b><span>'+title+'<em>'+street+(best?' · Record '+best+'/100':'')+'</em><em>'+brief+'</em></span>';
@@ -8250,7 +8250,42 @@ function bus153(j){
  j.audio.gain.setTargetAtTime(Number($('audioVol').value)/100,ac.currentTime,.025);
  return j.audio
 }
+function chatter156(j){
+ if(j.chatter||!ac||!$('audioOn').checked)return;
+ const bus=bus153(j);if(!bus)return;
+ const gain=ac.createGain();gain.gain.value=.0001;gain.gain.linearRampToValueAtTime(.68,ac.currentTime+.32);gain.connect(bus);
+ const sources=[],now=ac.currentTime;
+ // Layer changing vowel resonances and short breaths into a wordless crowd.
+ for(let i=0;i<10;i++){
+  const src=ac.createOscillator(),amp=ac.createGain(),pan=ac.createStereoPanner();
+  const base=(i%2?175:106)*(1+Math.random()*.32);
+  src.type='sawtooth';src.connect(amp);amp.gain.value=0;
+  pan.pan.value=i<2?(i?-.33:.33):Math.random()*1.8-.9;pan.connect(gain);
+  const filters=[0,1,2].map(()=>{const f=ac.createBiquadFilter();f.type='bandpass';f.Q.value=5; amp.connect(f);f.connect(pan);return f});
+  let t=Math.random()*.45;
+  while(t<j.duration-j.t){
+   const dur=.093+Math.random()*.133,at=now+t;
+   const loud=i<2&&t+j.t>=j.debate-.28&&t+j.t<j.debate+1.6;
+   const vowels=[[750,1240,2480],[440,1910,2590],[340,2200,2910],[480,910,2370],[310,760,2180]][Math.floor(Math.random()*5)];
+   filters.forEach((f,k)=>f.frequency.setTargetAtTime(vowels[k]*(i%2?1.09:.94),at,.027));
+   const hz=base*(.85+.36*Math.random())*(loud?1.31:1);
+   src.frequency.setTargetAtTime(hz,at,.022);src.frequency.setTargetAtTime(hz*(.81+.34*Math.random()),at+dur*.56,.03);
+   amp.gain.setValueAtTime(.0001,at);amp.gain.linearRampToValueAtTime((loud?.16:.042)*(.52+Math.random()*.48),at+dur*.28);amp.gain.linearRampToValueAtTime(.0001,at+dur);
+   t+=dur+.009+(Math.random()<(loud?.09:.21)?.21+Math.random()*.56:0)
+  }
+  src.start();src.stop(now+j.duration-j.t+.12);sources.push(src)
+ }
+ j.chatter={gain,sources}
+}
+function hush156(j){
+ if(!j?.chatter)return;
+ const {gain,sources}=j.chatter;j.chatter=null;
+ gain.gain.cancelScheduledValues(ac.currentTime);gain.gain.setTargetAtTime(0,ac.currentTime,.046);
+ sources.forEach(o=>o.stop(ac.currentTime+.25))
+}
+
 function stop153(j,all=false){
+ hush156(j);
  if(!j||!j.audio)return;
  const t=ac.currentTime;
  for(const {o,g} of j.engines||[]){
@@ -8497,46 +8532,136 @@ function mix155(list){
 let last155=-1,shirt155=-1;
 try{[last155,shirt155]=JSON.parse(localStorage.getItem('josi.last155'))}catch{}
 function setup155(j){
- const crew=j.model.crew;
- j.subject=mix155(crew.map((_,i)=>i)).find(i=>i!==last155&&crew[i].shirt!==shirt155);
- j.pay=1.15+Math.random()*7.65;j.duration=10.4;
- const a=crew[j.subject];a.offset=-j.pay;
+ const crew=j.model.crew,rand=(lo,hi)=>lo+(hi-lo)*Math.random();
+ j.duration=12.8;j.pay=rand(.95,11.67);
+ const slot=j.pay<3.65?0:j.pay<8.9?1:2;
+ const patterns=mix155([true,false,Math.random()<.5]);
+ const windowAt=i=>({x:crew[i].x+crew[i].s*1.83,z:crew[i].windowZ,i});
+ const change=(i,cross)=>cross?(i+6)%12:i^1;
+ const order=mix155(crew.map((_,i)=>i));
+ j.subject=order.find(i=>i!==last155&&crew[i].shirt!==shirt155);
+ const roles=mix155(order.filter(i=>i!==j.subject));
+ const argX=rand(-6.8,6.8);
+ j.debate=rand(2.5,3.8);
+ const pair=roles.slice().sort((i,k)=>Math.abs(windowAt(i).x-argX)-Math.abs(windowAt(k).x-argX)).slice(0,2);
+ pair.sort((i,k)=>windowAt(i).x-windowAt(k).x);
+ const other=roles.filter(i=>!pair.includes(i));
+ j.paths=crew.map((a,i)=>{
+  const across=patterns[Math.floor(i%6/2)],v=change(i,across),w=change(v,!across),places=[i,v,w].map(windowAt);
+  const target=i===j.subject,debater=pair.indexOf(i),runner=other.slice(0,3).includes(i),hide=other.slice(3,5).includes(i);
+  if(target)j.source=places[slot].i;
+  let depart=rand(.15,1.95),arrive=rand(4.65,5.75),leave=rand(6.45,8.06),end=rand(11,12.62);
+  if(runner){depart=rand(1,2.4);arrive=depart+rand(2.6,3.1);leave=rand(7.7,8.7);end=leave+3}
+  if(target){
+   if(slot===0){depart=Math.max(depart,j.pay+.56);arrive=Math.max(arrive,depart+3.1);leave=Math.max(leave,arrive+.47)}
+   if(slot===1){arrive=Math.min(arrive,j.pay-.24);depart=Math.min(depart,arrive-2.85);leave=Math.max(leave,j.pay+.56);end=Math.max(end,leave+3.16)}
+   if(slot===2){end=Math.min(end,j.pay-.26);leave=Math.min(leave,end-3.18);arrive=Math.min(arrive,leave-.43)}
+  }
+  const route=[],add=(t,x,z,face)=>route.push({t,x,z,face});
+  function stop(t,p){add(t,p.x,p.z,-crew[p.i].s*Math.PI/2)}
+  function leg(p,q,t0,t1){
+   const lane=(q.x>p.x?1:-1)*rand(.36,.8),dur=t1-t0;
+   add(t0+dur*.31,p.x,lane);add(t0+dur*.69,q.x,lane);stop(t1,q)
+  }
+  const [a0,b,c]=places;
+  add(0,a0.x,a0.z+a.s*rand(-.8,1.35)*Math.min(1,depart*1.6));
+  if(debater!==-1){
+   const sign=debater?1:-1,x=(windowAt(pair[0]).x+windowAt(pair[1]).x)/2+sign*.65;
+   depart=rand(.08,.54);arrive=6.05;leave=Math.max(6.61,leave);
+   stop(depart,a0);add(1.38,a0.x,a.s*.73);
+   add(j.debate,x,sign*.15,-sign*1.81);add(j.debate+1.33,x,sign*.15,-sign*1.81);
+   add((arrive+j.debate+1.33)/2,b.x,crew[v].s*.68);stop(arrive,b)
+  }else{
+   if(target&&slot===0)stop(Math.min(depart-.08,j.pay-.23),a0);
+   stop(depart,a0);leg(a0,b,depart,arrive)
+  }
+  if(hide){
+   leave=Math.max(leave,arrive+2.32);end=Math.max(end,leave+3.48);
+   add(arrive+.9,b.x,crew[v].s*5.87);add(leave-.92,b.x,crew[v].s*5.87)
+  }
+  stop(leave,b);leg(b,c,leave,end);
+  if(!(target&&slot===2))add(12.8,c.x,c.z+crew[w].s*rand(-1.54,1.88));
+  return {route,debater,runner,hide,arrive,leave,wave:rand(.4,9.78),signal:rand(.1,5.6),offset:rand(0,6),pace:rand(.88,1.12)}
+ });
  walk155(j,0)
 }
+function sample156(path,t){
+ const r=path.route;
+ let k=1;while(k<r.length-1&&t>r[k].t)k++;
+ const a=r[k-1],b=r[k],v=Math.min(1,Math.max(0,(t-a.t)/(b.t-a.t)));
+ const u=v<.16?v*v/.2688:v>.84?1-(1-v)**2/.2688:(v-.08)/.84;
+ return {x:a.x+(b.x-a.x)*u,z:a.z+(b.z-a.z)*u,face:b.face??a.face??0}
+}
 function walk155(j,t){
- const cash=j.model.waste[0],u=t-j.pay;
- cash.visible=u>=0&&u<.52;
- j.model.crew.forEach((a,i)=>{
-  const raw=(t+a.offset)*2*Math.PI/a.period;
-  const phase=raw+.35*(Math.sin(.81*raw+a.seed)-Math.sin(a.seed));
-  const dist=a.turn*Math.sin(phase),dir=a.turn*Math.cos(phase);
-  const target=i===j.subject,reach=target?ramp(-.18,.17,u)*(1-ramp(.46,.79,u)):0;
-  const gesture=Math.max(reach,ramp(.72,.99,Math.cos(phase*2))*.78);
-  const z=a.windowZ+a.s*2.39*dist*(1-reach);
-  const x=a.x+a.s*(1.85+(.14*Math.sin(phase*2+a.seed)+.26*Math.sin(phase+a.seed)*ramp(.68,1,Math.abs(dist)))*(1-reach));
-  const yaw=-a.s*(Math.PI/2-1.48*dir*(1-gesture));
-  a.p.position.set(x,.023,z);a.p.rotation.y=yaw;a.shade.position.set(x-.12,.056,z-.17);
-  const stride=Math.sin(phase*8+a.seed)*Math.abs(dir)*(1-reach);
-  a.torso.position.y=.94+.039*Math.abs(stride);a.torso.rotation.set(.075+.095*gesture,.134*stride,.04*Math.sin(phase*5));
+ const crew=j.model.crew,cash=j.model.waste[0],u=t-j.pay,car=crew[j.source];
+ const pulse=(v,d)=>ramp(0,.22,v)*(1-ramp(d-.22,d,v));
+ cash.visible=u>=0&&u<.36;
+ const pts=j.paths.map((path,i)=>{
+  const p=sample156(path,t),old=crew[i].p.position;
+  if(path.last!=null&&Math.abs(p.z)<1.6){
+   const weight=Math.exp(-22*(t-path.last));
+   p.x+=(old.x-p.x)*weight;p.z+=(old.z-p.z)*weight
+  }
+  return p
+ });
+ // Keep passing pedestrians separated in the central aisle.
+ for(let step=0;step<4;step++)for(let i=0;i<12;i++)for(let k=0;k<i;k++){
+  const a=pts[i],b=pts[k],dx=a.x-b.x,dz=a.z-b.z,d=Math.hypot(dx,dz);
+  if(d>.79||Math.abs(a.z)>1.62||Math.abs(b.z)>1.62)continue;
+  const n=(.8-d)*.5;
+  a.x+=n*(d?dx/d:1);b.x-=n*(d?dx/d:1);
+  a.z+=n*(d?dz/d:0);b.z-=n*(d?dz/d:0)
+ }
+ crew.forEach((a,i)=>{
+  const path=j.paths[i],{face}=pts[i],ahead=sample156(path,t+.11),prior=sample156(path,t-.11);
+  const vx=ahead.x-prior.x,vz=ahead.z-prior.z,speed=Math.hypot(vx,vz)/.22;
+  const dt=Math.max(0,t-(path.last??t));path.last=t;
+  let {x,z}=pts[i];
+  if(dt>0){
+   const prev=a.p.position,dx=x-prev.x,dz=z-prev.z;
+   const limit=dt*(path.runner?5.5:4.85);
+   const ratio=Math.min(1,limit/Math.max(.00001,Math.hypot(dx,dz)));
+   x=prev.x+ratio*dx;z=prev.z+ratio*dz
+  }
+  if(Math.abs(z)>1.46){
+   const lane=3.65*Math.round(x/3.65);
+   if(Math.abs(x-lane)>.57)z=Math.sign(z)*1.46
+  }
+  const phase=path.phase=(path.phase??path.offset)+dt*Math.min(15,4+speed*2.86)*path.pace;
+  const gait=ramp(.04,1.28,speed),sprint=ramp(2.65,4.7,speed);
+  const talk=path.debater<0?0:pulse(t-j.debate+.12,1.54);
+  const duck=path.hide?pulse(t-path.arrive-.61,path.leave-path.arrive-1.22):0;
+  const wave=pulse(t-path.wave,1.3),point=pulse(t-path.signal,.87);
+  const reach=i===j.subject?ramp(-.17,.12,u)*(1-ramp(.34,.55,u)):0;
+  const aim=reach>0?-car.s*Math.PI/2:speed>.18?Math.atan2(vx,vz):face;
+  const old=path.yaw??aim;
+  path.yaw=old+Math.atan2(Math.sin(aim-old),Math.cos(aim-old))*(1-Math.exp(-dt*15));
+  a.p.position.set(x,.023,z);a.p.rotation.y=path.yaw;a.shade.position.set(x-.12,.056,z-.17);
+  const stride=Math.sin(phase)*gait;
+  a.torso.position.y=.94+.043*Math.abs(stride)-.44*duck;
+  a.torso.rotation.set(.052+.19*sprint+.39*duck+.13*talk,.15*stride+.21*talk*Math.sin(10*t+path.offset),.068*wave*Math.sin(12*t));
   a.legs.forEach(({leg,knee},k)=>{
    const step=k?stride:-stride;
-   leg.rotation.x=.52*step;knee.rotation.x=.46*Math.max(0,-step);
-   a.arms[k].rotation.x=-.42*step-.18-(k?1.31*gesture:0)
+   leg.rotation.x=(.54+.27*sprint)*step-1.04*duck;knee.rotation.x=(.59+.47*sprint)*Math.max(0,-step)+2.02*duck;
+   const shout=talk*(1.12+.78*Math.sin(11*t+path.offset+3*k));
+   const lift=Math.max(shout,k?point*1.32:wave*2.54);
+   a.arms[k].rotation.set((-.16-step*(.44+.4*sprint)-lift)*(1-reach)-(k?1.54:.23)*reach,0,(k?1:-1)*(.09+.4*talk+.38*wave*Math.sin(15*t))*(1-reach))
   });
-  a.sleeve.visible=target&&u>=-.07&&u<.53;
-  if(a.sleeve.visible)a.sleeve.scale.z=.01+.99*(ramp(-.07,.23,u)-ramp(.3,.53,u));
-  if(target&&cash.visible){
-   const f=ramp(0,.52,u);
-   cash.position.set(a.x+a.s*(.99+.71*f),1.52+.13*Math.sin(f*Math.PI),a.windowZ+a.s*.15*f);
-   cash.rotation.set(.13*Math.sin(6*f),a.s*(.18+.48*f),.18*Math.cos(5*f))
-  }
- })
+  a.sleeve.visible=i===j.source&&u>=-.05&&u<.39;
+  if(a.sleeve.visible)a.sleeve.scale.z=.01+.99*(ramp(-.05,.14,u)-ramp(.19,.39,u))
+ });
+ if(cash.visible){
+  const f=ramp(0,.36,u);
+  cash.position.set(car.x+car.s*(.99+.71*f),1.52+.13*Math.sin(f*Math.PI),car.windowZ+car.s*.15*f);
+  cash.rotation.set(.13*Math.sin(6*f),car.s*(.18+.48*f),.18*Math.cos(5*f))
+ }
 }
 function parking155(j){
  if(j.phase!=='watch155')return;
+ if(j.t<j.duration)chatter156(j);
  walk155(j,Math.min(j.t,j.duration));
  if(j.t<j.duration)return;
- j.phase='pick155';j.t=0;
+ hush156(j);j.phase='pick155';j.t=0;
  say150('Una sola risposta','Chi ha preso la banconota? Clicca sul numero oppure digitalo e premi Invio.',[],76);
  j.model.crew.forEach(({p},i)=>pin150(String(i+1),()=>[p.position.x,2,p.position.z],()=>reply155(i),'Persona '+(i+1)))
 }
