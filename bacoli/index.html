@@ -1,4 +1,4 @@
-<!doctype html><html lang="it"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,viewport-fit=cover"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Super Josi"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"><meta name="theme-color" content="#091c30"><style>/* packages/widgets/Source/shared.css */
+<!doctype html><html lang="it" translate="no" class="notranslate"><meta name="google" content="notranslate"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,viewport-fit=cover"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Super Josi"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"><meta name="theme-color" content="#091c30"><style>/* packages/widgets/Source/shared.css */
 .cesium-svgPath-svg {
   position: absolute;
   top: 0;
@@ -1385,7 +1385,7 @@ body.waiting9.studying #studio{z-index:70}
   <div id="runway9" role="progressbar" aria-label="Preparazione del volo" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0"><div id="fill9"></div></div>
   <div id="stats10"><div id="phase9" role="status">Avvio del simulatore…</div><div id="percent9">0%</div></div>
   <div id="tileB"></div><div id="actions10"><div id="actions9" hidden><a style="color:#aff4e4" href="https://coniame.github.io/Fly-Monte/bacoli/offline/">Scenario offline</a> <button id="again9">Riprova</button><button id="base9" hidden>Usa mappa base</button><button id="studio9">Pilota 3D</button></div></div>
-  <div id="mark9">Bacoli　 ·　 250 m　 ·　 1.8.0-B</div>
+  <div id="mark9">Bacoli　 ·　 250 m　 ·　 1.8.1-B</div>
  </div>
 </div>
 <script>document.body.classList.add('waiting9')</script>
@@ -2454,7 +2454,24 @@ html,body{margin:0;height:100%;overflow:hidden;overscroll-behavior:none}
  #view150{top:calc(82px + var(--t180))}
 }
 </style>
-<canvas hidden id="bolt180" aria-hidden="true"></canvas><div hidden id="hint180" role="status"></div>
+<style>
+@media (any-pointer:coarse){
+ html,body,body *{-webkit-user-select:none!important;user-select:none!important;-webkit-touch-callout:none!important}
+ body :is(input,textarea,[contenteditable="true"],[contenteditable="true"] *){-webkit-user-select:text!important;user-select:text!important;-webkit-touch-callout:default!important}
+ body :is(select,option){-webkit-touch-callout:default!important}
+}
+</style>
+<script>
+(()=>{
+ const touch=matchMedia('(any-pointer:coarse)');
+ function block181(e){
+  if(!touch.matches||e.pointerType==='mouse')return;
+  const target=e.target.nodeType===1?e.target:e.target.parentElement;
+  if(target&&!target.closest('input,textarea,select,option,[contenteditable="true"]'))e.preventDefault()
+ }
+ for(const name of ['selectstart','contextmenu','dragstart'])document.addEventListener(name,block181,true)
+})();
+</script><canvas hidden id="bolt180" aria-hidden="true"></canvas><div hidden id="hint180" role="status"></div>
 <script>(()=>{
  const root=document.documentElement,fs=document.getElementById('fs180'),menu=document.getElementById('menu180'),msg=document.getElementById('hint180');
  const standalone=()=>navigator.standalone||matchMedia('(display-mode: standalone)').matches;
