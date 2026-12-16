@@ -1385,7 +1385,7 @@ body.waiting9.studying #studio{z-index:70}
   <div id="runway9" role="progressbar" aria-label="Preparazione del volo" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0"><div id="fill9"></div></div>
   <div id="stats10"><div id="phase9" role="status">Avvio del simulatore…</div><div id="percent9">0%</div></div>
   <div id="tileB"></div><div id="actions10"><div id="actions9" hidden><a style="color:#aff4e4" href="https://coniame.github.io/Fly-Monte/bacoli/offline/">Scenario offline</a> <button id="again9">Riprova</button><button id="base9" hidden>Usa mappa base</button><button id="studio9">Pilota 3D</button></div></div>
-  <div id="mark9">Bacoli　 ·　 250 m　 ·　 1.5.4-B</div>
+  <div id="mark9">Bacoli　 ·　 250 m　 ·　 1.5.5-B</div>
  </div>
 </div>
 <script>document.body.classList.add('waiting9')</script>
@@ -2278,6 +2278,13 @@ body.civic150 #heroCanvas{transform:translate(-50%,-50%) scale(.48);z-index:33;d
 #civic150 #actions150{display:flex;flex-wrap:wrap;justify-content:center;gap:6px}
 #civic150 #actions150 button:first-child{background:#a6f2de;color:#062036}
 #civic150 #pins150 button{position:absolute;border:2px solid #ffdd88;border-radius:50%;padding:0;width:39px;height:39px;min-height:39px;pointer-events:auto;transform:translate(-50%,-100%);box-shadow:0 2px 10px #00172c88;font:800 16px system-ui}
+#civic150.parking155 #turn150{display:none}
+#civic150.parking155 #pins150 button{width:clamp(29px,3vw,38px);height:clamp(29px,3vw,38px);min-height:0;font:700 14px system-ui;transform:translate(-50%,-70%);background:#102636}
+@media(max-width:365px),(max-height:380px){#civic150.parking155 #pins150 button{width:24px;height:24px;font-size:12px}}
+#civic150.parking155 #pins150 button.done{background:#08795b}
+#civic150.parking155 #pins150 button:after{height:7px}
+#civic150.parking155 #view150{top:12%;right:5px}
+@media(max-width:680px){#civic150.parking155 #view150{top:18%}}
 #pins150 button:after{content:'';position:absolute;left:50%;top:100%;width:2px;height:12px;background:#ffdd88}
 #civic150 #pins150 button.done{background:#147859;border-color:#94ffe1;pointer-events:none}
 #civic150 #pins150 button:disabled:not(.done){opacity:.6}
@@ -7997,7 +8004,7 @@ function town150(id){
   obj(p,color,0,.65,0,4.32,.82,1.86,1);
   obj(p,0x21394b,-.13,1.19,0,2.68,.74,1.67,1);
   obj(p,color,-.23,1.55,0,2.14,.135,1.65,1);
-  if(id===0){
+  if(id<2){
    const paint=mats.get(color);paint.roughness=.28;paint.metalness=.22;
    for(const sign of [-1,1]){
     obj(p,0x345268,sign*1.225-.12,1.27,0,.08,.57,1.53,1).rotation.z=sign*.42;
@@ -8017,7 +8024,7 @@ function town150(id){
   obj(p,dark,2.16,.52,0,.04,.22,.93);
   obj(p,white,-2.16,.62,0,.035,.15,.57);
   for(const side of [-1,1]){
-   if(id===0&&side===1&&z>0){
+   if(side===1&&(id===1||id===0&&z>0)){
     obj(p,0x101923,.5,1.25,.844,1.05,.44,.03,1);
     obj(p,0xc58a63,.39,1.24,.878,.22,.25,.19,3);
     obj(p,0x261e1d,.36,1.34,.88,.25,.13,.2,3);
@@ -8056,8 +8063,8 @@ function town150(id){
   for(let j=0;j<5;j++)obj(p,j===2?white:0xff6a16,0,.14+j*.13,0,.37-.056*j,.14,.37-.056*j,2)
  }
  const extent=id===0?180:27,roadCenter=id===0?100:0,roadZ=id===1?5:0;
- obj(fixed,asphalt,roadCenter,-.12,roadZ,extent*2,.24,id===1?6:8.6);
- for(let i=roadCenter-extent+2;i<roadCenter+extent;i+=5)obj(fixed,white,i,.018,roadZ,2.55,.02,.105);
+ if(id!==1)obj(fixed,asphalt,roadCenter,-.12,roadZ,extent*2,.24,id===1?6:8.6);
+ if(id!==1)for(let i=roadCenter-extent+2;i<roadCenter+extent;i+=5)obj(fixed,white,i,.018,roadZ,2.55,.02,.105);
  if(id!==1)for(const d of [-1,1]){
   obj(fixed,white,roadCenter,.016,d*3.86,extent*2,.025,.11);
   obj(fixed,0xc0b8a5,roadCenter,.013,d*5.15,extent*2,.14,1.72);
@@ -8100,28 +8107,69 @@ function town150(id){
   const shade=obj(S,0x23282c,0,.066,0,1,.022,.78,3);waste.push(shade);
   obj(arm,0x354251,0,0,.18,.21,.23,.43,1);obj(arm,0xe4ac87,0,0,.48,.19,.19,.31,1)
  }else if(id===1){
-  obj(fixed,grass,0,-.12,-4.1,29,.28,12.1);
-  obj(fixed,0x93bd60,0,.048,-3.3,25,.03,8.5);
-  for(let i=-12;i<=12;i+=4)tree(fixed,i,-8.4,.84+Math.abs(i)*.017);
-  bench(-10,-5.4);bench(9,-5.4);
+  obj(fixed,0x444a50,0,-.074,0,27,.19,15.2);
   for(const s of [-1,1]){
-   obj(fixed,0xd7caac,s*8,.08,-2.8,1.55,.12,8.9);
-   for(const x of [6.1,9.9])obj(fixed,white,s*x,.02,3.78,.09,.02,2.9);
-   obj(fixed,white,s*8,.02,2.35,3.9,.02,.105)
-  }
-  for(const [x,z,c,a] of [[-8,3.74,0x2479cc,0],[-4.7,-1.6,0xe85d32,.42],[.25,-3.6,0xf6d04a,-.25],[5,-.88,0x449cc2,-.53],[8,3.74,0xdd4d4a,0]])auto(x,z,c,a).scale.setScalar(.81);
-  for(const i of [1,2,3]){
-   const p=group(S,vehicles[i].position.x,0,vehicles[i].position.z);planted.push(p);
-   obj(p,0x8c653c,0,.085,0,2.6,.12,1.23,1);
-   for(let j=0;j<12;j++){
-    const x=(j%6-2.5)*.37,z=j<6?.28:-.28;
-    obj(p,0x438749,x,.24,z,.27,.39,.29,3);obj(p,[0xffd25c,0xfb655d,white][j%3],x,.46,z,.23,.19,.22,3)
+   obj(fixed,0xada799,0,.065,s*7.45,27,.21,.6,1);
+   for(let c=-3;c<=3;c++){
+    obj(fixed,0xd2cfc1,c*3.65,.031,s*4.05,.075,.012,5.25);
+    obj(fixed,0xd2cfc1,c*3.65,.032,s*1.43,.44,.012,.08)
    }
-   bake(p);p.visible=false
+   for(let x=-12;x<=12;x+=4){
+    obj(fixed,0x32383b,x,.034,s*6.89,.7,.018,.32);
+    for(let k=-2;k<=2;k++)obj(fixed,0x838991,x+.11*k,.047,s*6.89,.039,.014,.3)
+   }
+   for(let i=0;i<8;i++)obj(fixed,0xdddacc,s*12.44,.038,(i-3.5)*.51,1.42,.012,.23);
+   for(let x=-11;x<=11;x+=5.5)tree(fixed,x,s*8.74,.72)
   }
-  for(let i=-11;i<12;i+=2)if(Math.abs(i)!==7&&Math.abs(i)!==9){
-   const b=group(S,i,0,1.84);work.push(b);obj(b,dark,0,.45,0,.21,.85,.21,2);obj(b,amber,0,.77,0,.22,.09,.22,2)
+  for(const x of [-7,0,7]){
+   obj(fixed,0xcecbb8,x,.036,0,1.55,.012,.105);
+   for(const s of [-1,1])obj(fixed,0xcecbb8,x+.53,.037,.16*s,.64,.012,.11).rotation.y=s*.56
   }
+  const colors=mix155([0xf4eee2,0x8d2327,0x30547a,0xd5dfe6,0xc39045,0x2d353d,0x707b7f,0x29615f,0x718da9,0xc9c6bd,0x9d462d,0x283654]);
+  const shirts=mix155([0xd63e36,0x2e95b8,0x8248a4,0xf7b12f,0x377b55,0xd9d3c5,0x274876,0xc76988,0x292a30,0x89b351,0xe37236,0x7adac3]);
+  for(let i=0;i<12;i++){
+   const s=i<6?-1:1,x=(i%6-2.5)*3.65,z=s*3.98;
+   const car=auto(x,z,colors[i],s*Math.PI/2);
+   car.scale.x=.94+.09*Math.random();
+   const skin=[0xb77753,0xe7ae81,0x91593e,0xd49b72][i%4],hair=[0x302423,0x16161b,0x885735,0xada59a][i%4];
+   const p=group(S),torso=group(p,0,.94,0),legs=[],arms=[],shirt=shirts[i],pants=[0x263957,0x333139,0x76685a][i%3];
+   const shade=obj(S,0x2d3237,0,.055,0,.66,.015,.92,3);
+   obj(torso,shirt,0,.31,0,.49,.63,.31,1);
+   obj(torso,pants,0,.01,0,.424,.21,.29,1);
+   obj(torso,skin,0,.65,.012,.142,.19,.14,3);
+   obj(torso,skin,0,.81,.04,.252,.32,.282,3);
+   obj(torso,hair,0,.89,.006,.283,.219,.31,3);
+   obj(torso,skin,0,.8,.177,.063,.071,.066,3);
+   if(i%3===0)obj(torso,shirt,0,.915,.113,.298,.06,.281,3);
+   if(i%3===1)obj(torso,0x222932,0,.36,-.18,.37,.45,.16,1);
+   if(i%3===2)obj(torso,white,0,.44,0,.5,.076,.326,1);
+   for(const side of [-1,1]){
+    const leg=group(p,side*.116,.95,0),knee=group(leg,0,-.43,0);
+    legs.push({leg,knee});
+    obj(leg,pants,0,-.215,0,.183,.48,.21,1);
+    obj(knee,pants,0,-.193,0,.156,.43,.171,1);
+    obj(knee,i%2?white:dark,0,-.414,.051,.172,.12,.31,1);
+    const arm=group(torso,side*.271,.516,0);arms.push(arm);
+    obj(arm,shirt,0,-.11,0,.154,.302,.18,1);
+    obj(arm,skin,0,-.394,.047,.123,.36,.13,1).rotation.x=-.26;
+    obj(arm,skin,0,-.599,.11,.14,.181,.14,3);
+    bake(arm);bake(knee)
+   }
+   bake(torso);
+   const sleeve=group(car,.5,1.24,.86);
+   obj(sleeve,0x223447,0,0,.129,.19,.2,.29,1);
+   obj(sleeve,0xe0a375,0,.02,.394,.156,.152,.31,1);
+   obj(sleeve,0xe0a375,0,.03,.57,.18,.157,.18,3);
+   sleeve.visible=false;
+   crew.push({p,torso,arms,legs,shade,sleeve,x,z,s,shirt,windowZ:z-s*.5*car.scale.x,
+    period:4.7+Math.random()*2,seed:Math.random()*6.28,offset:Math.random()*7,turn:Math.random()<.5?1:-1})
+  }
+  const cash=group(S);waste.push(cash);cash.visible=false;
+  obj(cash,0xfffcde,0,0,0,.425,.022,.76);
+  obj(cash,0x45ce79,0,.014,0,.376,.01,.697);
+  obj(cash,0x146345,0,.023,.16,.366,.01,.071);
+  obj(cash,0xe1ffc9,0,.024,-.092,.244,.013,.244,3);
+  obj(cash,0x236741,0,.032,-.092,.129,.009,.129,3);bake(cash)
  }else{
   for(const x of [-10.8,10.8])for(let i=-3;i<=3;i++)obj(fixed,white,x,.023,i,2,.025,.51);
   obj(fixed,0x292f33,0,.034,1.83,16,.059,1.21);
@@ -8165,7 +8213,7 @@ function town150(id){
 
 const cases150=[
  ['Dal finestrino','Via Lido Miliscola',14.069632,40.788939,-.12367,'Un solo lancio. Da quale auto è uscito il sacchetto nero?'],
- ['Il prato è di tutti','Viale Olimpico',14.064943,40.797941,2.28456,'Libera il prato e ricrea le aiuole.'],
+ ['Parcheggio abusivo','Viale Olimpico',14.064943,40.797941,2.28456,'Individua chi riceve una banconota dal finestrino. Un solo scambio.'],
  ['Una strada a regola d’arte','Via Risorgimento',14.077577,40.800966,-1.81216,'Ispeziona la traccia della fibra e fai ripristinare il manto.']
 ];
 let job150=null,renderer150=null;
@@ -8174,7 +8222,7 @@ function choose150(atHome){
  const root=$('civicPick');root.replaceChildren();
  const note=document.createElement('p');note.textContent='Tre simulazioni di fantasia sulla mappa di Bacoli. Veicoli, luoghi degli interventi e ditte sono inventati.';root.append(note);
  cases150.forEach(([title,street,x,y,a,brief],i)=>{
-  const b=document.createElement('button'),best=saved150(i);
+  const b=document.createElement('button'),best=saved150(i===1?"parking":i);
   b.innerHTML='<b>0'+(i+1)+'</b><span>'+title+'<em>'+street+(best?' · Record '+best+'/100':'')+'</em><em>'+brief+'</em></span>';
   b.onclick=()=>begin150(i,atHome);root.append(b)
  })
@@ -8359,13 +8407,14 @@ function move152(j,t){
   v.position.set(a.x,.08,a.z);v.rotation.y=-Math.atan2(b.z-a.z,b.x-a.x)
  })
 }
+let next155=1;
 function sense151(dt){
  if(runJ!=='free'||target||verticalJ||tourB||mode130!=='air'||!$('auto151').checked||$('config').style.display!=='none'||$('arsenal').open||load9.waiting){
   if(cue151){reset151();wait151=15}
   return false
  }
  if((wait151-=dt)>0)return false;
- reset151();wait151=720+480*Math.random();begin150(0,false,true);return !!job150
+ reset151();wait151=720+480*Math.random();begin150(next155,false,true);return !!job150
 }
 function begin150(id,home,automatic=false){
  reset151();
@@ -8386,9 +8435,9 @@ function begin150(id,home,automatic=false){
   const n=Math.floor(Math.random()*5);j.faults=[n,(n+2)%5,(n+3)%5];model.marks.forEach((v,k)=>v.visible=j.faults.includes(k));
   model.cones.forEach(c=>c.visible=false);model.work[0].visible=false
  }
- if(id===1)model.work.forEach(o=>o.visible=false);
- if(id===0){
-  Object.assign(j,traffic154(),{warm:true});
+ if(id<2){
+  next155=1-id;j.warm=true;
+  if(id===0)Object.assign(j,traffic154());else setup155(j);
   wait151=720+480*Math.random();model.waste.forEach(o=>o.visible=false);
   if(automatic){
    const cam=viewer.camera,from=C.Cartesian3.clone(cam.positionWC),to=C.Cartesian3.fromDegrees(x-.00045,y-.0011,155);
@@ -8397,11 +8446,12 @@ function begin150(id,home,automatic=false){
  }
  $('street150').style.opacity='0';
  clearControls();quiet12();closeJ();$('taskJ').hidden=true;document.body.classList.add('civic150');$('civic150').hidden=false;
+ $('civic150').classList.toggle('parking155',id===1);
  $('title150').textContent=title;$('zone150').textContent='SIMULAZIONE  /  '+street;
  $('pause150').textContent='Pausa';$('pause150').disabled=false;
  $('step150').textContent='Avvicinamento';$('log150').textContent='';$('progress150').style.width='0%';
  $('text150').textContent='Josi è in arrivo. Osserva la zona dall’alto.';$('actions150').replaceChildren();
- $('score150').textContent=id===0?'In palio · 100 punti':'100 / 100';canvas.style.opacity='0';
+ $('score150').textContent=id<2?'In palio · 100 punti':'100 / 100';canvas.style.opacity='0';
  viewer.camera.frustum.fov=Math.PI/3;
  startAudio()
 }
@@ -8440,6 +8490,69 @@ function answer151(i){
  say150(ok?'Hai visto bene!':'Risposta sbagliata',(ok?'Esatto! ':'Fai più attenzione ai finestrini la prossima volta. ')+'Era l’auto '+colors151[j.subject]+'.',[[j.home?'Sala operativa':'Torna al volo',()=>close150()]],100);
  $('log150').textContent='Dal finestrino · Totale '+saved150('totale')+' punti'
 }
+function mix155(list){
+ for(let i=list.length-1;i>0;i--){const k=Math.floor(Math.random()*(i+1));[list[i],list[k]]=[list[k],list[i]]}
+ return list
+}
+let last155=-1,shirt155=-1;
+try{[last155,shirt155]=JSON.parse(localStorage.getItem('josi.last155'))}catch{}
+function setup155(j){
+ const crew=j.model.crew;
+ j.subject=mix155(crew.map((_,i)=>i)).find(i=>i!==last155&&crew[i].shirt!==shirt155);
+ j.pay=1.15+Math.random()*7.65;j.duration=10.4;
+ const a=crew[j.subject];a.offset=-j.pay;
+ walk155(j,0)
+}
+function walk155(j,t){
+ const cash=j.model.waste[0],u=t-j.pay;
+ cash.visible=u>=0&&u<.52;
+ j.model.crew.forEach((a,i)=>{
+  const raw=(t+a.offset)*2*Math.PI/a.period;
+  const phase=raw+.35*(Math.sin(.81*raw+a.seed)-Math.sin(a.seed));
+  const dist=a.turn*Math.sin(phase),dir=a.turn*Math.cos(phase);
+  const target=i===j.subject,reach=target?ramp(-.18,.17,u)*(1-ramp(.46,.79,u)):0;
+  const gesture=Math.max(reach,ramp(.72,.99,Math.cos(phase*2))*.78);
+  const z=a.windowZ+a.s*2.39*dist*(1-reach);
+  const x=a.x+a.s*(1.85+(.14*Math.sin(phase*2+a.seed)+.26*Math.sin(phase+a.seed)*ramp(.68,1,Math.abs(dist)))*(1-reach));
+  const yaw=-a.s*(Math.PI/2-1.48*dir*(1-gesture));
+  a.p.position.set(x,.023,z);a.p.rotation.y=yaw;a.shade.position.set(x-.12,.056,z-.17);
+  const stride=Math.sin(phase*8+a.seed)*Math.abs(dir)*(1-reach);
+  a.torso.position.y=.94+.039*Math.abs(stride);a.torso.rotation.set(.075+.095*gesture,.134*stride,.04*Math.sin(phase*5));
+  a.legs.forEach(({leg,knee},k)=>{
+   const step=k?stride:-stride;
+   leg.rotation.x=.52*step;knee.rotation.x=.46*Math.max(0,-step);
+   a.arms[k].rotation.x=-.42*step-.18-(k?1.31*gesture:0)
+  });
+  a.sleeve.visible=target&&u>=-.07&&u<.53;
+  if(a.sleeve.visible)a.sleeve.scale.z=.01+.99*(ramp(-.07,.23,u)-ramp(.3,.53,u));
+  if(target&&cash.visible){
+   const f=ramp(0,.52,u);
+   cash.position.set(a.x+a.s*(.99+.71*f),1.52+.13*Math.sin(f*Math.PI),a.windowZ+a.s*.15*f);
+   cash.rotation.set(.13*Math.sin(6*f),a.s*(.18+.48*f),.18*Math.cos(5*f))
+  }
+ })
+}
+function parking155(j){
+ if(j.phase!=='watch155')return;
+ walk155(j,Math.min(j.t,j.duration));
+ if(j.t<j.duration)return;
+ j.phase='pick155';j.t=0;
+ say150('Una sola risposta','Chi ha preso la banconota? Clicca sul numero oppure digitalo e premi Invio.',[],76);
+ j.model.crew.forEach(({p},i)=>pin150(String(i+1),()=>[p.position.x,2,p.position.z],()=>reply155(i),'Persona '+(i+1)))
+}
+function reply155(i){
+ const j=job150;if(!j||j.pause||j.phase!=='pick155')return;
+ const ok=i===j.subject;j.phase='end';j.points=ok?100:0;j.t=0;fx153(j,ok?'cheer':'boo');
+ j.pins.forEach(({b},k)=>{
+  b.disabled=true;
+  if(k===j.subject){b.classList.add('done');b.textContent='✓'}
+  else if(k===i){b.textContent='✕';b.style.background='#a92a31'}
+ });
+ if(ok)try{localStorage.setItem('josi.civica.parking','100')}catch{}
+ $('score150').textContent='+'+j.points+' punti';$('pause150').disabled=true;$('leave150').disabled=false;
+ say150(ok?'Parcheggiatore individuato':'Fai più attenzione',(ok?'Hai visto lo scambio! ':'Hai indicato la persona sbagliata. ')+'Ha incassato la persona n. '+(j.subject+1)+'.',[[j.home?'Sala operativa':'Torna al volo',()=>close150()]],100)
+}
+
 function start150(){
  const j=job150,m=j.model;j.t=0;
  if(j.id===0){
@@ -8447,18 +8560,10 @@ function start150(){
   $('leave150').disabled=true;
   say150('Osserva · Un solo lancio','Occhio ai finestrini! Il sacchetto può uscire in qualsiasi momento.',[],22);
  }else if(j.id===1){
-  j.phase='lawn';
-  say150('01 / 03 · Controlla','Segna le tre auto sul prato. Lascia stare quelle negli stalli bianchi.',[],0);
-  m.vehicles.forEach((v,i)=>pin150('ABCDE'[i],()=>[v.position.x,1.96,v.position.z],b=>{
-   b.disabled=true;
-   if(i===0||i===4){note150('Stallo regolare. Controlla le strisce bianche.',10);return}
-   b.classList.add('done');b.textContent='✓';j.found.add(i);note150('Sosta sul prato · '+j.found.size+'/3');$('progress150').style.width=j.found.size*17+'%';
-   if(j.found.size===3){
-    clearPins150();say150('02 / 03 · Intervieni','Le tre soste sono documentate. Fai liberare solo l’area verde.',[['Chiama la pattuglia',()=>{
-     j.phase='leave';j.t=0;say150('02 / 03 · Sgombero','I conducenti spostano le auto. I passaggi pedonali restano liberi.',[],60)
-    }]],51)
-   }
-  },'Controlla auto '+'ABCDE'[i]))
+  j.phase='watch155';$('leave150').disabled=true;
+  last155=j.subject;shirt155=m.crew[j.subject].shirt;
+  try{localStorage.setItem('josi.last155',JSON.stringify([last155,shirt155]))}catch{}
+  say150('Osserva · Un solo scambio','Segui la banconota verde. Chi la prende dal finestrino?',[],20);
  }else{
   j.phase='road';
   say150('01 / 03 · Verifica','Segna i tre tratti con ghiaia e avvallamenti. I tratti grigi e uniformi sono integri.',[],0);
@@ -8524,19 +8629,7 @@ function animate150(j){
    say150('Una sola risposta','Da quale auto è uscito il sacchetto? Scegli anche se hai un dubbio.',colors151.map((c,i)=>[c,()=>answer151(i)]),72);
    colors151.forEach((c,i)=>pin150('ABC'[i],()=>[m.vehicles[i].position.x,2.22,m.vehicles[i].position.z],()=>answer151(i),c))
   }
- }else if(j.id===1&&j.phase==='leave'){
-  for(let i=1;i<=3;i++){
-   const u=ramp(0,1.75,t-(i-1)*1.45),v=m.vehicles[i];
-   v.position.z=[0,-1.6,-3.6,-.88][i]*(1-u)+6.52*u;
-   v.position.x=[0,-4.7,.25,5][i]+ramp(1.7,3.6,t-(i-1)*1.45)*34;
-   v.rotation.y=-Math.PI*.5*(1-ramp(1.3,2.1,t-(i-1)*1.45))
-  }
-  if(t>6.55){
-   j.phase='restore';say150('03 / 03 · Proteggi','Il prato è libero. Impedisci il rientro delle auto senza occupare i percorsi pedonali.',[['Aiuole e dissuasori',()=>{j.phase='plant';j.t=0;$('actions150').replaceChildren()}]],78)
-  }
- }else if(j.phase==='plant'){
-  [...m.planted,...m.work].forEach((v,i)=>{v.visible=true;v.scale.setScalar(Math.max(.001,ramp(0,.64,t-i*.08)))});
-  if(t>1.8)done150('Tre auto rimosse e due stalli regolari preservati. Le aiuole e i dissuasori proteggono il prato.')
+ }else if(j.id===1){parking155(j)
  }else if(j.phase==='roller'){
   const x=-9+23*ramp(0,5,t);m.work[0].position.x=x;
   m.patch.forEach((p,i)=>{if(p.position.x<x-1.1){p.children[0].material.color.setHex(0x394550);m.cones[i].visible=false}});
@@ -8553,13 +8646,24 @@ function pause150(){
  else $('text150').textContent=j.oldText
 }
 $('pause150').onclick=pause150;$('leave150').onclick=()=>close150(true);
-$('turn150').onclick=()=>{const j=job150;if(j&&!j.pause)j.want=j.want===0?.34:j.want>0?-.34:0};
+$('turn150').onclick=()=>{const j=job150;if(j&&!j.pause&&j.id!==1)j.want=j.want===0?.34:j.want>0?-.34:0};
 window.addEventListener('keydown',e=>{
  if(!job150||e.ctrlKey||e.metaKey||e.altKey)return;
  e.stopImmediatePropagation();
  if(['Escape','Space','KeyC','Digit1','Digit2','Digit3','Digit4','Digit5'].includes(e.code))e.preventDefault();
  if(e.repeat)return;
  if(job150.phase==='choice'&&/^Key[ABC]$/.test(e.code)){e.preventDefault();answer151('ABC'.indexOf(e.code[3]));return}
+ if(job150.phase==='pick155'&&!job150.pause){
+  const j=job150;
+  if(/^[0-9]$/.test(e.key)||e.key==='Backspace'){
+   e.preventDefault();
+   const n=(j.typed||'')+e.key;
+   j.typed=e.key==='Backspace'?'':Number(n)>12?e.key:n;
+   $('log150').textContent=Number(j.typed)?'Persona '+Number(j.typed)+' · Invio per confermare':'';
+   return
+  }
+  if(e.key==='Enter'&&Number(j.typed)){e.preventDefault();reply155(Number(j.typed)-1);return}
+ }
  if(e.code==='Escape')$('leave150').click();
  else if(e.code==='Space')pause150();
  else if(e.code==='KeyC')$('turn150').click();
@@ -8599,19 +8703,19 @@ function frame150(now,dt){
    if(zs.length)j.alt=zs[Math.floor(zs.length/2)]+.24
   }
   if(j.clock>=3.4)start150();
- }else if(j.phase!=='end'){j.elapsed+=dt;animate150(j)}else if(j.id===0&&j.t>5){close150();return}
+ }else if(j.phase!=='end'){j.elapsed+=dt;animate150(j)}else if(j.id<2&&j.t>5){close150();return}
  if(j.phase==='arrival'&&j.id===0)move152(j,0);
  const fov=viewer.camera.frustum.fovy;
  const approach=ramp(0,3.35,j.clock);
  j.angle=follow(j.angle,j.want,5,dt);
- const fit=Math.max(j.id===2?10.3:14.5,(j.id===1?10:7.6)*ratio)*(h<490?1.27:1);
+ const fit=j.id===1?Math.max(13.45,ratio*(h<510?13.9:h<670?12.4:10.45)):Math.max(j.id===2?10.3:14.5,7.6*ratio)*(h<490?1.27:1);
  const desiredX=j.phase==='arrival'&&j.id===0?-25:j.focus;
  j.mx=follow(j.mx??desiredX,desiredX,j.phase==='tail'?24:3.6,dt);
  j.scale=follow(j.scale??1,j.zoom,3,dt);
  const distance=fit/(ratio*Math.tan(fov/2))*j.scale+165*(1-approach)**2;
- const pitch=(j.id===1?1.12:j.id===2?.99:.76)+.13*(1-approach);
+ const pitch=(j.id===1?1.21:j.id===2?.99:.76)+.13*(1-approach);
  const yaw=j.angle,sz=Math.sin(yaw),cz=Math.cos(yaw);
- const focusZ=j.id===1?-.7:j.id===0?.85:.95;
+ const focusZ=j.id===1?0:j.id===0?.85:.95;
  const cx=j.mx+distance*Math.cos(pitch)*sz,cy=.35+distance*Math.sin(pitch),cz0=focusZ+distance*Math.cos(pitch)*cz;
  const origin=C.Cartesian3.fromDegrees(j.x,j.y,j.alt),frame=C.Transforms.eastNorthUpToFixedFrame(origin);
  const sa=Math.sin(j.a),ca=Math.cos(j.a);
@@ -8625,12 +8729,13 @@ function frame150(now,dt){
  $('street150').style.opacity=String(ramp(.5,2,j.clock));
  for(const pin of j.pins){
   const v=new m.T.Vector3(...pin.where()).project(cam);
-  pin.b.style.left=(.5+.5*v.x)*w+'px';pin.b.style.top=((.5-.5*v.y)*h-8)+'px'
+  pin.b.style.left=(.5+.5*v.x)*w+'px';pin.b.style.top=((.5-.5*v.y)*h-(j.id===1?5:8))+'px'
  }
  if(pilot){
-  const watch=j.id===0;
+  const watch=j.id<2;
   canvas.style.left=(watch?15:w<680?12:10)+'%';canvas.style.top=(h<490?33:28)+'%';canvas.style.opacity=String(ramp(.1,.8,j.clock));
   pilot.draw({now,dt,idx:activeArmor,f:watch||j.phase==='arrival'?1:0,orbit:watch?-Math.PI/2:1.04,viewPitch:watch?0:.25,viewScale:1.04,gaze151:watch?(j.gaze??Math.atan2(.2*h,.35*w)):null});
+  if(j.id===1){canvas.style.left='5%';canvas.style.top='18%';canvas.style.opacity=String(1-ramp(1.9,3.3,j.clock))}
   if(watch){
    const [px,py]=pilot.headScreen151(),v=new m.T.Vector3(j.mx,1.2,1.79).project(cam);
    j.gaze=Math.atan2((.5-.5*v.y)*h-py,Math.max(1,(.5+.5*v.x)*w-px))
