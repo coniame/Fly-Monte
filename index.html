@@ -46,7 +46,7 @@ body.waiting9.studying #studio{z-index:70}
   <div id="runway9" role="progressbar" aria-label="Preparazione del volo" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0"><div id="fill9"></div></div>
   <div id="stats10"><div id="phase9" role="status">Avvio del simulatore…</div><div id="percent9">0%</div></div>
   <div id="tileB"></div><div id="actions10"><div id="actions9" hidden><a style="color:#aff4e4" href="https://coniame.github.io/Fly-Monte/bacoli/offline/">Scenario offline</a> <button id="again9">Riprova</button><button id="base9" hidden>Usa mappa base</button><button id="studio9">Pilota 3D</button></div></div>
-  <div id="mark9">Bacoli　 ·　 600 m　 ·　 0.9.9-B</div>
+  <div id="mark9">Bacoli　 ·　 600 m　 ·　 1.0-B</div>
  </div>
 </div>
 <script>document.body.classList.add('waiting9')</script>
@@ -317,8 +317,51 @@ body.studying #heroCanvas:active{cursor:grabbing}body.studying #studio{z-index:2
  <div id="studioBottom"><span>Trascina per ruotare　·　+ e − per lo zoom</span>
  <div id="studioModes"><button data-mode="5">Busto</button><button data-mode="0">Intero</button><button data-mode="1">In volo</button><button data-mode="2">Turbo</button><button data-mode="3">Volto</button><button data-mode="6">Eroe</button><button data-mode="7">Slancio</button><button data-mode="4">▷ Demo</button></div></div>
 </div>
+<style>
+#titleJ,#baseJ,#taskJ,#skipJ{position:fixed;z-index:75;color:#f5fbff;font-family:system-ui}
+#titleJ{left:8vw;top:50%;transform:translateY(-50%);width:46vw}
+#titleJ h1{font-size:min(7vw,13vh);line-height:.98;font-weight:950;letter-spacing:-.07em;margin:14px 0 6px;font-style:italic}
+#titleJ em{color:#ffda83}#titleJ p{font-size:clamp(16px,2vw,32px);font-weight:300;margin:0 0 5vh}
+#titleJ small,#baseJ small{font:700 11px monospace;letter-spacing:.18em;color:#9be9dd}
+#titleJ button,#baseJ button,#taskJ,#skipJ{display:block;cursor:pointer;background:#0b2238ed;color:white;border:1px solid #aaccee50;padding:12px 19px;border-radius:12px;font:650 15px system-ui;margin:6px 0}
+#titleJ button{width:min(270px,100%);text-align:left}
+#titleJ button:first-of-type,#baseJ button:first-of-type,#titleJ button:hover,#baseJ button:hover{background:#ffda83;color:#0a1c30}
+#titleJ button:disabled{opacity:.42;cursor:default}
+body.coverJ #studioPanel,body.studying #taskJ,body.waiting9 #taskJ,body #titleJ[hidden],body #baseJ[hidden],body #skipJ[hidden],body #taskJ[hidden]{display:none!important}
+body.studying.coverJ #heroCanvas{left:72%!important;pointer-events:none}
+body.coverJ #studio{background:radial-gradient(ellipse at 74% 44%,#547d88,#143346 40%,#04101e 85%)}
+#baseJ{top:48%;left:50%;transform:translate(-50%,-50%);width:min(370px,85vw);max-height:76vh;overflow:auto;background:#061b2bf5;border:1px solid #9deee450;border-radius:22px;padding:24px;box-sizing:border-box}
+#baseJ h2{margin:8px 0}#baseJ p{font-size:14px;color:#d4e6f4;line-height:1.55}#baseJ button{width:100%}
+#taskJ,#skipJ{left:50%;transform:translateX(-50%);top:10px;font-size:12px;max-width:36vw;z-index:15}
+body.introJ .panel,body.introJ #heroCanvas,body.introJ #pilotBtn,body.introJ #toggle,body.introJ #landmarks93,body.introJ #visor92{visibility:hidden!important}
+@media(max-width:670px) and (orientation:portrait){#titleJ{top:auto;bottom:5%;left:6%;width:88%;transform:none;text-shadow:0 2px 6px #000}#titleJ h1{font-size:13vw}#titleJ p{margin-bottom:14px}body.studying.coverJ #heroCanvas{left:56%!important;top:29%!important}#titleJ button{width:100%;padding:9px 16px}#taskJ{top:31%;left:auto;right:5px;transform:none;padding:7px}}
+@media(max-height:460px){#titleJ button{padding:5px 12px}#titleJ p{margin-bottom:6px}}
+body:has(#baseJ:not([hidden])) :is(.panel,#toggle,#pilotBtn,#visor92,#landmarks93,#bootNotice){visibility:hidden!important}
+@media(min-width:800px){#baseJ{left:4vw;transform:translateY(-50%);width:min(36vw,390px)}}
+</style>
+<section hidden id="titleJ"><small>BACOLI　 /　 CAMPI FLEGREI</small><h1>SUPER <em>JOSI</em></h1><p>Il guardiano di Bacoli</p><button id="newJ">Nuova partita　→</button><button id="resumeJ">Continua</button><button id="freeJ">Volo libero</button><button id="suitsJ">Costumi</button></section>
+<button hidden id="skipJ">Salta il sorvolo　→</button><button hidden id="taskJ">Missioni</button>
+<section hidden id="baseJ"><small id="whereJ"></small><h2 id="headingJ"></h2><p id="infoJ"></p><button id="launchJ"></button><button id="backJ">Volo libero</button><button id="menuJ">Torna al menu</button></section>
 <img id="skinAtlas" hidden alt="" src="data:image/webp;base64,{% include josi-01.txt %}"><script>{% include threejs-01.txt %}{% include threejs-02.txt %}{% include threejs-03.txt %}{% include threejs-04.txt %}{% include threejs-05.txt %}{% include threejs-06.txt %}{% include threejs-07.txt %}</script><script>{% include volo-01.txt %}</script><script>
 
+const slotJ='bacoli.pattuglia.1';
+let runJ='menu',stageJ=0,savedJ=null;
+try{savedJ=JSON.parse(localStorage.getItem(slotJ))}catch{}
+function coverJ(){
+ byId('titleJ').hidden=false;document.body.classList.add('coverJ');
+ byId('resumeJ').disabled=!Number.isInteger(savedJ?.stage);
+ if(!inspecting)visitStudio();setMode(6);zoom=1.22;
+ byId('exitStudio').textContent='← Menu'
+}
+function playJ(kind){
+ runJ=kind;stageJ=kind==='resume'?savedJ.stage:0;
+ if(kind==='resume')studioSuit=savedJ.suit;
+ byId('titleJ').hidden=true;document.body.classList.remove('coverJ');leaveStudio()
+}
+byId('newJ').onclick=()=>playJ('new');
+byId('freeJ').onclick=()=>playJ('free');
+byId('resumeJ').onclick=()=>playJ('resume');
+byId('suitsJ').onclick=()=>{byId('titleJ').hidden=true;document.body.classList.remove('coverJ');setMode(5);byId('exitStudio').focus()};
 window.bacoliGo=function(){
 load9.begin('base');
 const statusEl=document.getElementById("status"); const loadBtn=document.getElementById("load"); loadBtn.onclick=()=>{statusEl.textContent="Motore grafico non ancora disponibile. Controlla Internet e usa un browser completo (Chrome, Edge o Safari), non l’anteprima del file."};
@@ -432,7 +475,7 @@ stageCanvas.addEventListener('wheel',e=>{
 },{passive:false});
 $('angleBtn').onclick=stepCamera;
 function toggleView(){first=!first;}function hide(){ $('config').style.display='none';$('toggle').style.display='block';} $('close').onclick=()=>{hide();startAudio();savePrefs()};$('toggle').onclick=()=>{$('config').style.display='block';$('toggle').style.display='none'};$('view').onclick=toggleView;$('reset').onclick=reset;
-window.addEventListener('keydown',e=>{if(['INPUT','SELECT','TEXTAREA'].includes(e.target.tagName))return;if(['Space','ControlLeft','ControlRight','ArrowUp','ArrowDown','ArrowLeft','ArrowRight'].includes(e.code))e.preventDefault();if(e.ctrlKey&&e.code==='KeyP')return;if(!e.repeat&&e.code==='KeyV')toggleView();if(!e.repeat&&e.code==='KeyR'&&!e.ctrlKey&&!e.metaKey)reset();if(!e.repeat&&!e.ctrlKey&&!e.metaKey&&e.code==='KeyC')stepCamera();if(e.code==='KeyF'&&!e.repeat&&!e.ctrlKey&&!e.metaKey)motion.halt();
+window.addEventListener('keydown',e=>{if(introJ||verticalJ||!$('baseJ').hidden)return;if(['INPUT','SELECT','TEXTAREA'].includes(e.target.tagName))return;if(['Space','ControlLeft','ControlRight','ArrowUp','ArrowDown','ArrowLeft','ArrowRight'].includes(e.code))e.preventDefault();if(e.ctrlKey&&e.code==='KeyP')return;if(!e.repeat&&e.code==='KeyV')toggleView();if(!e.repeat&&e.code==='KeyR'&&!e.ctrlKey&&!e.metaKey)reset();if(!e.repeat&&!e.ctrlKey&&!e.metaKey&&e.code==='KeyC')stepCamera();if(e.code==='KeyF'&&!e.repeat&&!e.ctrlKey&&!e.metaKey)motion.halt();
  if(!(e.code==='KeyF'&&(e.ctrlKey||e.metaKey)))keys.add(e.code)});window.addEventListener('keyup',e=>keys.delete(e.code));window.addEventListener('blur',()=>keys.clear());document.querySelectorAll('[data-k]').forEach(b=>{b.addEventListener('pointerdown',e=>{e.preventDefault();b.setPointerCapture(e.pointerId);keys.add(b.dataset.k);if(b.dataset.k==='KeyF')motion.halt()});for(const evt of ['pointerup','pointercancel','lostpointercapture'])b.addEventListener(evt,()=>keys.delete(b.dataset.k))});
 let radar92=null,labels93=null;
 let cameraReady9=false;
@@ -444,7 +487,7 @@ load9.bind({
   $('bootNotice').textContent=load9.source==='base'?$('status').textContent:'';
   perfB.playable=performance.now();const noticeGen=load9.generation;
   setTimeout(()=>{if(noticeGen===load9.generation)$('bootNotice').textContent=''},7000);
-  keys.clear();last=performance.now();tick();
+  keys.clear();last=performance.now();beginJ();tick();
   const id=load9.generation;
   setTimeout(()=>{if(!load9.waiting&&id===load9.generation)applyQuality()},800)
  },
@@ -554,6 +597,78 @@ clearControls=()=>{keys.clear();if(master&&ac)master.gain.setTargetAtTime(0,ac.c
 netReady=true;
 
 const flightButtons=[...document.querySelectorAll('[data-k]')];
+const homeJ=sites93[0],routeJ=[sites93[1],sites93[2],sites93.find(p=>p.short==='Castello di Baia'),homeJ];
+let introJ=0,verticalJ=null,firstJ=true,roofJ=85,scannedJ=0;
+function saveJ(){
+ if(runJ==='free')return;
+ try{localStorage.setItem(slotJ,JSON.stringify({stage:stageJ,suit:activeArmor}))}catch{$('bootNotice').textContent='Salvataggio locale non disponibile'}
+}
+function roofHeightJ(){
+ try{const z=scene.sampleHeight(C.Cartographic.fromDegrees(homeJ.lon,homeJ.lat));
+ if(Number.isFinite(z)&&z>1&&z<160)return z+2.4}catch{}
+ return load9.source==='base'?29:85
+}
+function panelJ(atHome){
+ clearControls();$('baseJ').hidden=false;$('taskJ').hidden=true;
+ const dest=routeJ[stageJ];
+ $('whereJ').textContent=atHome?'CASA COMUNALE　 /　 PIAZZA MARCONI':'RADIO　 /　 SALA OPERATIVA';
+ $('headingJ').textContent=dest?'Sentinella dei Campi Flegrei':'Pattuglia completata';
+ $('infoJ').textContent=dest?'Tappa '+(stageJ+1)+' di 4 · '+dest.name+'. '+(stageJ===3?'Rientra alla base per chiudere il servizio.':'Resta per 3 secondi entro 100 m dal punto per completare il rilievo.')+' Puoi guidare con WASD o seguire la rotta automatica. Avventura di fantasia.':'Lago Miseno, faro e castello controllati. Rapporto consegnato al Municipio.';
+ $('launchJ').textContent=dest?(atHome?'Decolla e segui la rotta':'Segui la rotta'):'Ripeti la pattuglia';
+ $('launchJ').onclick=()=>{
+  if(!dest)stageJ=0;runJ='mission';saveJ();
+  closeJ();const d=routeJ[stageJ];stopNav();target={lat:d.lat,lon:d.lon,label:d.name,siteId:d.id};
+  if(atHome)riseJ();startAudio()
+ };
+ $('backJ').textContent=atHome?'Decolla in volo libero':'Riprendi il volo';
+ $('backJ').onclick=()=>{closeJ();if(atHome){runJ='free';riseJ()}};
+ $('menuJ').onclick=()=>{saveJ();location.replace(location.pathname+location.search.replace('studio','menu'))}
+}
+function closeJ(){$('baseJ').hidden=true;$('taskJ').hidden=false;keys.clear();last=performance.now()}
+function riseJ(){verticalJ={start:h,end:Math.max(h+65,158),age:0,up:true};motion.reset()}
+function landJ(){
+ stopNav();motion.reset();first=false;lat=homeJ.lat;lon=homeJ.lon;heading=motion.heading=3.67;
+ roofJ=roofHeightJ();verticalJ={start:Math.max(h,roofJ+5),end:roofJ,age:0,up:false}
+}
+function finishJ(){
+ introJ=0;document.body.classList.remove('introJ');$('skipJ').hidden=true;prevB=null;
+ lat=homeJ.lat;lon=homeJ.lon;h=190;landJ()
+}
+$('skipJ').onclick=finishJ;
+$('taskJ').onclick=()=>panelJ(false);
+function beginJ(){
+ if(!firstJ)return;firstJ=false;
+ if(runJ==='free'){$('taskJ').hidden=false;return}
+ saveJ();
+ if(runJ==='resume'||matchMedia('(prefers-reduced-motion: reduce)').matches){finishJ();return}
+ introJ=performance.now();document.body.classList.add('introJ');$('skipJ').hidden=false
+}
+function movieJ(now){
+ const t=(now-introJ)/1000;
+ if(t>=10){finishJ();return}
+ const path=[[14.091,40.773,370,-.43,-.62],[14.082,40.785,290,-.55,-.56],[14.071,40.793,235,.26,-.53],[14.076,40.798,210,.67,-.51],[homeJ.lon-.0005,homeJ.lat-.0006,193,.57,-1.05]];
+ const i=Math.floor(t*.4),u=t*.4-i;
+ const [x,y,z,yaw,pitch]=path[i].map((v,j)=>v+(path[i+1][j]-v)*u);
+ viewer.camera.setView({destination:C.Cartesian3.fromDegrees(x,y,z),orientation:{heading:yaw,pitch,roll:0}});scene.requestRender()
+}
+function missionJ(dt){
+ if(verticalJ){
+  const m=verticalJ;m.age+=dt;
+  const u=Math.min(1,m.age/(m.up?2.3:3.4));
+  if(!m.up&&u<.65)m.end=roofHeightJ();
+  h=m.start+(m.end-m.start)*u*u*(3-2*u);
+  motion.phase=m.up?'DECOLLO':'ATTERRAGGIO';
+  if(u===1){verticalJ=null;if(!m.up)panelJ(true)}
+  return true
+ }
+ const d=routeJ[stageJ];
+ if(runJ==='free'||!d){$('taskJ').textContent='Sala operativa';return false}
+ const dist=Math.hypot((d.lat-lat)*111320,(d.lon-lon)*84200);
+ scannedJ=dist<(stageJ===3?10:100)&&motion.speed<8?scannedJ+dt:0;
+ $('taskJ').textContent=d.short+' · '+(scannedJ?'Rilievo '+Math.floor(scannedJ/3*100)+'%':Math.round(dist)+' m');
+ if(scannedJ>=3){scannedJ=0;stageJ++;saveJ();stopNav();if(stageJ===4)landJ();else panelJ(false);return true}
+ return false
+}
 let last=performance.now();
 document.addEventListener('visibilitychange',()=>{last=performance.now();keys.clear()});
 function tick(){let now=performance.now(),dt=bound((now-last)/1000,0,.25);last=now;if(load9.waiting&&cameraReady9)return;
@@ -563,6 +678,9 @@ if(paused){
  requestAnimationFrame(tick);return
 }
 if(tick.resumeViewer){viewer.useDefaultRenderLoop=true;tick.resumeViewer=false;dt=0}
+if(introJ){movieJ(now);requestAnimationFrame(tick);return}
+if(!$('baseJ').hidden){requestAnimationFrame(tick);return}
+const lockedJ=missionJ(dt);
 const key=code=>keys.has(code)?1:0;
 const inputs={
  f:Math.max(key('KeyW'),key('ArrowUp'))-Math.max(key('KeyS'),key('ArrowDown')),
@@ -573,7 +691,7 @@ const inputs={
 if(target&&(inputs.f||inputs.s||inputs.r||inputs.v||inputs.brake||motion.hard))stopNav('Pilota automatico disattivato. Controllo manuale.');
 if(tourB&&(inputs.f||inputs.s||inputs.r||inputs.v||inputs.brake||motion.hard))stopNav('Volo manuale');
 const locationNow={lat,lon,h};
-const arrived=!tourB&&motion.advance(dt,inputs,locationNow,target);
+const arrived=!lockedJ&&!tourB&&motion.advance(dt,inputs,locationNow,target);
 if(tourB){
  const point=viewer.camera.positionCartographic;
  locationNow.lat=C.Math.toDegrees(point.latitude);locationNow.lon=C.Math.toDegrees(point.longitude);locationNow.h=point.height;
@@ -646,6 +764,6 @@ $('coords').textContent=lat.toFixed(5)+' N · '+lon.toFixed(5)+' E';}requestAnim
 };
 if(pilot){
  try{const a=JSON.parse(localStorage.getItem('fly-bacoli.preferences')||'{}').armor;if(Number.isInteger(a)&&a>=0&&a<4)studioSuit=a}catch(e){}
- if(new URLSearchParams(location.search).has('studio'))visitStudio();else{window.bacoliSuit=studioSuit;window.bacoliStarted=true;window.bacoliGo()}
+ if(new URLSearchParams(location.search).has('studio'))visitStudio();else coverJ()
 }else{load9.fail('Per Super Josi serve WebGL 2. Attiva l’accelerazione grafica nel browser e riaprilo.')}
 </script></html>

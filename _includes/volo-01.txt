@@ -785,6 +785,7 @@ function visitStudio(){
  requestAnimationFrame(displayStudio)
 }
 function leaveStudio(){
+ if(runJ==="menu"&&pilot){coverJ();return}
  if(!inspecting)return;inspecting=false;drag=null;document.body.classList.remove('studying');byId('studio').hidden=true;
  canvas.style.display='none';chooseSuit(studioSuit);clearControls();focusBefore?.focus({preventScroll:true});if(!window.bacoliStarted){window.bacoliSuit=studioSuit;window.bacoliStarted=true;window.bacoliGo()}
 }
