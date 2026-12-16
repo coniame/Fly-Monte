@@ -1385,7 +1385,7 @@ body.waiting9.studying #studio{z-index:70}
   <div id="runway9" role="progressbar" aria-label="Preparazione del volo" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0"><div id="fill9"></div></div>
   <div id="stats10"><div id="phase9" role="status">Avvio del simulatore…</div><div id="percent9">0%</div></div>
   <div id="tileB"></div><div id="actions10"><div id="actions9" hidden><a style="color:#aff4e4" href="https://coniame.github.io/Fly-Monte/bacoli/offline/">Scenario offline</a> <button id="again9">Riprova</button><button id="base9" hidden>Usa mappa base</button><button id="studio9">Pilota 3D</button></div></div>
-  <div id="mark9">Bacoli　 ·　 600 m　 ·　 1.2.2-B</div>
+  <div id="mark9">Bacoli　 ·　 600 m　 ·　 1.2.3-B</div>
  </div>
 </div>
 <script>document.body.classList.add('waiting9')</script>
@@ -7134,21 +7134,22 @@ setInterval(()=>{
 },1000);
 
 const lens={yaw:0,pitch:0,zoom:1,zoomNow:1,lag:0,tilt:0,free:false,pointer:null,lagYaw:0};
-let overhead=false,topMix=0,priorFirst=false,shadowState='',groundSeen=-1e4;
+let opening123=0,low123=0,overhead=false,topMix=0,priorFirst=false,shadowState='',groundSeen=-1e4;
 const topButton=document.createElement('button');
-topButton.textContent='Vista dall’alto · O';topButton.style.width='100%';
+topButton.textContent='Vedi ombra dall’alto · O';topButton.style.width='100%';
 $('fx122').after(topButton);
 function setTop(on){
+ opening123=0;
  if(on&&tourB)stopNav('Volo manuale');
  if(on&&!overhead){priorFirst=first;first=false}
  if(!on&&overhead)first=priorFirst;
  overhead=on;prevB=null;
- topButton.textContent=on?'Torna alla visuale precedente · O':'Vista dall’alto · O';
+ topButton.textContent=on?'Torna alla visuale precedente · O':'Vedi ombra dall’alto · O';
  topButton.setAttribute('aria-pressed',String(on))
 }
 topButton.onclick=()=>{setTop(!overhead);hide()};
 const stageCanvas=viewer.canvas;
-function centerCamera(){if(overhead)setTop(false);
+function centerCamera(){opening123=0;if(overhead)setTop(false);
  Object.assign(lens,{yaw:0,pitch:0,zoom:1,free:false,pointer:null});
 }
 function stepCamera(){
@@ -7379,6 +7380,15 @@ function solidCape122(g,vertices){
  if(contour.length<3)return;
  g.moveTo(...contour[0]);for(let i=1;i<contour.length;i++)g.lineTo(...contour[i]);g.closePath()
 }
+function contact123(){
+ if(typeof scene.pickFromRay!=='function')return;
+ const src=C.Cartesian3.fromDegrees(lon,lat,h);
+ const dir=C.Matrix4.multiplyByPointAsVector(C.Transforms.eastNorthUpToFixedFrame(src),new C.Cartesian3(.205,.113,-1),new C.Cartesian3());
+ const hit=scene.pickFromRay(new C.Ray(src,dir),undefined,.25);
+ if(!hit?.position)return;
+ const pos=C.Cartographic.fromCartesian(hit.position);
+ if(pos&&pos.height<h&&pos.height> -80)return pos.height
+}
 function shadow12(g,now){
  if(!pilot||tourB){shadowState='In attesa';return}
  if(!$('shade12').checked){shadowState='Ombra disattivata';return}
@@ -7390,12 +7400,14 @@ function shadow12(g,now){
   lastGround12=now;
   const prior=Number.isFinite(ground12)?bound(h-ground12,0,240):0;
   let height;
-  if(scene.sampleHeightSupported){
+  try{height=contact123()}catch{}
+  if(!Number.isFinite(height)&&scene.sampleHeightSupported){
    try{height=scene.sampleHeight(C.Cartographic.fromDegrees(lon+.205*prior/east,lat+.113*prior/north),undefined,.5)}catch{}
   }
   if(!Number.isFinite(height)&&scene.pickPositionSupported&&topMix>.96){
    try{
-    const hit=scene.pickPosition(new C.Cartesian2(viewer.canvas.clientWidth*.5,viewer.canvas.clientHeight*.5));
+    const probe=scene.cartesianToCanvasCoordinates(C.Cartesian3.fromDegrees(lon+.205*prior/east,lat+.113*prior/north,h-prior));
+    const hit=scene.pickPosition(probe||new C.Cartesian2(viewer.canvas.clientWidth*.5,viewer.canvas.clientHeight*.5));
     if(hit)height=C.Cartographic.fromCartesian(hit).height
    }catch{}
   }
@@ -7415,7 +7427,7 @@ function shadow12(g,now){
  const e=proj(x+1/east,y),n=proj(x,y+1/north);
  if(!e||!n)return;
  const metric=Math.max(Math.hypot(e.x-o.x,e.y-o.y),Math.hypot(n.x-o.x,n.y-o.y));
- const px=Math.max(9,metric*1.22);
+ const px=Math.min(220,Math.max(19,metric*1.32));
  const scale=px/Math.max(.01,metric);
  if(!Number.isFinite(px)||metric<.5)return;
  e.x=o.x+(e.x-o.x)*scale;e.y=o.y+(e.y-o.y)*scale;
@@ -7435,7 +7447,7 @@ function shadow12(g,now){
 
  const hem=(j,sign)=>[points[j][0]+sign*.24*(c*(e.x-o.x)-s*(n.x-o.x)),points[j][1]+sign*.24*(c*(e.y-o.y)-s*(n.y-o.y))];
  solidCape122(g,[points[1],points[2],points[3],points[9],points[6],points[12],points[7],points[13],points[8],points[14],hem(14,-1),hem(8,1)]);
- g.globalAlpha=.74*(1-.55*ramp(35,240,gap));g.filter='blur('+Math.min(2.4,.45+px*.016)+'px)';g.fill('nonzero');g.restore();
+ g.globalAlpha=.80*(1-.30*ramp(45,240,gap));g.filter='blur('+Math.min(2,.25+px*.014)+'px)';g.fill();g.restore();
  if(o.x>=0&&o.x<innerWidth&&o.y>=0&&o.y<innerHeight)shadowState=Math.max(1,Math.round(gap))+' m dal suolo'
 }
 function paint12(now,dt,orbit){
@@ -7538,6 +7550,9 @@ function beginJ(){
  if(runJ==='free'){
   lat=homeJ.lat;lon=homeJ.lon;first=false;prevB=null;
   h=roofHeightJ();riseJ();motion.heading=heading=3.67;
+  if($('shade12').checked&&!matchMedia('(prefers-reduced-motion: reduce)').matches){
+   opening123=performance.now()+4450;topMix=1;
+  }
   $('taskJ').hidden=true;return
  }
  saveJ();
@@ -7622,16 +7637,22 @@ lens.tilt=follow(lens.tilt,lens.pitch,10,dt);
 lens.lag=follow(lens.lag,.085*motion.hot+.04*motion.push-.045*motion.brake,4,dt);
 const orbit=camOrbit+lens.lagYaw;
 const rear=Math.max(0,Math.cos(orbit));
-topMix=follow(topMix,overhead&&!tourB?1:0,7,dt);
+if(first||lens.free||tourB||cameraMode||moving||!$('shade12').checked)opening123=0;
+const openingView=opening123>now;
+topMix=follow(topMix,overhead&&!tourB?1:openingView?ramp(0,1250,opening123-now):0,7,dt);
+const clearance123=Number.isFinite(ground12)?h-ground12:Infinity;
+const assist123=!first&&!tourB&&!lens.free&&!cameraMode&&$('shade12').checked&&clearance123>0&&clearance123<22&&landAt(lon,lat);
+low123=follow(low123,assist123?(1-ramp(11,22,clearance123))*(1-ramp(10,32,motion.speed)):0,3.8,dt);
 const normalElev=bound(.236+.41*bound((h-220)/380,0,1)+rear*(.132+.113*motion.fly)-.21*motion.grade*motion.fly*Math.cos(orbit)+lens.tilt,-.53,1.33);
-const elev=normalElev+(1.554-normalElev)*topMix;
+const aim123=normalElev+low123*Math.max(0,1.04-normalElev);
+const elev=aim123+(1.558-aim123)*topMix;
 const roll=-motion.roll*(first?.115:.074)*Math.cos(first?0:orbit);
 const zoomFactor=lens.zoomNow*(1+lens.lag);
  let bodyLook=glance*2.35; if(swapStart>=0){let elapsed=now-swapStart;if(!swapApplied&&elapsed>=650){activeArmor=swapTo;armorUI();savePrefs();saveJ();swapApplied=true;}if(elapsed>=1650){swapStart=-1;$('armorFx').classList.remove('fire');$('armorStatus').textContent='Costume attivo: '+armorNames[activeArmor];}}if(!load9.waiting&&ac&&master){master.gain.setTargetAtTime($('audioOn').checked?Number($('audioVol').value)/100:0,ac.currentTime,.12);if(now>nextBreath){sound('breath');nextBreath=now+12000+Math.random()*16000}if(now>nextCar&&h<350){sound('car');nextCar=now+18000+Math.random()*26000}if((moving&&!prevMoving||v>0)&&now-lastEffort>9000){sound('effort');lastEffort=now}}prevMoving=moving;const frame=C.Transforms.eastNorthUpToFixedFrame(p),camHeading=heading+orbit;
 const changing=motion.speed>.12||Math.abs(motion.spin)>.003||!!lens.pointer||Math.abs(lens.zoomNow-lens.zoom)>.002||Math.abs(camOrbit-orbitTarget)>.003||!!tourB;
  if(changing)lastMoveB=now;
  tuneB(load9.waiting||now-lastMoveB<450);
-const radius=10.76*zoomFactor,horizontal=radius*Math.cos(elev);
+const radius=(10.76+low123*19*(1-topMix))*zoomFactor,horizontal=radius*Math.cos(elev);
 const cameraHeight=Math.max(1.3-h,radius*Math.sin(elev));
 const offset=first?new C.Cartesian3(0,0,1.7):new C.Cartesian3(-Math.sin(camHeading)*horizontal,-Math.cos(camHeading)*horizontal,cameraHeight);
 const dest=C.Matrix4.multiplyByPoint(frame,offset,new C.Cartesian3());
@@ -7647,12 +7668,14 @@ if(load9.waiting)return;
 if(swapStart>=0){const xy=scene.cartesianToCanvasCoordinates(p);if(xy){$('armorFx').style.left=xy.x+'px';$('armorFx').style.top=xy.y+'px'}}
 if(pilot&&!first){
  canvas.style.display='block';
- try{pilot.draw({now,dt,idx:activeArmor,f,s,r,v,boost,glance,orbit,motion,viewPitch:Math.atan2(cameraHeight,horizontal),viewScale:zoomFactor,viewRoll:roll,swap:swapStart>=0?Math.sin(Math.PI*(now-swapStart)/1650):0})}
+ try{pilot.draw({now,dt,idx:activeArmor,f,s,r,v,boost,glance,orbit,motion,viewPitch:Math.atan2(cameraHeight,horizontal),viewScale:zoomFactor*(1+.36*topMix+.23*low123*(1-topMix)),viewRoll:roll,swap:swapStart>=0?Math.sin(Math.PI*(now-swapStart)/1650):0})}
  catch(e){failPilot(e)}
 }else canvas.style.display='none';
 try{paint12(now,dt,orbit)}catch(err){if(!paint12.warned){console.warn('Effetti di volo',err);paint12.warned=true}}
 const displayMode=overhead&&!tourB?'DALL’ALTO · O':first?'SOGGETTIVA':lens.free?'LIBERA':['','LATO','FRONTE'][cameraMode];
 $('flightMode').textContent=(displayMode?displayMode+' · ':'')+(overhead&&!tourB?shadowState:motion.phase);
+const hint123=!first&&!overhead&&!tourB&&$('shade12').checked&&shadowState==='Ombra fuori campo';
+if(hint123)$('flightMode').textContent+=' · O per ombra';
 const kmh=Math.round(motion.speed*3.6);
 $('alt8').textContent=Math.round(h);$('speed8').textContent=kmh;
 $('bearing8').textContent=String((Math.round((heading+motion.relative)*180/Math.PI)+360)%360).padStart(3,'0')+'°';
