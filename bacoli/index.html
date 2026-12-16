@@ -1385,7 +1385,7 @@ body.waiting9.studying #studio{z-index:70}
   <div id="runway9" role="progressbar" aria-label="Preparazione del volo" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0"><div id="fill9"></div></div>
   <div id="stats10"><div id="phase9" role="status">Avvio del simulatore…</div><div id="percent9">0%</div></div>
   <div id="tileB"></div><div id="actions10"><div id="actions9" hidden><a style="color:#aff4e4" href="https://coniame.github.io/Fly-Monte/bacoli/offline/">Scenario offline</a> <button id="again9">Riprova</button><button id="base9" hidden>Usa mappa base</button><button id="studio9">Pilota 3D</button></div></div>
-  <div id="mark9">Bacoli　 ·　 250 m　 ·　 1.4.0-B</div>
+  <div id="mark9">Bacoli　 ·　 250 m　 ·　 1.4.1-B</div>
  </div>
 </div>
 <script>document.body.classList.add('waiting9')</script>
@@ -1428,7 +1428,7 @@ body.waiting9 #landmarks93,body.studying #landmarks93,body:has(#config:not([styl
 <label for="time140">Luce · T</label><select id="time140"><option value="day">Giorno</option><option value="sunset">Tramonto</option><option value="night">Notte</option><option value="dawn">Alba</option><option value="cycle">Ciclo di 8 minuti</option></select>
 <label for="weather140">Meteo · B</label><select id="weather140"><option value="clear">Sereno</option><option value="cloud">Nuvoloso</option><option value="mist">Foschia</option><option value="rain">Pioggia</option></select>
 </fieldset><fieldset id="fx122"><legend>Effetti e prestazioni</legend>
-<label><input id="shade12" type="checkbox" checked> Ombra sulla terraferma</label><small>Si riattiva a ogni avvio.</small>
+<label><input id="shade12" type="checkbox" checked> Ombra sulla terraferma</label><small>Attiva a ogni avvio. In volo la visuale da dietro include il punto d’ombra. Trascina per guardarti intorno.</small>
 <label><input id="jet122" type="checkbox" checked> Scie dai polsi</label>
 <label><input id="cinema12" type="checkbox" checked> Velocità e campo visivo</label>
 <label><input id="wind122" type="checkbox" checked> Rumore del vento</label>
@@ -7164,22 +7164,22 @@ setInterval(()=>{
 },1000);
 
 const lens={yaw:0,pitch:0,zoom:1,zoomNow:1,lag:0,tilt:0,free:false,pointer:null,lagYaw:0};
-let opening123=0,low123=0,overhead=false,topMix=0,priorFirst=false,shadowState='',groundSeen=-1e4;
+let follow141=1,gap141=0,overhead=false,topMix=0,priorFirst=false,shadowState='',groundSeen=-1e4;
 const topButton=document.createElement('button');
-topButton.textContent='Vedi ombra dall’alto · O';topButton.style.width='100%';
+topButton.textContent='Vista verticale · O';topButton.style.width='100%';
 $('fx122').after(topButton);
 function setTop(on){
- opening123=0;
+ 
  if(on&&tourB)stopNav('Volo manuale');
  if(on&&!overhead){priorFirst=first;first=false}
  if(!on&&overhead)first=priorFirst;
  overhead=on;prevB=null;
- topButton.textContent=on?'Torna alla visuale precedente · O':'Vedi ombra dall’alto · O';
+ topButton.textContent=on?'Torna alla visuale precedente · O':'Vista verticale · O';
  topButton.setAttribute('aria-pressed',String(on))
 }
 topButton.onclick=()=>{setTop(!overhead);hide()};
 const stageCanvas=viewer.canvas;
-function centerCamera(){opening123=0;if(overhead)setTop(false);
+function centerCamera(){if(overhead)setTop(false);
  Object.assign(lens,{yaw:0,pitch:0,zoom:1,free:false,pointer:null});
 }
 function stepCamera(){
@@ -7480,6 +7480,16 @@ function solidCape122(g,vertices){
  if(contour.length<3)return;
  g.moveTo(...contour[0]);for(let i=1;i<contour.length;i++)g.lineTo(...contour[i]);g.closePath()
 }
+// Frame the physical contact below the pilot, using the vertical field of view.
+function chase141(gap,azimuth,pitch,base,aspect){
+ const along=.205*Math.sin(azimuth)+.113*Math.cos(azimuth);
+ const down=Math.atan2(1,along),len=gap*Math.hypot(1,along);
+ const half=Math.tan(Math.PI/6)/Math.max(1,aspect);
+ const margin=Math.atan(.62*half);
+ const radius=Math.max(base,1.22*gap,len*Math.sin(down-1.18-margin)/Math.sin(margin));
+ const tilt=down-margin-Math.asin(bound(radius*Math.sin(margin)/Math.max(.01,len),0,1));
+ return {radius,pitch:Math.max(pitch,Math.min(1.18,tilt))}
+}
 function contact123(){
  if(typeof scene.pickFromRay!=='function')return;
  const src=C.Cartesian3.fromDegrees(lon,lat,h);
@@ -7522,6 +7532,7 @@ function shadow12(g,now){
   if(Number.isFinite(height)){ground12=height;groundSeen=now}
   else if(now-groundSeen>650)ground12=undefined
  }
+ if(!Number.isFinite(ground12)&&Number.isFinite(floor130))ground12=floor130;
  if(!Number.isFinite(ground12)){shadowState='Rilevamento terreno…';return}
  const gap=h-ground12;
  if(gap<.15){shadowState='Sali con Spazio';return}
@@ -7535,9 +7546,9 @@ function shadow12(g,now){
  const e=proj(x+1/east,y),n=proj(x,y+1/north);
  if(!e||!n)return;
  const metric=Math.max(Math.hypot(e.x-o.x,e.y-o.y),Math.hypot(n.x-o.x,n.y-o.y));
- const px=Math.min(260,Math.max(19,metric*(1.32-.32*near130)));
+ const px=Math.min(260,Math.max(27,metric*(1.32-.32*near130)));
  const scale=px/Math.max(.01,metric);
- if(!Number.isFinite(px)||metric<.5)return;
+ if(!Number.isFinite(px)||metric<.01)return;
  e.x=o.x+(e.x-o.x)*scale;e.y=o.y+(e.y-o.y)*scale;
  n.x=o.x+(n.x-o.x)*scale;n.y=o.y+(n.y-o.y)*scale;
  if(px<.9||px>260)return;
@@ -7672,7 +7683,7 @@ function toggle130(){
  const z=footing130(lon,lat);
  if(!Number.isFinite(z)){tell130('Cerca una superficie piana e libera');return}
  if(h<z+.65){tell130('Sali prima di atterrare');return}
- stopNav();stationary130();opening123=0;floor130=z;from130=h;
+ stopNav();stationary130();floor130=z;from130=h;
  span130=bound(1.35+(h-z)/34,1.4,9);age130=0;mode130='down';
  $('land130').textContent='Annulla · L';lastWalk130=-1e5
 }
@@ -7810,9 +7821,8 @@ function beginJ(){
  if(runJ==='free'){
   lat=homeJ.lat;lon=homeJ.lon;first=false;prevB=null;
   h=roofHeightJ();riseJ();motion.heading=heading=3.67;
-  if($('shade12').checked&&!matchMedia('(prefers-reduced-motion: reduce)').matches){
-   opening123=performance.now()+5300;topMix=1;
-  }
+  ground12=floor130=load9.source==='base'?0:h-2.4;groundSeen=performance.now();
+  follow141=$('shade12').checked?1:0;gap141=h-ground12;
   $('taskJ').hidden=true;return
  }
  saveJ();
@@ -7903,16 +7913,19 @@ lens.tilt=follow(lens.tilt,lens.pitch,10,dt);
 lens.lag=follow(lens.lag,.085*motion.hot+.04*motion.push-.045*motion.brake,4,dt);
 const orbit=camOrbit+lens.lagYaw;
 const rear=Math.max(0,Math.cos(orbit));
-if(first||lens.free||tourB||cameraMode||moving||!$('shade12').checked)opening123=0;
-const openingView=opening123>now;
-topMix=follow(topMix,overhead&&!tourB?1:openingView?ramp(0,1250,opening123-now):0,7,dt);
+topMix=follow(topMix,overhead&&!tourB?1:0,7,dt);
 near130=follow(near130,mode130==='walk'||mode130==='up'||mode130==='down'&&h-floor130<7?1:0,5,dt);
-const clearance123=Number.isFinite(ground12)?h-ground12:Infinity;
-const assist123=!first&&!tourB&&!lens.free&&!cameraMode&&$('shade12').checked&&clearance123>0&&clearance123<22&&landAt(lon,lat);
-low123=follow(low123,assist123?(1-ramp(11,22,clearance123))*(1-ramp(10,32,motion.speed)):0,3.8,dt);
 const normalElev=bound(.236+.41*bound((h-220)/380,0,1)+rear*(.132+.113*motion.fly)-.21*motion.grade*motion.fly*Math.cos(orbit)+lens.tilt,-.53,1.33);
-const aim123=(normalElev+low123*Math.max(0,1.04-normalElev))*(1-near130)+near130*bound(.25+lens.tilt,.12,1.33);
-const elev=aim123+(1.558-aim123)*topMix;
+const eye141=normalElev*(1-near130)+near130*bound(.25+lens.tilt,.12,1.33);
+const height141=Number.isFinite(ground12)?ground12:Number.isFinite(floor130)?floor130:0;
+const raw141=bound(h-height141,0,350);
+gap141=follow(gap141||raw141,raw141,8,dt);
+const want141=!first&&!lens.free&&!tourB&&cameraMode===0&&$('shade12').checked;
+follow141=follow(follow141,want141?1-ramp(350,460,h-height141):0,6,dt);
+const fit141=follow141*(1-near130);
+const rig141=chase141(Math.max(gap141,raw141*.92),heading+orbit,eye141,10.76*lens.zoomNow,innerWidth/innerHeight);
+const aim141=eye141+(rig141.pitch-eye141)*fit141;
+const elev=aim141+(1.558-aim141)*topMix;
 const roll=-motion.roll*(first?.115:.074)*Math.cos(first?0:orbit);
 const zoomFactor=lens.zoomNow*(1+lens.lag);
  let bodyLook=glance*2.35; if(swapStart>=0){let elapsed=now-swapStart;if(!swapApplied&&elapsed>=650){activeArmor=swapTo;armorUI();savePrefs();saveJ();swapApplied=true;}if(elapsed>=1650){swapStart=-1;$('armorFx').classList.remove('fire');$('armorStatus').textContent='Costume attivo: '+armorNames[activeArmor];}}if(!load9.waiting&&ac&&master){master.gain.setTargetAtTime($('audioOn').checked?Number($('audioVol').value)/100:0,ac.currentTime,.12);if(now>nextBreath){sound('breath');nextBreath=now+12000+Math.random()*16000}if(now>nextCar&&h<350){sound('car');nextCar=now+18000+Math.random()*26000}if((moving&&!prevMoving||v>0)&&now-lastEffort>9000){sound('effort');lastEffort=now}}prevMoving=moving;const frame=C.Transforms.eastNorthUpToFixedFrame(p),camHeading=heading+orbit;
@@ -7920,7 +7933,9 @@ const changing=motion.speed>.12||Math.abs(motion.spin)>.003||!!lens.pointer||Mat
  if(changing)lastMoveB=now;
  tuneB(load9.waiting||now-lastMoveB<450);
 const walkRadius=bound(Math.max(innerWidth,innerHeight)*.866/(Math.min(innerWidth*1.06,innerHeight*.91,520)*.26),4.3,18);
-const radius=((10.76+low123*19*(1-topMix))*(1-near130)+near130*walkRadius)*zoomFactor,horizontal=radius*Math.cos(elev);
+const base141=(10.76*(1-near130)+near130*walkRadius)*zoomFactor;
+const radius=base141+Math.max(0,rig141.radius-base141)*fit141*(1-topMix);
+const horizontal=radius*Math.cos(elev);
 const cameraHeight=Math.max(1.3-h,radius*Math.sin(elev));
 const offset=first?new C.Cartesian3(0,0,1.7-near130*1.02):new C.Cartesian3(-Math.sin(camHeading)*horizontal,-Math.cos(camHeading)*horizontal,cameraHeight);
 const dest=C.Matrix4.multiplyByPoint(frame,offset,new C.Cartesian3());
@@ -7937,7 +7952,7 @@ light140(dt,now);
 if(swapStart>=0){const xy=scene.cartesianToCanvasCoordinates(p);if(xy){$('armorFx').style.left=xy.x+'px';$('armorFx').style.top=xy.y+'px'}}
 if(pilot&&!first){
  canvas.style.display='block';
- try{pilot.draw({now,dt,idx:activeArmor,f,s,r,v,boost,glance,orbit,motion,viewPitch:Math.atan2(cameraHeight,horizontal),viewScale:zoomFactor*(1+.36*topMix+.23*low123*(1-topMix)*(1-near130)),viewRoll:roll,swap:swapStart>=0?Math.sin(Math.PI*(now-swapStart)/1650):0})}
+ try{pilot.draw({now,dt,idx:activeArmor,f,s,r,v,boost,glance,orbit,motion,viewPitch:Math.atan2(cameraHeight,horizontal),viewScale:zoomFactor*(1+.36*topMix+.17*fit141*(1-topMix)),viewRoll:roll,swap:swapStart>=0?Math.sin(Math.PI*(now-swapStart)/1650):0})}
  catch(e){failPilot(e)}
 }else canvas.style.display='none';
 try{paint12(now,dt,orbit)}catch(err){if(!paint12.warned){console.warn('Effetti di volo',err);paint12.warned=true}}
