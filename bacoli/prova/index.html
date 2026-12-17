@@ -1388,7 +1388,7 @@ body.waiting9.studying #studio{z-index:70}
    <div id="paper9"><p id="ghost9" aria-hidden="true">Super Josi è un gioco di pura fantasia, nato con affetto per Bacoli. Luoghi e spunti si ispirano alla realtà, ma personaggi, missioni e situazioni sono inventati per divertire. Il Sindaco vi compare come un supereroe, con stima e simpatia. Nessun riferimento vuole offendere o mettere in cattiva luce il Sindaco, i cittadini, gli esercenti, i parcheggiatori o chiunque viva e lavori a Bacoli: i comportamenti scorretti mostrati nelle missioni non si riferiscono a persone reali.</p><p id="type9" aria-hidden="true"></p><p class="sr9">Super Josi è un gioco di pura fantasia, nato con affetto per Bacoli. Luoghi e spunti si ispirano alla realtà, ma personaggi, missioni e situazioni sono inventati per divertire. Il Sindaco vi compare come un supereroe, con stima e simpatia. Nessun riferimento vuole offendere o mettere in cattiva luce il Sindaco, i cittadini, gli esercenti, i parcheggiatori o chiunque viva e lavori a Bacoli: i comportamenti scorretti mostrati nelle missioni non si riferiscono a persone reali.</p></div>
   </section>
   <div id="tileB"></div><div id="actions10"><div id="actions9" hidden><a style="color:#aff4e4" href="https://coniame.github.io/Fly-Monte/bacoli/offline/">Scenario offline</a> <button id="again9">Riprova</button><button id="base9" hidden>Usa mappa base</button><button id="studio9">Pilota 3D</button></div></div>
-  <div id="mark9">Bacoli　 ·　 250 m　 ·　 1.15.0-B prova</div>
+  <div id="mark9">Bacoli　 ·　 250 m　 ·　 1.15.1-B prova</div>
  </div>
 </div>
 <style>
@@ -1509,7 +1509,7 @@ body.waiting9 #landmarks93,body.studying #landmarks93,body:has(#config:not([styl
 <label for="time140">Luce · T</label><select id="time140"><option value="auto" selected>Ora automatica</option><option value="day">Giorno</option><option value="sunset">Tramonto</option><option value="night">Notte</option><option value="dawn">Alba</option><option value="cycle">Ciclo di 8 minuti</option></select>
 <label for="weather140">Meteo · B</label><select id="weather140"><option value="auto" selected>Meteo automatico</option><option value="clear">Sereno</option><option value="cloud">Nuvoloso</option><option value="mist">Foschia</option><option value="rain">Pioggia</option><option value="storm">Temporale</option></select>
 <small id="skyState142" style="grid-column:1/-1;color:#acf8eb"></small>
-<small style="grid-column:1/-1;line-height:1.4">In automatico il giorno dura 72–100 minuti e il meteo cambia ogni 12–24 minuti di gioco. Scegli una voce per bloccarla.</small>
+<small style="grid-column:1/-1;line-height:1.4">In automatico su Bacoli splende quasi sempre il sole: la notte passa in fretta, nuvole e pioggia sono rare e brevi. Scegli una voce per bloccarla.</small>
 </fieldset><label><input id="option182" type="checkbox"> Joystick di volo</label><small>Trascina per scegliere la direzione. Più ti allontani dal centro, più acceleri. Disattiva per riavere le frecce.</small><fieldset id="fx122"><legend>Effetti e prestazioni</legend>
 <label><input id="shade12" type="checkbox" checked> Ombra sulla terraferma</label><small>Attiva a ogni avvio. In volo la visuale da dietro include il punto d’ombra. Trascina per guardarti intorno.</small>
 <label><input id="jet122" type="checkbox" checked> Scie dai polsi</label>
@@ -7828,23 +7828,25 @@ function resetSky140(){
 }
 const auto142='auto',options142=['clear','cloud','mist','rain','storm'];
 const names142={clear:'Sereno',cloud:'Nuvoloso',mist:'Foschia',rain:'Pioggia',storm:'Temporale'};
-const weatherPath142={clear:['cloud','cloud','mist'],cloud:['clear','rain','rain','mist','storm'],mist:['clear','cloud'],rain:['cloud','cloud','mist','storm'],storm:['cloud','rain','rain']};
+const weatherPath142={clear:['clear','clear','clear','clear','cloud','cloud','mist','rain'],cloud:['clear','clear','clear','mist','rain'],mist:['clear','clear','cloud'],rain:['clear','cloud','cloud','storm'],storm:['rain','cloud','clear']};
+const stay142={clear:[16,30],cloud:[5,9],mist:[4,7],rain:[3,6],storm:[2,4]};
 const random142=(lo,hi)=>lo+(hi-lo)*Math.random();
 const draw142=arr=>arr[Math.floor(Math.random()*arr.length)];
 const storm180={wait:3,delay:0,voice:null,buffer:null};let stormLevel180=0;
-let solar142=Math.random(),day142=random142(72,100)*60;
-let current142=draw142(['clear','clear','cloud','mist','rain','storm']),previous142=current142;
-let next142=random142(12,24)*60,fade142=75,age142=75,rainAmount142=0,clock142=-1;
+let solar142=(random142(-.2,.22)+1)%1,day142=random142(72,100)*60;
+let current142=draw142(['clear','clear','clear','clear','clear','clear','cloud','mist']),previous142=current142;
+let next142=random142(...stay142[current142])*60,fade142=75,age142=75,rainAmount142=0,clock142=-1;
 function skyStep142(dt){
  if(time140.value===auto142){
-  solar142+=dt/day142;
+  const night=Math.abs(solar142-.5)<.23;
+  solar142+=dt*(night?3:1)/day142;
   if(solar142>=1){solar142-=1;day142=random142(72,100)*60}
  }
  if(weather140.value===auto142){
   next142-=dt;age142+=dt;
   if(next142<=0){
    previous142=current142;current142=draw142(weatherPath142[previous142]);
-   next142=random142(12,24)*60;fade142=random142(60,100);age142=0
+   next142=random142(...stay142[current142])*60;fade142=random142(45,80);age142=0
   }
  }
  const automatic=weather140.value===auto142;
@@ -7896,7 +7898,7 @@ function light140(dt,now,instant=false){
 }
 function select140(el){
  if(el===time140)cycle140=0;
- if(el===weather140&&el.value==='auto'){previous142=current142;age142=fade142;next142=random142(12,24)*60}
+ if(el===weather140&&el.value==='auto'){previous142=current142;age142=fade142;next142=random142(...stay142[current142])*60}
  stamp140=-1e4;
  light140(0,performance.now(),true);savePrefs();
  tell130(time140.selectedOptions[0].text+' · '+weather140.selectedOptions[0].text)
@@ -9007,10 +9009,11 @@ function town150(id){
     period:4.7+Math.random()*2,seed:Math.random()*6.28,offset:Math.random()*7,turn:Math.random()<.5?1:-1})
   }
   const cash=group(S);waste.push(cash);cash.visible=false;
-  obj(cash,0xfffcde,0,0,0,.425,.022,.76);
-  obj(cash,0x45ce79,0,.014,0,.376,.01,.697);
-  obj(cash,0x146345,0,.023,.16,.366,.01,.071);
-  obj(cash,0xe1ffc9,0,.024,-.092,.244,.013,.244,3);
+  obj(cash,0xd8ffd0,0,0,0,.425,.022,.76);
+  obj(cash,0x8ff59a,0,.014,0,.376,.01,.697);
+  obj(cash,0x2fb862,0,.023,.16,.366,.01,.071);
+  obj(cash,0xf2fff0,0,.024,-.092,.244,.013,.244,3);
+  cash.scale.setScalar(1.75);
   obj(cash,0x236741,0,.032,-.092,.129,.009,.129,3);bake(cash)
  }else{
   for(const x of [-13.4,13.4])for(let i=-3;i<=3;i++)obj(fixed,white,x,.023,i,2,.025,.51);
@@ -9973,15 +9976,15 @@ function confirm175(j){
 function stepRoad175(j){
  const m=j.model,t=j.t;
  if(j.phase==='scan175'){
-  const pos=bound((t-.85)/1.05,0,6);
+  const pos=bound((t-.45)/.4,0,6);
   j.focus=(pos-3)*3.2;j.slot=Math.round(pos);
   j.pins[0].b.textContent=j.slot+1;
   $('step150').textContent='Tratto '+(j.slot+1)+' / 7';
-  $('progress150').style.width=10+7*t+'%';
+  $('progress150').style.width=10+17*t+'%';
   m.marks.forEach((o,i)=>o.visible=j.faults.includes(i)&&Math.abs(i-pos)<.48);
-  m.vehicles.forEach((o,i)=>{o.position.x=25+30*i-10*t;o.visible=Math.abs(o.position.x)<24});
+  m.vehicles.forEach((o,i)=>{o.position.x=22+26*i-26*t;o.visible=Math.abs(o.position.x)<24});
   road175audio(j);
-  if(t>=8){stop153(j);j.phase='overview175';j.t=0;clearPins150();j.focus=0;j.zoom=1;
+  if(t>=3.3){stop153(j);j.phase='overview175';j.t=0;clearPins150();j.focus=0;j.zoom=1;
    m.marks.concat(m.vehicles).forEach(o=>o.visible=false);
    say150('Fine del sorvolo','Dove hai visto i tre difetti?',[],68)}
  }else if(j.phase==='overview175'&&t>=1.1)choose175(j);
