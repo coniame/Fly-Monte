@@ -1384,11 +1384,90 @@ body.waiting9.studying #studio{z-index:70}
   <div id="coast10"><svg viewBox="0 0 560 122" aria-hidden="true" fill="none" stroke="#adf4e3" stroke-width="1.5"><path d="M0 94H560M18 100h93m310 1h100m-420 7h69m188 2h53m-186-5h66M116 94q39-23 74-23l18-14 25-2 17-11 38 3 21 11 23-2 35 17 45 4 43 17M246 45l3-24h11l3 24m-17-24h17m-14-2v-6l5-4 6 4v6M119 94l78-15 33-11 36-2 46 8 37 2 28 8 74 10" /><path d="M262 16L486 3 481 34Z" fill="#ffdc8130" stroke="none"/><circle cx="254" cy="16" r="3" fill="#ffda77" stroke="none"/></svg></div>
   <div id="runway9" role="progressbar" aria-label="Preparazione del volo" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0"><div id="fill9"></div></div>
   <div id="stats10"><div id="phase9" role="status">Avvio del simulatore…</div><div id="percent9">0%</div></div>
+  <section id="note9" aria-labelledby="noteTitle9"><h2 id="noteTitle9">Avvertenza</h2>
+   <div id="paper9"><p id="ghost9" aria-hidden="true">Super Josi è un gioco di pura fantasia, nato con affetto per Bacoli. Luoghi e spunti si ispirano alla realtà, ma personaggi, missioni e situazioni sono inventati per divertire. Il Sindaco vi compare come un supereroe, con stima e simpatia. Nessun riferimento vuole offendere o mettere in cattiva luce il Sindaco, i cittadini, gli esercenti, i parcheggiatori o chiunque viva e lavori a Bacoli: i comportamenti scorretti mostrati nelle missioni non si riferiscono a persone reali.</p><p id="type9" aria-hidden="true"></p><p class="sr9">Super Josi è un gioco di pura fantasia, nato con affetto per Bacoli. Luoghi e spunti si ispirano alla realtà, ma personaggi, missioni e situazioni sono inventati per divertire. Il Sindaco vi compare come un supereroe, con stima e simpatia. Nessun riferimento vuole offendere o mettere in cattiva luce il Sindaco, i cittadini, gli esercenti, i parcheggiatori o chiunque viva e lavori a Bacoli: i comportamenti scorretti mostrati nelle missioni non si riferiscono a persone reali.</p></div>
+   <button id="click9" type="button" hidden>Tocca per sentire la macchina da scrivere</button>
+  </section>
   <div id="tileB"></div><div id="actions10"><div id="actions9" hidden><a style="color:#aff4e4" href="https://coniame.github.io/Fly-Monte/bacoli/offline/">Scenario offline</a> <button id="again9">Riprova</button><button id="base9" hidden>Usa mappa base</button><button id="studio9">Pilota 3D</button></div></div>
-  <div id="mark9">Bacoli　 ·　 250 m　 ·　 1.13.0-B prova</div>
+  <div id="mark9">Bacoli　 ·　 250 m　 ·　 1.14.0-B prova</div>
  </div>
 </div>
+<style>
+#note9{margin:16px auto 0;width:100%;max-width:640px;text-align:left}\n#boarding #coast10{margin:6px 0 4px}\n#boarding #actions10{min-height:44px;padding-top:8px}
+#note9 h2{margin:0 0 7px;font:700 11px/1 ui-monospace,'Courier New',monospace;letter-spacing:.32em;text-transform:uppercase;color:var(--mint)}
+#paper9{position:relative;padding:14px 16px 15px;border-radius:4px;background:linear-gradient(#fbf6e9,#f1e7cf);color:#2a2116;box-shadow:0 10px 26px #0006,0 0 0 1px #0002 inset;font:500 clamp(12px,1.55vw,14.5px)/1.55 'Courier New',Courier,ui-monospace,monospace;letter-spacing:.01em}
+#paper9:before{content:'';position:absolute;inset:0;border-radius:inherit;pointer-events:none;background:repeating-linear-gradient(transparent 0 21px,#b9a27a1c 21px 22px)}
+#ghost9{margin:0;visibility:hidden}
+#type9{position:absolute;inset:14px 16px 15px;margin:0;white-space:pre-wrap}
+#type9:after{content:'';display:inline-block;width:.55em;height:1.05em;margin-left:1px;vertical-align:-.15em;background:#2a2116;animation:caret9 .9s steps(1) infinite}
+#type9.done9:after{display:none}
+@keyframes caret9{50%{opacity:0}}
+.sr9{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+#click9{margin:10px auto 0;display:block;border:1px solid #9aefde66;background:#0d2b3f;color:#d8fbf3;border-radius:999px;padding:7px 14px;font:600 12px system-ui;cursor:pointer}
+#click9[hidden]{display:none}
+#mark9{position:static;margin-top:18px}
+#launch10{padding-bottom:46px}
+@media (prefers-reduced-motion:reduce){#type9:after{animation:none}}
+#config .note9{font-size:12px;line-height:1.45;opacity:.85;margin:14px 0 6px}
+</style>
 <script>document.body.classList.add('waiting9')</script>
+<script>
+// Avvertenza scritta a macchina: una lettera alla volta, con tasti, spazio e campanello di fine riga.
+(()=>{
+ const text=document.getElementById('ghost9').textContent,out=document.getElementById('type9'),hint=document.getElementById('click9');
+ let ctx=null,noise=null,i=0,timer=0,stopped=false;
+ const soundOn=()=>{try{const p=JSON.parse(localStorage.getItem('fly-bacoli.preferences')||'{}');return p.audio!==false}catch{return true}};
+ function audio(){
+  if(ctx||!soundOn())return ctx;
+  const AC=window.AudioContext||window.webkitAudioContext;if(!AC)return null;
+  ctx=new AC();
+  const b=ctx.createBuffer(1,ctx.sampleRate*.25,ctx.sampleRate),d=b.getChannelData(0);
+  for(let k=0;k<d.length;k++)d[k]=Math.random()*2-1;noise=b;
+  if(ctx.state!=='running')hint.hidden=false;
+  return ctx
+ }
+ function unlock(){if(ctx&&ctx.state!=='running')ctx.resume().then(()=>{hint.hidden=true}).catch(()=>{});hint.hidden=true}
+ for(const ev of ['pointerdown','keydown','touchstart'])addEventListener(ev,unlock,{once:true,capture:true});
+ hint.onclick=unlock;
+ function burst(t,hz,q,vol,dur){
+  const s=ctx.createBufferSource(),f=ctx.createBiquadFilter(),g=ctx.createGain();
+  s.buffer=noise;f.type='bandpass';f.frequency.value=hz;f.Q.value=q;
+  g.gain.setValueAtTime(vol,t);g.gain.exponentialRampToValueAtTime(.0008,t+dur);
+  s.connect(f);f.connect(g);g.connect(ctx.destination);s.start(t,Math.random()*.15);s.stop(t+dur+.01)
+ }
+ function key(ch){
+  if(!audio()||ctx.state!=='running')return;
+  const t=ctx.currentTime;
+  if(ch===' '){burst(t,520,1.2,.22,.07);burst(t+.012,1900,2,.05,.03);return}
+  burst(t,2600+Math.random()*1400,3.5,.20+Math.random()*.08,.035);
+  burst(t+.008,320+Math.random()*80,1.4,.30,.06);
+  burst(t+.022,5200,6,.05,.02)
+ }
+ function bell(){
+  if(!audio()||ctx.state!=='running')return;
+  const t=ctx.currentTime;
+  for(const [hz,v] of [[2093,.16],[2637,.07],[4186,.04]]){
+   const o=ctx.createOscillator(),g=ctx.createGain();o.frequency.value=hz;
+   g.gain.setValueAtTime(.0001,t);g.gain.exponentialRampToValueAtTime(v,t+.004);g.gain.exponentialRampToValueAtTime(.0001,t+1.1);
+   o.connect(g);g.connect(ctx.destination);o.start(t);o.stop(t+1.15)
+  }
+  burst(t,900,1,.25,.12)
+ }
+ function next(){
+  if(stopped)return;
+  if(i>=text.length){out.classList.add('done9');bell();return}
+  const ch=text[i++];out.textContent+=ch;key(ch);
+  const wait=/[.:!?]/.test(ch)?260:ch===','?140:ch===' '?34:20+Math.random()*26;
+  timer=setTimeout(next,wait)
+ }
+ function finish(){stopped=true;clearTimeout(timer);out.textContent=text;out.classList.add('done9');hint.hidden=true;
+  setTimeout(()=>{try{ctx&&ctx.close()}catch{}},400)}
+ const board=document.getElementById('boarding');
+ new MutationObserver(()=>{if(board.hidden)finish()}).observe(board,{attributes:true,attributeFilter:['hidden']});
+ if(matchMedia('(prefers-reduced-motion: reduce)').matches){out.textContent=text;out.classList.add('done9')}
+ else setTimeout(next,450)
+})();
+</script>
 <style>
 #creditsB{position:fixed;bottom:0;left:0;right:0;z-index:110;background:#081926e8;color:white;font:12px/1.4 system-ui;padding:2px 6px;pointer-events:auto}
 #creditsB:empty{display:none}#creditsB a{color:white}#creditsB .cesium-widget-credits{display:block!important;position:static!important;white-space:normal!important}
@@ -1436,7 +1515,7 @@ body.waiting9 #landmarks93,body.studying #landmarks93,body:has(#config:not([styl
 <label><input id="sky190" type="checkbox" checked> Cielo, mare e foschia realistici</label><label><input id="flashes180" type="checkbox" checked> Lampi durante i temporali</label><label><input id="lights173" type="checkbox" checked> Luci notturne di strade, auto e barche</label><label><input id="traffic171" type="checkbox" checked> Traffico sulle strade</label><label><input id="gulls172" type="checkbox" checked> Gabbiani in volo</label><label><input id="marine172" type="checkbox" checked> Onde, gabbiani e motoscafi</label><label><input id="boats170" type="checkbox" checked> Barche e scie sul mare</label><label><input id="wind122" type="checkbox" checked> Rumore del vento</label>
 <small>X attiva o disattiva insieme scie e velocità.</small>
 <div><button type="button" id="light122">PC meno potente</button><button type="button" id="full122">Tutto attivo</button></div>
-<small id="life183" style="display:block;color:#a6f2de"></small><small id="hint122" role="status">Su PC meno potenti puoi disattivare gli effetti e ridurre il dettaglio 3D.</small></fieldset><label><input id="audioOn" type="checkbox" checked> Audio del gioco</label><label>Volume generale <input id="audioVol" type="range" min="0" max="100" value="22"></label><label>Musica <input id="vol200m" class="vol200" type="range" min="0" max="100" value="60"></label><label>Ambiente · vento, mare, gabbiani <input id="vol200a" class="vol200" type="range" min="0" max="100" value="100"></label><label>Effetti · volo e missioni <input id="vol200s" class="vol200" type="range" min="0" max="100" value="100"></label><button type="button" id="test157">Attiva e prova audio</button><small id="state157" role="status"></small><button id="forget">Cancella impostazioni salvate</button><p><small id="storageInfo"></small></p><button id="close">Inizia / chiudi</button></section><div id="touch" class="panel"><div id="pad182" aria-label="Joystick di volo" role="group"><svg viewBox="0 0 100 100" fill="none" stroke="#efffff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="50" cy="50" r="30" opacity=".32" stroke-dasharray="1 7"/><path d="M44 13L50 7L56 13 M44 87L50 93L56 87 M13 44L7 50L13 56 M87 44L93 50L87 56"/></svg><i id="knob182"></i></div><button data-k="KeyQ">↶</button><button data-k="KeyW">↑</button><button data-k="KeyE">↷</button><button data-k="KeyA">←</button><button data-k="KeyS">↓</button><button data-k="KeyD">→</button><button id="brake8" data-k="KeyF" title="F · Frenata rapida">Frena · F</button></div><div class="panel" id="vertical"><button data-k="Space">+ Quota</button><button data-k="ControlLeft">− Quota</button><button data-k="ShiftLeft">Turbo</button><button id="view">Visuale</button><button id="angleBtn" title="C · Cambia angolazione">Angolo</button><button id="reset">Riparti</button><button type="button" id="land130">Atterra · L</button></div><div id="error"></div><style>
+<small id="life183" style="display:block;color:#a6f2de"></small><small id="hint122" role="status">Su PC meno potenti puoi disattivare gli effetti e ridurre il dettaglio 3D.</small></fieldset><label><input id="audioOn" type="checkbox" checked> Audio del gioco</label><label>Volume generale <input id="audioVol" type="range" min="0" max="100" value="22"></label><label>Musica <input id="vol200m" class="vol200" type="range" min="0" max="100" value="60"></label><label>Ambiente · vento, mare, gabbiani <input id="vol200a" class="vol200" type="range" min="0" max="100" value="100"></label><label>Effetti · volo e missioni <input id="vol200s" class="vol200" type="range" min="0" max="100" value="100"></label><button type="button" id="test157">Attiva e prova audio</button><small id="state157" role="status"></small><p class="note9"><strong>Avvertenza.</strong> Super Josi è un gioco di pura fantasia, nato con affetto per Bacoli. Luoghi e spunti si ispirano alla realtà, ma personaggi, missioni e situazioni sono inventati per divertire. Il Sindaco vi compare come un supereroe, con stima e simpatia. Nessun riferimento vuole offendere o mettere in cattiva luce il Sindaco, i cittadini, gli esercenti, i parcheggiatori o chiunque viva e lavori a Bacoli: i comportamenti scorretti mostrati nelle missioni non si riferiscono a persone reali.</p><button id="forget">Cancella impostazioni salvate</button><p><small id="storageInfo"></small></p><button id="close">Inizia / chiudi</button></section><div id="touch" class="panel"><div id="pad182" aria-label="Joystick di volo" role="group"><svg viewBox="0 0 100 100" fill="none" stroke="#efffff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="50" cy="50" r="30" opacity=".32" stroke-dasharray="1 7"/><path d="M44 13L50 7L56 13 M44 87L50 93L56 87 M13 44L7 50L13 56 M87 44L93 50L87 56"/></svg><i id="knob182"></i></div><button data-k="KeyQ">↶</button><button data-k="KeyW">↑</button><button data-k="KeyE">↷</button><button data-k="KeyA">←</button><button data-k="KeyS">↓</button><button data-k="KeyD">→</button><button id="brake8" data-k="KeyF" title="F · Frenata rapida">Frena · F</button></div><div class="panel" id="vertical"><button data-k="Space">+ Quota</button><button data-k="ControlLeft">− Quota</button><button data-k="ShiftLeft">Turbo</button><button id="view">Visuale</button><button id="angleBtn" title="C · Cambia angolazione">Angolo</button><button id="reset">Riparti</button><button type="button" id="land130">Atterra · L</button></div><div id="error"></div><style>
 #visor92{--red:#ff3349;--pale:#ffc8cb;--ink:#180810;position:fixed;bottom:40px;right:127px;width:clamp(268px,22vw,344px);z-index:3;isolation:isolate;color:#fff4f3;user-select:none;filter:drop-shadow(0 3px 10px #08011070) drop-shadow(0 0 4px #ff1b3738);font:500 13px/1.2 system-ui,sans-serif}
 #visor92[hidden],body.waiting9 #visor92,body.studying #visor92,body:has(#config:not([style*="display: none"])) #visor92{display:none!important}
 #visor92 .rim92{background:linear-gradient(125deg,#ff858eaa,#ff273e80 23%,#ae163c40 54%,#ff384d90 90%);padding:1px;clip-path:polygon(15px 0,100% 0,100% calc(100% - 15px),calc(100% - 15px) 100%,0 100%,0 15px)}
@@ -7158,7 +7237,7 @@ const load9=(()=>{
  const board=$('boarding'),rail=$('runway9'),phase=$('phase9');
  let started=performance.now(),engine=null,sceneName='base',generation=0;
  let waiting=true,bad=false,tracking=false,good=0,aim=0,progress=0,finish=0,errors=0;
- let watchers=[],displayed=0,last=started;
+ let watchers=[],displayed=0,last=started,fine=0,most=1;
  function show(n){
   const v=Math.floor(n);if(displayed===v)return;displayed=v;
   rail.setAttribute('aria-valuenow',v);$('percent9').textContent=v+'%';$('fill9').style.transform='scaleX('+v/100+')';
@@ -7171,7 +7250,7 @@ const load9=(()=>{
  function remove(){for(const release of watchers)release();watchers=[]}
  function begin(src){
   generation++;remove();sceneName=src;bad=tracking=false;
-  good=finish=errors=0;started=last=performance.now();
+  good=finish=errors=0;fine=0;most=1;started=last=performance.now();
   if(!waiting||generation>1){progress=aim=0;show(0)}
   if(!waiting){waiting=true;requestAnimationFrame(step)}
   board.hidden=false;document.body.classList.add('waiting9');
@@ -7203,8 +7282,15 @@ const load9=(()=>{
    let ready=false;
    if(source==='google'){
     // tileVisible is raised for each tile selected in THIS frame.
-    ready=count>0&&(count>=3||set.tilesLoaded||elapsed>4200);
-    aim=Math.max(aim,count?66+Math.min(24,count*5):47);
+    const coarse=count>0&&(count>=3||set.tilesLoaded||elapsed>4200);
+    aim=Math.max(aim,count?62+Math.min(8,count*2):47);
+    // The first coarse view only proves the connection: load the flight detail before revealing.
+    if(coarse&&!fine){fine=performance.now();window.tune9?.()}
+    if(fine){
+     const left=perfB.pending+perfB.processing,waited=performance.now()-fine;most=Math.max(most,left);
+     aim=Math.max(aim,70+Math.round(26*(1-left/most)));
+     ready=set.tilesLoaded&&left===0&&waited>500||waited>(low184?24000:18000)
+    }
    }else{
     // Cesium 1.123: count actual textures bound to visible terrain, including parent images.
     const globe=scene.globe,visible=globe._surface?._tilesToRender;
@@ -7245,7 +7331,7 @@ const load9=(()=>{
   const elapsed=now-started;
   if(!pilot&&elapsed>1200){fail('Pilota 3D non disponibile. Controlla WebGL e riprova.');return}
   const dt=bound((now-last)/1000,0,.4);last=now;
-  const ready=good>=1&&pilot?.textured;
+  const ready=good>=(sceneName==='google'?3:1)&&pilot?.textured;
   aim=Math.max(aim,tracking?45:engine?34:pilot?.textured?24:pilot?12:3);
   const target=ready?100:aim;
   progress=Math.min(target,progress+dt*Math.max(15,(target-progress)*7,ready?800:0));
@@ -7279,7 +7365,7 @@ const load9=(()=>{
   e.stopImmediatePropagation()
  },true);
  requestAnimationFrame(step);
- return {get waiting(){return waiting},get generation(){return generation},get source(){return sceneName},begin,bind,watch,fail};
+ return {get final(){return !!fine},get waiting(){return waiting},get generation(){return generation},get source(){return sceneName},begin,bind,watch,fail};
 })();
 let pilot=null,inspecting=false,mode=5,angle=0,elevation=0,zoom=1,drag=null,studioSuit=0,netReady=false,focusBefore=null;
 let readSuit=()=>studioSuit,chooseSuit=i=>{studioSuit=i},clearControls=()=>{};
@@ -7491,14 +7577,16 @@ function optionsB(){
  return {maximumScreenSpaceError:22,dynamicScreenSpaceError:true,foveatedScreenSpaceError:true,foveatedTimeDelay:.22,cullRequestsWhileMoving:true,preloadFlightDestinations:!low184,preloadWhenHidden:false,cacheBytes:(low184?80:low?128:ram<=4?256:512)*mb,maximumCacheOverflowBytes:(low184?24:low?64:ram<=4?128:192)*mb,showCreditsOnScreen:true,enableCollision:false}
 }
 function tuneB(moving,force=false){
- if(!force&&inMotionB===moving&&tuneB.quick===load9.waiting)return;tuneB.quick=load9.waiting;
+ const quick=load9.waiting&&!load9.final;
+ if(!force&&inMotionB===moving&&tuneB.quick===quick)return;tuneB.quick=quick;
  inMotionB=moving;
- const preset=load9.waiting?'16':quality.value;
+ const preset=quick?'16':quality.value;
  stableB=performance.now();slowB=fastB=0;
  const q=moving?({'16':24,'8':22,'4':20,'2':16}[preset]||20):({'16':12,'8':11,'4':10,'2':8}[preset]||10);
- for(const x of tiles)x.maximumScreenSpaceError=low184?Math.max(q,load9.waiting?36:moving?28:20):q;
+ for(const x of tiles)x.maximumScreenSpaceError=low184?Math.max(q,quick?36:moving?28:20):q;
  scene.requestRender()
 }
+window.tune9=()=>tuneB(false,true);
 let debugB=new URLSearchParams(location.search).has('debug');
 $('debugB').hidden=!debugB;
 const stampB=t=>t?(t/1000).toFixed(2)+' s':'—';
@@ -7514,13 +7602,13 @@ setInterval(()=>{
   const mode=quality.value, cap=low184?.75:mode==='16'?.8:mode==='8'?.9:1;
   let next=viewer.resolutionScale;
   if(inMotionB&&scene.requestRenderMode&&fpsB>0){
-   slowB=fpsB<38?slowB+1:0;fastB=fpsB>54?fastB+1:0;
+   slowB=fpsB<42?slowB+1:0;fastB=fpsB>54?fastB+1:0;
    if(slowB>=2)next-=.1;
    if(fastB>=5)next+=.05;
   }else if(!inMotionB&&now-stableB>2000&&perfB.pending+perfB.processing===0){
    next=Math.max(next,Math.min(cap,scaleB0()<=.75?.85:1));
   }
-  next=bound(Math.round(next*100)/100,.6,cap);
+  next=bound(Math.round(next*100)/100,low184?.5:.55,cap);
   if(next!==viewer.resolutionScale){
    viewer.resolutionScale=next;scene.requestRender();resetSamplesB()
   }
@@ -7784,7 +7872,7 @@ function light140(dt,now,instant=false){
   try{
    if(!scene.context.depthTexture)throw Error('depth');
    const box190=sky190.box();
-   stage140=scene.postProcessStages.add(new C.PostProcessStage({name:'bacoli_atmosfera_190',fragmentShader:"uniform sampler2D colorTexture;\nuniform sampler2D depthTexture;\nuniform sampler2D uMask;\nuniform vec4 uMood;\nuniform vec4 uBox;\nuniform vec4 uMisc;\nuniform vec3 uSunL;\nuniform mat4 uLocal;\nuniform float uGlobe;\nin vec2 v_textureCoordinates;\n// uMood: night, warm, cloud, mist. uMisc: time, quality (0 basic, 1 lite, 2 full), flash, sea height.\n// Everything is computed in a local east/north/up frame in metres centred on Bacoli.\nfloat hash190(vec2 p){\n vec3 a=fract(vec3(p.xyx)*vec3(.1031,.1030,.0973));\n a+=dot(a,a.yzx+33.33);\n return fract((a.x+a.y)*a.z);\n}\nfloat noise190(vec2 p){\n vec2 a=floor(p),b=fract(p);b=b*b*(3.-2.*b);\n return mix(mix(hash190(a),hash190(a+vec2(1.,0.)),b.x),mix(hash190(a+vec2(0.,1.)),hash190(a+1.),b.x),b.y);\n}\nfloat fbm190(vec2 p,int octaves){\n float s=0.,a=.5;\n for(int i=0;i<6;i++){\n  if(i>=octaves)break;\n  s+=a*noise190(p);p=mat2(1.6,1.2,-1.2,1.6)*p+vec2(3.1,1.7);a*=.5;\n }\n return s;\n}\nvec3 sunTint190(float night,float warm){\n return mix(mix(vec3(1.,.93,.82),vec3(1.,.55,.24),warm),vec3(.62,.74,1.),night);\n}\nvec3 sky190(vec3 ray,vec3 sun,float night,float warm,float cloud,float glow){\n float a=max(ray.z,0.);\n vec3 zenith=mix(vec3(.07,.27,.66),vec3(.19,.19,.45),warm);\n zenith=mix(zenith,vec3(.008,.016,.050),night);\n vec3 horizon=mix(vec3(.68,.82,.95),vec3(.99,.64,.38),warm);\n horizon=mix(horizon,vec3(.055,.09,.18),night);\n vec3 col=mix(horizon,zenith,smoothstep(0.,1.,pow(a,.42)));\n col+=(1.-night)*vec3(.05,.05,.045)*exp(-a*14.);\n float mu=dot(ray,sun);\n vec3 tint=sunTint190(night,warm);\n col+=tint*(.05+.30*warm)*(1.-night)*pow(max(mu,0.),5.)*exp(-a*5.);\n float g=.76,mie=(1.-g*g)/pow(1.+g*g-2.*g*mu,1.5);\n col+=tint*.0055*mie*glow*(1.-.75*night);\n vec3 grey=vec3(.62,.67,.72)*(1.-.82*night);\n return mix(col,grey*(.85+.25*exp(-a*6.)),cloud*.72);\n}\n// Slopes of a small set of travelling waves plus noise. Detail fades with distance.\nvec3 waves190(vec2 q,float t,float far){\n vec2 s=vec2(0.);\n vec2 d1=normalize(vec2(.8,.6)),d2=normalize(vec2(-.35,.94)),d3=normalize(vec2(.97,-.24)),d4=normalize(vec2(.2,.98)),d5=normalize(vec2(-.9,.42)),d6=normalize(vec2(.55,-.83));\n vec3 k1=vec3(.43,.27,.17),k2=vec3(.105,1.15,1.95);\n vec3 a1=vec3(.06,.075,.09)*vec3(1.-far,1.-.7*far,1.-.4*far),a2=vec3(.11,.022,.012)*vec3(1.,1.-far,1.-far);\n vec3 p1=vec3(dot(d1,q),dot(d2,q),dot(d3,q))*k1-t*sqrt(9.81*k1);\n vec3 p2=vec3(dot(d4,q),dot(d5,q),dot(d6,q))*k2-t*sqrt(9.81*k2);\n vec3 c1=a1*k1*cos(p1),c2=a2*k2*cos(p2+vec3(0.,1.3,4.1));\n s+=d1*c1.x+d2*c1.y+d3*c1.z+d4*c2.x+d5*c2.y+d6*c2.z;\n return normalize(vec3(-s,1.));\n}\nvec3 water190(vec3 col,vec3 p,vec3 view,float dist,vec3 sun,float night,float warm,float cloud,float t,float weight,float quality){\n float far=clamp(dist/1400.,0.,1.);\n vec3 n=waves190(p.xy,t,far);\n vec3 r=reflect(view,n);\n if(r.z<0.)r.z=-r.z;\n float facing=max(dot(-view,n),0.);\n float fresnel=.02+.98*pow(1.-facing,5.);\n vec3 refl=sky190(r,sun,night,warm,cloud,1.);\n vec3 c=mix(col,col*vec3(.78,1.04,1.18),.55);\n c*=1.+.34*(n.x*.6+n.y*.8)*(1.-far);\n c=mix(c,refl,clamp(.10+fresnel*.85,0.,.85));\n float above=smoothstep(-.02,.06,sun.z);\n float lit=(1.-.9*cloud)*above*(1.-.75*night);\n float m=max(dot(r,sun),0.);\n vec3 tint=sunTint190(night,warm);\n float spec=pow(m,mix(420.,170.,far))*3.6+pow(m,26.)*.16;\n c+=tint*spec*lit;\n return mix(col,c,weight);\n}\nvoid main(){\n vec2 uv=v_textureCoordinates;\n vec4 base=texture(colorTexture,uv);\n float depth=texture(depthTexture,uv).r;\n float night=uMood.x,warm=uMood.y,cloud=uMood.z,mist=uMood.w;\n float t=uMisc.x,quality=uMisc.y,flash=uMisc.z,sea=uMisc.w;\n vec3 sun=normalize(uSunL);\n vec3 camL=(uLocal*vec4(0.,0.,0.,1.)).xyz;\n vec4 nearEye=czm_inverseProjection*vec4(uv*2.-1.,-1.,1.);\n vec3 ray=normalize(mat3(uLocal)*normalize(nearEye.xyz/nearEye.w));\n float full=step(1.5,quality),lite=step(.5,quality);\n float glow=1.-cloud;\n vec3 col=base.rgb;\n bool empty=depth>=.9999999||depth==0.;\n if(empty&&ray.z>=0.){\n  col=sky190(ray,sun,night,warm,cloud,glow);\n  float mu=dot(ray,sun);\n  vec3 tint=sunTint190(night,warm);\n  float disc=night>.5?smoothstep(.99993,.99997,mu):smoothstep(.99985,.99993,mu);\n  col+=tint*(.12*pow(max(mu,0.),28.)+.35*pow(max(mu,0.),520.)+1.6*disc)*glow*(1.-.6*night);\n  if(night>.01){\n   vec3 cellDir=floor(ray*230.);\n   float h=hash190(cellDir.xy+cellDir.z*17.13);\n   float star=step(.993,h)*(1.-smoothstep(.0,.3,length(fract(ray*230.)-.5)))*(.6+2.2*hash190(cellDir.yz+4.1));\n   float tw=.65+.35*sin(t*(2.+h*5.)+h*60.);\n   col+=vec3(.80,.87,1.)*night*smoothstep(.03,.22,ray.z)*star*tw*(1.-cloud);\n  }\n  float cover=clamp(cloud*1.05+.26,0.,1.);\n  if(ray.z>.012){\n   float tc=(1900.-camL.z)/ray.z;\n   vec2 q=camL.xy+ray.xy*tc;\n   vec2 cuv=q/2600.+vec2(t*.0045,t*.0021);\n   int oct=quality>1.5?6:4;\n   vec2 warp=vec2(fbm190(cuv*.5+7.,3),fbm190(cuv*.5+1.3,3))-.5;\n   cuv+=warp*.55;\n   float dens=fbm190(cuv,oct);\n   float thresh=mix(.78,.20,cover);\n   float d=smoothstep(thresh,thresh+.13,dens);\n   if(d>.001){\n    float d2=fbm190(cuv+sun.xy*.06,oct);\n    float rim=clamp(.5+(dens-d2)*6.,0.,1.);\n    float body=smoothstep(thresh,thresh+.45,dens);\n    float storm=smoothstep(.75,1.,cloud);\n    vec3 dark=mix(vec3(.50,.55,.62),vec3(.30,.33,.38),storm)*(1.-.86*night);\n    vec3 bright=mix(vec3(1.,.99,.96),sunTint190(night,warm)*1.05,.55*warm+.4*night)*(1.-.8*night)*(1.-.35*storm);\n    vec3 cc=mix(dark,bright,clamp(rim*(1.-.45*cloud)+.35*(1.-body),0.,1.));\n    cc+=sunTint190(night,warm)*pow(max(dot(ray,sun),0.),6.)*.35*(1.-cloud)*(1.-night);\n    float fade=exp(-tc/26000.)*smoothstep(.012,.08,ray.z);\n    col=mix(col,cc,d*fade*.96);\n    col+=vec3(.75,.82,1.)*flash*(.42*d*(1.-.5*rim)+.06);\n   }\n   if(full>.5&&cloud<.6){\n    float cir=fbm190(vec2(cuv.x*.35,cuv.y*2.2)+3.,3);\n    col=mix(col,vec3(1.,.99,.97)*(1.-.85*night),smoothstep(.55,.85,cir)*.18*(1.-cloud)*smoothstep(.02,.2,ray.z));\n   }\n  }\n  col+=vec3(.6,.7,1.)*flash*.08;\n }else{\n  vec3 p,view;float dist;float isWater=0.;\n  if(empty){\n   float tp=(sea-camL.z)/min(ray.z,-.0001);\n   p=camL+ray*tp;view=ray;dist=tp;\n   if(uGlobe<.5){\n    col=mix(vec3(.04,.19,.27),vec3(.10,.24,.30),warm);\n    col=mix(col,vec3(.01,.03,.07),night);\n    isWater=1.;\n   }else if(lite>.5){\n    vec2 m=(p.xy-uBox.xy)/uBox.zw;\n    float inside=step(0.,m.x)*step(m.x,1.)*step(0.,m.y)*step(m.y,1.);\n    isWater=(inside>.5?texture(uMask,m).r:1.)*smoothstep(-.015,.05,base.b-base.r);\n   }\n  }else{\n   vec4 eye=czm_windowToEyeCoordinates(gl_FragCoord.xy,depth);\n   eye.xyz/=eye.w;\n   p=(uLocal*vec4(eye.xyz,1.)).xyz;view=normalize(p-camL);dist=length(eye.xyz);\n   if(lite>.5){\n    vec2 m=(p.xy-uBox.xy)/uBox.zw;\n    float inside=step(0.,m.x)*step(m.x,1.)*step(0.,m.y)*step(m.y,1.);\n    float mask=inside>.5?texture(uMask,m).r:1.;\n    float bluish=smoothstep(-.015,.05,base.b-base.r)*(1.-smoothstep(.62,.85,max(base.r,base.g)));\n    isWater=mask*bluish*(1.-smoothstep(sea+5.,sea+14.,p.z));\n   }\n  }\n  if(full>.5){\n   float l=dot(col,vec3(.2126,.7152,.0722));\n   col=mix(vec3(l),col,1.32);\n   col=mix(col,col*col*(3.-2.*col),.5);\n   float lum=dot(col,vec3(.2126,.7152,.0722));\n   col+=mix(vec3(-.015,.0,.03),vec3(.035,.012,-.025),smoothstep(.25,.75,lum))*(1.-night);\n  }\n  col=mix(col,col*vec3(1.13,.79,.60)+vec3(.05,.012,.02),warm);\n  col=mix(col,col*vec3(.27,.40,.65)+vec3(.012,.025,.058),night);\n  float l2=dot(col,vec3(.2126,.7152,.0722));\n  col=mix(col,vec3(l2)*vec3(.80,.88,.96)*(1.-.6*night),cloud*.42);\n  if(lite>.5&&isWater>.01)col=water190(col,p,view,dist,sun,night,warm,cloud,t,isWater,quality);\n  float hAvg=max(.5*(camL.z+p.z)-sea,0.);\n  float dens=(.000032+mist*.00075+cloud*.00014)*(.35+.65*exp(-hAvg/900.));\n  float fog=1.-exp(-dist*dens);\n  vec3 fv=normalize(vec3(view.xy,max(view.z,.015)));\n  vec3 fogCol=sky190(fv,sun,night,warm,cloud,glow);\n  col=mix(col,fogCol,min(.94,fog));\n  float signalLight=smoothstep(.86,.99,max(base.r,base.g))*smoothstep(.17,.48,max(base.r,base.g)-base.b);\n  col=mix(col,base.rgb,night*signalLight*.92);\n  col+=vec3(.55,.65,.9)*flash*.12;\n }\n if(full>.5){\n  float mu=max(dot(ray,sun),0.);\n  col+=sunTint190(night,warm)*(pow(mu,10.)*.2+pow(mu,90.)*.25)*glow*(1.-.85*night)*smoothstep(-.05,.05,sun.z);\n  vec2 v=uv-.5;\n  col*=1.-.30*pow(clamp(length(v)*1.35,0.,1.),2.2);\n }\n out_FragColor=vec4(clamp(col,0.,1.),base.a);\n}\n",uniforms:{uMood:()=>mood140,uSunL:()=>sky190.sun,uLocal:()=>sky190.local(),uMisc:()=>sky190.misc(),uBox:box190.rect,uMask:box190.canvas,uGlobe:()=>scene.globe.show?1:0}}))
+   stage140=scene.postProcessStages.add(new C.PostProcessStage({name:'bacoli_atmosfera_190',fragmentShader:"uniform sampler2D colorTexture;\nuniform sampler2D depthTexture;\nuniform sampler2D uMask;\nuniform vec4 uMood;\nuniform vec4 uBox;\nuniform vec4 uMisc;\nuniform vec3 uSunL;\nuniform mat4 uLocal;\nuniform float uGlobe;\nin vec2 v_textureCoordinates;\n// uMood: night, warm, cloud, mist. uMisc: time, quality (0 basic, 1 lite, 2 full), flash, sea height.\n// Everything is computed in a local east/north/up frame in metres centred on Bacoli.\nfloat hash190(vec2 p){\n vec3 a=fract(vec3(p.xyx)*vec3(.1031,.1030,.0973));\n a+=dot(a,a.yzx+33.33);\n return fract((a.x+a.y)*a.z);\n}\nfloat noise190(vec2 p){\n vec2 a=floor(p),b=fract(p);b=b*b*(3.-2.*b);\n return mix(mix(hash190(a),hash190(a+vec2(1.,0.)),b.x),mix(hash190(a+vec2(0.,1.)),hash190(a+1.),b.x),b.y);\n}\nfloat fbm190(vec2 p,int octaves){\n float s=0.,a=.5;\n for(int i=0;i<6;i++){\n  if(i>=octaves)break;\n  s+=a*noise190(p);p=mat2(1.6,1.2,-1.2,1.6)*p+vec2(3.1,1.7);a*=.5;\n }\n return s;\n}\nvec3 sunTint190(float night,float warm){\n return mix(mix(vec3(1.,.93,.82),vec3(1.,.55,.24),warm),vec3(.62,.74,1.),night);\n}\nvec3 sky190(vec3 ray,vec3 sun,float night,float warm,float cloud,float glow){\n float a=max(ray.z,0.);\n vec3 zenith=mix(vec3(.07,.27,.66),vec3(.19,.19,.45),warm);\n zenith=mix(zenith,vec3(.008,.016,.050),night);\n vec3 horizon=mix(vec3(.68,.82,.95),vec3(.99,.64,.38),warm);\n horizon=mix(horizon,vec3(.055,.09,.18),night);\n vec3 col=mix(horizon,zenith,smoothstep(0.,1.,pow(a,.42)));\n col+=(1.-night)*vec3(.05,.05,.045)*exp(-a*14.);\n float mu=dot(ray,sun);\n vec3 tint=sunTint190(night,warm);\n col+=tint*(.05+.30*warm)*(1.-night)*pow(max(mu,0.),5.)*exp(-a*5.);\n float g=.76,mie=(1.-g*g)/pow(1.+g*g-2.*g*mu,1.5);\n col+=tint*.0055*mie*glow*(1.-.75*night);\n vec3 grey=vec3(.62,.67,.72)*(1.-.82*night);\n return mix(col,grey*(.85+.25*exp(-a*6.)),cloud*.72);\n}\n// Slopes of a small set of travelling waves plus noise. Detail fades with distance.\nvec3 waves190(vec2 q,float t,float far){\n vec2 s=vec2(0.);\n vec2 d1=normalize(vec2(.8,.6)),d2=normalize(vec2(-.35,.94)),d3=normalize(vec2(.97,-.24)),d4=normalize(vec2(.2,.98)),d5=normalize(vec2(-.9,.42)),d6=normalize(vec2(.55,-.83));\n vec3 k1=vec3(.43,.27,.17),k2=vec3(.105,1.15,1.95);\n vec3 a1=vec3(.06,.075,.09)*vec3(1.-far,1.-.7*far,1.-.4*far),a2=vec3(.11,.022,.012)*vec3(1.,1.-far,1.-far);\n vec3 p1=vec3(dot(d1,q),dot(d2,q),dot(d3,q))*k1-t*sqrt(9.81*k1);\n vec3 p2=vec3(dot(d4,q),dot(d5,q),dot(d6,q))*k2-t*sqrt(9.81*k2);\n vec3 c1=a1*k1*cos(p1),c2=a2*k2*cos(p2+vec3(0.,1.3,4.1));\n s+=d1*c1.x+d2*c1.y+d3*c1.z+d4*c2.x+d5*c2.y+d6*c2.z;\n return normalize(vec3(-s,1.));\n}\nvec3 water190(vec3 col,vec3 p,vec3 view,float dist,vec3 sun,float night,float warm,float cloud,float t,float weight,float quality){\n float far=clamp(dist/1400.,0.,1.);\n vec3 n=waves190(p.xy,t,far);\n vec3 r=reflect(view,n);\n if(r.z<0.)r.z=-r.z;\n float facing=max(dot(-view,n),0.);\n float fresnel=.02+.98*pow(1.-facing,5.);\n vec3 refl=sky190(r,sun,night,warm,cloud,1.);\n vec3 c=mix(col,col*vec3(.78,1.04,1.18),.55);\n c*=1.+.34*(n.x*.6+n.y*.8)*(1.-far);\n c=mix(c,refl,clamp(.10+fresnel*.85,0.,.85));\n float above=smoothstep(-.02,.06,sun.z);\n float lit=(1.-.9*cloud)*above*(1.-.75*night);\n float m=max(dot(r,sun),0.);\n vec3 tint=sunTint190(night,warm);\n float spec=pow(m,mix(420.,170.,far))*3.6+pow(m,26.)*.16;\n c+=tint*spec*lit;\n return mix(col,c,weight);\n}\nvoid main(){\n vec2 uv=v_textureCoordinates;\n vec4 base=texture(colorTexture,uv);\n float depth=texture(depthTexture,uv).r;\n float night=uMood.x,warm=uMood.y,cloud=uMood.z,mist=uMood.w;\n float t=uMisc.x,quality=uMisc.y,flash=uMisc.z,sea=uMisc.w;\n vec3 sun=normalize(uSunL);\n vec3 camL=(uLocal*vec4(0.,0.,0.,1.)).xyz;\n vec4 nearEye=czm_inverseProjection*vec4(uv*2.-1.,-1.,1.);\n vec3 ray=normalize(mat3(uLocal)*normalize(nearEye.xyz/nearEye.w));\n float full=step(1.5,quality),lite=step(.5,quality);\n float glow=1.-cloud;\n vec3 col=base.rgb;\n bool empty=depth>=.9999999||depth==0.;\n if(empty&&ray.z>=0.){\n  col=sky190(ray,sun,night,warm,cloud,glow);\n  float mu=dot(ray,sun);\n  vec3 tint=sunTint190(night,warm);\n  float disc=night>.5?smoothstep(.99993,.99997,mu):smoothstep(.99985,.99993,mu);\n  col+=tint*(.12*pow(max(mu,0.),28.)+.35*pow(max(mu,0.),520.)+1.6*disc)*glow*(1.-.6*night);\n  if(night>.01){\n   vec3 cellDir=floor(ray*230.);\n   float h=hash190(cellDir.xy+cellDir.z*17.13);\n   float star=step(.993,h)*(1.-smoothstep(.0,.3,length(fract(ray*230.)-.5)))*(.6+2.2*hash190(cellDir.yz+4.1));\n   float tw=.65+.35*sin(t*(2.+h*5.)+h*60.);\n   col+=vec3(.80,.87,1.)*night*smoothstep(.03,.22,ray.z)*star*tw*(1.-cloud);\n  }\n  float cover=clamp(cloud*1.05+.26,0.,1.);\n  if(ray.z>.012){\n   float tc=(1900.-camL.z)/ray.z;\n   vec2 q=camL.xy+ray.xy*tc;\n   vec2 cuv=q/2600.+vec2(t*.0045,t*.0021);\n   int oct=quality>1.5?5:3;\n   if(quality>1.5)cuv+=(vec2(fbm190(cuv*.5+7.,2),fbm190(cuv*.5+1.3,2))-.5)*.55;\n   float dens=fbm190(cuv,oct);\n   float thresh=mix(.78,.20,cover);\n   float d=smoothstep(thresh,thresh+.13,dens);\n   if(d>.001){\n    float d2=fbm190(cuv+sun.xy*.06,oct);\n    float rim=clamp(.5+(dens-d2)*6.,0.,1.);\n    float body=smoothstep(thresh,thresh+.45,dens);\n    float storm=smoothstep(.75,1.,cloud);\n    vec3 dark=mix(vec3(.50,.55,.62),vec3(.30,.33,.38),storm)*(1.-.86*night);\n    vec3 bright=mix(vec3(1.,.99,.96),sunTint190(night,warm)*1.05,.55*warm+.4*night)*(1.-.8*night)*(1.-.35*storm);\n    vec3 cc=mix(dark,bright,clamp(rim*(1.-.45*cloud)+.35*(1.-body),0.,1.));\n    cc+=sunTint190(night,warm)*pow(max(dot(ray,sun),0.),6.)*.35*(1.-cloud)*(1.-night);\n    float fade=exp(-tc/26000.)*smoothstep(.012,.08,ray.z);\n    col=mix(col,cc,d*fade*.96);\n    col+=vec3(.75,.82,1.)*flash*(.42*d*(1.-.5*rim)+.06);\n   }\n   if(full>.5&&cloud<.6){\n    float cir=fbm190(vec2(cuv.x*.35,cuv.y*2.2)+3.,2);\n    col=mix(col,vec3(1.,.99,.97)*(1.-.85*night),smoothstep(.55,.85,cir)*.18*(1.-cloud)*smoothstep(.02,.2,ray.z));\n   }\n  }\n  col+=vec3(.6,.7,1.)*flash*.08;\n }else{\n  vec3 p,view;float dist;float isWater=0.;\n  if(empty){\n   float tp=(sea-camL.z)/min(ray.z,-.0001);\n   p=camL+ray*tp;view=ray;dist=tp;\n   if(uGlobe<.5){\n    col=mix(vec3(.04,.19,.27),vec3(.10,.24,.30),warm);\n    col=mix(col,vec3(.01,.03,.07),night);\n    isWater=1.;\n   }else if(lite>.5){\n    vec2 m=(p.xy-uBox.xy)/uBox.zw;\n    float inside=step(0.,m.x)*step(m.x,1.)*step(0.,m.y)*step(m.y,1.);\n    isWater=(inside>.5?texture(uMask,m).r:1.)*smoothstep(-.015,.05,base.b-base.r);\n   }\n  }else{\n   vec4 eye=czm_windowToEyeCoordinates(gl_FragCoord.xy,depth);\n   eye.xyz/=eye.w;\n   p=(uLocal*vec4(eye.xyz,1.)).xyz;view=normalize(p-camL);dist=length(eye.xyz);\n   if(lite>.5){\n    vec2 m=(p.xy-uBox.xy)/uBox.zw;\n    float inside=step(0.,m.x)*step(m.x,1.)*step(0.,m.y)*step(m.y,1.);\n    float mask=inside>.5?texture(uMask,m).r:1.;\n    float bluish=smoothstep(-.015,.05,base.b-base.r)*(1.-smoothstep(.62,.85,max(base.r,base.g)));\n    isWater=mask*bluish*(1.-smoothstep(sea+5.,sea+14.,p.z));\n   }\n  }\n  if(full>.5){\n   float l=dot(col,vec3(.2126,.7152,.0722));\n   col=mix(vec3(l),col,1.32);\n   col=mix(col,col*col*(3.-2.*col),.5);\n   float lum=dot(col,vec3(.2126,.7152,.0722));\n   col+=mix(vec3(-.015,.0,.03),vec3(.035,.012,-.025),smoothstep(.25,.75,lum))*(1.-night);\n  }\n  col=mix(col,col*vec3(1.13,.79,.60)+vec3(.05,.012,.02),warm);\n  col=mix(col,col*vec3(.27,.40,.65)+vec3(.012,.025,.058),night);\n  float l2=dot(col,vec3(.2126,.7152,.0722));\n  col=mix(col,vec3(l2)*vec3(.80,.88,.96)*(1.-.6*night),cloud*.42);\n  if(lite>.5&&isWater>.01)col=water190(col,p,view,dist,sun,night,warm,cloud,t,isWater,quality);\n  float hAvg=max(.5*(camL.z+p.z)-sea,0.);\n  float dens=(.000032+mist*.00075+cloud*.00014)*(.35+.65*exp(-hAvg/900.));\n  float fog=1.-exp(-dist*dens);\n  vec3 fv=normalize(vec3(view.xy,max(view.z,.015)));\n  vec3 fogCol=sky190(fv,sun,night,warm,cloud,glow);\n  col=mix(col,fogCol,min(.94,fog));\n  float signalLight=smoothstep(.86,.99,max(base.r,base.g))*smoothstep(.17,.48,max(base.r,base.g)-base.b);\n  col=mix(col,base.rgb,night*signalLight*.92);\n  col+=vec3(.55,.65,.9)*flash*.12;\n }\n if(full>.5){\n  float mu=max(dot(ray,sun),0.);\n  col+=sunTint190(night,warm)*(pow(mu,10.)*.2+pow(mu,90.)*.25)*glow*(1.-.85*night)*smoothstep(-.05,.05,sun.z);\n  vec2 v=uv-.5;\n  col*=1.-.30*pow(clamp(length(v)*1.35,0.,1.),2.2);\n }\n out_FragColor=vec4(clamp(col,0.,1.),base.a);\n}\n",uniforms:{uMood:()=>mood140,uSunL:()=>sky190.sun,uLocal:()=>sky190.local(),uMisc:()=>sky190.misc(),uBox:box190.rect,uMask:box190.canvas,uGlobe:()=>scene.globe.show?1:0}}))
   }catch{failed140=true}
  }
  if(failed140){
@@ -7976,11 +8064,12 @@ function shadow12(g,now){
  const east=111320*Math.cos(lat*Math.PI/180),north=111150;
  if(mode130==='walk'){ground12=floor130;lastGround12=-1e4}
  else if(!google){ground12=0;lastGround12=-1e4}
- else if(now-lastGround12>(motion.speed<.5?410:125)){
+ else if(now-lastGround12>(motion.speed<.5?420:230)){
   lastGround12=now;
   const prior=Number.isFinite(ground12)?bound(h-ground12,0,350):0;
   let height;
-  try{height=contact123()}catch{}
+  try{height=tiles[0]?.getHeight?.(C.Cartographic.fromDegrees(lon+.205*prior/east,lat+.113*prior/north),scene)}catch{}
+  if(!Number.isFinite(height))try{height=contact123()}catch{}
   if(!Number.isFinite(height)&&scene.sampleHeightSupported){
    try{height=scene.sampleHeight(C.Cartographic.fromDegrees(lon+.205*prior/east,lat+.113*prior/north),undefined,.5)}catch{}
   }
@@ -8573,7 +8662,7 @@ function obstacle130(pos,now){
   motion.n=motion.e=motion.speed=motion.ground=0;motion.phase='OSTACOLO';
   return true
  }
- if(!toward&&now-guard130<95)return false;
+ if(!toward&&now-guard130<170)return false;
  guard130=now;wall130=null;
  try{
   const a=C.Cartesian3.fromDegrees(lon,lat,h),b=C.Cartesian3.fromDegrees(pos.lon,pos.lat,pos.h);
@@ -10569,7 +10658,7 @@ const zoomFactor=lens.zoomNow*(1+lens.lag)*(1+shot.zoom);
  let bodyLook=glance*2.35; if(swapStart>=0){let elapsed=now-swapStart;if(!swapApplied&&elapsed>=650){activeArmor=swapTo;armorUI();savePrefs();saveJ();swapApplied=true;}if(elapsed>=1650){swapStart=-1;$('armorFx').classList.remove('fire');$('armorStatus').textContent='Costume attivo: '+armorNames[activeArmor];}}if(!load9.waiting&&ac?.state==="running"&&master){master.gain.setTargetAtTime($('audioOn').checked?Number($('audioVol').value)/100:0,ac.currentTime,.12);try{feel200tick(now)}catch(e){console.warn('effetti',e)}if(now>nextBreath){sound('breath');nextBreath=now+12000+Math.random()*16000}if((moving&&!prevMoving||v>0)&&now-lastEffort>9000){sound('effort');lastEffort=now}}prevMoving=moving;const frame=C.Transforms.eastNorthUpToFixedFrame(p),camHeading=heading+orbit;
 const changing=motion.speed>.12||Math.abs(motion.spin)>.003||!!lens.pointer||Math.abs(lens.zoomNow-lens.zoom)>.002||Math.abs(camOrbit-orbitTarget)>.003||!!tourB;
  if(changing)lastMoveB=now;
- tuneB(load9.waiting||now-lastMoveB<450);
+ tuneB(load9.waiting&&!load9.final||now-lastMoveB<450);
 const walkRadius=bound(Math.max(innerWidth,innerHeight)*.866/(Math.min(innerWidth*1.06,innerHeight*.91,520)*.26),4.3,18);
 const base141=(10.76*(1-near130)+near130*walkRadius)*zoomFactor;
 const radius=base141+Math.max(0,rig141.radius-base141)*fit141*(1-topMix);
