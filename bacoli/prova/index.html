@@ -1388,7 +1388,7 @@ body.waiting9.studying #studio{z-index:70}
    <div id="paper9"><p id="ghost9" aria-hidden="true">Super Josi è un gioco di pura fantasia, nato con affetto per Bacoli. Luoghi e spunti si ispirano alla realtà, ma personaggi, missioni e situazioni sono inventati per divertire. Il Sindaco vi compare come un supereroe, con stima e simpatia. Nessun riferimento vuole offendere o mettere in cattiva luce il Sindaco, i cittadini, gli esercenti, i parcheggiatori o chiunque viva e lavori a Bacoli: i comportamenti scorretti mostrati nelle missioni non si riferiscono a persone reali.</p><p id="type9" aria-hidden="true"></p><p class="sr9">Super Josi è un gioco di pura fantasia, nato con affetto per Bacoli. Luoghi e spunti si ispirano alla realtà, ma personaggi, missioni e situazioni sono inventati per divertire. Il Sindaco vi compare come un supereroe, con stima e simpatia. Nessun riferimento vuole offendere o mettere in cattiva luce il Sindaco, i cittadini, gli esercenti, i parcheggiatori o chiunque viva e lavori a Bacoli: i comportamenti scorretti mostrati nelle missioni non si riferiscono a persone reali.</p></div>
   </section>
   <div id="tileB"></div><div id="actions10"><div id="actions9" hidden><a style="color:#aff4e4" href="https://coniame.github.io/Fly-Monte/bacoli/offline/">Scenario offline</a> <button id="again9">Riprova</button><button id="base9" hidden>Usa mappa base</button><button id="studio9">Pilota 3D</button></div></div>
-  <div id="mark9">Bacoli　 ·　 250 m　 ·　 1.15.1-B prova</div>
+  <div id="mark9">Bacoli　 ·　 250 m　 ·　 1.15.2-B prova</div>
  </div>
 </div>
 <style>
@@ -9940,7 +9940,7 @@ function setup175(j){
  last175=j.faults.join();
  try{localStorage.setItem('josi.road175',last175)}catch{}
  j.subject=j.faults.map(i=>i+1).join(' · ');
- j.focus=j.mx=-9.6;j.scale=j.zoom=.45;
+ j.lead175=1.2+Math.random()*3.6;j.focus=j.mx=-19;j.scale=j.zoom=.45;
  m.marks.concat(m.cones,m.work,m.vehicles).forEach(o=>o.visible=false);
  $('turn150').disabled=true
 }
@@ -9976,15 +9976,23 @@ function confirm175(j){
 function stepRoad175(j){
  const m=j.model,t=j.t;
  if(j.phase==='scan175'){
-  const pos=bound((t-.45)/.4,0,6);
-  j.focus=(pos-3)*3.2;j.slot=Math.round(pos);
-  j.pins[0].b.textContent=j.slot+1;
-  $('step150').textContent='Tratto '+(j.slot+1)+' / 7';
-  $('progress150').style.width=10+17*t+'%';
-  m.marks.forEach((o,i)=>o.visible=j.faults.includes(i)&&Math.abs(i-pos)<.48);
+  const lead=j.lead175,per=.12,u=t-lead;
   m.vehicles.forEach((o,i)=>{o.position.x=22+26*i-26*t;o.visible=Math.abs(o.position.x)<24});
+  if(u<0){
+   // Approach over ordinary asphalt: the stretches arrive after a different wait every time.
+   j.focus=-19+9.4*ramp(0,lead,t);j.slot=-1;j.pins[0].b.hidden=true;
+   $('step150').textContent='Sorvolo in corso…';$('progress150').style.width=10+25*t/lead+'%';
+   m.marks.forEach(o=>o.visible=false)
+  }else{
+   const pos=bound(u/per,0,6);
+   j.focus=(pos-3)*3.2;j.slot=Math.round(pos);
+   j.pins[0].b.hidden=false;j.pins[0].b.textContent=j.slot+1;
+   $('step150').textContent='Tratto '+(j.slot+1)+' / 7';
+   $('progress150').style.width=35+30*ramp(0,6*per,u)+'%';
+   m.marks.forEach((o,i)=>o.visible=j.faults.includes(i)&&Math.abs(i-pos)<.48)
+  }
   road175audio(j);
-  if(t>=3.3){stop153(j);j.phase='overview175';j.t=0;clearPins150();j.focus=0;j.zoom=1;
+  if(t>=j.lead175+6*.12+.45){stop153(j);j.phase='overview175';j.t=0;clearPins150();j.focus=0;j.zoom=1;
    m.marks.concat(m.vehicles).forEach(o=>o.visible=false);
    say150('Fine del sorvolo','Dove hai visto i tre difetti?',[],68)}
  }else if(j.phase==='overview175'&&t>=1.1)choose175(j);
@@ -10143,7 +10151,7 @@ function frame150(now,dt){
  j.angle=follow(j.angle,j.want,5,dt);
  const fit=j.id===1?Math.max(13.45,ratio*(h<510?13.9:h<670?12.4:10.45)):Math.max(j.id===2?13:j.id===0?18:14.5,(j.id===0?9:7.6)*ratio)*(h<490?1.27:1);
  const desiredX=j.phase==='arrival'&&j.id===0?-25:j.focus;
- j.mx=follow(j.mx??desiredX,desiredX,j.phase==='tail'?24:j.phase==='scan175'?18:3.6,dt);
+ j.mx=follow(j.mx??desiredX,desiredX,j.phase==='tail'?24:j.phase==='scan175'?60:3.6,dt);
  j.scale=follow(j.scale??1,j.zoom,3,dt);
  const distance=fit/(ratio*Math.tan(fov/2))*j.scale+165*(1-approach)**2;
  const pitch=(j.id===1?1.21:j.id===2?.99:.76)+.13*(1-approach);
