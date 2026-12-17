@@ -1385,7 +1385,7 @@ body.waiting9.studying #studio{z-index:70}
   <div id="runway9" role="progressbar" aria-label="Preparazione del volo" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0"><div id="fill9"></div></div>
   <div id="stats10"><div id="phase9" role="status">Avvio del simulatore…</div><div id="percent9">0%</div></div>
   <div id="tileB"></div><div id="actions10"><div id="actions9" hidden><a style="color:#aff4e4" href="https://coniame.github.io/Fly-Monte/bacoli/offline/">Scenario offline</a> <button id="again9">Riprova</button><button id="base9" hidden>Usa mappa base</button><button id="studio9">Pilota 3D</button></div></div>
-  <div id="mark9">Bacoli　 ·　 250 m　 ·　 1.11.0-B prova</div>
+  <div id="mark9">Bacoli　 ·　 250 m　 ·　 1.12.0-B prova</div>
  </div>
 </div>
 <script>document.body.classList.add('waiting9')</script>
@@ -2323,13 +2323,26 @@ body.sense151 #heroCanvas{animation:sense151 1.4s ease-in-out infinite alternate
 </style>
 <canvas id="pulse151" width="640" height="640" hidden></canvas><div id="signal151" hidden role="status">Il mio SENSO CIVICO sta pizzicando!!!</div>
 <section hidden id="civic150"  aria-label="Missioni civiche">
-<canvas id="street150"></canvas><div id="pins150"></div>
+<canvas id="street150"></canvas><div id="pins150"></div><div id="bang151" hidden aria-hidden="true"><span>In quale auto si trova l’incivile che ha lanciato la spazzatura dal finestrino?</span></div>
 <header><div><small id="zone150"></small><h2 id="title150"></h2></div><button id="leave150">Esci · Esc</button>
 <small id="step150"></small><span id="score150"></span></header>
 <div id="view150"><button id="turn150" title="Cambia angolazione">↻ Vista</button><button id="pause150">Pausa</button></div>
 <div id="brief150"><div id="log150" role="status"></div><p id="text150"></p><div id="actions150"></div><div id="bar150"><i id="progress150"></i></div></div>
 </section>
 <style>
+#civic150.pick151 #brief150{display:none}
+#pins150 button.big151{width:46px;height:46px;min-height:46px;font:900 19px system-ui;border-width:3px;background:#0d2b3f;color:#ffe9a8;box-shadow:0 0 0 4px #ffdd8833,0 4px 14px #0009;animation:pin151 .9s ease-in-out infinite alternate}
+#pins150 button.big151:after{height:14px;width:3px}
+@keyframes pin151{to{box-shadow:0 0 0 9px #ffdd8800,0 4px 14px #0009}}
+#bang151{position:absolute;left:50%;top:50%;z-index:6;pointer-events:none;width:min(84vw,560px);isolation:isolate;transform:translate(-50%,-50%) scale(0);animation:pop151 .6s cubic-bezier(.17,1.7,.4,1) .05s forwards,dock151 .6s ease-in-out 2.2s forwards}
+#bang151[hidden]{display:none}
+#bang151:before,#bang151:after{content:'';position:absolute;z-index:-1;clip-path:polygon(0% 14%,9% 3%,19% 11%,30% 0%,41% 10%,52% 1%,63% 11%,74% 0%,85% 10%,100% 3%,94% 27%,100% 47%,94% 63%,100% 86%,87% 92%,76% 100%,64% 90%,51% 100%,39% 90%,26% 100%,14% 90%,0% 97%,6% 75%,0% 55%,7% 36%)}
+#bang151:before{inset:-26px -22px;background:#1b0b02}
+#bang151:after{inset:-20px -16px;background:radial-gradient(circle at 50% 45%,#fff59a,#ffd21f 60%,#ffb000)}
+#bang151 span{display:block;text-align:center;text-transform:uppercase;font:900 clamp(19px,4.9vw,34px)/1.08 'Bangers','Comic Sans MS','Chalkboard SE','Comic Neue',system-ui;letter-spacing:.4px;color:#e3202a;-webkit-text-stroke:1.4px #1b0b02;paint-order:stroke fill;text-shadow:2px 2px 0 #1b0b02}
+@keyframes pop151{0%{transform:translate(-50%,-50%) scale(.04) rotate(-14deg)}70%{transform:translate(-50%,-50%) scale(1.12) rotate(-2deg)}100%{transform:translate(-50%,-50%) scale(1) rotate(-4deg)}}
+@keyframes dock151{from{top:50%;transform:translate(-50%,-50%) scale(1) rotate(-4deg)}to{top:calc(100% - 118px);transform:translate(-50%,-50%) scale(.6) rotate(-2deg)}}
+@media (prefers-reduced-motion:reduce){#bang151{animation:none;top:calc(100% - 118px);transform:translate(-50%,-50%) scale(.6)}#pins150 button.big151{animation:none}}
 #baseJ #career160{display:block;width:100%;margin:12px 0;padding:13px 15px;text-align:left;border:1px solid #55918f;background:linear-gradient(115deg,#144755,#0d3042);color:white}
 #career160 span,#career160 small{display:block;font:600 11px system-ui;letter-spacing:.5px;color:#b9efe8;margin:4px 0}
 #desk160{width:min(610px,94vw);max-height:90vh;max-height:90dvh;padding:0;border:0;border-radius:16px;background:#082234;color:#f5fbff;font:15px/1.45 system-ui;box-shadow:0 12px 70px #0009;overscroll-behavior:contain;touch-action:pan-y;user-select:text;overflow:auto}
@@ -9141,6 +9154,7 @@ function bus153(j){
  if(!ac||ac.state!=='running'||!$('audioOn').checked)return null;
  if(j.audio&&j.audio.context!==ac)stop153(j,true);
  if(!j.audio){j.audio=ac.createGain();j.audio.connect(sfxBus200())}
+ if(master)master.gain.setTargetAtTime(Number($('audioVol').value)/100,ac.currentTime,.06);
  j.audio.gain.setTargetAtTime(1,ac.currentTime,.025);
  return j.audio
 }
@@ -9182,33 +9196,73 @@ function stop153(j,all=false){
  hush156(j);
  if(!j||!j.audio)return;
  const t=ac.currentTime;
- for(const {o,g} of j.engines||[]){
-  g.gain.setTargetAtTime(0,t,.045);o.stop(t+.25)
+ for(const e of j.engines||[]){
+  e.g.gain.setTargetAtTime(0,t,.045);e.tg?.gain.setTargetAtTime(0,t,.045);
+  for(const k of ['o','sub','jit','tyre'])try{e[k]?.stop(t+.25)}catch{}
  }
  j.engines=null;
  if(all){
   const bus=j.audio;j.audio=null;bus.gain.setTargetAtTime(0,t,.025);setTimeout(()=>bus.disconnect(),190)
  }
 }
+function noise153(){
+ if(noise153.buf&&noise153.buf.sampleRate===ac.sampleRate)return noise153.buf;
+ const len=ac.sampleRate*2,b=ac.createBuffer(1,len,ac.sampleRate),a=b.getChannelData(0);let p=0;
+ for(let i=0;i<len;i++){p=.96*p+.04*(Math.random()*2-1);a[i]=p*5}
+ return noise153.buf=b
+}
+// Each engine: a four-cylinder firing tone (harmonics drawn per car), a sub tone, combustion
+// jitter from brown noise, a resonant exhaust peak and tyre roar that grows with speed.
 function motors153(j,time){
  const bus=bus153(j);if(!bus){stop153(j,true);return}
- const t=ac.currentTime;
- if(!j.engines)j.engines=j.order.map((rank,i)=>{
-  const o=ac.createOscillator(),g=ac.createGain(),filter=ac.createBiquadFilter(),pan=(ac.createStereoPanner?ac.createStereoPanner():pan157());
-  o.type='sawtooth';filter.type='lowpass';filter.Q.value=1.6;g.gain.value=0;
-  o.connect(filter);filter.connect(g);g.connect(pan);pan.connect(bus);o.start();return {o,g,filter,pan}
+ const t=ac.currentTime,n=j.order.length;
+ if(!j.engines)j.engines=j.order.map((_,i)=>{
+  const re=new Float32Array(28),im=new Float32Array(28);
+  for(let h=1;h<28;h++)im[h]=(h%2?1:.5+.3*Math.random())*Math.pow(h,-1.1)*(.6+.8*Math.random());
+  const o=ac.createOscillator();o.setPeriodicWave(ac.createPeriodicWave(re,im));
+  const sub=ac.createOscillator();sub.type='sine';const subG=ac.createGain();subG.gain.value=.35;sub.connect(subG);
+  const body=ac.createGain();body.gain.value=.7;o.connect(body);subG.connect(body);
+  const jit=ac.createBufferSource();jit.buffer=noise153();jit.loop=true;jit.playbackRate.value=.6+.5*Math.random();
+  const jitG=ac.createGain();jitG.gain.value=.28;jit.connect(jitG);jitG.connect(body.gain);
+  const lp=ac.createBiquadFilter();lp.type='lowpass';lp.Q.value=.8;
+  const ex=ac.createBiquadFilter();ex.type='peaking';ex.Q.value=2.4;ex.gain.value=7;
+  const tyre=ac.createBufferSource();tyre.buffer=noise153();tyre.loop=true;tyre.playbackRate.value=1.6+.4*Math.random();
+  const bp=ac.createBiquadFilter();bp.type='bandpass';bp.frequency.value=650+250*Math.random();bp.Q.value=.6;
+  const tg=ac.createGain();tg.gain.value=0;tyre.connect(bp);bp.connect(tg);
+  const g=ac.createGain();g.gain.value=0;
+  const pan=(ac.createStereoPanner?ac.createStereoPanner():pan157());
+  body.connect(lp);lp.connect(ex);ex.connect(g);g.connect(pan);tg.connect(pan);pan.connect(bus);
+  const t0=ac.currentTime+.02;o.start(t0);sub.start(t0);jit.start(t0);tyre.start(t0,Math.random()*1.5);
+  const type=j.model.vehicles[i]?.userData.type;
+  const idle={city:2900,hatch:2600,sedan:2300,suv:2150,wagon:2350,van:1950}[type]||2400;
+  return {o,sub,jit,tyre,g,tg,lp,ex,pan,idle,last:0}
  });
- j.engines.forEach(({o,g,filter,pan},i)=>{
-  const x=car152(j,i,time).x,speed=(car152(j,i,time+.025).x-x)*40;
-  const rev=speed*4.4+7*i+2*Math.sin(16*time+i);
-  o.frequency.setTargetAtTime(rev,t,.05);filter.frequency.setTargetAtTime(190+speed*14,t,.06);
-  pan.pan.setTargetAtTime(bound((x-j.focus)/13,-.86,.86),t,.08);
-  g.gain.setTargetAtTime((.055+.075*ramp(15,27,speed))*3/j.order.length,t,.04)
- })
+ const camV=(mid152(j,time+.05)-mid152(j,time))*20;
+ j.engines.forEach((e,i)=>{
+  const a=car152(j,i,time),b=car152(j,i,time+.05),v=(b.x-a.x)*20,load=bound((v-e.last)*2.2,-1,1);e.last=v;
+  const rpm=e.idle*(.88+.18*ramp(18,34,v))+520*load+60*Math.sin(7*time+i),f=rpm/30;
+  const rel=v-camV,dx=a.x-j.focus,att=1/(1+(dx/10)**2+((a.z+1.6)/9)**2);
+  e.o.frequency.setTargetAtTime(f,t,.06);e.sub.frequency.setTargetAtTime(f/2,t,.06);
+  e.o.detune.setTargetAtTime(-rel*9,t,.1);
+  e.lp.frequency.setTargetAtTime(420+f*6+900*Math.max(0,load),t,.07);
+  e.ex.frequency.setTargetAtTime(f*2.6,t,.08);
+  e.pan.pan.setTargetAtTime(bound(dx/14,-.9,.9),t,.08);
+  e.g.gain.setTargetAtTime((.08+.055*Math.max(0,load))*att*4.2/n,t,.05);
+  e.tg.gain.setTargetAtTime(.1*ramp(12,32,v)*att*4.2/n,t,.08)
+ });
+ if(j.horn&&!j.horned&&time>=j.horn.t){j.horned=true;horn153(j,bus,car152(j,j.horn.car,time).x-j.focus)}
+}
+function horn153(j,bus,dx){
+ const t=ac.currentTime,pan=(ac.createStereoPanner?ac.createStereoPanner():pan157()),g=ac.createGain(),f=ac.createBiquadFilter();
+ pan.pan.value=bound(dx/14,-.9,.9);f.type='bandpass';f.frequency.value=900;f.Q.value=.9;
+ g.gain.setValueAtTime(0,t);
+ for(const [s,d] of [[0,.16],[.22,.42]]){g.gain.setTargetAtTime(.09,t+s,.008);g.gain.setTargetAtTime(0,t+s+d,.02)}
+ g.connect(f);f.connect(pan);pan.connect(bus);
+ for(const hz of [415,523]){const o=ac.createOscillator();o.type='square';o.frequency.value=hz*(.99+.02*Math.random());o.connect(g);o.start(t);o.stop(t+.75)}
 }
 function fx153(j,kind){
  const bus=bus153(j);if(!bus)return;
- stinger200(kind);
+ if(kind!=='toss')stinger200(kind);
  const t=ac.currentTime;
  function noise(delay,dur,hz,vol){
   const buf=ac.createBuffer(1,Math.ceil(ac.sampleRate*dur),ac.sampleRate),a=buf.getChannelData(0);
@@ -9221,11 +9275,27 @@ function fx153(j,kind){
   n.buffer=buf;f.type='bandpass';f.frequency.value=hz;g.gain.value=vol;
   n.connect(f);f.connect(g);g.connect(bus);n.start(t+delay)
  }
+ if(kind==='toss'){
+  const b=ac.createBufferSource(),f=ac.createBiquadFilter(),g=ac.createGain();
+  b.buffer=noise153();f.type='bandpass';f.Q.value=1.4;f.frequency.setValueAtTime(500,t);f.frequency.exponentialRampToValueAtTime(2600,t+.22);
+  g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(.32,t+.08);g.gain.exponentialRampToValueAtTime(.001,t+.3);
+  b.connect(f);f.connect(g);g.connect(bus);b.start(t,Math.random());b.stop(t+.32);return
+ }
  if(kind==='impact'){
-  const o=ac.createOscillator(),g=ac.createGain();o.frequency.setValueAtTime(168,t);o.frequency.exponentialRampToValueAtTime(44,t+.17);
-  g.gain.setValueAtTime(.48,t);g.gain.exponentialRampToValueAtTime(.001,t+.22);
-  o.connect(g);g.connect(bus);o.start();o.stop(t+.24);
-  noise(0,.27,490,.9);noise(.018,.39,4400,.54);noise(.21,.18,1950,.37);return
+  // A full rubbish bag: a dull body thud, plastic crinkling, then cans and a bottle inside.
+  const o=ac.createOscillator(),g=ac.createGain();o.frequency.setValueAtTime(115,t);o.frequency.exponentialRampToValueAtTime(40,t+.18);
+  g.gain.setValueAtTime(.0001,t);g.gain.exponentialRampToValueAtTime(.95,t+.006);g.gain.exponentialRampToValueAtTime(.001,t+.26);
+  o.connect(g);g.connect(bus);o.start(t);o.stop(t+.28);
+  noise(0,.1,240,1.25);noise(.004,.07,900,.6);
+  for(let i=0;i<30;i++)noise(.006+.38*Math.random()**2,.01+.025*Math.random(),2100+4600*Math.random(),.42*(1-i/34));
+  for(const [d,hz,v] of [[.018,1720,.2],[.052,2390,.14],[.11,1310,.12],[.2,2010,.07]]){
+   for(const [k,a] of [[1,1],[2.76,.5],[5.4,.25]]){
+    const p=ac.createOscillator(),pg=ac.createGain();p.frequency.value=hz*k;
+    pg.gain.setValueAtTime(.0001,t+d);pg.gain.exponentialRampToValueAtTime(v*a,t+d+.003);pg.gain.exponentialRampToValueAtTime(.0001,t+d+.16/k);
+    p.connect(pg);pg.connect(bus);p.start(t+d);p.stop(t+d+.2)
+   }
+  }
+  noise(.09,.22,1500,.16);return
  }
  const yay=kind==='cheer';
  for(let i=0;i<15;i++){
@@ -9306,17 +9376,17 @@ function flash152(t){
 // Traffic is simulated once at the start of the mission and then replayed, so cars overtake,
 // brake behind each other and change lane without ever overlapping.
 function traffic154(){
- const n=cars151.length,step=1/30,V=20+Math.random()*2.6,T=11+Math.random()*1.6,subject=pick152();
+ const n=cars151.length,step=1/30,V=25+Math.random()*3,T=9.6+Math.random()*1.4,subject=pick152();
  const laneZ=[1.79,-1.89],len=5.3,frames=Math.ceil(T/step)+2;
  const slots=[[0,-13.5],[0,-6],[0,1.5],[0,9],[1,-10],[1,3.5]],order=shuffle152(n);
  const cars=order.map(k=>({lane:slots[k][0],from:slots[k][0],off:slots[k][1]+Math.random()-.5,v:0,tv:0,retarget:0,u:1,cool:.4+Math.random()*1.2,xs:new Float32Array(frames),zs:new Float32Array(frames)}));
- let throwAt=2.6+Math.random()*(T-5.6);
+ let throwAt=2.2+Math.random()*(T-5);
  const inLane=(o,l)=>o.lane===l||o.u<1&&o.from===l;
  const busy=(c,l)=>cars.some(o=>o!==c&&inLane(o,l)&&Math.abs(o.off-c.off)<len+2.4);
  for(let f=0;f<frames;f++){
   const t=f*step;
   cars.forEach((c,i)=>{
-   if((c.retarget-=step)<=0){c.tv=(Math.random()*2-1)*3.8;c.retarget=1+Math.random()*1.8}
+   if((c.retarget-=step)<=0){c.tv=(Math.random()*2-1)*5;c.retarget=.8+Math.random()*1.4}
    if(c.off>11)c.tv=-Math.abs(c.tv)-1.4;if(c.off<-14)c.tv=Math.abs(c.tv)+1.4;
    let ahead=99,leadV=0;
    for(const o of cars)if(o!==c&&inLane(o,c.lane)){const d=o.off-c.off;if(d>0&&d<ahead){ahead=d;leadV=o.v}}
@@ -9325,14 +9395,14 @@ function traffic154(){
    if(c.u>=1&&c.cool<=0&&!lock&&!busy(c,1-c.lane)){
     let go=false;
     if(wantRight)go=c.lane===1;
-    else go=ahead<len+4&&c.tv>leadV+.3||Math.random()<step*.3;
+    else go=ahead<len+4&&c.tv>leadV+.3||Math.random()<step*.5;
     if(go){c.from=c.lane;c.lane=1-c.lane;c.u=0;c.cool=1.4+Math.random()*1.3}
    }
    let want=c.tv;
    if(ahead<len+3.5)want=Math.min(want,leadV-(len+3.5-ahead)*1.3);
-   c.v+=bound(want-c.v,-7*step,3.4*step)
+   c.v+=bound(want-c.v,-9*step,4.6*step)
   });
-  cars.forEach(c=>{c.off+=c.v*step;if(c.u<1)c.u=Math.min(1,c.u+step/1.1)});
+  cars.forEach(c=>{c.off+=c.v*step;if(c.u<1)c.u=Math.min(1,c.u+step/.85)});
   for(const l of [0,1]){
    const row=cars.filter(o=>inLane(o,l)).sort((a,b)=>b.off-a.off);
    for(let k=1;k<row.length;k++)if(row[k-1].off-row[k].off<len+.7){row[k].off=row[k-1].off-len-.7;row[k].v=Math.min(row[k].v,row[k-1].v)}
@@ -9348,13 +9418,28 @@ function traffic154(){
   for(let t=2.2;t<T-2.8;t+=.1)if(steady(t)&&(!best||crowded(t)&&!crowded(best)||crowded(t)===crowded(best)&&Math.abs(t-throwAt)<Math.abs(best-throwAt)))best=t;
   if(best!==null)throwAt=best
  }
- const others=mix155([...Array(n).keys()].filter(i=>i!==subject)).slice(0,3);
- const decoys=others.map((car,k)=>({car,t:bound(throwAt+(k%2?1:-1)*(.8+Math.random()*2.6),1,T-1)}));
- return {order,subject,cars:cars.map(c=>({xs:c.xs,zs:c.zs})),step,frames,speed:V,finish:T,throwAt,decoys}
+ const pool=mix155([...Array(n).keys()].filter(i=>i!==subject)),others=pool.slice(0,4);
+ const decoys=others.slice(0,3).map((car,k)=>({car,t:bound(throwAt+(k%2?1:-1)*(.8+Math.random()*2.6),1,T-1)}));
+ const honker=others[3]??others[0];
+ return {order,subject,cars:cars.map(c=>({xs:c.xs,zs:c.zs})),step,frames,speed:V,finish:T,throwAt,decoys,horn:Math.random()<.75?{car:honker,t:1.2+Math.random()*(T-2.5)}:null}
 }
 function car152(j,i,t){
  const c=j.cars[i],f=bound(t/j.step,0,j.frames-1),a=Math.floor(f),b=Math.min(a+1,j.frames-1),k=f-a;
  return {x:-25+t*j.speed+c.xs[a]+(c.xs[b]-c.xs[a])*k,z:c.zs[a]+(c.zs[b]-c.zs[a])*k}
+}
+// At the end the six cars pull together, three per lane, so every letter fits on a phone held upright.
+function gather151(j){
+ const from=j.model.vehicles.map(v=>({x:v.position.x,z:v.position.z,r:v.rotation.y}));
+ const lanes=[[],[]];from.forEach((p,i)=>lanes[p.z>0?0:1].push(i));
+ for(const [a,b] of [[0,1],[1,0]])while(lanes[a].length>3){lanes[a].sort((p,q)=>from[p].x-from[q].x);lanes[b].push(lanes[a].shift())}
+ const cx=from.reduce((s,p)=>s+p.x,0)/from.length,to=[];
+ lanes.forEach((row,l)=>{row.sort((p,q)=>from[p].x-from[q].x);row.forEach((i,k)=>{to[i]={x:cx+(k-1)*6.3+(l?2.2:-1),z:l?-1.89:1.79}})});
+ j.pack={from,to,cx:cx+.6}
+}
+function pack151(j){
+ const k=j.pack,u=ramp(0,1.1,j.t),e=u*u*(3-2*u);
+ j.model.vehicles.forEach((v,i)=>{const a=k.from[i],b=k.to[i];v.position.set(a.x+(b.x-a.x)*e,.08,a.z+(b.z-a.z)*e);v.rotation.y=a.r*(1-e)});
+ j.focus=k.cx
 }
 function mid152(j,t){let x=0;for(let i=0;i<j.cars.length;i++)x+=car152(j,i,t).x;return x/j.cars.length}
 function move152(j,t){
@@ -9403,7 +9488,7 @@ function begin150(id,home,automatic=false){
  }
  $('street150').style.opacity='0';
  clearControls();quiet12();closeJ();$('taskJ').hidden=true;document.body.classList.add('civic150');$('civic150').hidden=false;
- $('civic150').classList.toggle('parking155',id===1);
+ $('civic150').classList.toggle('parking155',id===1);$('civic150').classList.remove('pick151');$('bang151').hidden=true;
  $('title150').textContent=title;$('zone150').textContent='SIMULAZIONE  /  '+street;
  $('pause150').textContent='Pausa';$('pause150').disabled=false;
  $('step150').textContent='Avvicinamento';$('log150').textContent='';$('progress150').style.width='0%';
@@ -9440,6 +9525,7 @@ const colors151=cars151.map((c,i)=>'ABCDEF'[i]+' · '+c.name);
 function answer151(i){
  const j=job150;if(!j||j.phase!=='choice'||j.pause)return;
  const ok=i===j.subject;fx153(j,ok?'cheer':'boo');
+ $('civic150').classList.remove('pick151');$('bang151').hidden=true;
  j.phase='end';j.t=0;j.points=ok?100:0;clearPins150();
  if(ok)try{localStorage.setItem('josi.civica.0','100');localStorage.setItem('josi.civica.totale',String(saved150('totale')+100))}catch{}
  $('score150').textContent='+'+j.points+' punti';
@@ -9694,6 +9780,7 @@ function stepRoad175(j){
 function animate150(j){
  const m=j.model,t=j.t;
  if(j.id===0){
+  if(j.phase==='choice'&&j.pack){pack151(j);return}
   if(j.phase!=='tail')return;
   const origin=car152(j,j.subject,j.throwAt),air=.65+.5*ramp(.68,3.55,1.79-origin.z);
   const finish=Math.max(j.finish,j.throwAt+air+.46),time=Math.min(t,finish),u=time-j.throwAt,k=j.subject;
@@ -9729,12 +9816,17 @@ function animate150(j){
    const hold=1-ramp(air+.23,air+.46,u);
    j.focus+=(p.position.x-j.focus)*hold*.66*ramp(0,.52,r)
   }
+  if(u>=0&&!j.tossed){j.tossed=true;fx153(j,'toss')}
   if(u>=air&&!j.landed){j.landed=true;fx153(j,'impact')}
   motors153(j,time);
   if(t>=finish){
    stop153(j);j.phase='choice';j.t=0;m.decoys.forEach(d=>d.visible=false);
-   say150('Una sola risposta','Da quale auto è uscito il sacchetto? Scegli anche se hai un dubbio.',colors151.map((c,i)=>[c,()=>answer151(i)]),72);
-   colors151.forEach((c,i)=>pin150('ABCDEF'[i],()=>[m.vehicles[i].position.x,2.22,m.vehicles[i].position.z],()=>answer151(i),c))
+   gather151(j);j.zoom=.7;
+   say150('Una sola risposta','Tocca la lettera sopra l’auto da cui è uscito il sacchetto.',[],72);
+   $('civic150').classList.add('pick151');
+   const bang=$('bang151');bang.hidden=false;bang.style.animation='none';void bang.offsetWidth;bang.style.animation='';
+   colors151.forEach((c,i)=>pin150('ABCDEF'[i],()=>[m.vehicles[i].position.x,2.5,m.vehicles[i].position.z],()=>answer151(i),'Auto '+c));
+   j.pins.forEach(p=>p.b.classList.add('big151'))
   }
  }else if(j.id===1){parking155(j)}else stepRoad175(j)
 }
