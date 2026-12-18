@@ -8665,10 +8665,10 @@ const coarse190=matchMedia('(pointer:coarse)').matches;
 const tip190=document.createElement('div');tip190.id='tip190';tip190.setAttribute('role','status');tip190.setAttribute('aria-live','polite');document.body.append(tip190);
 let tipTimer190=0;
 function showTip190(x,y,title,sub,go,ms=3800){
- const nx=Math.min(innerWidth-100,Math.max(100,x)),ny=Math.max(86,y);
- tip190.style.left=nx+'px';tip190.style.top=ny+'px';
  tip190.replaceChildren(document.createTextNode(title));
  if(sub){const s=document.createElement('small');s.textContent=sub;tip190.append(s)}
+ const hw=tip190.offsetWidth/2+8,nx=Math.min(innerWidth-hw,Math.max(hw,x)),ny=Math.max(tip190.offsetHeight+30,y);
+ tip190.style.left=nx+'px';tip190.style.top=ny+'px';
  tip190.classList.toggle('go',!!go);tip190.classList.add('show');
  clearTimeout(tipTimer190);tipTimer190=setTimeout(()=>tip190.classList.remove('show'),ms)
 }
