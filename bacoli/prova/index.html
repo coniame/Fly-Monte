@@ -1388,7 +1388,7 @@ body.waiting9.studying #studio{z-index:70}
    <div id="paper9"><p id="ghost9" aria-hidden="true">Super Josi è un gioco di pura fantasia, nato con affetto per Bacoli. Luoghi e spunti si ispirano alla realtà, ma personaggi, missioni e situazioni sono inventati per divertire. Il Sindaco vi compare come un supereroe, con stima e simpatia. Nessun riferimento vuole offendere o mettere in cattiva luce il Sindaco, i cittadini, gli esercenti, i parcheggiatori o chiunque viva e lavori a Bacoli: i comportamenti scorretti mostrati nelle missioni non si riferiscono a persone reali.</p><p id="type9" aria-hidden="true"></p><p class="sr9">Super Josi è un gioco di pura fantasia, nato con affetto per Bacoli. Luoghi e spunti si ispirano alla realtà, ma personaggi, missioni e situazioni sono inventati per divertire. Il Sindaco vi compare come un supereroe, con stima e simpatia. Nessun riferimento vuole offendere o mettere in cattiva luce il Sindaco, i cittadini, gli esercenti, i parcheggiatori o chiunque viva e lavori a Bacoli: i comportamenti scorretti mostrati nelle missioni non si riferiscono a persone reali.</p></div>
   </section>
   <div id="tileB"></div><div id="actions10"><div id="actions9" hidden><a style="color:#aff4e4" href="https://coniame.github.io/Fly-Monte/bacoli/offline/">Scenario offline</a> <button id="again9">Riprova</button><button id="base9" hidden>Usa mappa base</button><button id="studio9">Pilota 3D</button></div></div>
-  <div id="mark9">Bacoli　 ·　 250 m　 ·　 1.17.0-B prova</div>
+  <div id="mark9">Bacoli　 ·　 250 m　 ·　 1.17.1-B prova</div>
  </div>
 </div>
 <style>
@@ -2416,7 +2416,7 @@ body.civic150 #heroCanvas{transform:translate(-50%,-50%) scale(.48);z-index:33;d
 #civic150.parking155 #pins150 button:after{height:7px}
 #civic150.parking155 #view150{top:12%;right:5px}
 @media(max-width:680px){#civic150.parking155 #view150{top:18%}}
-#civic150 #pins150 button.picked175{background:#08775a;border-color:#94ffe1}
+#civic150 #pins150 button.now175{background:#ffd166;color:#1b2433;border-color:#fff;z-index:2}#pins150 button.picked175{background:#08775a;border-color:#94ffe1}
 #civic150 #pins150 button[hidden]{display:none}
 #pins150 button:after{content:'';position:absolute;left:50%;top:100%;width:2px;height:12px;background:#ffdd88}
 #civic150 #pins150 button.done{background:#147859;border-color:#94ffe1;pointer-events:none}
@@ -10204,8 +10204,8 @@ function start150(){
  else{
   introStop200(false);j.phase='scan175';$('leave150').disabled=true;
   say150('Un solo passaggio','Memorizza i numeri dei tre tratti con ghiaia e buche.',[],10);
-  pin150('1',()=>[j.slot*3.2-9.6,.4,.65],()=>{},'Tratto in esame');
-  j.pins[0].b.disabled=true;stepRoad175(j)
+  for(let i=0;i<7;i++){pin150(String(i+1),()=>[i*3.2-9.6,.4,.65],()=>{},'Tratto '+(i+1));const p=j.pins[i];p.auto175=true;p.b.disabled=true;p.b.hidden=true}
+  stepRoad175(j)
  }
 }
 let last175='';
@@ -10258,13 +10258,13 @@ function stepRoad175(j){
   m.vehicles.forEach((o,i)=>{o.position.x=22+26*i-19.5*t;o.visible=Math.abs(o.position.x)<24});
   if(u<0){
    // Approach over ordinary asphalt: the stretches arrive after a different wait every time.
-   j.focus=-19+9.4*ramp(0,lead,t);j.slot=-1;j.pins[0].b.hidden=true;
+   j.focus=-19+9.4*ramp(0,lead,t);j.slot=-1;
    $('step150').textContent='Sorvolo in corso…';$('progress150').style.width=10+25*t/lead+'%';
    m.marks.forEach(o=>o.visible=false)
   }else{
    const pos=bound(u/per,0,6);
    j.focus=(pos-3)*3.2;j.slot=Math.round(pos);
-   j.pins[0].b.hidden=false;j.pins[0].b.textContent=j.slot+1;
+   j.pins.forEach((p,i)=>p.b.classList.toggle('now175',i===j.slot));
    $('step150').textContent='Tratto '+(j.slot+1)+' / 7';
    $('progress150').style.width=35+30*ramp(0,6*per,u)+'%';
    m.marks.forEach((o,i)=>o.visible=j.faults.includes(i)&&Math.abs(i-pos)<.48)
@@ -10643,7 +10643,7 @@ function frame150(now,dt){
  }
  for(const pin of j.pins){
   const v=new m.T.Vector3(...pin.where()).project(cam);
-  pin.b.style.left=(.5+.5*v.x)*w+'px';pin.b.style.top=((.5-.5*v.y)*h-(j.id===1?5:8))+'px'
+  if(pin.auto175)pin.b.hidden=!(Math.abs(v.x)<.97&&v.z<1);pin.b.style.left=(.5+.5*v.x)*w+'px';pin.b.style.top=((.5-.5*v.y)*h-(j.id===1?5:8))+'px'
  }
  if(j.id!==0&&!$('bang151').hidden){
   const el=$('bang151'),low=Math.max(h*.3,...j.pins.map(p=>parseFloat(p.b.style.top)||0));
