@@ -1388,7 +1388,7 @@ body.waiting9.studying #studio{z-index:70}
    <div id="paper9"><p id="ghost9" aria-hidden="true">Super Josi è un gioco di fantasia, nato con affetto per Bacoli. Il Sindaco vi compare come supereroe, con stima e simpatia. Personaggi e situazioni delle missioni sono inventati e non si riferiscono a persone reali.</p><p id="type9" aria-hidden="true"></p><p class="sr9">Super Josi è un gioco di fantasia, nato con affetto per Bacoli. Il Sindaco vi compare come supereroe, con stima e simpatia. Personaggi e situazioni delle missioni sono inventati e non si riferiscono a persone reali.</p></div>
   </section>
   <div id="tileB"></div><div id="actions10"><div id="actions9" hidden><a style="color:#aff4e4" href="https://coniame.github.io/Fly-Monte/bacoli/offline/">Scenario offline</a> <button id="again9">Riprova</button><button id="base9" hidden>Usa mappa base</button><button id="studio9">Pilota 3D</button></div></div>
-  <div id="mark9">Bacoli　 ·　 250 m　 ·　 1.28.0-B prova</div>
+  <div id="mark9">Bacoli　 ·　 250 m　 ·　 1.28.1-B prova</div>
  </div>
 </div>
 <style>
@@ -8123,7 +8123,7 @@ for(const [name,y,x,bearing,altitude=350] of [
    heading=ok?yaw:viewer.camera.heading;motion.reset();motion.heading=heading;
    tourB=null;prevB=null;lastMoveB=performance.now();$('navmsg').textContent=ok?'Arrivo · '+name:'Volo manuale';stop228('volo',1.2);scene.requestRender()
   }
-  play228('volo',.9);
+  volo228();
   viewer.camera.flyTo({destination:end,orientation:{heading:yaw,pitch:-.505,roll:0},duration,maximumHeight:Math.max(h+80,580),complete:()=>finish(true),cancel:()=>finish(false)});
   scene.requestRender()
  };$('toursB').appendChild(btn)
@@ -8900,9 +8900,10 @@ const still190=matchMedia('(prefers-reduced-motion: reduce)');
 function shake190(a){if(!still190.matches)d190.trauma=Math.min(1,d190.trauma+a)}
 const backOut190=k=>{const c=1.70158,q=k-1;return 1+(c+1)*q*q*q+c*q*q};
 function tick190(now,locked){
+ if(ready200()){decode228('volo');decode228('applauso')}
  const D=d190;D.locked=!!locked;const dt=D.last?Math.min(.1,(now-D.last)/1000):0;D.last=now;
  if(target!==D.target){
-  if(target){D.target=target;D.t0=now;D.punched=false;D.end=0;D.mix=0;whoosh200('charge');play228('volo',.9)}
+  if(target){D.target=target;D.t0=now;D.punched=false;D.end=0;D.mix=0;whoosh200('charge');volo228()}
   else{D.target=null;D.end=now;stop228('volo',1.2)}
  }
  let u=0,mix=D.mix;
@@ -9930,19 +9931,24 @@ function decode228(k){
  return clip228.dec[k]||(clip228.dec[k]=ctx.decodeAudioData(clip228.raw[k].slice(0)).then(b=>{if(clip228.ctx===ctx)clip228.buf[k]=b;return b}).catch(()=>null))
 }
 // Restituisce true se il suono parte (subito o appena decodificato); false se non è disponibile.
-function play228(k,vol=1){
+// opt.from: secondo da cui partire; opt.loop: ripete da «from» alla fine finché non arriva stop228; opt.max: durata massima.
+function play228(k,vol=1,opt={}){
  if(!ready200()||!$('audioOn').checked)return false;
  const p=decode228(k);if(!p)return false;
  const asked=performance.now(),ctx=ac;clip228.want=clip228.want||{};clip228.want[k]=asked;
  p.then(b=>{
-  if(!b||ac!==ctx||clip228.want[k]!==asked||performance.now()-asked>1500||!$('audioOn').checked)return;
-  stop228(k,.08);
-  const t=ac.currentTime,s=ac.createBufferSource(),g=ac.createGain();
-  s.buffer=b;g.gain.setValueAtTime(vol,t);s.connect(g);g.connect(sfxBus200());s.start(t);
-  const h={s,g};clip228.live[k]=h;s.onended=()=>{if(clip228.live[k]===h)clip228.live[k]=null}
+  if(!b||ac!==ctx||clip228.want[k]!==asked||performance.now()-asked>4000||!$('audioOn').checked)return;
+  const old=clip228.live[k];if(old){clip228.live[k]=null;try{old.s.stop()}catch{}}
+  const t=ac.currentTime,s=ac.createBufferSource(),g=ac.createGain(),from=Math.min(opt.from||0,b.duration-.1);
+  s.buffer=b;if(opt.loop){s.loop=true;s.loopStart=from;s.loopEnd=b.duration}
+  g.gain.setValueAtTime(vol,t);s.connect(g);g.connect(sfxBus200());s.start(t,from);
+  const h={s,g};clip228.live[k]=h;s.onended=()=>{if(clip228.live[k]===h)clip228.live[k]=null};
+  if(opt.max)setTimeout(()=>{if(clip228.live[k]===h)stop228(k,1.5)},opt.max*1000)
  });
  return true
 }
+// Volo col mantello: parte dal primo colpo forte del file (2,45 s) e continua finché Josi non arriva.
+const volo228=()=>play228('volo',1.5,{from:2.45,loop:true,max:60});
 function stop228(k,fade=.6){
  if(clip228.want)clip228.want[k]=0;
  const h=clip228.live[k];if(!h||!ac)return;clip228.live[k]=null;
@@ -10245,7 +10251,7 @@ function begin150(id,home,automatic=false){
   wait151=720+480*Math.random();model.waste.forEach(o=>o.visible=false);
   if(automatic){
    const cam=viewer.camera,from=C.Cartesian3.clone(cam.positionWC),to=C.Cartesian3.fromDegrees(x-.00045,y-.0011,155);
-   j.trip={from,to,heading:cam.heading,pitch:cam.pitch,span:bound(C.Cartesian3.distance(from,to)/490,4,9)};play228('volo',.9)
+   j.trip={from,to,heading:cam.heading,pitch:cam.pitch,span:bound(C.Cartesian3.distance(from,to)/490,4,9)};volo228()
   }
  }
  $('street150').style.opacity='0';
@@ -10732,7 +10738,9 @@ function step178(j){
      $('progress150').style.width=10+13*j.placed+'%';
      const b=$('actions150').children[0];if(b)b.textContent=j.placed<5?'Lancia la striscia · '+(j.placed+1)+' / 5':'Strisce posate!';
      $('log150').textContent=j.placed<5?'Striscia '+j.placed+' posata':'Passaggio pedonale completo';
-     if(j.placed>=5){j.phase='stop178';j.t=0;j.alt178=false;$('actions150').replaceChildren()}
+     // 1.28.1-B · Fine del fotogramma dopo il cambio di fase: la costante t di questa chiamata è ancora l'ora vecchia
+     // (anche 20 s) e faceva saltare «Alt alle auto», dava i bambini per arrivati e liberava subito le auto.
+     if(j.placed>=5){j.phase='stop178';j.t=0;j.alt178=false;$('actions150').replaceChildren();return}
     }
    }
   }
@@ -10756,7 +10764,8 @@ function step178(j){
   const waiting=j.cars178.filter(c=>c.held&&c.s>-20),clear=!j.cars178.some(c=>!c.held&&Math.abs(c.v.position.x)<4.1);
   if(j.alt178&&clear&&waiting.every(c=>c.sp===0||c.sp<.02)){
    j.phase='cross178';j.t=0;j.release178=false;j.cheer178=false;
-   say150('Si attraversa!','I bambini attraversano sulle strisce e salutano Josi.',[],88)
+   say150('Si attraversa!','I bambini attraversano sulle strisce e salutano Josi.',[],88);
+   return
   }
  }
  kids.forEach((k,i)=>{
@@ -10777,7 +10786,7 @@ function step178(j){
  if(j.phase==='cross178'){
   const arrived=kids.filter(k=>t-k.delay>=5.2).length;
   // 1.28.0-B · Quando l'ultimo bambino è arrivato e tutti salutano Josi: applauso registrato (se manca, il vecchio coro).
-  if(!j.cheer178&&arrived===kids.length){j.cheer178=true;if(!play228('applauso'))fx153(j,'cheer')}
+  if(!j.cheer178&&arrived===kids.length){j.cheer178=true;if(!play228('applauso',3.5))fx153(j,'cheer')}
   $('progress150').style.width=88+11*arrived/kids.length+'%';
   if(arrived===kids.length&&!j.release178&&t>=kids.reduce((a,k)=>Math.max(a,k.delay),0)+6.6){j.release178=t;m.tail178?.emissive?.setHex(0)}
   if(j.release178&&t>=j.release178+2.4){j.done178=true;done150('I bambini hanno attraversato sulle nuove strisce salutando Josi. Le auto ripartono piano.')}
