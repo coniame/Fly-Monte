@@ -1,0 +1,305 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="robots" content="noindex,nofollow">
+<title>Prova voce · Geremia il gabbiano</title>
+<style>
+:root{
+ --sky1:#0b3d6e;--sky2:#2a7fc1;--sky3:#ffb37a;--sea1:#0e6aa8;--sea2:#0a4f82;
+ --sun:#ffd76a;--ink:#10243a;--card:rgba(255,255,255,.82);--line:rgba(16,36,58,.12);
+ --accent:#ff7a45;--accent2:#ffc83d;--ok:#21b07a;
+ --round:ui-rounded,"SF Pro Rounded","Nunito","Segoe UI Rounded","Arial Rounded MT Bold",system-ui,sans-serif;
+}
+*{box-sizing:border-box;margin:0}
+html,body{height:100%}
+body{font-family:var(--round);color:var(--ink);overflow-x:hidden;
+ background:linear-gradient(180deg,var(--sky1) 0%,var(--sky2) 45%,var(--sky3) 78%,#ffd9b0 100%);background-attachment:fixed;min-height:100%}
+/* ---- Cielo animato ---- */
+.sky{position:fixed;inset:0;pointer-events:none;overflow:hidden;z-index:0}
+.sun{position:absolute;right:8%;top:14%;width:120px;height:120px;border-radius:50%;
+ background:radial-gradient(circle,#fff6c9 0%,var(--sun) 45%,rgba(255,215,106,0) 70%);animation:glow 6s ease-in-out infinite}
+@keyframes glow{50%{transform:scale(1.12);opacity:.85}}
+.cloud{position:absolute;height:34px;border-radius:40px;background:rgba(255,255,255,.75);filter:blur(.5px);animation:drift linear infinite}
+.cloud::before,.cloud::after{content:"";position:absolute;background:inherit;border-radius:50%}
+.cloud::before{width:46px;height:46px;left:14px;top:-22px}.cloud::after{width:34px;height:34px;left:48px;top:-14px}
+.c1{width:110px;top:10%;animation-duration:48s;animation-delay:-10s}
+.c2{width:80px;top:24%;animation-duration:64s;animation-delay:-40s;opacity:.7;transform:scale(.8)}
+.c3{width:130px;top:34%;animation-duration:56s;animation-delay:-25s;opacity:.6}
+@keyframes drift{from{left:-180px}to{left:110%}}
+.sea{position:absolute;left:0;right:0;bottom:0;height:22vh;min-height:120px}
+.sea svg{position:absolute;bottom:0;width:200%;height:100%;animation:wave 14s linear infinite}
+.sea svg.back{animation-duration:22s;opacity:.55;bottom:14px}
+@keyframes wave{to{transform:translateX(-50%)}}
+.sparkle{position:absolute;width:4px;height:4px;border-radius:50%;background:#fff;opacity:0;animation:twinkle 3s ease-in-out infinite}
+@keyframes twinkle{40%{opacity:.9}80%{opacity:0}}
+/* ---- Pagina ---- */
+main{position:relative;z-index:1;max-width:560px;margin:0 auto;padding:max(18px,env(safe-area-inset-top)) 16px 28vh}
+header{text-align:center;color:#fff;text-shadow:0 2px 12px rgba(0,0,0,.25)}
+.tag{display:inline-block;font-size:12px;letter-spacing:.14em;text-transform:uppercase;background:rgba(255,255,255,.18);
+ border:1px solid rgba(255,255,255,.35);padding:5px 12px;border-radius:99px;backdrop-filter:blur(6px)}
+h1{font-size:clamp(28px,8vw,40px);line-height:1.05;margin:10px 0 4px;font-weight:900}
+h1 span{color:var(--accent2)}
+.sub{font-size:16px;opacity:.92}
+/* ---- Geremia ---- */
+.stage{position:relative;display:flex;flex-direction:column;align-items:center;margin:8px 0 2px}
+.geremia{width:min(250px,62vw);height:auto;animation:bob 3.2s ease-in-out infinite;filter:drop-shadow(0 14px 18px rgba(0,0,0,.25))}
+@keyframes bob{50%{transform:translateY(-12px) rotate(-2deg)}}
+.talking .geremia{animation:bob 1.6s ease-in-out infinite}
+#wing{transform-box:view-box;transform-origin:100px 118px;animation:flap 2.8s ease-in-out infinite}
+.talking #wing{animation-duration:.9s}
+@keyframes flap{50%{transform:rotate(-14deg)}}
+#beakLow{transform-box:view-box;transform-origin:197px 99px;transition:transform .08s}
+.talking #beakLow{animation:chat .17s ease-in-out infinite alternate}
+@keyframes chat{to{transform:rotate(22deg)}}
+#lid{transform-box:view-box;transform-origin:177px 70px;transform:scaleY(0);animation:blink 4.5s infinite}
+@keyframes blink{0%,92%,100%{transform:scaleY(0)}95%{transform:scaleY(1)}}
+.waves{opacity:0;transition:opacity .2s}
+.talking .waves{opacity:1}
+.waves path{stroke-dasharray:30;animation:ring 1s linear infinite}
+.waves path:nth-child(2){animation-delay:.33s}.waves path:nth-child(3){animation-delay:.66s}
+@keyframes ring{0%{opacity:0;transform:translateX(-6px)}30%{opacity:1}100%{opacity:0;transform:translateX(8px)}}
+/* ---- Fumetto con sottotitoli ---- */
+.bubble{position:relative;background:#fff;border-radius:22px;padding:16px 18px;margin:6px 0 16px;box-shadow:0 12px 30px rgba(10,40,80,.25);
+ font-size:clamp(17px,4.6vw,20px);line-height:1.5;min-height:84px;transition:transform .25s}
+.bubble::before{content:"";position:absolute;top:-14px;left:50%;margin-left:-14px;border:14px solid transparent;border-top:0;border-bottom-color:#fff}
+.bubble .w{border-radius:6px;padding:0 1px;transition:background .12s,color .12s}
+.bubble .s.on{color:var(--ink)}
+.bubble .s{color:#7b8794}
+.bubble .w.on{background:var(--accent2);color:var(--ink)}
+.talking .bubble{transform:scale(1.015)}
+/* ---- Pannello ---- */
+.panel{background:var(--card);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border:1px solid rgba(255,255,255,.6);
+ border-radius:24px;padding:16px;box-shadow:0 18px 40px rgba(10,40,80,.22)}
+.panel h2{font-size:15px;letter-spacing:.06em;text-transform:uppercase;opacity:.7;margin:4px 2px 10px}
+.seg{display:flex;gap:6px;background:rgba(16,36,58,.07);padding:5px;border-radius:16px;margin-bottom:16px}
+.seg button{flex:1;border:0;background:transparent;font:700 14px var(--round);color:var(--ink);padding:10px 6px;border-radius:12px;cursor:pointer;transition:background .2s,box-shadow .2s}
+.seg button[aria-pressed=true]{background:#fff;box-shadow:0 3px 10px rgba(10,40,80,.15)}
+.cards{display:grid;gap:10px}
+.card{display:flex;align-items:center;gap:12px;width:100%;text-align:left;border:2px solid transparent;background:#fff;border-radius:18px;padding:12px 14px;
+ cursor:pointer;font:inherit;color:inherit;box-shadow:0 4px 14px rgba(10,40,80,.08);transition:transform .15s,border-color .2s,box-shadow .2s}
+.card:active{transform:scale(.98)}
+.card[aria-pressed=true]{border-color:var(--accent);box-shadow:0 8px 22px rgba(255,122,69,.3)}
+.card .em{font-size:30px;width:46px;height:46px;display:grid;place-items:center;border-radius:14px;background:linear-gradient(135deg,#fff3d6,#ffe0c7)}
+.card b{display:block;font-size:17px}
+.card small{opacity:.65;font-size:13px}
+.card .play{margin-left:auto;width:42px;height:42px;border-radius:50%;display:grid;place-items:center;background:var(--accent);color:#fff;font-size:16px;flex:none}
+.card[aria-pressed=true].on .play{background:var(--ok)}
+details{margin-top:14px;background:#fff;border-radius:18px;padding:12px 14px}
+summary{font-weight:800;cursor:pointer}
+label.rng{display:block;margin-top:12px;font-size:14px}
+label.rng span{float:right;font-weight:800}
+input[type=range]{width:100%;accent-color:var(--accent);height:28px}
+select{width:100%;margin-top:6px;font:600 15px var(--round);padding:10px;border-radius:12px;border:1px solid var(--line);background:#fff;color:var(--ink)}
+.row{display:flex;gap:10px;margin-top:14px}
+.big{flex:1;border:0;border-radius:16px;padding:15px;font:800 17px var(--round);cursor:pointer;color:#fff;
+ background:linear-gradient(135deg,var(--accent),#ff5a6e);box-shadow:0 10px 22px rgba(255,90,110,.35);transition:transform .15s}
+.big:active{transform:scale(.97)}
+.big.stop{background:#33475b;box-shadow:none;flex:0 0 34%}
+.choice{margin-top:14px;text-align:center;font-size:14px;background:rgba(33,176,122,.12);border:1px dashed rgba(33,176,122,.6);border-radius:14px;padding:10px}
+.warn{display:none;margin-top:12px;background:#fff4e5;border:1px solid #ffcf8a;border-radius:14px;padding:10px 12px;font-size:14px}
+footer{margin-top:16px;text-align:center;font-size:13px;color:#24384d;opacity:.85}
+@media (prefers-reduced-motion:reduce){*{animation:none!important}}
+</style>
+</head>
+<body>
+<div class="sky" aria-hidden="true">
+ <div class="sun"></div>
+ <div class="cloud c1"></div><div class="cloud c2"></div><div class="cloud c3"></div>
+ <div class="sea">
+  <svg class="back" viewBox="0 0 1200 120" preserveAspectRatio="none"><path fill="#1f86c6" d="M0 40 Q75 10 150 40 T300 40 T450 40 T600 40 T750 40 T900 40 T1050 40 T1200 40 V120 H0Z"/></svg>
+  <svg viewBox="0 0 1200 120" preserveAspectRatio="none"><path fill="#0e6aa8" d="M0 55 Q75 25 150 55 T300 55 T450 55 T600 55 T750 55 T900 55 T1050 55 T1200 55 V120 H0Z"/></svg>
+ </div>
+</div>
+
+<main>
+ <header>
+  <div class="tag">Laboratorio · prova voce</div>
+  <h1>Ciao, sono <span>Geremia</span>!</h1>
+  <p class="sub">Scegli la voce del gabbiano che racconterà il Tour di Bacoli.</p>
+ </header>
+
+ <div class="stage" id="stage">
+  <svg class="geremia" viewBox="0 0 250 220" role="img" aria-label="Geremia, il gabbiano narratore">
+   <!-- coda -->
+   <path d="M48 128 L8 110 L16 132 L6 150 L50 146Z" fill="#c9d3dc" stroke="#1d2b3a" stroke-width="3" stroke-linejoin="round"/>
+   <path d="M8 110 L16 132 L6 150 L22 140Z" fill="#2d3540"/>
+   <!-- zampe -->
+   <g stroke="#f28c28" stroke-width="5" stroke-linecap="round" fill="none">
+    <path d="M98 176 L94 204 M94 204 L82 210 M94 204 L104 210"/>
+    <path d="M126 176 L128 204 M128 204 L116 210 M128 204 L139 210"/>
+   </g>
+   <!-- corpo -->
+   <ellipse cx="108" cy="138" rx="70" ry="48" fill="#fff" stroke="#1d2b3a" stroke-width="3"/>
+   <ellipse cx="100" cy="152" rx="44" ry="22" fill="#eef3f7"/>
+   <!-- ala -->
+   <g id="wing">
+    <path d="M60 116 Q100 92 150 118 Q128 160 70 160 Q52 150 60 116Z" fill="#a9b6c3" stroke="#1d2b3a" stroke-width="3" stroke-linejoin="round"/>
+    <path d="M70 160 Q56 154 58 138 L44 166 Q58 168 70 160Z" fill="#2d3540" stroke="#1d2b3a" stroke-width="2.5" stroke-linejoin="round"/>
+    <path d="M78 130 Q104 120 132 128 M76 143 Q102 136 128 142" stroke="#8796a5" stroke-width="2.5" fill="none" stroke-linecap="round"/>
+   </g>
+   <!-- fazzoletto blu -->
+   <path d="M132 104 Q156 118 182 104 L170 128 L160 116 L150 130Z" fill="#2f6fd6" stroke="#1d2b3a" stroke-width="2.5" stroke-linejoin="round"/>
+   <circle cx="146" cy="112" r="2.4" fill="#fff"/><circle cx="160" cy="116" r="2.4" fill="#fff"/><circle cx="172" cy="110" r="2.4" fill="#fff"/>
+   <!-- testa -->
+   <circle cx="164" cy="80" r="36" fill="#fff" stroke="#1d2b3a" stroke-width="3"/>
+   <ellipse cx="150" cy="92" rx="9" ry="6" fill="#ffd2d2" opacity=".8"/>
+   <!-- occhio -->
+   <circle cx="177" cy="70" r="9" fill="#fff" stroke="#1d2b3a" stroke-width="2"/>
+   <circle cx="179" cy="70" r="5.5" fill="#1d2b3a"/>
+   <circle cx="181" cy="68" r="1.8" fill="#fff"/>
+   <rect id="lid" x="167" y="60" width="20" height="20" rx="9" fill="#fff" stroke="#1d2b3a" stroke-width="2"/>
+   <path d="M166 56 Q177 50 188 57" stroke="#1d2b3a" stroke-width="3" fill="none" stroke-linecap="round"/>
+   <!-- becco -->
+   <path id="beakLow" d="M197 99 L232 98 Q224 108 200 108Z" fill="#ffb21f" stroke="#1d2b3a" stroke-width="2.5" stroke-linejoin="round"/>
+   <circle cx="224" cy="101" r="3.2" fill="#e53935"/>
+   <path d="M194 84 Q220 84 240 94 Q222 100 197 99Z" fill="#ffc83d" stroke="#1d2b3a" stroke-width="2.5" stroke-linejoin="round"/>
+   <!-- onde sonore -->
+   <g class="waves" stroke="#fff" stroke-width="3.5" fill="none" stroke-linecap="round">
+    <path d="M238 80 Q246 94 238 108"/><path d="M243 72 Q255 94 243 116"/><path d="M248 64 Q264 94 248 124"/>
+   </g>
+  </svg>
+  <div class="bubble" id="bubble" aria-live="polite"></div>
+ </div>
+
+ <section class="panel">
+  <h2>1 · Cosa racconta</h2>
+  <div class="seg" id="texts" role="group" aria-label="Testo da leggere"></div>
+
+  <h2>2 · Scegli la voce di Geremia</h2>
+  <div class="cards" id="cards"></div>
+
+  <details>
+   <summary>🎛️ Regola tu tono e velocità</summary>
+   <label class="rng">Tono (più alto = più cartone) <span id="pv"></span><input type="range" id="pitch" min="0.5" max="2" step="0.05"></label>
+   <label class="rng">Velocità <span id="rv"></span><input type="range" id="rate" min="0.7" max="1.5" step="0.02"></label>
+   <label class="rng">Voce del telefono<select id="voice"></select></label>
+  </details>
+
+  <div class="row">
+   <button class="big" id="play">▶ Ascolta Geremia</button>
+   <button class="big stop" id="stop">■ Ferma</button>
+  </div>
+  <div class="choice" id="choice"></div>
+  <div class="warn" id="warn"></div>
+ </section>
+
+ <footer>Pagina di prova del laboratorio · non fa parte del gioco.<br>La voce è quella già presente nel telefono: su iPhone e su Android suona diversa.</footer>
+</main>
+
+<script>
+(()=>{
+'use strict';
+const $=id=>document.getElementById(id);
+const synth=window.speechSynthesis;
+const TEXTS=[
+ {k:'ciao',name:'Presentazione',text:'Ciao, sono Geremia, il gabbiano di Bacoli! Oggi volo insieme a Super Josi e vi racconto i posti più belli del nostro paese. Pronti? Allacciate il mantello, si parte!'},
+ {k:'bauli',name:'Bacoli',text:'Gli antichi Romani chiamavano Bacoli con il nome di Bauli. Secondo la leggenda, qui Ercole fece riposare i buoi rubati al gigante Gerione. Da queste parti, ogni pietra ha una storia!'},
+ {k:'casina',name:'Casina',text:'Eccoci sul lago Fusaro! Questa casetta sull\'acqua la volle il re Ferdinando quarto di Borbone, nel 1782. La progettò Carlo Vanvitelli, figlio dell\'architetto della Reggia di Caserta. E lo sapevate? Qui i Borbone allevavano le ostriche!'}
+];
+const PRESETS=[
+ {k:'allegro',em:'😄',name:'Geremia allegro',desc:'squillante e simpatico',pitch:1.7,rate:1.06},
+ {k:'birbante',em:'😜',name:'Geremia birbante',desc:'acuto e veloce, molto cartone',pitch:2,rate:1.18},
+ {k:'saggio',em:'🧐',name:'Geremia saggio',desc:'più calmo, da cantastorie',pitch:1.3,rate:.94}
+];
+const st={text:TEXTS[0],preset:PRESETS[0],pitch:PRESETS[0].pitch,rate:PRESETS[0].rate,voice:null,voices:[],run:0};
+
+// ---- Testo nel fumetto, diviso in frasi e parole ----
+function sentences(t){return t.match(/[^.!?]+[.!?]+\s*|[^.!?]+$/g)||[t]}
+function paint(){
+ const b=$('bubble');b.replaceChildren();
+ let at=0;
+ sentences(st.text.text).forEach((s,i)=>{
+  const sp=document.createElement('span');sp.className='s';sp.dataset.i=i;
+  for(const m of s.matchAll(/\S+|\s+/g)){
+   if(/^\s+$/.test(m[0])){sp.append(m[0]);continue}
+   const w=document.createElement('span');w.className='w';w.textContent=m[0];w.dataset.a=m.index;w.dataset.b=m.index+m[0].length;sp.append(w)
+  }
+  b.append(sp);at+=s.length
+ });
+ b.querySelectorAll('.s').forEach(s=>s.classList.add('on'))
+}
+
+// ---- Pulsanti ----
+function seg(){
+ const box=$('texts');box.replaceChildren();
+ for(const t of TEXTS){const b=document.createElement('button');b.textContent=t.name;b.setAttribute('aria-pressed',t===st.text);
+  b.onclick=()=>{stop();st.text=t;seg();paint()};box.append(b)}
+}
+function cards(){
+ const box=$('cards');box.replaceChildren();
+ for(const p of PRESETS){
+  const c=document.createElement('button');c.className='card';c.setAttribute('aria-pressed',p===st.preset);
+  c.innerHTML=`<span class="em">${p.em}</span><span><b>${p.name}</b><small>${p.desc} · tono ${fmt(p.pitch)} · velocità ${fmt(p.rate)}</small></span><span class="play">▶</span>`;
+  c.onclick=()=>{st.preset=p;st.pitch=p.pitch;st.rate=p.rate;sync();cards();speak()};
+  box.append(c)
+ }
+}
+const fmt=n=>String(Math.round(n*100)/100).replace('.',',');
+function sync(){
+ $('pitch').value=st.pitch;$('rate').value=st.rate;$('pv').textContent=fmt(st.pitch);$('rv').textContent=fmt(st.rate);
+ const v=st.voice?st.voice.name:'voce italiana del telefono';
+ $('choice').innerHTML=`Scelta attuale: <b>${st.preset?st.preset.name:'regolata a mano'}</b><br>tono ${fmt(st.pitch)} · velocità ${fmt(st.rate)} · ${v}<br><small>Dimmi questi valori e li uso nel tour.</small>`
+}
+$('pitch').oninput=e=>{st.pitch=+e.target.value;st.preset=null;cards();sync()};
+$('rate').oninput=e=>{st.rate=+e.target.value;st.preset=null;cards();sync()};
+$('voice').onchange=e=>{st.voice=st.voices[+e.target.value]||null;sync()};
+
+// ---- Voci del telefono ----
+function loadVoices(){
+ if(!synth)return;
+ const all=synth.getVoices();
+ st.voices=all.filter(v=>/^it([-_]|$)/i.test(v.lang));
+ const sel=$('voice');sel.replaceChildren();
+ if(!st.voices.length){
+  const o=document.createElement('option');o.textContent=all.length?'Nessuna voce italiana: uso quella predefinita':'Caricamento voci…';sel.append(o);
+  if(all.length)warn('Su questo dispositivo non trovo una voce italiana. Geremia parlerà con la voce predefinita, oppure si leggeranno solo i sottotitoli.');
+  return
+ }
+ st.voices.forEach((v,i)=>{const o=document.createElement('option');o.value=i;o.textContent=v.name+(v.localService?'':' (online)');sel.append(o)});
+ const keep=st.voice?st.voices.indexOf(st.voice):-1;
+ const pick=keep>=0?keep:Math.max(0,st.voices.findIndex(v=>v.localService));
+ sel.value=pick;st.voice=st.voices[pick];sync()
+}
+function warn(t){const w=$('warn');w.textContent=t;w.style.display='block'}
+
+// ---- Lettura con sottotitoli ----
+function setTalking(on){$('stage').classList.toggle('talking',on)}
+function clearMarks(){document.querySelectorAll('#bubble .w.on').forEach(w=>w.classList.remove('on'))}
+function stop(){st.run++;if(synth)synth.cancel();setTalking(false);clearMarks();document.querySelectorAll('#bubble .s').forEach(s=>s.classList.add('on'));document.querySelectorAll('.card').forEach(c=>c.classList.remove('on'))}
+function speak(){
+ if(!synth){warn('Questo browser non sa leggere i testi ad alta voce. Restano i sottotitoli.');return}
+ stop();const run=st.run;
+ $('stage').scrollIntoView({behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth',block:'start'});
+ const list=sentences(st.text.text),spans=[...document.querySelectorAll('#bubble .s')];
+ spans.forEach(s=>s.classList.remove('on'));
+ document.querySelector('.card[aria-pressed=true]')?.classList.add('on');
+ list.forEach((s,i)=>{
+  const u=new SpeechSynthesisUtterance(s.trim());
+  u.lang='it-IT';if(st.voice)u.voice=st.voice;u.pitch=st.pitch;u.rate=st.rate;u.volume=1;
+  const lead=s.length-s.trimStart().length;
+  u.onstart=()=>{if(run!==st.run)return;setTalking(true);spans.forEach((x,j)=>x.classList.toggle('on',j===i));clearMarks()};
+  u.onboundary=e=>{
+   if(run!==st.run||e.name&&e.name!=='word')return;
+   const c=e.charIndex+lead;clearMarks();
+   for(const w of spans[i].querySelectorAll('.w'))if(c>=+w.dataset.a&&c<+w.dataset.b){w.classList.add('on');break}
+  };
+  u.onend=u.onerror=()=>{if(run!==st.run)return;if(i===list.length-1){setTalking(false);clearMarks();spans.forEach(x=>x.classList.add('on'));document.querySelectorAll('.card').forEach(c=>c.classList.remove('on'))}};
+  synth.speak(u)
+ })
+}
+$('play').onclick=speak;
+$('stop').onclick=stop;
+document.addEventListener('visibilitychange',()=>{if(document.hidden)stop()});
+
+// ---- Brillantini sul mare ----
+const sky=document.querySelector('.sea');
+for(let i=0;i<14;i++){const s=document.createElement('i');s.className='sparkle';s.style.left=Math.random()*100+'%';s.style.bottom=(8+Math.random()*45)+'%';s.style.animationDelay=(Math.random()*3)+'s';sky.append(s)}
+
+seg();cards();paint();sync();
+if(synth){loadVoices();synth.addEventListener?.('voiceschanged',loadVoices)}else warn('Questo browser non sa leggere i testi ad alta voce. Restano i sottotitoli.');
+})();
+</script>
+</body>
+</html>
