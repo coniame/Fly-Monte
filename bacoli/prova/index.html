@@ -1388,7 +1388,7 @@ body.waiting9.studying #studio{z-index:70}
    <div id="paper9"><p id="ghost9" aria-hidden="true">Super Josi è un gioco di pura fantasia, nato con affetto per Bacoli. Luoghi e spunti si ispirano alla realtà, ma personaggi, missioni e situazioni sono inventati per divertire. Il Sindaco vi compare come un supereroe, con stima e simpatia. Nessun riferimento vuole offendere o mettere in cattiva luce il Sindaco, i cittadini, gli esercenti, i parcheggiatori o chiunque viva e lavori a Bacoli: i comportamenti scorretti mostrati nelle missioni non si riferiscono a persone reali.</p><p id="type9" aria-hidden="true"></p><p class="sr9">Super Josi è un gioco di pura fantasia, nato con affetto per Bacoli. Luoghi e spunti si ispirano alla realtà, ma personaggi, missioni e situazioni sono inventati per divertire. Il Sindaco vi compare come un supereroe, con stima e simpatia. Nessun riferimento vuole offendere o mettere in cattiva luce il Sindaco, i cittadini, gli esercenti, i parcheggiatori o chiunque viva e lavori a Bacoli: i comportamenti scorretti mostrati nelle missioni non si riferiscono a persone reali.</p></div>
   </section>
   <div id="tileB"></div><div id="actions10"><div id="actions9" hidden><a style="color:#aff4e4" href="https://coniame.github.io/Fly-Monte/bacoli/offline/">Scenario offline</a> <button id="again9">Riprova</button><button id="base9" hidden>Usa mappa base</button><button id="studio9">Pilota 3D</button></div></div>
-  <div id="mark9">Bacoli　 ·　 250 m　 ·　 1.25.0-B prova</div>
+  <div id="mark9">Bacoli　 ·　 250 m　 ·　 1.26.0-B prova</div>
  </div>
 </div>
 <style>
@@ -6647,14 +6647,19 @@ class FlightDynamics{
      }
      if(d<4.5&&this.speed<1.6&&Math.abs(dh)<3){arrived=true;this.n=this.e=this.up=0;wn=we=wu=spin=0}
     }else{
-     spin=r*1.3;
+     // 1.26.0-B · tocco sullo schermo: Josi si volta da quel lato, prima la testa poi il corpo
+     if(this.face226!==undefined&&!r&&!mag){
+      const err=wrapAngle(this.face226-this.heading);
+      if(Math.abs(err)<.01)this.face226=undefined;
+      else{aim=err;spin=Math.sign(err)*Math.min(2.6,Math.sqrt(2*5*Math.abs(err))*.8,Math.abs(err)*5)}
+     }else{this.face226=undefined;spin=r*1.3}
      const cruise=(boost?180:62)/Math.max(1,mag);
      wn=(Math.cos(this.heading)*f-Math.sin(this.heading)*s)*cruise;
      we=(Math.sin(this.heading)*f+Math.cos(this.heading)*s)*cruise;
      wu=v*(boost||control.fast?78:28);
     }
    }
-   this.spin=follow(this.spin,spin,stopped?14:auto?6:9,step);
+   this.spin=follow(this.spin,spin,stopped?14:auto||aim?6:9,step);
    if(Math.abs(this.spin)<.0001&&!spin)this.spin=0;
    this.heading=wrapAngle(this.heading+this.spin*step);
    const oldN=this.n,oldE=this.e,oldU=this.up,oldSpeed=this.speed;
@@ -6696,7 +6701,7 @@ class FlightDynamics{
    const factor=ramp(1,16,this.ground);
    const bank=bound(turnRate*.35,-.65,.65)*factor+this.spin*(auto?.14:.08);
    this.roll=follow(this.roll,bank,5.6,step);
-   this.look=auto?follow(this.look,bound(-.6*aim-.09*turnRate*factor,-.75,.75),14,step):follow(this.look,bound(-.3*spin-.09*turnRate*factor,-.48,.48),12,step);
+   this.look=auto||aim?follow(this.look,bound(-.6*aim-.09*turnRate*factor,-.75,.75),14,step):follow(this.look,bound(-.3*spin-.09*turnRate*factor,-.48,.48),12,step);
    this.relative=this.ground>.1?wrapAngle(Math.atan2(this.e,this.n)-this.heading):0;
    const targetFly=ramp(.15,11,this.ground)*(1-.68*this.brake);
    this.fly=follow(this.fly,targetFly,7,step);
@@ -8845,6 +8850,13 @@ function dash190(la,lo,x,y){
  name190(la,lo).then(n=>{if(target!==goal)return;goal.label=n.title;mk.label.text=n.title;scene.requestRender();showTip190(x,y,n.title,'Josi in volo · '+fmt190(m),true,2600)})
 }
 function tap190(lat2,lon2,double,x,y){if(job150)return;if(double)dash190(lat2,lon2,x,y);else look190(lat2,lon2,x,y)}
+// 1.26.0-B · più tocchi lontano dal centro, più Josi gira (fino a un quarto di giro); col pilota automatico non gira
+function face226(x){
+ if(target||load9.waiting||tourB||verticalJ||!Number.isFinite(x))return;
+ const w=innerWidth/2,f=bound((x-w)/w,-1,1);
+ if(Math.abs(f)<.06)return;
+ motion.face226=wrapAngle(motion.heading+f*Math.PI/2)
+}
 window.mapTap190=tap190;
 // Tocchi sul paesaggio: un tocco aspetta 0,3 s per capire se arriva il secondo.
 const touch190={down:null,last:null,timer:0,count:0};
@@ -8866,7 +8878,7 @@ stageCanvas.addEventListener('pointerup',e=>{
   return
  }
  touch190.last={x,y,t:now};
- touch190.timer=setTimeout(()=>{touch190.last=null;const g=pick190(x,y);if(g)look190(g.lat,g.lon,x,y)},300)
+ touch190.timer=setTimeout(()=>{touch190.last=null;face226(x);const g=pick190(x,y);if(g)look190(g.lat,g.lon,x,y)},300)
 });
 // Scatto: carica il braccio destro, pugno in avanti, braccio teso per tutto il volo.
 const d190={target:null,t0:0,punched:false,end:0,mix:0,u:0,trauma:0,last:0,hintAt:0,hinted:false};
@@ -11709,7 +11721,7 @@ lens.lagYaw=follow(lens.lagYaw,-motion.spin*.12*motion.fly,6,dt);
 lens.tilt=follow(lens.tilt,lens.pitch,10,dt);
 lens.lag=follow(lens.lag,.085*motion.hot+.04*motion.push-.045*motion.brake,4,dt);
 const shot=shot174(dt);
-cam223=Number.isFinite(cam223)?cam223+wrapAngle(heading-cam223)*(-Math.expm1(-(target&&!first&&!tourB?2.2:16)*dt)):heading;
+cam223=Number.isFinite(cam223)?cam223+wrapAngle(heading-cam223)*(-Math.expm1(-((target||motion.face226!==undefined)&&!first&&!tourB?2.2:16)*dt)):heading;
 const lag223=bound(wrapAngle(cam223-heading),-1.2,1.2);cam223=heading+lag223;
 const orbit=camOrbit+lens.lagYaw+shot.arc+lag223;
 const rear=Math.max(0,Math.cos(orbit));
