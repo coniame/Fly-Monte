@@ -1388,7 +1388,7 @@ body.waiting9.studying #studio{z-index:70}
    <div id="paper9"><p id="ghost9" aria-hidden="true">Super Josi è un gioco di pura fantasia, nato con affetto per Bacoli. Luoghi e spunti si ispirano alla realtà, ma personaggi, missioni e situazioni sono inventati per divertire. Il Sindaco vi compare come un supereroe, con stima e simpatia. Nessun riferimento vuole offendere o mettere in cattiva luce il Sindaco, i cittadini, gli esercenti, i parcheggiatori o chiunque viva e lavori a Bacoli: i comportamenti scorretti mostrati nelle missioni non si riferiscono a persone reali.</p><p id="type9" aria-hidden="true"></p><p class="sr9">Super Josi è un gioco di pura fantasia, nato con affetto per Bacoli. Luoghi e spunti si ispirano alla realtà, ma personaggi, missioni e situazioni sono inventati per divertire. Il Sindaco vi compare come un supereroe, con stima e simpatia. Nessun riferimento vuole offendere o mettere in cattiva luce il Sindaco, i cittadini, gli esercenti, i parcheggiatori o chiunque viva e lavori a Bacoli: i comportamenti scorretti mostrati nelle missioni non si riferiscono a persone reali.</p></div>
   </section>
   <div id="tileB"></div><div id="actions10"><div id="actions9" hidden><a style="color:#aff4e4" href="https://coniame.github.io/Fly-Monte/bacoli/offline/">Scenario offline</a> <button id="again9">Riprova</button><button id="base9" hidden>Usa mappa base</button><button id="studio9">Pilota 3D</button></div></div>
-  <div id="mark9">Bacoli　 ·　 250 m　 ·　 1.19.0-B prova</div>
+  <div id="mark9">Bacoli　 ·　 250 m　 ·　 1.20.0-B prova</div>
  </div>
 </div>
 <style>
@@ -1530,6 +1530,23 @@ body.waiting9 #landmarks93,body.studying #landmarks93,body:has(#config:not([styl
 @media (prefers-reduced-motion:reduce){.ring190{animation-duration:.01s}#tip190{transition:none}}
 body.tap190 #touch #pad182,body.tap190 #touch button:not(#brake8){display:none!important}
 body.tap190 #touch{grid-template-columns:1fr!important}
+/* 1.20.0-B · Missione 5, anelli */
+#hud220{position:fixed;left:50%;top:max(10px,env(safe-area-inset-top));transform:translateX(-50%);z-index:40;display:flex;flex-direction:column;align-items:center;gap:8px;pointer-events:none;font:600 15px system-ui,sans-serif;color:#fff}
+#hud220[hidden]{display:none}
+#bar220{display:flex;align-items:center;gap:10px;padding:8px 16px;border-radius:99px;background:rgba(8,22,48,.72);backdrop-filter:blur(8px);border:1px solid rgba(255,255,255,.22);box-shadow:0 6px 24px rgba(0,0,0,.35);white-space:nowrap}
+#count220{font-size:19px;color:#ffd166;font-variant-numeric:tabular-nums}
+#arrow220{display:inline-block;font-style:normal;font-size:20px;transition:transform .15s linear;filter:drop-shadow(0 0 6px currentColor)}
+#dist220,#time220{font-variant-numeric:tabular-nums;opacity:.92}
+#time220.late220{color:#ff6b81;animation:late220 .8s ease-in-out infinite alternate}
+@keyframes late220{to{opacity:.45}}
+#act220{display:flex;gap:8px;pointer-events:auto}
+#act220 button{font:700 15px system-ui,sans-serif;border:0;border-radius:99px;padding:10px 18px;color:#0b1830;background:linear-gradient(135deg,#ffd166,#5cc8ff);box-shadow:0 6px 18px rgba(0,0,0,.35);cursor:pointer}
+#act220 #quit220{background:rgba(8,22,48,.72);color:#fff;border:1px solid rgba(255,255,255,.3)}
+#pop220{position:fixed;left:50%;top:38%;transform:translate(-50%,-50%);font:800 clamp(20px,4.4vw,34px) system-ui,sans-serif;text-shadow:0 2px 0 #0b1830,0 0 18px currentColor;pointer-events:none;white-space:nowrap}
+#pop220.on{animation:pop220 1.9s cubic-bezier(.2,1.4,.4,1) both}
+@keyframes pop220{0%{opacity:0;transform:translate(-50%,-50%) scale(.4)}15%{opacity:1;transform:translate(-50%,-50%) scale(1.08)}25%{transform:translate(-50%,-50%) scale(1)}80%{opacity:1}100%{opacity:0;transform:translate(-50%,-80%) scale(1)}}
+@media (prefers-reduced-motion:reduce){#pop220.on{animation:none}#time220.late220{animation:none}}
+@media (max-width:560px){#hud220{top:calc(max(10px,env(safe-area-inset-top)) + 74px);width:calc(100vw - 16px)}#act220 button{padding:8px 14px;font-size:14px}#bar220{gap:7px;padding:7px 12px;font-size:13px}#what220{max-width:34vw;overflow:hidden;text-overflow:ellipsis}}
 </style><div id="error"></div><style>
 #visor92{--red:#ff3349;--pale:#ffc8cb;--ink:#180810;position:fixed;bottom:40px;right:127px;width:clamp(268px,22vw,344px);z-index:3;isolation:isolate;color:#fff4f3;user-select:none;filter:drop-shadow(0 3px 10px #08011070) drop-shadow(0 0 4px #ff1b3738);font:500 13px/1.2 system-ui,sans-serif}
 #visor92[hidden],body.waiting9 #visor92,body.studying #visor92,body:has(#config:not([style*="display: none"])) #visor92{display:none!important}
@@ -6563,7 +6580,16 @@ class FlightDynamics{
    let wn=0,we=0,wu=0,spin=0;
    const rad=position.lat*Math.PI/180,lonScale=111320*Math.cos(rad);
    if(!stopped){
-    if(auto){
+    if(auto&&Number.isFinite(destination.h)){
+     // 1.20.0-B · anello: va all’altezza dell’anello e lo attraversa senza fermarsi
+     const n=(destination.lat-position.lat)*111320,e=(destination.lon-position.lon)*lonScale,d=Math.hypot(n,e);
+     const err=wrapAngle(Math.atan2(e,n)-this.heading);
+     spin=d>3?bound(err*5,-4.5,4.5):0;
+     const dz=Math.abs(destination.h-position.h),toRing=Math.max(0,d-(destination.past||0)),cap=dz>2?Math.max(5,(toRing-5)/(dz/40+.6)):99;
+     const cruise=!this.hold190&&Math.abs(err)<1.1?Math.min(62,12+d*.9,cap):this.hold190?0:5;
+     wn=n*cruise/Math.max(.1,d);we=e*cruise/Math.max(.1,d);
+     wu=this.hold190?0:bound((destination.h-position.h)*1.7,-48,48)
+    }else if(auto){
      const n=(destination.lat-position.lat)*111320,e=(destination.lon-position.lon)*lonScale,d=Math.hypot(n,e);
      const err=wrapAngle(Math.atan2(e,n)-this.heading);
      spin=d>2?bound(err*6,-5,5):0;
@@ -8741,6 +8767,7 @@ stageCanvas.addEventListener('pointerup',e=>{
  touch190.count=Math.max(0,touch190.count-1);
  const d=touch190.down;touch190.down=null;
  if(!d||d.id!==e.pointerId||inspecting||job150||Math.hypot(e.clientX-d.x,e.clientY-d.y)>10||performance.now()-d.t>450)return;
+ if(rings220&&tapRing220(e.clientX,e.clientY)){clearTimeout(touch190.timer);touch190.last=null;return}
  const now=performance.now(),L=touch190.last,x=e.clientX,y=e.clientY;
  if(L&&now-L.t<340&&Math.hypot(x-L.x,y-L.y)<40){
   clearTimeout(touch190.timer);touch190.last=null;
@@ -9407,7 +9434,8 @@ function title160(it){
   it.ok?'BECCATO L’ENNESIMO INCIVILE':'RIFIUTI DAL FINESTRINO, SEGNALATA L’AUTO SBAGLIATA',
   it.ok?'LUNGOLAGO, SCOPERTO UN PARCHEGGIATORE ABUSIVO':'SOSTA ABUSIVA, RESTA IGNOTO CHI HA INCASSATO',
   it.ok?'FIBRA, MULTA ALLA DITTA E ASFALTO RIPRISTINATO':'SCAVI PER LA FIBRA, SERVE UN NUOVO SOPRALLUOGO',
-  it.ok?'UNA CITTÀ PIÙ A MISURA DI BAMBINI':'DAVANTI A SCUOLA MANCANO ANCORA LE STRISCE'
+  it.ok?'UNA CITTÀ PIÙ A MISURA DI BAMBINI':'DAVANTI A SCUOLA MANCANO ANCORA LE STRISCE',
+  it.subject>=10?'UNA GIORNATA DA SINDACO: DIECI IMPEGNI SU DIECI':it.ok?'GIORNATA PIENA PER IL SINDACO: '+it.subject+' IMPEGNI SU DIECI':'GIORNATA IN SALITA, MOLTI IMPEGNI RINVIATI'
  ][it.id]
 }
 function subtitle162(it){
@@ -9415,10 +9443,14 @@ function subtitle162(it){
   it.ok?'A Bacoli non si scherza.':'Miliscola, il primo riscontro scagiona l’automobilista segnalato.',
   it.ok?'Una banconota passata dal finestrino tradisce l’uomo che riscuoteva il denaro.':'Via Miseno, lo scambio di denaro tra le auto sfugge ai controlli.',
   it.ok?'Riaperta via Risorgimento dopo il rifacimento di tre tratti della carreggiata.':'Via Risorgimento, ancora da verificare le condizioni del manto stradale.',
-  it.ok?'A Bacoli il Sindaco Josi aumenta le strisce pedonali in prossimità delle scuole.':(it.street||'Bacoli')+', all’uscita da scuola le auto non si fermano.'
+  it.ok?'A Bacoli il Sindaco Josi aumenta le strisce pedonali in prossimità delle scuole.':(it.street||'Bacoli')+', all’uscita da scuola le auto non si fermano.',
+  it.ok?'Dal Consiglio comunale alla protezione civile, Josi vola tra gli impegni della città.':'Il tempo non è bastato: '+(10-it.subject)+' impegni slittano a domani.'
  ][it.id]
 }
 function story160(it){
+ if(it.id===4){const m=Math.floor((it.secs||0)/60),q=(it.secs||0)%60,t=(m?m+(m===1?' minuto':' minuti')+' e ':'')+q+(q===1?' secondo':' secondi');return it.ok?
+ 'BACOLI — Delibere, conti, scuole, monumenti, spiagge, raccolta differenziata e piano di emergenza: in '+t+' il sindaco Josi Gerardo Della Ragione ha portato a termine '+(it.subject>=10?'tutti e dieci gli impegni':it.subject+' dei dieci impegni')+' della giornata, volando dalla Casa comunale fino al porto di Miseno.':
+ 'BACOLI — Giornata in salita per il sindaco Josi Gerardo Della Ragione: tra Consiglio comunale, scuole e lungomare sono stati completati soltanto '+it.subject+' impegni su dieci. Gli altri sono rinviati a domani.'}
  if(it.id===0)return it.ok?
  'BACOLI — Un sacchetto nero lanciato dal finestrino è finito sul marciapiede di via Lido Miliscola. Nonostante i continui sorpassi, il sindaco Josi Gerardo Della Ragione è riuscito a individuare l’auto da cui è partito il lancio.':
  'BACOLI — Un sacchetto di rifiuti è stato gettato da un’auto in corsa in via Lido Miliscola. La verifica della segnalazione ha escluso il coinvolgimento del conducente indicato in un primo momento. Il responsabile si è allontanato.';
@@ -9435,9 +9467,11 @@ const praise162=[
  'C’è chi considera il lancio di un sacchetto dal finestrino un gesto di poco conto. A chi vive a Miliscola restano i rifiuti sotto casa. È merito del sindaco aver riportato la legalità nelle strade di Bacoli anche dando seguito a episodi come questo.',
  'Il merito del sindaco è aver difeso un diritto elementare. Chi lascia l’auto sul Lungolago deve poterlo fare senza versare denaro a chi si appropria di uno spazio pubblico.',
  'Il merito del sindaco è stato quello di seguire il cantiere anche dopo la multa, fino alla posa dell’ultimo strato di asfalto. A beneficiarne sono soprattutto i tanti ciclisti e motociclisti che percorrono ogni giorno via Risorgimento.',
- 'Il merito del sindaco è aver messo al centro i più piccoli: un attraversamento sicuro all’uscita da scuola vale più di qualsiasi minuto risparmiato al volante.'
+ 'Il merito del sindaco è aver messo al centro i più piccoli: un attraversamento sicuro all’uscita da scuola vale più di qualsiasi minuto risparmiato al volante.',
+ 'Fare il sindaco è anche questo: tenere insieme le carte della Casa comunale e le strade del paese, un impegno dopo l’altro, senza lasciarne indietro nessuno.'
 ];
 function result162(it){
+ if(it.id===4)return 'Anelli · '+it.subject+' su 10 · '+'★'.repeat(it.stars||0)+'☆'.repeat(3-(it.stars||0))+'. ';
  if(it.id===2&&it.subject)return 'Tratti danneggiati · '+it.subject+'. ';
  if(it.id===3)return (it.school?it.school+' · ':'')+'Strisce · '+(it.subject||'—')+'. ';
  if(it.id===0)return 'Auto corretta · '+colors151[it.subject]+'. ';
@@ -9478,6 +9512,7 @@ function show160(view,it,entrance=false){
  btn(nav,'Archivio',()=>show160('archive'),view==='archive'?'primary160':'');
  if(live160)btn(nav,'Sala',()=>leaveDesk160(true));
  if(live160?.id===2)btn(nav,'Rigioca',()=>{const home=live160.home;leaveDesk160(true);begin150(2,home)});
+ if(live160?.id===4)btn(nav,'Rigioca',()=>{leaveDesk160();begin220(false)});
  btn(nav,live160&&!live160.home?'Volo libero':'Chiudi',()=>leaveDesk160(),live160?'primary160':'');
  if(warning160)el('small',desk160,warning160,'warn160');
  if(view==='issue'){
@@ -9527,7 +9562,7 @@ function show160(view,it,entrance=false){
    }
    el('small',page,'Statistiche dalla versione 1.6. '+(c.carried?c.carried+' punti recuperati dalle versioni precedenti. ':'')+'Salvataggio in questo browser.');
    el('h3',page,'Missioni civiche');
-   c.stats.forEach((s,i)=>{el('b',page,cases150[i][0]);el('small',page,s.w+' riuscite su '+s.n+' · Record '+s.best+'/100')});
+   c.stats.forEach((s,i)=>{el('b',page,(cases150[i]||[title220])[0]);el('small',page,s.w+' riuscite su '+s.n+' · Record '+s.best+'/100')});
    el('h3',page,'Costumi della carriera');
    el('small',page,'Scegli una variante di colore per il volo. Il modello di base si cambia dal menu Costumi.');
    names160.forEach((name,i)=>{
@@ -9548,12 +9583,15 @@ desk160.addEventListener('cancel',e=>{e.preventDefault();leaveDesk160()});
 
 function choose150(atHome){
  const root=$('civicPick');root.replaceChildren();
- const note=document.createElement('p');note.textContent='Quattro simulazioni di fantasia sulla mappa di Bacoli. Persone, veicoli, ditte ed episodi sono inventati.';root.append(note);
+ const note=document.createElement('p');note.textContent='Cinque simulazioni di fantasia sulla mappa di Bacoli. Persone, veicoli, ditte ed episodi sono inventati.';root.append(note);
  cases150.forEach(([title,street,x,y,a,brief],i)=>{
   const b=document.createElement('button'),best=saved150(i===1?"parking":i);
   b.innerHTML='<b>0'+(i+1)+'</b><span>'+title+'<em>'+street+(best?' · Record '+best+'/100':'')+'</em><em>'+brief+'</em></span>';
   b.onclick=()=>begin150(i,atHome);root.append(b)
- })
+ });
+ {const b=document.createElement('button'),best=career160.stats[4]?.best||0;
+  b.innerHTML='<b>05</b><span>'+title220+'<em>In volo su Bacoli · 10 anelli'+(best?' · Record '+best+'/100':'')+'</em><em>Attraversa gli anelli dei compiti del sindaco prima che scada il tempo.</em></span>';
+  b.onclick=()=>begin220(atHome);root.append(b)}
 }
 function close150(back=false){reset151();unask151();stop153(job150,true);
  const j=job150;if(!j)return;
@@ -10812,6 +10850,220 @@ function missionJ(dt){
  if(scannedJ>=3){scannedJ=0;stageJ++;saveJ();stopNav();if(stageJ===4)landJ();else panelJ(false);return true}
  return false
 }
+// 1.20.0-B · Missione 5 «Una giornata da sindaco»: anelli luminosi in volo libero.
+const title220='Una giornata da sindaco';
+const list220=[
+ ['🏛️','CONSIGLIO COMUNALE','Approva le delibere!','#4da3ff',40.80000,14.07860,131],
+ ['💶','BILANCIO','Fai quadrare i conti!','#ffd166',40.79850,14.08130,150],
+ ['🏫','SCUOLE SICURE','Metti in sicurezza le scuole!','#fff35c',40.797934,14.077912,95],
+ ['🏺','CULTURA E MONUMENTI','Apri i tesori di Bacoli!','#c77dff',40.79546,14.07999,122],
+ ['👂','ASCOLTO DEI CITTADINI','Ricevi le persone!','#7cf5a0',40.79575,14.07773,72],
+ ['🌳','LAGHI E VERDE','Cura i laghi e il verde!','#22e3a6',40.79344,14.07219,52],
+ ['🌊','MARE PULITO','Apri le spiagge a tutti!','#38d9ff',40.78720,14.06730,40],
+ ['♻️','RACCOLTA DIFFERENZIATA','Tieni pulito il paese!','#8be04a',40.78560,14.07560,88],
+ ['🚨','PROTEZIONE CIVILE','Prepara il piano di emergenza!','#ff4d6d',40.78669,14.08409,124],
+ ['🛣️','STRADE E LUCI','Ripara le strade, accendi le luci!','#ff9f43',40.79160,14.08050,86]
+];
+const notes220=[784,880,987.8,1174.7,1318.5,1568,1760,1975.5,2349.3,2637];
+const R220=9,TIME220=180,LON220=111320*Math.cos(40.795*Math.PI/180);
+let rings220=null;
+function sea220(){return load9.source==='base'?0:47}
+function begin220(atHome){
+ if(rings220)end220(false,true);
+ if(tourB||verticalJ||mode130==='down'||mode130==='up'){tell130('Termina la manovra e riapri la sala');return}
+ closeJ();stopNav();startAudio();
+ $('taskJ').hidden=true;wait151=1e9;
+ const sea=sea220(),R={list:[],i:0,clock:0,done:0,run:true,start:performance.now(),sparks:null,flash:0,home:atHome,low:!!low184};
+ let px=homeJ.lon,py=homeJ.lat;
+ list220.forEach(([icon,name,say,css,la,lo,z],k)=>{
+  const yaw=Math.atan2((lo-px)*LON220,(la-py)*111320);px=lo;py=la;
+  const color=C.Color.fromCssColorString(css);
+  const r={k,icon,name,say,color,css,lat:la,lon:lo,h:sea+z,yaw,phase:k*1.7,passed:0,alpha:1,spin:0,scale:1,prev:null,checked:false,pts:[],ent:[]};
+  const center=new C.CallbackProperty(()=>C.Cartesian3.fromDegrees(r.lon,r.lat,r.h+r.bob),false);
+  r.bob=0;
+  const glow=viewer.entities.add({polyline:{positions:new C.CallbackProperty(()=>r.pts,false),
+   width:new C.CallbackProperty(()=>r.width||10,false),arcType:C.ArcType.NONE,
+   material:new C.PolylineGlowMaterialProperty({glowPower:.24,taperPower:1,color:new C.CallbackProperty(()=>r.color.withAlpha(.95*r.alpha),false)})}});
+  const core=viewer.entities.add({polyline:{positions:new C.CallbackProperty(()=>r.pts,false),
+   width:new C.CallbackProperty(()=>Math.max(1.5,(r.width||10)*.28),false),arcType:C.ArcType.NONE,
+   material:new C.ColorMaterialProperty(new C.CallbackProperty(()=>C.Color.WHITE.withAlpha(.85*r.alpha),false))}});
+  const top=viewer.entities.add({position:new C.CallbackProperty(()=>C.Cartesian3.fromDegrees(r.lon,r.lat,r.h+r.bob+R220*r.scale+5),false),
+   label:{text:icon+' '+name,font:'800 22px system-ui,sans-serif',fillColor:color,outlineColor:C.Color.fromCssColorString('#0b1830'),outlineWidth:5,
+    style:C.LabelStyle.FILL_AND_OUTLINE,verticalOrigin:C.VerticalOrigin.BOTTOM,scaleByDistance:new C.NearFarScalar(60,1,1400,.42),
+    distanceDisplayCondition:new C.DistanceDisplayCondition(0,1500),disableDepthTestDistance:Number.POSITIVE_INFINITY}});
+  const low=viewer.entities.add({position:new C.CallbackProperty(()=>C.Cartesian3.fromDegrees(r.lon,r.lat,r.h+r.bob-R220*r.scale-4),false),
+   label:{text:say,font:'italic 600 19px system-ui,sans-serif',fillColor:C.Color.WHITE,outlineColor:C.Color.fromCssColorString('#0b1830'),outlineWidth:5,
+    style:C.LabelStyle.FILL_AND_OUTLINE,verticalOrigin:C.VerticalOrigin.TOP,scaleByDistance:new C.NearFarScalar(60,1,1400,.42),
+    distanceDisplayCondition:new C.DistanceDisplayCondition(0,1500),disableDepthTestDistance:Number.POSITIVE_INFINITY}});
+  r.ent=[glow,core,top,low];r.top=top;r.low=low;r.center=center;
+  R.list.push(r)
+ });
+ R.sparks=scene.primitives.add(new C.PointPrimitiveCollection());R.bits=[];
+ rings220=R;build220();hud220(true);
+ if(atHome)riseJ();
+ scene.requestRender()
+}
+function shape220(r,now){
+ const t=now/1000,n=r.passed?40:(rings220?.low?32:44);
+ const wobble=r.passed?0:.2*Math.sin(t*.9+r.phase)+.06*Math.sin(t*2.3+r.phase*2);
+ r.bob=r.passed?0:1.3*Math.sin(t*.7+r.phase);
+ const yaw=r.yaw+wobble+r.spin,rad=R220*r.scale;
+ const ce=Math.cos(yaw),se=Math.sin(yaw),M=C.Transforms.eastNorthUpToFixedFrame(C.Cartesian3.fromDegrees(r.lon,r.lat,r.h+r.bob));
+ const pts=[];
+ for(let i=0;i<=n;i++){
+  const a=i/n*2*Math.PI,q=Math.cos(a)*rad,u=Math.sin(a)*rad;
+  pts.push(C.Matrix4.multiplyByPoint(M,new C.Cartesian3(q*ce,-q*se,u),new C.Cartesian3()))
+ }
+ r.pts=pts
+}
+function build220(){const now=performance.now();for(const r of rings220.list)shape220(r,now)}
+function hud220(show){
+ let box=$('hud220');
+ if(!box){
+  box=document.createElement('div');box.id='hud220';
+  box.innerHTML='<div id="bar220"><b id="count220">0/10</b><span id="what220"></span><i id="arrow220">➤</i><span id="dist220"></span><span id="time220"></span></div>'+
+   '<div id="act220"><button id="go220" type="button">Vola all’anello ➜</button><button id="quit220" type="button">Esci</button></div><div id="pop220" hidden></div>';
+  document.body.append(box);
+  $('go220').onclick=()=>fly220();
+  $('quit220').onclick=()=>end220(false,true)
+ }
+ box.hidden=!show;document.body.classList.toggle('rings220',!!show)
+}
+function next220(){return rings220?.list.find(r=>!r.passed)||null}
+function fly220(){
+ const r=next220();if(!r||!rings220)return;
+ const dn=(r.lat-lat)*111320,de=(r.lon-lon)*LON220,d=Math.max(1,Math.hypot(dn,de));
+ // punto 18 m oltre il centro, nella direzione di arrivo: Josi attraversa l’anello senza fermarsi
+ const goal={lat:r.lat+dn/d*18/111320,lon:r.lon+de/d*18/LON220,h:r.h,past:18,label:r.name,ring220:r};
+ stopNav();keys.clear();release182();motion.hard=false;target=goal;startAudio()
+}
+function tapRing220(x,y){
+ const r=next220();if(!r)return false;
+ const rect=stageCanvas.getBoundingClientRect();
+ const xy=scene.cartesianToCanvasCoordinates(C.Cartesian3.fromDegrees(r.lon,r.lat,r.h));
+ if(!xy)return false;
+ const d=Math.hypot(xy.x+rect.left-x,xy.y+rect.top-y);
+ const far=Math.hypot((r.lat-lat)*111320,(r.lon-lon)*LON220,r.h-h);
+ const reach=Math.max(90,R220/Math.max(20,far)*innerHeight*1.4);
+ if(d>reach)return false;
+ fly220();return true
+}
+function bling220(k,final=false){
+ if(!ac)return;
+ const t=ac.currentTime+.01,out=mix200.ctx===ac?mix200.sfx:ac.destination,f0=notes220[k%notes220.length];
+ const g0=ac.createGain();g0.gain.value=final?.5:.42;g0.connect(out);
+ [[1,.24,2.4],[2.76,.11,1.5],[5.4,.05,.8],[8.93,.025,.45]].forEach(([p,a,d])=>{
+  for(const det of [1,1.0035]){
+   const o=ac.createOscillator(),g=ac.createGain();o.type='sine';o.frequency.value=f0*p*det;
+   g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(a*.5,t+.004);g.gain.exponentialRampToValueAtTime(.0001,t+d);
+   o.connect(g);g.connect(g0);o.start(t);o.stop(t+d+.05)
+  }
+ });
+ // il «tic» del cucchiaino
+ const len=Math.floor(ac.sampleRate*.03),buf=ac.createBuffer(1,len,ac.sampleRate),ch=buf.getChannelData(0);
+ for(let i=0;i<len;i++)ch[i]=(Math.random()*2-1)*Math.pow(1-i/len,6);
+ const s=ac.createBufferSource(),hp=ac.createBiquadFilter(),gs=ac.createGain();
+ hp.type='highpass';hp.frequency.value=5200;gs.gain.value=.16;s.buffer=buf;s.connect(hp);hp.connect(gs);gs.connect(g0);s.start(t)
+}
+function burst220(r){
+ const R=rings220;if(!R?.sparks)return;
+ const M=C.Transforms.eastNorthUpToFixedFrame(C.Cartesian3.fromDegrees(r.lon,r.lat,r.h));
+ const n=R.low?18:38;
+ for(let i=0;i<n;i++){
+  const a=Math.random()*2*Math.PI,b=(Math.random()-.5)*Math.PI,s=10+Math.random()*16;
+  const p=R.sparks.add({position:C.Matrix4.multiplyByPoint(M,new C.Cartesian3(Math.cos(a)*R220,Math.sin(a)*R220*.3,Math.sin(b)*R220),new C.Cartesian3()),
+   pixelSize:5+Math.random()*5,color:(i%3?r.color:C.Color.WHITE).withAlpha(1),disableDepthTestDistance:Number.POSITIVE_INFINITY});
+  R.bits.push({p,M,x:Math.cos(a)*R220,y:Math.sin(a)*R220*.3,z:Math.sin(b)*R220,vx:Math.cos(a)*s,vy:(Math.random()-.5)*s,vz:Math.sin(b)*s+6,age:0,life:.9+Math.random()*.7,c:i%3?r.color:C.Color.WHITE})
+ }
+}
+function pop220(text,css){
+ const el=$('pop220');el.textContent=text;el.style.color=css;el.hidden=false;
+ el.classList.remove('on');void el.offsetWidth;el.classList.add('on');
+ clearTimeout(pop220.t);pop220.t=setTimeout(()=>el.hidden=true,1900)
+}
+function pass220(r){
+ const R=rings220;r.passed=performance.now();R.done++;
+ bling220(r.k);burst220(r);pop220('✔ '+r.say.replace(/!$/,'')+': fatto!',r.css);
+ r.low.label.text='✔ FATTO!';r.low.label.fillColor=C.Color.fromCssColorString('#ffd166');
+ if(target?.ring220===r)stopNav();
+ if(R.done===R.list.length)setTimeout(()=>{if(rings220===R)end220(true)},1400)
+}
+function step220(now,dt){
+ const R=rings220;if(!R)return;
+ const flying=!verticalJ&&R.run;
+ if(flying)R.clock+=dt;
+ const left=Math.max(0,TIME220-R.clock);
+ for(const r of R.list){
+  if(r.passed){
+   const u=(now-r.passed)/1000;
+   r.spin=4*Math.PI*(1-Math.pow(1-Math.min(1,u/1.5),3));
+   r.alpha=u<1.5?1:Math.max(0,1-(u-1.5)/.8);r.scale=1+.25*Math.max(0,u-1.5)/.8;
+   if(u>2.4&&r.ent[0].show){for(const e of r.ent)e.show=false}
+   if(u<2.5)shape220(r,now);
+   continue
+  }
+  shape220(r,now);
+  const dist=Math.hypot((r.lat-lat)*111320,(r.lon-lon)*LON220,r.h-h);
+  r.width=bound(2600/Math.max(1,dist),3,24)*(r===next220()?1+.18*Math.sin(now/180):.85);
+  // l’anello non deve finire dentro una collina o un tetto
+  if(!r.checked&&dist<700&&dist>200){
+   const z=sample130(r.lon,r.lat);if(Number.isFinite(z)){r.checked=true;if(z+R220+22>r.h)r.h=z+R220+22}
+  }
+  // passaggio: Josi attraversa il piano dell’anello dentro il cerchio
+  const de=(lon-r.lon)*LON220,dn=(lat-r.lat)*111320,du=h-r.h-r.bob;
+  const s=de*Math.sin(r.yaw)+dn*Math.cos(r.yaw),q=de*Math.cos(r.yaw)-dn*Math.sin(r.yaw),side=Math.hypot(q,du);
+  if((r.prev!==null&&Math.sign(s)!==Math.sign(r.prev)&&side<R220*1.3)||Math.hypot(s,side)<R220*.55){pass220(r);continue}
+  r.prev=s
+ }
+ // scintille
+ for(let i=R.bits.length-1;i>=0;i--){
+  const b=R.bits[i];b.age+=dt;
+  if(b.age>=b.life){R.sparks.remove(b.p);R.bits.splice(i,1);continue}
+  b.vz-=9*dt;b.x+=b.vx*dt;b.y+=b.vy*dt;b.z+=b.vz*dt;
+  b.p.position=C.Matrix4.multiplyByPoint(b.M,new C.Cartesian3(b.x,b.y,b.z),new C.Cartesian3());
+  b.p.color=b.c.withAlpha(1-b.age/b.life)
+ }
+ // barra in alto
+ const r=next220();
+ $('count220').textContent=R.done+'/'+R.list.length;
+ if(r){
+  const dn=(r.lat-lat)*111320,de=(r.lon-lon)*LON220,d=Math.hypot(dn,de),dz=r.h-h;
+  $('what220').textContent=r.icon+' '+r.name.charAt(0)+r.name.slice(1).toLowerCase();
+  $('arrow220').style.transform='rotate('+((Math.atan2(de,dn)-viewer.camera.heading)*180/Math.PI-90).toFixed(1)+'deg)';
+  $('arrow220').style.color=r.css;
+  $('dist220').textContent=Math.round(Math.hypot(d,dz))+' m'+(dz>12?' · sali ↑':dz<-12?' · scendi ↓':'');
+ }
+ const mm=Math.floor(left/60),ss=Math.floor(left%60);
+ $('time220').textContent='⏱ '+mm+':'+String(ss).padStart(2,'0');
+ $('time220').classList.toggle('late220',left<30);
+ if(flying&&left<=0)end220(false);
+ scene.requestRender()
+}
+function stars220(n){return n>=10?3:n>=7?2:n>=4?1:0}
+function end220(ok,quiet=false){
+ const R=rings220;if(!R)return;rings220=null;
+ if(target?.ring220)stopNav();
+ for(const r of R.list)for(const e of r.ent)viewer.entities.remove(e);
+ if(R.sparks)scene.primitives.remove(R.sparks);
+ hud220(false);$('taskJ').hidden=false;wait151=90+60*Math.random();
+ scene.requestRender();
+ if(quiet)return;
+ const n=R.done,st=stars220(n),secs=Math.round(R.clock);
+ if(st)setTimeout(()=>{bling220(0,true);setTimeout(()=>bling220(4,true),140);setTimeout(()=>bling220(7,true),280)},150);
+ edition220(n,st,secs,R.home)
+}
+function edition220(n,st,secs,home){
+ const c=career160;while(c.stats.length<5)c.stats.push({n:0,w:0,best:0});
+ const s=c.stats[4],before=rank160(c.score),ok=st>0,gain=n*10;
+ c.played++;s.n++;c.score+=gain;
+ if(ok){s.w++;c.wins++;c.series++}else c.series=0;
+ c.record=Math.max(c.record,c.series);s.best=Math.max(s.best,gain);
+ const grade=rank160(c.score);
+ const it={n:c.played,date:new Date().toLocaleDateString('it-IT',{day:'numeric',month:'long',year:'numeric'}),id:4,ok,gain,score:c.score,grade,promo:grade>before,
+  subject:n,stars:st,secs,series:c.series,pic:'',school:'',front:'',street:'Bacoli · dieci luoghi della città'};
+ c.issues.unshift(it);c.issues.length=Math.min(12,c.issues.length);store160();
+ live160={home:false,id:4,issue160:it};show160('issue',it,true)
+}
 let last=performance.now();
 document.addEventListener('visibilitychange',()=>{last=performance.now();keys.clear()});
 const traffic171=[["Via Giulio Cesare", [[14.0607619, 40.8182588], [14.0604669, 40.8182223], [14.0591526, 40.8177554], [14.0570498, 40.8170896], [14.0542227, 40.8162452], [14.0535843, 40.8160462], [14.0530801, 40.815823], [14.0524203, 40.8153642], [14.0518838, 40.814946], [14.0516531, 40.8147105], [14.0514922, 40.8144751], [14.0514064, 40.8142721], [14.0513688, 40.8140731], [14.0513796, 40.8132895]]], ["Via Fusaro", [[14.0590507, 40.8266863], [14.0592384, 40.8259962], [14.0593618, 40.8257324], [14.0594959, 40.8254969], [14.0598124, 40.8250626], [14.0599036, 40.8247297], [14.059968, 40.8246039], [14.0604669, 40.8239828], [14.0611589, 40.8231587], [14.0618885, 40.8222575], [14.0620816, 40.8220018], [14.0620279, 40.8218638], [14.0617222, 40.8213482], [14.0611911, 40.8204998], [14.0608799, 40.8199801], [14.0608263, 40.8197487], [14.0608102, 40.8195052]]], ["Via Mercato di Sabato", [[14.0599358, 40.8022697], [14.0595871, 40.8025621], [14.0591955, 40.8029316], [14.0587449, 40.8033093], [14.0583748, 40.8038168], [14.0579134, 40.8042879], [14.0577793, 40.8044097], [14.0564972, 40.8054938], [14.0562075, 40.805705], [14.0549415, 40.8062653], [14.0543193, 40.806582], [14.0527689, 40.8074104], [14.0514976, 40.808324], [14.0513527, 40.8085148]]], ["Viale Olimpico", [[14.0664107, 40.7966576], [14.0634763, 40.7992241], [14.0618134, 40.8006454]]], ["Via W. A. Mozart", [[14.0779871, 40.8022291], [14.0774024, 40.8022332], [14.0772682, 40.8022535], [14.0771717, 40.8023103], [14.0771019, 40.8025215], [14.0770805, 40.80296], [14.0770537, 40.8030088], [14.0769947, 40.803021], [14.0767586, 40.8030413], [14.0767103, 40.8030331], [14.0766513, 40.8030047], [14.0764797, 40.8027854], [14.0755355, 40.8022454], [14.0754443, 40.8022169], [14.0753424, 40.8022494], [14.0752566, 40.8022982], [14.0748811, 40.8025418], [14.0746236, 40.8027448], [14.0746504, 40.8029357], [14.0748811, 40.803496], [14.0748489, 40.8036788], [14.0746665, 40.8038899], [14.0741515, 40.8041904], [14.0740013, 40.8043853], [14.0739584, 40.8046614], [14.0737116, 40.8047589], [14.0733147, 40.8047833], [14.0727031, 40.8047589], [14.0719199, 40.8049335], [14.0714747, 40.8051325], [14.0710348, 40.8051812], [14.0709651, 40.8052096], [14.0706646, 40.8054005], [14.070552, 40.8055588], [14.0705466, 40.8056116], [14.0705734, 40.8058471]]], ["Via Roma", [[14.0795803, 40.8004586], [14.0796661, 40.8008282], [14.0797144, 40.8009662], [14.0799505, 40.8013033], [14.07987, 40.8015632], [14.0795267, 40.8022575], [14.079414, 40.8024403], [14.0793657, 40.8025499], [14.0793228, 40.802692], [14.0793443, 40.8046655], [14.0794301, 40.8051365], [14.0794516, 40.8053436], [14.0794462, 40.8054248]]], ["Via Bellavista", [[14.0705734, 40.8058471], [14.070611, 40.806176], [14.07067, 40.8065455], [14.0708846, 40.8072967], [14.0708899, 40.8074185], [14.0708846, 40.8076378], [14.0708685, 40.807853], [14.0707719, 40.8085026], [14.0706164, 40.8092132], [14.0702623, 40.8100252], [14.0701658, 40.8101511], [14.0700477, 40.8102485], [14.0698332, 40.8103987], [14.0697205, 40.8105165], [14.0696239, 40.8106505], [14.0695542, 40.8108291], [14.0690982, 40.8122136], [14.0689534, 40.8124857], [14.0685242, 40.8132002], [14.0684062, 40.8134114], [14.0683311, 40.8137037], [14.0682292, 40.8143289]]], ["Via Castello", [[14.0754551, 40.8119903], [14.0755463, 40.8119172], [14.0756267, 40.8118888], [14.0757233, 40.8118726], [14.078148, 40.8119335], [14.0781963, 40.8119254], [14.0782392, 40.8119051], [14.0782714, 40.8118726], [14.0782875, 40.811836], [14.0782875, 40.8117954], [14.0782714, 40.8117589], [14.0782338, 40.8117305], [14.0781909, 40.8117102], [14.0767157, 40.8115356], [14.0766138, 40.8115112], [14.0763402, 40.8112636], [14.0763241, 40.8112067], [14.0763348, 40.8111783], [14.0763563, 40.8111539], [14.0764207, 40.8111255], [14.0764582, 40.8111255], [14.0768766, 40.8112311], [14.0771288, 40.8112798], [14.0774238, 40.8112839], [14.0777832, 40.8112595], [14.0779334, 40.8111864], [14.0780461, 40.811024], [14.0781748, 40.8105449], [14.0782607, 40.810281], [14.0784001, 40.8101227], [14.0795481, 40.8094162], [14.0797412, 40.8092862], [14.0799344, 40.8091117], [14.0801811, 40.8087868], [14.0802455, 40.8086569], [14.080267, 40.8085595], [14.0802509, 40.8084214], [14.0800899, 40.8081006], [14.0795642, 40.8072155], [14.0792906, 40.8066267], [14.079355, 40.8060095], [14.0793979, 40.8057009]]], ["Via Risorgimento", [[14.0793979, 40.8057009], [14.079296, 40.8055669], [14.0790224, 40.8053192], [14.0787542, 40.8048807], [14.0785933, 40.8042594], [14.0784913, 40.8040036], [14.0779871, 40.8022291], [14.0771663, 40.7997033], [14.0772897, 40.7993581], [14.077279, 40.7990251], [14.0771878, 40.7987653], [14.0770054, 40.7981033], [14.0765548, 40.7967754]]], ["Via Miseno", [[14.0783465, 40.7963165], [14.0783787, 40.7963043], [14.0787166, 40.7960403], [14.0787649, 40.7959753], [14.0787917, 40.7959063], [14.0788186, 40.7956667], [14.078722, 40.7944443], [14.078722, 40.7943428], [14.0787327, 40.7941316], [14.0788722, 40.7935752], [14.0788829, 40.7934615], [14.0788561, 40.7933478], [14.0788078, 40.79323], [14.0782768, 40.7925193]]], ["Via Lido Miliscola", [[14.0668076, 40.7892661], [14.0668881, 40.7892133], [14.0669793, 40.7891889], [14.0722847, 40.7886894], [14.0746558, 40.7884132], [14.074806, 40.7884213], [14.0749347, 40.7884538], [14.0774506, 40.7896398], [14.0776545, 40.7897697]]], ["Via Lungolago", [[14.0783465, 40.7963165], [14.0782285, 40.7963165], [14.0781105, 40.7963043], [14.0779388, 40.7963165], [14.077751, 40.7963652], [14.0771985, 40.7965601], [14.0767425, 40.7967023], [14.0765548, 40.7967754], [14.0762812, 40.7968525], [14.0756589, 40.7969541], [14.0752888, 40.7969662], [14.0749294, 40.7969541], [14.0747416, 40.7969216], [14.074468, 40.7968363], [14.0742534, 40.7967429], [14.0741462, 40.7966779], [14.0734005, 40.7960728], [14.0733147, 40.79602], [14.0731859, 40.7959713], [14.0730894, 40.795955], [14.0718073, 40.7958901], [14.0716088, 40.7958576], [14.0712172, 40.7957723], [14.0707988, 40.7956626], [14.0704608, 40.7955611], [14.0701604, 40.7954352], [14.0699083, 40.7952931], [14.0693557, 40.7949276], [14.0691948, 40.7948626], [14.068948, 40.7947854]]]].map(([name,pts],i)=>{
@@ -11281,6 +11533,7 @@ if(tourB){
  scene.requestRender()
 }
 ({lat,lon,h}=locationNow);heading=motion.heading;
+if(rings220)try{step220(now,dt)}catch(e){console.warn('Anelli',e);end220(false,true)}
 if(arrived)stopNav('Destinazione raggiunta. Sei in volo sopra il punto selezionato.');
 if(target){
  const d=Math.hypot((target.lat-lat)*111320,(target.lon-lon)*111320*Math.cos(lat*Math.PI/180));
