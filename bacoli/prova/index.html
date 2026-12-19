@@ -1388,7 +1388,7 @@ body.waiting9.studying #studio{z-index:70}
    <div id="paper9"><p id="ghost9" aria-hidden="true">Super Josi è un gioco di pura fantasia, nato con affetto per Bacoli. Luoghi e spunti si ispirano alla realtà, ma personaggi, missioni e situazioni sono inventati per divertire. Il Sindaco vi compare come un supereroe, con stima e simpatia. Nessun riferimento vuole offendere o mettere in cattiva luce il Sindaco, i cittadini, gli esercenti, i parcheggiatori o chiunque viva e lavori a Bacoli: i comportamenti scorretti mostrati nelle missioni non si riferiscono a persone reali.</p><p id="type9" aria-hidden="true"></p><p class="sr9">Super Josi è un gioco di pura fantasia, nato con affetto per Bacoli. Luoghi e spunti si ispirano alla realtà, ma personaggi, missioni e situazioni sono inventati per divertire. Il Sindaco vi compare come un supereroe, con stima e simpatia. Nessun riferimento vuole offendere o mettere in cattiva luce il Sindaco, i cittadini, gli esercenti, i parcheggiatori o chiunque viva e lavori a Bacoli: i comportamenti scorretti mostrati nelle missioni non si riferiscono a persone reali.</p></div>
   </section>
   <div id="tileB"></div><div id="actions10"><div id="actions9" hidden><a style="color:#aff4e4" href="https://coniame.github.io/Fly-Monte/bacoli/offline/">Scenario offline</a> <button id="again9">Riprova</button><button id="base9" hidden>Usa mappa base</button><button id="studio9">Pilota 3D</button></div></div>
-  <div id="mark9">Bacoli　 ·　 250 m　 ·　 1.27.0-B prova</div>
+  <div id="mark9">Bacoli　 ·　 250 m　 ·　 1.27.1-B prova</div>
  </div>
 </div>
 <style>
@@ -10603,15 +10603,26 @@ function setup178(j){
  m.planted.concat(m.work.slice(2)).forEach(o=>{o.castShadow=false;o.receiveShadow=false});
  traffic178(j,0,false)
 }
+// 1.27.1-B · All'«Alt» ogni auto che non ha ancora raggiunto le strisce (muso prima di s=-3.66) resta trattenuta:
+// frena fino alla linea a -4.6 e, se arriva troppo veloce, si ferma comunque prima delle strisce (-3.7). Prima, chi
+// superava di poco la linea veniva considerata «già passata» e ripartiva verso i bambini.
+const hold178=-3.7;
 function traffic178(j,dt,stop){
+ if(stop&&!j.stop178)j.cars178.forEach(c=>c.held=c.s<-3.66);
+ if(!stop)j.cars178.forEach(c=>c.held=false);
+ j.stop178=stop;
  for(const lane of [0,1]){
   const cs=j.cars178.filter(c=>c.lane===lane).sort((a,b)=>b.s-a.s);
   cs.forEach((c,i)=>{
    let room=Infinity;
    if(i>0)room=cs[i-1].s-c.s-5.3;
-   if(stop&&c.s<-4.1)room=Math.min(room,-4.6-c.s);
-   const want=Math.min(c.max,Math.sqrt(2*5.5*Math.max(0,room-.15)));
-   c.sp=approach(c.sp,want,(want<c.sp?11:3.2)*dt);c.s+=c.sp*dt
+   let want;
+   if(stop&&c.held){
+    room=Math.min(room,-4.6-c.s);
+    want=Math.min(c.max,Math.sqrt(2*5.5*Math.max(0,room-.15)),c.s>-4.75?Math.sqrt(2*11*Math.max(0,hold178-c.s)):Infinity);
+   }else want=Math.min(c.max,Math.sqrt(2*5.5*Math.max(0,room-.15)));
+   c.sp=approach(c.sp,want,(want<c.sp?(stop&&c.held?22:11):3.2)*dt);c.s+=c.sp*dt;
+   if(stop&&c.held&&c.s>=hold178){c.s=hold178;c.sp=0}
   });
   if(!stop)for(const c of cs)if(c.s>34){const back=Math.min(...cs.map(o=>o.s));c.s=Math.min(-34,back-10-12*Math.random());c.sp=c.max}
  }
@@ -10708,8 +10719,9 @@ function step178(j){
  if(j.phase==='stop178'){
   if(!j.alt178&&t>=.45){j.alt178=true;sfx178(j,'alt');sfx178(j,'brake');m.tail178?.emissive?.setHex(0xff2a10);if(m.tail178)m.tail178.emissiveIntensity=1.6;
    say150('Alt alle auto!','Josi alza la mano: le auto si fermano davanti alle nuove strisce.',[],78)}
-  const waiting=j.cars178.filter(c=>c.s<-4.1),clear=!j.cars178.some(c=>Math.abs(c.v.position.x)<4.1);
-  if(j.alt178&&clear&&(waiting.every(c=>c.sp<.3)||t>6)){
+  // 1.27.1-B · Si attraversa solo con tutte le auto trattenute ferme e nessun'altra auto vicino alle strisce (niente più partenza dopo 6 s).
+  const waiting=j.cars178.filter(c=>c.held&&c.s>-20),clear=!j.cars178.some(c=>!c.held&&Math.abs(c.v.position.x)<4.1);
+  if(j.alt178&&clear&&waiting.every(c=>c.sp===0||c.sp<.02)){
    j.phase='cross178';j.t=0;j.release178=false;j.cheer178=false;
    say150('Si attraversa!','I bambini attraversano sulle strisce e salutano Josi.',[],88)
   }
