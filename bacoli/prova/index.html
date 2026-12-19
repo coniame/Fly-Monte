@@ -10943,7 +10943,7 @@ function mark222(p){
  add({position:at(160),cylinder:{length:320,topRadius:2,bottomRadius:9,
   material:new C.ColorMaterialProperty(new C.CallbackProperty(()=>col.withAlpha(.18+.12*pulse()),false)),outline:false}});
  // 1.23.0-B · nome in giallo-verde fosforescente, bordo nero e cartello scuro: si legge anche dall'alto
- add({position:at(30),billboard:{image:sign223(p),verticalOrigin:C.VerticalOrigin.BOTTOM,
+ add({position:at(30),billboard:{image:sign223(p),verticalOrigin:C.VerticalOrigin.BOTTOM,color:C.Color.WHITE.withAlpha(.99),
   scale:new C.CallbackProperty(()=>.5*(1+(still190.matches?0:.045*pulse())),false),
   scaleByDistance:new C.NearFarScalar(100,1.1,5000,.72),disableDepthTestDistance:Number.POSITIVE_INFINITY}});
  ground223(p)
