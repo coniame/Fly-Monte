@@ -8289,7 +8289,8 @@ function shadow12(g,now){
  n.x=o.x+(n.x-o.x)*scale;n.y=o.y+(n.y-o.y)*scale;
  if(px<.9||px>420)return;
  const c=Math.cos(heading),s=Math.sin(heading);
- const sm=scale,R225=1.6*sm,steps=google&&mode130!=='walk'&&sm<40,lv=[];
+ const sm=scale,R225=1.6*sm,steps=google&&mode130!=='walk'&&sm<40&&location.hash!=='#nosteps225',lv=[];//DBG225
+
  if(steps)feed225(x,y,R225,east,north);
  const points=pilot.joints().map(p=>{
   const u=-p.x*c+p.z*s+SX12*p.y,v=p.x*s+p.z*c+SY12*p.y;
@@ -8311,7 +8312,7 @@ function shadow12(g,now){
 
  const hem=(j,sign)=>[points[j][0]+sign*.24*(c*(e.x-o.x)-s*(n.x-o.x)),points[j][1]+sign*.24*(c*(e.y-o.y)-s*(n.y-o.y))];
  solidCape122(g,[points[1],points[2],points[3],points[9],points[6],points[12],points[7],points[13],points[8],points[14],hem(14,-1),hem(8,1)]);
- g.globalAlpha=.6*(1-.4*ramp(45,350,gap))*(1-.28*mood140.z-.16*mood140.x);g.filter='blur('+Math.min(12,2+px*.04)+'px)';g.fill();g.restore();
+ g.globalAlpha=.6*(1-.4*ramp(45,350,gap))*(1-.28*mood140.z-.16*mood140.x);g.filter='blur('+Math.min(12,2+px*.04)+'px)';if(location.hash==='#noblur225')g.filter='none';g.fill();g.restore();
  if(o.x>=0&&o.x<innerWidth&&o.y>=0&&o.y<innerHeight)shadowState=Math.max(1,Math.round(gap))+' m dal suolo'
 }
 function paint12(now,dt,orbit){
