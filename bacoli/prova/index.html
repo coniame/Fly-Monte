@@ -1388,7 +1388,7 @@ body.waiting9.studying #studio{z-index:70}
    <div id="paper9"><p id="ghost9" aria-hidden="true">Super Josi è un gioco di pura fantasia, nato con affetto per Bacoli. Luoghi e spunti si ispirano alla realtà, ma personaggi, missioni e situazioni sono inventati per divertire. Il Sindaco vi compare come un supereroe, con stima e simpatia. Nessun riferimento vuole offendere o mettere in cattiva luce il Sindaco, i cittadini, gli esercenti, i parcheggiatori o chiunque viva e lavori a Bacoli: i comportamenti scorretti mostrati nelle missioni non si riferiscono a persone reali.</p><p id="type9" aria-hidden="true"></p><p class="sr9">Super Josi è un gioco di pura fantasia, nato con affetto per Bacoli. Luoghi e spunti si ispirano alla realtà, ma personaggi, missioni e situazioni sono inventati per divertire. Il Sindaco vi compare come un supereroe, con stima e simpatia. Nessun riferimento vuole offendere o mettere in cattiva luce il Sindaco, i cittadini, gli esercenti, i parcheggiatori o chiunque viva e lavori a Bacoli: i comportamenti scorretti mostrati nelle missioni non si riferiscono a persone reali.</p></div>
   </section>
   <div id="tileB"></div><div id="actions10"><div id="actions9" hidden><a style="color:#aff4e4" href="https://coniame.github.io/Fly-Monte/bacoli/offline/">Scenario offline</a> <button id="again9">Riprova</button><button id="base9" hidden>Usa mappa base</button><button id="studio9">Pilota 3D</button></div></div>
-  <div id="mark9">Bacoli　 ·　 250 m　 ·　 1.22.0-B prova</div>
+  <div id="mark9">Bacoli　 ·　 250 m　 ·　 1.23.0-B prova</div>
  </div>
 </div>
 <style>
@@ -1547,7 +1547,24 @@ body.tap190 #touch{grid-template-columns:1fr!important}
 #pop220.on{animation:pop220 1.9s cubic-bezier(.2,1.5,.4,1) both}
 #pop220.big220.on{animation-duration:2.6s}
 @keyframes pop220{0%{opacity:0;transform:translate(-50%,-50%) scale(.3) rotate(-6deg)}14%{opacity:1;transform:translate(-50%,-50%) scale(1.15) rotate(2deg)}26%{transform:translate(-50%,-50%) scale(1) rotate(0)}80%{opacity:1}100%{opacity:0;transform:translate(-50%,-90%) scale(1)}}
-#pts222{font:900 13px system-ui;font-style:normal;color:#ffd166;text-shadow:0 0 10px #ffd16699;white-space:nowrap}
+#act220{align-items:center}
+#score222{position:relative;display:flex;flex-direction:column;align-items:center;justify-content:center;min-width:92px;padding:4px 16px 7px;border-radius:16px;background:linear-gradient(160deg,rgba(52,34,0,.88),rgba(8,22,48,.88));border:2px solid #ffd166;box-shadow:0 0 18px #ffd16688,inset 0 0 14px #ffd16640;pointer-events:none}
+#score222::after{content:'';position:absolute;inset:0;border-radius:inherit;background:linear-gradient(110deg,transparent 35%,rgba(255,255,255,.75) 50%,transparent 65%);background-size:260% 100%;background-position:160% 0;pointer-events:none}
+#score222 small{font:800 10px system-ui;letter-spacing:.22em;text-transform:uppercase;color:#ffe9a8}
+#pts222{font:900 32px/1 system-ui;font-variant-numeric:tabular-nums;background:linear-gradient(180deg,#fffbe0,#ffd166 45%,#ff9f1c);-webkit-background-clip:text;background-clip:text;color:transparent;filter:drop-shadow(0 0 7px rgba(255,179,0,.75))}
+#score222.hit222{animation:hit222 .95s cubic-bezier(.2,1.6,.4,1)}
+#score222.hit222::after{animation:shine222 .95s ease-out}
+@keyframes hit222{0%{transform:scale(1)}22%{transform:scale(1.38);box-shadow:0 0 46px #ffd166,0 0 90px #ff9f1c,inset 0 0 22px rgba(255,255,255,.55)}100%{transform:scale(1)}}
+@keyframes shine222{to{background-position:-60% 0}}
+.plus222{position:absolute;left:50%;top:-4px;font:900 26px system-ui;color:#fff;text-shadow:0 0 10px #ffd166,0 0 26px #ff9f1c,0 2px 0 #0b1830;animation:plus222 1.3s ease-out forwards;pointer-events:none;white-space:nowrap}
+.plus222.auto{text-shadow:0 0 10px #8fb3ff,0 0 24px #5c7cff,0 2px 0 #0b1830}
+@keyframes plus222{0%{opacity:0;transform:translate(-50%,10px) scale(.6)}20%{opacity:1;transform:translate(-50%,-16px) scale(1.25)}100%{opacity:0;transform:translate(-50%,-64px) scale(1)}}
+#go220 small{display:block;font:800 10px system-ui;color:#5a3d00;letter-spacing:.04em}
+#mode222{display:none;font:800 12px system-ui;font-style:normal;padding:2px 8px;border-radius:99px;background:#5c7cff;color:#fff;box-shadow:0 0 12px #5c7cff}
+#hud220.auto222 #mode222{display:inline-block}
+#call222 em{display:block;margin-top:8px;font:800 clamp(12px,3vw,14px) system-ui;font-style:normal;color:#e9ff8a;opacity:.95}
+@media (max-width:560px){#score222{min-width:72px;padding:3px 10px 5px}#pts222{font-size:25px}}
+@media (prefers-reduced-motion:reduce){#score222.hit222,#score222.hit222::after{animation:none}.plus222{animation-duration:.01s}}
 #call222{position:fixed;left:50%;top:clamp(110px,18vh,170px);transform:translateX(-50%);z-index:42;width:min(92vw,520px);padding:14px 20px 16px;border-radius:18px;pointer-events:none;
  background:linear-gradient(135deg,rgba(8,22,48,.92),rgba(8,22,48,.78));border:2px solid var(--c);box-shadow:0 0 0 1px #fff2 inset,0 0 34px var(--c),0 14px 34px #000a;color:#fff;font-family:system-ui,sans-serif;text-align:center}
 #call222[hidden]{display:none}
@@ -6605,14 +6622,16 @@ class FlightDynamics{
   for(let i=0;i<count;i++){
    const {f,s,v,r,boost,brake}=control,auto=!!destination;
    const stopped=brake||this.hard,mag=Math.hypot(f,s);
-   let wn=0,we=0,wu=0,spin=0;
+   let wn=0,we=0,wu=0,spin=0,aim=0;
    const rad=position.lat*Math.PI/180,lonScale=111320*Math.cos(rad);
    if(!stopped){
     if(auto){
      // 1.22.0-B · prima si gira con il viso verso la meta, poi vola in avanti alla stessa quota
      const n=(destination.lat-position.lat)*111320,e=(destination.lon-position.lon)*lonScale,d=Math.hypot(n,e);
      const err=wrapAngle(Math.atan2(e,n)-this.heading),close=d<6;
-     spin=d>2?bound(err*7,-6,6):0;
+     // 1.23.0-B · virata morbida: accelera, poi rallenta proprio quando il viso arriva sulla meta
+     aim=d>2?err:0;
+     spin=d>2?Math.sign(err)*Math.min(3.1,Math.sqrt(2*6.5*Math.abs(err))*.8,Math.abs(err)*5.5):0;
      const facing=close||Math.abs(err)<.3;
      const cruise=!this.hold190&&d>1&&facing?Math.min(175,Math.sqrt(110*Math.max(0,d-1)),3*d)*(.45+.55*ramp(60,200,position.h)):0;
      if(close){wn=n*cruise/Math.max(.1,d);we=e*cruise/Math.max(.1,d)}
@@ -6629,7 +6648,7 @@ class FlightDynamics{
      wu=v*(boost||control.fast?78:28);
     }
    }
-   this.spin=follow(this.spin,spin,stopped?14:9,step);
+   this.spin=follow(this.spin,spin,stopped?14:auto?6:9,step);
    if(Math.abs(this.spin)<.0001&&!spin)this.spin=0;
    this.heading=wrapAngle(this.heading+this.spin*step);
    const oldN=this.n,oldE=this.e,oldU=this.up,oldSpeed=this.speed;
@@ -6669,9 +6688,9 @@ class FlightDynamics{
    this.thrust=follow(this.thrust,stopped||reverse?0:desired||wu?1:0,9,step);
    const turnRate=this.ground>1&&step>0?wrapAngle(Math.atan2(this.e,this.n)-Math.atan2(oldE,oldN))/step:0;
    const factor=ramp(1,16,this.ground);
-   const bank=bound(turnRate*.35,-.65,.65)*factor+this.spin*.08;
+   const bank=bound(turnRate*.35,-.65,.65)*factor+this.spin*(auto?.14:.08);
    this.roll=follow(this.roll,bank,5.6,step);
-   this.look=follow(this.look,bound(-.3*spin-.09*turnRate*factor,-.48,.48),12,step);
+   this.look=auto?follow(this.look,bound(-.6*aim-.09*turnRate*factor,-.75,.75),14,step):follow(this.look,bound(-.3*spin-.09*turnRate*factor,-.48,.48),12,step);
    this.relative=this.ground>.1?wrapAngle(Math.atan2(this.e,this.n)-this.heading):0;
    const targetFly=ramp(.15,11,this.ground)*(1-.68*this.brake);
    this.fly=follow(this.fly,targetFly,7,step);
@@ -10876,17 +10895,17 @@ function missionJ(dt){
 // 1.22.0-B · Missione 5 «Una giornata da sindaco»: appuntamenti nei luoghi di Bacoli dove serve il sindaco.
 const title220='Una giornata da sindaco';
 const places222=[
- ['🏛️','CONSIGLIO COMUNALE','Casa comunale','Corri al Comune!','Il Consiglio comunale non può iniziare senza il sindaco.','#4da3ff',40.80114,14.07918,26],
- ['👥','INCONTRO CON I CITTADINI','Villa Comunale','Corri in Villa Comunale!','I cittadini aspettano il sindaco per parlargli di persona.','#7cf5a0',40.79575,14.07773,5],
- ['🎭','EVENTO CULTURALE','Castello di Baia','Corri al Castello di Baia!','L’evento culturale aspetta il saluto del sindaco per aprire.','#c77dff',40.80863,14.08036,57],
- ['🚨','PROTEZIONE CIVILE','Porto di Miseno','Corri al Porto di Miseno!','La Protezione civile chiede la presenza del sindaco per l’esercitazione.','#ff4d6d',40.78669,14.08409,3],
- ['🌿','PULIZIA DEL LAGO','Lago Miseno','Corri al Lago Miseno!','I volontari aspettano il sindaco per pulire insieme la riva.','#22e3a6',40.79344,14.07219,2],
- ['🏺','VISITA DEI TURISTI','Piscina Mirabilis','Corri alla Piscina Mirabilis!','I turisti vogliono il benvenuto del sindaco in persona.','#ffd166',40.79546,14.079992,18],
- ['🎻','CONCERTO','Casina Vanvitelliana','Corri alla Casina Vanvitelliana!','Il concerto non comincia finché non arriva il sindaco.','#ff9ff3',40.81971,14.05825,3],
- ['🏖️','SPIAGGIA LIBERA','Miliscola','Corri a Miliscola!','Si apre la spiaggia libera: serve il sindaco per tagliare il nastro.','#38d9ff',40.7872,14.0673,3]
+ ['🏛️','CONSIGLIO COMUNALE','Casa comunale','Corri al Comune!','Il Consiglio comunale non può iniziare senza il sindaco.','#4da3ff',40.80116,14.07933,26],
+ ['👥','INCONTRO CON I CITTADINI','Villa Comunale','Corri in Villa Comunale!','I cittadini aspettano il sindaco per parlargli di persona.','#7cf5a0',40.79571,14.07825,5],
+ ['🎭','EVENTO CULTURALE','Castello di Baia','Corri al Castello di Baia!','L’evento culturale aspetta il saluto del sindaco per aprire.','#c77dff',40.81110,14.08032,62],
+ ['🚨','PROTEZIONE CIVILE','Porto di Miseno','Corri al Porto di Miseno!','La Protezione civile chiede la presenza del sindaco per l’esercitazione.','#ff4d6d',40.79218,14.07929,3],
+ ['🌿','PULIZIA DEL LAGO','Lago Miseno','Corri al Lago Miseno!','I volontari aspettano il sindaco per pulire insieme la riva.','#22e3a6',40.79343,14.07307,2],
+ ['🏺','VISITA DEI TURISTI','Piscina Mirabilis','Corri alla Piscina Mirabilis!','I turisti vogliono il benvenuto del sindaco in persona.','#ffd166',40.79520,14.08028,22],
+ ['🎻','CONCERTO','Casina Vanvitelliana','Corri alla Casina Vanvitelliana!','Il concerto non comincia finché non arriva il sindaco.','#ff9ff3',40.81971,14.05842,3],
+ ['🏖️','SPIAGGIA LIBERA','Miliscola','Corri a Miliscola!','Si apre la spiaggia libera: serve il sindaco per tagliare il nastro.','#38d9ff',40.78815,14.07120,3]
 ];
 const COUNT222=6,NEAR222=50,LON220=111320*Math.cos(40.795*Math.PI/180);
-let rings220=null;
+let rings220=null,cam223=NaN;
 function sea220(){return load9.source==='base'?0:47}
 function flat222(a,b){return Math.hypot((a.lat-b.lat)*111320,(a.lon-b.lon)*LON220)}
 function begin220(atHome){
@@ -10900,14 +10919,16 @@ function begin220(atHome){
  const here=atHome?{lat:homeJ.lat,lon:homeJ.lon}:{lat,lon};
  const k=pool.findIndex(p=>flat222(p,here)>300);if(k>0)[pool[0],pool[k]]=[pool[k],pool[0]];
  const R={list:pool.slice(0,COUNT222),i:-1,clock:0,points:0,start:performance.now(),home:atHome,ent:[],cur:null,done:[],run:true};
- rings220=R;hud220(true);
+ rings220=R;hud220(true);R.shown=0;$('pts222').textContent='0';
  if(atHome)riseJ();
  next222();
  scene.requestRender()
 }
 // Il posto si accende sul terreno: cerchio che pulsa, colonna di luce e nome in grande.
 function mark222(p){
- const R=rings220,col=C.Color.fromCssColorString(p.css),base=p.g+sea220();
+ const R=rings220,col=C.Color.fromCssColorString(p.css);
+ if(!Number.isFinite(p.z))p.z=p.g+sea220();
+ const at=up=>new C.CallbackProperty(()=>C.Cartesian3.fromDegrees(p.lon,p.lat,p.z+up),false);
  const pulse=()=>.5+.5*Math.sin(performance.now()/260);
  const add=o=>{const e=viewer.entities.add(o);R.ent.push(e);return e};
  add({position:C.Cartesian3.fromDegrees(p.lon,p.lat),ellipse:{semiMajorAxis:NEAR222,semiMinorAxis:NEAR222,classificationType:C.ClassificationType.BOTH,
@@ -10917,27 +10938,44 @@ function mark222(p){
  const wave=()=>(performance.now()/1600)%1;
  add({position:C.Cartesian3.fromDegrees(p.lon,p.lat),ellipse:{semiMajorAxis:new C.CallbackProperty(()=>NEAR222*(.6+1.9*wave()),false),semiMinorAxis:new C.CallbackProperty(()=>NEAR222*(.6+1.9*wave()),false),classificationType:C.ClassificationType.BOTH,
   material:new C.ColorMaterialProperty(new C.CallbackProperty(()=>col.withAlpha(.32*(1-wave())),false))}});
- add({position:C.Cartesian3.fromDegrees(p.lon,p.lat,base+160),cylinder:{length:320,topRadius:2,bottomRadius:9,
+ add({position:at(160),cylinder:{length:320,topRadius:2,bottomRadius:9,
   material:new C.ColorMaterialProperty(new C.CallbackProperty(()=>col.withAlpha(.18+.12*pulse()),false)),outline:false}});
- add({position:C.Cartesian3.fromDegrees(p.lon,p.lat,base+34),label:{text:p.icon+' '+p.place.toUpperCase(),font:'900 30px system-ui,sans-serif',fillColor:C.Color.WHITE,
-  outlineColor:col.darken(.55,new C.Color()),outlineWidth:7,style:C.LabelStyle.FILL_AND_OUTLINE,verticalOrigin:C.VerticalOrigin.BOTTOM,
-  scaleByDistance:new C.NearFarScalar(80,1.15,3000,.55),disableDepthTestDistance:Number.POSITIVE_INFINITY}});
- add({position:C.Cartesian3.fromDegrees(p.lon,p.lat,base+34),label:{text:p.event,font:'italic 800 18px system-ui,sans-serif',fillColor:col,
-  outlineColor:C.Color.fromCssColorString('#0b1830'),outlineWidth:5,style:C.LabelStyle.FILL_AND_OUTLINE,verticalOrigin:C.VerticalOrigin.TOP,pixelOffset:new C.Cartesian2(0,6),
-  scaleByDistance:new C.NearFarScalar(80,1.1,3000,.55),disableDepthTestDistance:Number.POSITIVE_INFINITY}})
+ // 1.23.0-B · nome in giallo-verde fosforescente, bordo nero e cartello scuro: si legge anche dall'alto
+ const neonA=C.Color.fromCssColorString('#f2ff7a'),neonB=C.Color.fromCssColorString('#b6ff1a'),neon=new C.Color();
+ const ink=C.Color.fromCssColorString('#020812'),card=C.Color.fromCssColorString('rgba(4,12,30,.7)');
+ add({position:at(30),label:{text:p.place.toUpperCase(),font:'900 40px system-ui,sans-serif',
+  fillColor:new C.CallbackProperty(()=>C.Color.lerp(neonA,neonB,still190.matches?0:pulse(),neon),false),
+  outlineColor:ink,outlineWidth:9,style:C.LabelStyle.FILL_AND_OUTLINE,verticalOrigin:C.VerticalOrigin.BOTTOM,
+  showBackground:true,backgroundColor:card,backgroundPadding:new C.Cartesian2(16,8),
+  scaleByDistance:new C.NearFarScalar(100,1.1,5000,.72),disableDepthTestDistance:Number.POSITIVE_INFINITY}});
+ add({position:at(30),label:{text:p.event,font:'italic 800 22px system-ui,sans-serif',fillColor:C.Color.fromCssColorString('#a8fbff'),
+  outlineColor:ink,outlineWidth:6,style:C.LabelStyle.FILL_AND_OUTLINE,verticalOrigin:C.VerticalOrigin.TOP,pixelOffset:new C.Cartesian2(0,8),
+  showBackground:true,backgroundColor:card,backgroundPadding:new C.Cartesian2(12,5),
+  scaleByDistance:new C.NearFarScalar(100,1.05,5000,.7),disableDepthTestDistance:Number.POSITIVE_INFINITY}});
+ ground223(p)
+}
+// 1.23.0-B · misura l'altezza vera del luogo sulla mappa 3D, così scritta e colonna poggiano sul posto giusto.
+function ground223(p){
+ if(load9.source==='base'||!scene.sampleHeightMostDetailed||p.zOk)return;
+ const R=rings220,pts=[[0,0],[18,0],[-18,0],[0,18],[0,-18]].map(([n,e])=>C.Cartographic.fromDegrees(p.lon+e/LON220,p.lat+n/111320));
+ scene.sampleHeightMostDetailed(pts,R.ent.slice(),1).then(out=>{
+  const z=out.map(c=>c?.height).filter(v=>Number.isFinite(v)&&v>-60&&v<900);
+  if(!z.length||rings220!==R)return;
+  p.z=Math.max(...z);p.zOk=true;scene.requestRender()
+ }).catch(()=>{})
 }
 function clearMarks222(){const R=rings220;if(!R)return;for(const e of R.ent)viewer.entities.remove(e);R.ent=[]}
 function next222(){
  const R=rings220;if(!R)return;
  clearMarks222();R.i++;
  if(R.i>=R.list.length){R.cur=null;return}
- const p=R.list[R.i];R.cur=p;p.t0=R.clock;p.dist0=flat222(p,{lat,lon});p.expect=p.dist0/45+10;p.high=0;
+ const p=R.list[R.i];R.cur=p;p.auto=false;p.t0=R.clock;p.dist0=flat222(p,{lat,lon});p.expect=p.dist0/45+10;p.high=0;
  mark222(p);call222(p);scene.requestRender()
 }
 function call222(p){
  const box=$('call222');
  box.style.setProperty('--c',p.css);
- box.innerHTML='<small>📣 Chiamata per il sindaco · '+(rings220.i+1)+' di '+COUNT222+'</small><b>'+p.icon+' '+p.call+'</b><span>'+p.why+'</span>';
+ box.innerHTML='<small>📣 Chiamata per il sindaco · '+(rings220.i+1)+' di '+COUNT222+'</small><b>'+p.icon+' '+p.call+'</b><span>'+p.why+'</span><em>✋ Da solo: 100 pt + bonus · 🤖 Col pilota automatico: ¼ dei punti</em>';
  box.hidden=false;box.classList.remove('on');void box.offsetWidth;box.classList.add('on');
  clearTimeout(call222.t);call222.t=setTimeout(()=>box.hidden=true,4200);
  ring222()
@@ -10946,8 +10984,8 @@ function hud220(show){
  let box=$('hud220');
  if(!box){
   box=document.createElement('div');box.id='hud220';
-  box.innerHTML='<div id="bar220"><b id="count220">0/6</b><em id="pts222">0 pt</em><span id="what220"></span><i id="arrow220">➤</i><span id="dist220"></span><span id="time220"></span></div>'+
-   '<div id="act220"><button id="go220" type="button">Vola al posto ➜</button><button id="quit220" type="button">Esci</button></div>';
+  box.innerHTML='<div id="bar220"><b id="count220">0/6</b><em id="mode222">🤖 ¼</em><span id="what220"></span><i id="arrow220">➤</i><span id="dist220"></span><span id="time220"></span></div>'+
+   '<div id="act220"><div id="score222"><small>Punti</small><b id="pts222">0</b></div><button id="go220" type="button">Vola al posto ➜<small>¼ dei punti</small></button><button id="quit220" type="button">Esci</button></div>';
   document.body.append(box);
   for(const [id,tag] of [['pop220','div'],['call222','div'],['fx220','canvas'],['flash220','div']]){const e=document.createElement(tag);e.id=id;if(tag==='div')e.hidden=id!=='flash220';document.body.append(e)}
   $('go220').onclick=()=>fly220();
@@ -10963,7 +11001,7 @@ function fly220(){
 }
 function tapRing220(x,y){
  const p=rings220?.cur;if(!p)return false;
- const rect=stageCanvas.getBoundingClientRect(),xy=scene.cartesianToCanvasCoordinates(C.Cartesian3.fromDegrees(p.lon,p.lat,p.g+sea220()+34));
+ const rect=stageCanvas.getBoundingClientRect(),xy=scene.cartesianToCanvasCoordinates(C.Cartesian3.fromDegrees(p.lon,p.lat,p.z+30));
  if(!xy||Math.hypot(xy.x+rect.left-x,xy.y+rect.top-y)>110)return false;
  fly220();return true
 }
@@ -11040,15 +11078,15 @@ function pop220(text,css,big=false){
  clearTimeout(pop220.t);pop220.t=setTimeout(()=>el.hidden=true,big?2600:2100)
 }
 function arrive222(p){
- const R=rings220,t=R.clock-p.t0,bonus=Math.round(50*Math.max(0,Math.min(1,(2*p.expect-t)/p.expect))),pts=100+bonus;
- R.points+=pts;R.done.push(p.place);
+ const R=rings220,t=R.clock-p.t0,bonus=Math.round(50*Math.max(0,Math.min(1,(2*p.expect-t)/p.expect))),full=100+bonus,pts=p.auto?Math.round(full/4):full;
+ R.points+=pts;R.done.push(p.place);score222(R,pts,p.auto);
  if(target?.appt222)stopNav();
  bling220(R.i);shake190(.25);
- const xy=scene.cartesianToCanvasCoordinates(C.Cartesian3.fromDegrees(p.lon,p.lat,p.g+sea220()+20)),rc=scene.canvas.getBoundingClientRect();
+ const xy=scene.cartesianToCanvasCoordinates(C.Cartesian3.fromDegrees(p.lon,p.lat,p.z+20)),rc=scene.canvas.getBoundingClientRect();
  burst220(xy?xy.x+rc.left:innerWidth/2,xy?xy.y+rc.top:innerHeight/2,p.css,false);
  $('flash220').style.setProperty('--c',p.css);$('flash220').animate([{opacity:still190.matches?.15:.4},{opacity:0}],{duration:520,easing:'ease-out'});
  $('call222').hidden=true;
- pop220('✔ '+p.event.charAt(0)+p.event.slice(1).toLowerCase()+': il sindaco è arrivato!  +'+pts+(bonus>=45?' · puntuale!':''),p.css);
+ pop220((p.auto?'🤖 Col pilota: +'+pts+' (¼)':'✋ Arrivato da solo! +'+pts)+(bonus>=45?' · puntuale!':''),p.auto?'#8fb3ff':p.css);
  $('count220').animate([{transform:'scale(1.6)'},{transform:'scale(1)'}],{duration:420,easing:'cubic-bezier(.2,1.6,.4,1)'});
  clearMarks222();R.cur=null;
  if(R.done.length>=R.list.length){
@@ -11060,11 +11098,23 @@ function arrive222(p){
   },1200)
  }else setTimeout(()=>{if(rings220===R)next222()},1700)
 }
+// 1.23.0-B · il punteggio conta in salita, si gonfia e brilla a ogni cambio; un "+N" vola via.
+function score222(R,add,auto){
+ const el=$('pts222'),box=$('score222');if(!el||!box)return;
+ const from=R.shown||0,to=R.points,t0=performance.now();R.shown=to;
+ cancelAnimationFrame(score222.raf);
+ const run=now=>{const k=Math.min(1,(now-t0)/750),e=1-Math.pow(1-k,3);el.textContent=Math.round(from+(to-from)*e);if(k<1)score222.raf=requestAnimationFrame(run)};
+ score222.raf=requestAnimationFrame(run);
+ box.classList.remove('hit222');void box.offsetWidth;box.classList.add('hit222');
+ const f=document.createElement('span');f.className='plus222'+(auto?' auto':'');f.textContent='+'+add;box.append(f);setTimeout(()=>f.remove(),1400)
+}
 function step220(now,dt){
  const R=rings220;if(!R)return;
  if(!verticalJ)R.clock+=dt;
  const p=R.cur;
- $('count220').textContent=R.done.length+'/'+R.list.length;$('pts222').textContent=R.points+' pt';
+ $('count220').textContent=R.done.length+'/'+R.list.length;
+ if(p&&target)p.auto=true;
+ $('hud220').classList.toggle('auto222',!!p?.auto);
  if(p){
   const dn=(p.lat-lat)*111320,de=(p.lon-lon)*LON220,d=Math.hypot(dn,de);
   $('what220').textContent=p.icon+' '+p.place;
@@ -11601,7 +11651,9 @@ lens.lagYaw=follow(lens.lagYaw,-motion.spin*.12*motion.fly,6,dt);
 lens.tilt=follow(lens.tilt,lens.pitch,10,dt);
 lens.lag=follow(lens.lag,.085*motion.hot+.04*motion.push-.045*motion.brake,4,dt);
 const shot=shot174(dt);
-const orbit=camOrbit+lens.lagYaw+shot.arc;
+cam223=Number.isFinite(cam223)?cam223+wrapAngle(heading-cam223)*(-Math.expm1(-(target&&!first&&!tourB?2.2:16)*dt)):heading;
+const lag223=bound(wrapAngle(cam223-heading),-1.2,1.2);cam223=heading+lag223;
+const orbit=camOrbit+lens.lagYaw+shot.arc+lag223;
 const rear=Math.max(0,Math.cos(orbit));
 topMix=follow(topMix,overhead&&!tourB?1:0,7,dt);
 near130=follow(near130,mode130==='walk'||mode130==='up'||mode130==='down'&&h-floor130<7?1:0,5,dt);
@@ -11619,7 +11671,7 @@ const elev=bound(aim141+(1.558-aim141)*topMix+shot.tilt*(1-fit141*.85),-.53,1.55
 const roll=-motion.roll*(first?.115:.074)*Math.cos(first?0:orbit)-shot.turn*.135;
 const zoomFactor=lens.zoomNow*(1+lens.lag)*(1+shot.zoom);
  let bodyLook=glance*2.35; if(swapStart>=0){let elapsed=now-swapStart;if(!swapApplied&&elapsed>=650){activeArmor=swapTo;armorUI();savePrefs();saveJ();swapApplied=true;}if(elapsed>=1650){swapStart=-1;$('armorFx').classList.remove('fire');$('armorStatus').textContent='Costume attivo: '+armorNames[activeArmor];}}if(!load9.waiting&&ac?.state==="running"&&master){master.gain.setTargetAtTime($('audioOn').checked?Number($('audioVol').value)/100:0,ac.currentTime,.12);try{feel200tick(now)}catch(e){console.warn('effetti',e)}if(now>nextBreath){sound('breath');nextBreath=now+12000+Math.random()*16000}if((moving&&!prevMoving||v>0)&&now-lastEffort>9000){sound('effort');lastEffort=now}}prevMoving=moving;const frame=C.Transforms.eastNorthUpToFixedFrame(p),camHeading=heading+orbit;
-const changing=motion.speed>.12||Math.abs(motion.spin)>.003||!!lens.pointer||Math.abs(lens.zoomNow-lens.zoom)>.002||Math.abs(camOrbit-orbitTarget)>.003||!!tourB;
+const changing=motion.speed>.12||Math.abs(motion.spin)>.003||Math.abs(lag223)>.003||!!lens.pointer||Math.abs(lens.zoomNow-lens.zoom)>.002||Math.abs(camOrbit-orbitTarget)>.003||!!tourB;
  if(changing)lastMoveB=now;
  tuneB(load9.waiting&&!load9.final||now-lastMoveB<450);
 const walkRadius=bound(Math.max(innerWidth,innerHeight)*.866/(Math.min(innerWidth*1.06,innerHeight*.91,520)*.26),4.3,18);
