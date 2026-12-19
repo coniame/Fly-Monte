@@ -1388,7 +1388,7 @@ body.waiting9.studying #studio{z-index:70}
    <div id="paper9"><p id="ghost9" aria-hidden="true">Super Josi è un gioco di pura fantasia, nato con affetto per Bacoli. Luoghi e spunti si ispirano alla realtà, ma personaggi, missioni e situazioni sono inventati per divertire. Il Sindaco vi compare come un supereroe, con stima e simpatia. Nessun riferimento vuole offendere o mettere in cattiva luce il Sindaco, i cittadini, gli esercenti, i parcheggiatori o chiunque viva e lavori a Bacoli: i comportamenti scorretti mostrati nelle missioni non si riferiscono a persone reali.</p><p id="type9" aria-hidden="true"></p><p class="sr9">Super Josi è un gioco di pura fantasia, nato con affetto per Bacoli. Luoghi e spunti si ispirano alla realtà, ma personaggi, missioni e situazioni sono inventati per divertire. Il Sindaco vi compare come un supereroe, con stima e simpatia. Nessun riferimento vuole offendere o mettere in cattiva luce il Sindaco, i cittadini, gli esercenti, i parcheggiatori o chiunque viva e lavori a Bacoli: i comportamenti scorretti mostrati nelle missioni non si riferiscono a persone reali.</p></div>
   </section>
   <div id="tileB"></div><div id="actions10"><div id="actions9" hidden><a style="color:#aff4e4" href="https://coniame.github.io/Fly-Monte/bacoli/offline/">Scenario offline</a> <button id="again9">Riprova</button><button id="base9" hidden>Usa mappa base</button><button id="studio9">Pilota 3D</button></div></div>
-  <div id="mark9">Bacoli　 ·　 250 m　 ·　 1.23.0-B prova</div>
+  <div id="mark9">Bacoli　 ·　 250 m　 ·　 1.24.0-B prova</div>
  </div>
 </div>
 <style>
@@ -6639,6 +6639,12 @@ class FlightDynamics{
      if(destination.holdH===undefined)destination.holdH=position.h;
      const dh=Math.max(destination.holdH,destination.floor??-1e9)-position.h;
      wu=this.hold190?0:dh>0?Math.min(60,Math.sqrt(60*dh),3*dh):Math.max(-18,dh*1.2);
+     // 1.24.0-B · con i tasti di quota Josi sale o scende e intanto continua verso la meta; al rilascio tiene la nuova quota
+     if(v&&!this.hold190){
+      const low=destination.floor!==undefined&&position.h<destination.floor;
+      if(!(v<0&&low))wu=v*(control.fast||boost?78:28);
+      destination.holdH=position.h
+     }
      if(d<4.5&&this.speed<1.6&&Math.abs(dh)<3){arrived=true;this.n=this.e=this.up=0;wn=we=wu=spin=0}
     }else{
      spin=r*1.3;
@@ -6891,10 +6897,10 @@ function createPilot(canvas){
     const endY=mid142.y-.332+.062*edge+.009*sin(u*22)+.004*cos(u*51);
     for(let j=0;j<=rows142;j++){
      const v=j/rows142,f=ramp(0,.47,v),wave=wind-5*v+.4*u;
-     const y=mix(ry,endY,v),drift=(.005+.019*flow)*sin(wave)-.069*tilt;
+     const y=mix(ry,endY,v),drift=(.007+.05*flow)*sin(wave)-.069*tilt;
      const x=mix(rx,mid142.x*(1-.66*v)+u*(.099-.017*v*v+.002*sin(wave)),f)+drift*v*v;
      const ridges=.0019*cos(47*u+.6*sin(wave))+.0012*sin(83*u+v*5);
-     const cloth=clothZ(x,y)-.005-ridges-.009*flow*v*v;
+     const cloth=clothZ(x,y)-.005-ridges-.035*flow*v*v;
      let z=mix(rz,cloth,ramp(0,.145,ry-y));
      if(y<.44)z=Math.min(z,cloth);
      v142.set(x,y,z).applyMatrix4(toHead);
@@ -6903,7 +6909,7 @@ function createPilot(canvas){
    }
    arr.needsUpdate=true;veil142.computeVertexNormals()
   }
-  let gust=0,tilt=0;
+  let gust=0,tilt=0,phase224=0;
   const toCape=new T.Matrix4(),toHead=new T.Matrix4(),anchor=new T.Vector3(),tip=new T.Vector3();
   // Interpolate the actual deforming cape mesh, in mantle space.
   function clothZ(x,y){
@@ -6921,7 +6927,8 @@ function createPilot(canvas){
    const air=waiting?.09:clamp(.84*fly+.09*hot+.07*speed);
    const response=instant?1:1-Math.exp(-7*Math.min(dt,.1));
    gust+=(air-gust)*response;tilt+=(roll-tilt)*response;
-   const flow=waiting?.065:.88*fly+.12*gust,wind=t*(2.5)+.46*sin(t*1.6);
+   const flow=waiting?.065:.88*fly+.12*gust;
+   phase224+=Math.min(dt,.1)*(2.5+3.4*gust);const wind=phase224+.46*sin(t*1.6);
    head.updateWorldMatrix(true,false);mantle.updateWorldMatrix(true,false);
    toCape.copy(mantle.matrixWorld).invert().multiply(head.matrixWorld);
    toHead.copy(toCape).invert();
@@ -6934,11 +6941,11 @@ function createPilot(canvas){
     const step=length/(R-9),spread=sa*(.015+.52*sweep);
     for(let j=10;j<=R;j++){
      const v=(j-9)/(R-9),wave=wind-5*v+offset+a*.55;
-     const drift=(.006+.021*flow)*sin(wave)-.069*tilt;
+     const drift=(.008+.06*flow)*sin(wave)+.022*flow*sin(.5*wave+phi*2.3)-.069*tilt;
      const tx=anchor.x+spread*(1-Math.exp(-4*v))+v*v*drift+.003*v*sin(14*v+phi-t*2);
      const ty=y-step,back=clothZ(tx,ty)-.001-width-.002*(1+sin(phi));
      const bend=Math.max(ramp(0,.145,anchor.y-ty),1-ramp(.413,.49,ty));
-     const tz=mix(anchor.z-.025*sign*sa*v,back,bend)-flow*v*v*(.013+.011*sin(wave));
+     const tz=mix(anchor.z-.025*sign*sa*v,back,bend)-flow*v*v*(.05+.03*sin(1.3*wave+phi));
      const dx=tx-x,dz=tz-z,scale=step/Math.hypot(dx,step,dz);
      x+=dx*scale;y-=step*scale;z+=dz*scale;
      tip.set(x,y,z).applyMatrix4(toHead);
@@ -8155,7 +8162,7 @@ function breeze12(speed){
  }
  quiet12.muted=false;const at=ac.currentTime;
  wind12.filter.frequency.setTargetAtTime((240+1010*rainAmount142)+speed*1250+motion.hot*650,at,.13);
- wind12.gain.gain.setTargetAtTime($('audioOn').checked?(.15*rainAmount142)+speed*(.27+.12*motion.hot+.09*Math.abs(motion.roll)+.07*motion.brake):0,at,.13)
+ wind12.gain.gain.setTargetAtTime($('audioOn').checked?(.15*rainAmount142)+speed*speed*(.05+.09*motion.hot+.03*Math.abs(motion.roll)):0,at,.13)
 }
 // Keep every contour clockwise in canvas coordinates for nonzero filling.
 function solidCape122(g,vertices){
@@ -8177,8 +8184,9 @@ function solidCape122(g,vertices){
  g.moveTo(...contour[0]);for(let i=1;i<contour.length;i++)g.lineTo(...contour[i]);g.closePath()
 }
 // Frame the physical contact below the pilot, using the vertical field of view.
+const SR12=.28,SF12=.2;
 function chase141(gap,azimuth,pitch,base,aspect){
- const along=.205*Math.sin(azimuth)+.113*Math.cos(azimuth);
+ const along=SF12;
  const down=Math.atan2(1,along),len=gap*Math.hypot(1,along);
  const half=Math.tan(Math.PI/6)/Math.max(1,aspect);
  const margin=Math.atan(.62*half);
@@ -8200,6 +8208,8 @@ function shadow12(g,now){
  if(!$('shade12').checked){shadowState='Ombra disattivata';return}
  if(h>500){shadowState='Scendi con Ctrl';return}
  const google=load9.source==='google';
+ // 1.24.0-B · l'ombra cade di lato rispetto alla telecamera, così Josi non la copre mai
+ const ch12=viewer.camera.heading,SX12=SR12*Math.cos(ch12)+SF12*Math.sin(ch12),SY12=-SR12*Math.sin(ch12)+SF12*Math.cos(ch12);
  const east=111320*Math.cos(lat*Math.PI/180),north=111150;
  if(mode130==='walk'){ground12=floor130;lastGround12=-1e4}
  else if(!google){ground12=0;lastGround12=-1e4}
@@ -8207,20 +8217,20 @@ function shadow12(g,now){
   lastGround12=now;
   const prior=Number.isFinite(ground12)?bound(h-ground12,0,350):0;
   let height;
-  try{height=tiles[0]?.getHeight?.(C.Cartographic.fromDegrees(lon+.205*prior/east,lat+.113*prior/north),scene)}catch{}
+  try{height=tiles[0]?.getHeight?.(C.Cartographic.fromDegrees(lon+SX12*prior/east,lat+SY12*prior/north),scene)}catch{}
   if(!Number.isFinite(height))try{height=contact123()}catch{}
   if(!Number.isFinite(height)&&scene.sampleHeightSupported){
-   try{height=scene.sampleHeight(C.Cartographic.fromDegrees(lon+.205*prior/east,lat+.113*prior/north),undefined,.5)}catch{}
+   try{height=scene.sampleHeight(C.Cartographic.fromDegrees(lon+SX12*prior/east,lat+SY12*prior/north),undefined,.5)}catch{}
   }
   if(!Number.isFinite(height)&&scene.pickPositionSupported){
    try{
-    const probe=scene.cartesianToCanvasCoordinates(C.Cartesian3.fromDegrees(lon+.205*prior/east,lat+.113*prior/north,h-prior));
+    const probe=scene.cartesianToCanvasCoordinates(C.Cartesian3.fromDegrees(lon+SX12*prior/east,lat+SY12*prior/north,h-prior));
     if(probe&&probe.x>=0&&probe.y>=0&&probe.x<viewer.canvas.clientWidth&&probe.y<viewer.canvas.clientHeight){
      const hit=scene.pickPosition(probe);
      if(hit){
       const fix=C.Cartographic.fromCartesian(hit),dz=h-fix.height;
-      const dx=(C.Math.toDegrees(fix.longitude)-lon)*east-.205*dz;
-      const dy=(C.Math.toDegrees(fix.latitude)-lat)*north-.113*dz;
+      const dx=(C.Math.toDegrees(fix.longitude)-lon)*east-SX12*dz;
+      const dy=(C.Math.toDegrees(fix.latitude)-lat)*north-SY12*dz;
       if(dz>0&&Math.hypot(dx,dy)<Math.max(1.5,dz*.26))height=fix.height
      }
     }
@@ -8234,7 +8244,7 @@ function shadow12(g,now){
  const gap=h-ground12;
  if(gap<.15){shadowState='Sali con Spazio';return}
  if(gap>350){shadowState='Scendi con Ctrl';return}
- const x=lon+.205*gap/east,y=lat+.113*gap/north;
+ const x=lon+SX12*gap/east,y=lat+SY12*gap/north;
  if(!landAt(x,y)){shadowState='Acqua o zona non coperta';return}
  shadowState='Ombra fuori campo';
  const proj=(x,y)=>scene.cartesianToCanvasCoordinates(C.Cartesian3.fromDegrees(x,y,ground12+.06));
@@ -8243,15 +8253,15 @@ function shadow12(g,now){
  const e=proj(x+1/east,y),n=proj(x,y+1/north);
  if(!e||!n)return;
  const metric=Math.max(Math.hypot(e.x-o.x,e.y-o.y),Math.hypot(n.x-o.x,n.y-o.y));
- const px=Math.min(260,Math.max(27,metric*(1.32-.32*near130)));
+ const px=Math.min(420,Math.max(40,metric*(2.3-.5*near130)));
  const scale=px/Math.max(.01,metric);
  if(!Number.isFinite(px)||metric<.01)return;
  e.x=o.x+(e.x-o.x)*scale;e.y=o.y+(e.y-o.y)*scale;
  n.x=o.x+(n.x-o.x)*scale;n.y=o.y+(n.y-o.y)*scale;
- if(px<.9||px>260)return;
+ if(px<.9||px>420)return;
  const c=Math.cos(heading),s=Math.sin(heading);
  const points=pilot.joints().map(p=>{
-  const u=-p.x*c+p.z*s+.205*p.y,v=p.x*s+p.z*c+.113*p.y;
+  const u=-p.x*c+p.z*s+SX12*p.y,v=p.x*s+p.z*c+SY12*p.y;
   return [o.x+u*(e.x-o.x)+v*(n.x-o.x),o.y+u*(e.y-o.y)+v*(n.y-o.y)]
  });
  g.save();g.fillStyle=g.strokeStyle='#101523';g.lineCap=g.lineJoin='round';
@@ -8263,12 +8273,12 @@ function shadow12(g,now){
 
  const hem=(j,sign)=>[points[j][0]+sign*.24*(c*(e.x-o.x)-s*(n.x-o.x)),points[j][1]+sign*.24*(c*(e.y-o.y)-s*(n.y-o.y))];
  solidCape122(g,[points[1],points[2],points[3],points[9],points[6],points[12],points[7],points[13],points[8],points[14],hem(14,-1),hem(8,1)]);
- g.globalAlpha=.80*(1-.30*ramp(45,350,gap))*(1-.28*mood140.z-.16*mood140.x);g.filter='blur('+Math.min(2,.25+px*.014)+'px)';g.fill();g.restore();
+ g.globalAlpha=.80*(1-.30*ramp(45,350,gap))*(1-.28*mood140.z-.16*mood140.x);g.filter='blur('+Math.min(16,2+px*.05)+'px)';g.fill();g.restore();
  if(o.x>=0&&o.x<innerWidth&&o.y>=0&&o.y<innerHeight)shadowState=Math.max(1,Math.round(gap))+' m dal suolo'
 }
 function paint12(now,dt,orbit){
  const speed=ramp(3,72,motion.speed),power=ramp(12,65,motion.speed);
- if($('wind122').checked&&$('audioOn').checked){try{breeze12(speed)}catch{}}
+ if($('wind122').checked&&$('audioOn').checked){try{breeze12(verticalJ||first?0:ramp(60,190,motion.speed))}catch{}}
  else if(wind12&&!quiet12.muted){wind12.gain.gain.setTargetAtTime(0,ac.currentTime,.08);quiet12.muted=true}
  const jetsOn=$('jet122').checked&&!first&&pilot,linesOn=$('cinema12').checked;
  const raining140=rainAmount142>.002;
@@ -10907,6 +10917,7 @@ const places222=[
 ];
 const COUNT222=6,NEAR222=50,LON220=111320*Math.cos(40.795*Math.PI/180);
 let rings220=null,cam223=NaN;
+if(location.hash==='#dbg224')window.__x={begin220:(...a)=>begin220(...a),get R(){return rings220},get target(){return target},get pos(){return {lat,lon,h}},get motion(){return motion}};//DBG224
 function sea220(){return load9.source==='base'?0:47}
 function flat222(a,b){return Math.hypot((a.lat-b.lat)*111320,(a.lon-b.lon)*LON220)}
 function begin220(atHome){
@@ -11353,7 +11364,7 @@ function mix172(now,gull,sea){
   const [x,y,z]=b.pos172,d=Math.hypot((x-lon)*84200,(y-lat)*111150,h-z);
   if(d<distance){distance=d;motor=b}
  }
- const wave=1-ramp(20,540,Math.hypot(shore172,h-sea)),engine=1-ramp(25,670,distance);
+ const wave=1-ramp(10,200,Math.hypot(shore172,h-sea)),engine=1-ramp(25,670,distance);
  if(!wave&&!engine&&gull>390){mute172();return}
  if(audio172?.ctx!==ac)mute172();
  const t=ac.currentTime;
@@ -11375,7 +11386,7 @@ function mix172(now,gull,sea){
   Object.assign(a,{surf,filter,pan,gullPan,motorGain,tones})
  }
  const a=audio172,swell=.5+.5*Math.sin(1.43*t+.55*Math.sin(.63*t));
- a.surf.gain.setTargetAtTime(wave*(.22+.61*swell),t,.3);
+ a.surf.gain.setTargetAtTime(wave*wave*(.04+.1*swell),t,.3);
  a.filter.frequency.setTargetAtTime(480+1250*swell,t,.22);
  a.motorGain.gain.setTargetAtTime(.32*engine*engine,t,.18);
  if(motor){
@@ -11623,7 +11634,7 @@ const inputs={
  boost:!!(key('ShiftLeft')||key('ShiftRight')),brake:!!key('KeyF')
 };
 steer182(inputs);
-if(target&&(inputs.f||inputs.s||inputs.r||inputs.v||inputs.brake||motion.hard))stopNav('Pilota automatico disattivato. Controllo manuale.');
+if(target&&(inputs.f||inputs.s||inputs.r||inputs.brake||motion.hard))stopNav('Pilota automatico disattivato. Controllo manuale.');
 if(tourB&&(inputs.f||inputs.s||inputs.r||inputs.v||inputs.brake||motion.hard))stopNav('Volo manuale');
 const locationNow={lat,lon,h};
 const handled130=stepGround130(dt,inputs,locationNow,now,lockedJ);
