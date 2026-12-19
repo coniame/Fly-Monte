@@ -8211,10 +8211,19 @@ function contact123(){
 // 1.25.0-B · altezze reali (strada, tetti) sotto l'ombra: una griglia 5x5 aggiornata un po' per volta
 const grid225=[];let gridAt225=0;
 function feed225(x,y,R,east,north){
- for(let k=0;k<3;k++){
+ // legge la profondità già disegnata sullo schermo: costa poco, 2 punti per fotogramma
+ if(!scene.pickPositionSupported)return;
+ for(let k=0;k<2;k++){
   const i=gridAt225++%25,gx=x+(i%5-2)*R/2/east,gy=y+((i/5|0)-2)*R/2/north;
-  let H;try{H=tiles[0]?.getHeight?.(C.Cartographic.fromDegrees(gx,gy),scene)}catch{}
-  grid225[i]={x:gx,y:gy,H:Number.isFinite(H)&&H<h-1?H:undefined}
+  let H,px=gx,py=gy;
+  try{
+   const q=scene.cartesianToCanvasCoordinates(C.Cartesian3.fromDegrees(gx,gy,ground12));
+   if(q&&q.x>=0&&q.y>=0&&q.x<viewer.canvas.clientWidth&&q.y<viewer.canvas.clientHeight){
+    const w=scene.pickPosition(q);
+    if(w){const f=C.Cartographic.fromCartesian(w);H=f.height;px=C.Math.toDegrees(f.longitude);py=C.Math.toDegrees(f.latitude)}
+   }
+  }catch{}
+  grid225[i]={x:px,y:py,H:Number.isFinite(H)&&H<h-1?H:undefined}
  }
 }
 function look225(x,y,R,east,north,base){
