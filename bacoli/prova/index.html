@@ -1388,7 +1388,7 @@ body.waiting9.studying #studio{z-index:70}
    <div id="paper9"><p id="ghost9" aria-hidden="true">Super Josi è un gioco di fantasia, nato con affetto per Bacoli. Il Sindaco vi compare come supereroe, con stima e simpatia. Personaggi e situazioni delle missioni sono inventati e non si riferiscono a persone reali.</p><p id="type9" aria-hidden="true"></p><p class="sr9">Super Josi è un gioco di fantasia, nato con affetto per Bacoli. Il Sindaco vi compare come supereroe, con stima e simpatia. Personaggi e situazioni delle missioni sono inventati e non si riferiscono a persone reali.</p></div>
   </section>
   <div id="tileB"></div><div id="actions10"><div id="actions9" hidden><a style="color:#aff4e4" href="https://coniame.github.io/Fly-Monte/bacoli/offline/">Scenario offline</a> <button id="again9">Riprova</button><button id="base9" hidden>Usa mappa base</button><button id="studio9">Pilota 3D</button></div></div>
-  <div id="mark9">Bacoli　 ·　 250 m　 ·　 1.28.1-B prova</div>
+  <div id="mark9">Bacoli　 ·　 250 m　 ·　 1.28.2-B prova</div>
  </div>
 </div>
 <style>
@@ -8585,14 +8585,8 @@ function tick200(){
 setInterval(()=>{try{tick200()}catch(e){console.warn('musica',e)}},60);
 
 // ---- Effetti di volo: mantello, Turbo, decollo e atterraggio ----
-var feel200={ctx:null,hot:0,phase:'',cape:null,turboAt:0};
-function cape200(){
- const src=ac.createBufferSource(),bp=ac.createBiquadFilter(),am=ac.createGain(),g=ac.createGain(),lfo=ac.createOscillator(),depth=ac.createGain();
- src.buffer=mix200.noise;src.loop=true;bp.type='bandpass';bp.frequency.value=800;bp.Q.value=.9;
- am.gain.value=.55;depth.gain.value=.45;lfo.frequency.value=6;lfo.connect(depth);depth.connect(am.gain);
- g.gain.value=0;src.connect(bp);bp.connect(am);am.connect(g);g.connect(mix200.sfx);src.start();lfo.start();
- return {g,bp,lfo}
-}
+// 1.28.2-B · Il vecchio fruscio sintetico del mantello è stato tolto: al suo posto suona «Volo Mantello» (mantle228tick).
+var feel200={ctx:null,hot:0,phase:'',turboAt:0};
 function sweep200(t,from,to,dur,peak,q=1.2){
  const v=.92+Math.random()*.16,src=ac.createBufferSource(),f=ac.createBiquadFilter(),g=ac.createGain();
  src.buffer=mix200.noise;src.loop=true;f.type='bandpass';f.Q.value=q;
@@ -8620,12 +8614,8 @@ function whoosh200(kind){
 function feel200tick(now){
  if(!ready200())return;
  const f=feel200,t=ac.currentTime;
- if(f.ctx!==ac){f.ctx=ac;f.cape=cape200();f.phase=motion.phase;f.hot=motion.hot}
- const s=ramp(3,72,motion.speed),walking=$('land130').textContent.startsWith('Decolla');
- const want=walking||!$('audioOn').checked?0:.018+.13*Math.pow(s,1.4)+.06*motion.hot;
- f.cape.g.gain.setTargetAtTime(want,t,.18);
- f.cape.lfo.frequency.setTargetAtTime(4.5+12*s+6*motion.hot,t,.25);
- f.cape.bp.frequency.setTargetAtTime(520+1500*s+500*motion.hot,t,.25);
+ if(f.ctx!==ac){f.ctx=ac;f.phase=motion.phase;f.hot=motion.hot}
+ const walking=$('land130').textContent.startsWith('Decolla');
  if(motion.hot>.42&&f.hot<=.42&&now-f.turboAt>1200){whoosh200('turbo');f.turboAt=now}
  f.hot=motion.hot;
  const ph=motion.phase;
@@ -8636,7 +8626,6 @@ function feel200tick(now){
   f.phase=ph
  }
 }
-document.addEventListener('visibilitychange',()=>{if(document.hidden&&feel200.cape&&feel200.ctx===ac)feel200.cape.g.gain.setTargetAtTime(0,ac.currentTime,.05)});
 for(const [id,k] of [['vol200m','music'],['vol200a','amb'],['vol200s','sfx']]){
  const el=$(id);if(!el)continue;el.value=mix200.vol[k];
  el.addEventListener('input',()=>setVol200(k,el.value))
@@ -9947,9 +9936,39 @@ function play228(k,vol=1,opt={}){
  });
  return true
 }
-// Volo col mantello: parte dal primo colpo forte del file (2,45 s) e continua finché Josi non arriva.
-const volo228=()=>play228('volo',1.5,{from:2.45,loop:true,max:60});
+// 1.28.2-B · «Volo Mantello» prende il posto del vecchio fruscio sintetico: gira in loop finché Josi è in aria
+// (anche nel volo a mano), più piano quando va lenta e più forte quando va veloce; tace quando cammina.
+// Ogni volta che riparte comincia dal primo colpo forte del file (2,45 s). Nei viaggi verso una meta resta pieno fino all'arrivo.
+const mantle228={ctx:null,h:null,trip:0,quiet:0};
+const volo228=()=>{mantle228.trip=performance.now()+60000};
+function mantle228tick(){
+ const m=mantle228,now=performance.now();
+ if(!ready200()){m.h=null;return}
+ if(m.ctx!==ac){m.ctx=ac;m.h=null}
+ if(m.trip&&now>m.trip)m.trip=0;
+ const walking=!!$('land130')?.textContent.startsWith('Decolla'),s=ramp(3,72,motion.speed);
+ let want=walking?0:.3+1.3*Math.pow(s,1.2)+.3*motion.hot;
+ if(m.trip)want=Math.max(want,1.5);
+ if(document.hidden||!$('audioOn').checked||load9.waiting)want=0;
+ const t=ac.currentTime;
+ if(!m.h){
+  if(want<=0)return;
+  const b=clip228.ctx===ac&&clip228.buf.volo;
+  if(!b){decode228('volo');return}
+  const src=ac.createBufferSource(),g=ac.createGain();
+  src.buffer=b;src.loop=true;src.loopStart=2.45;src.loopEnd=b.duration;
+  g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(want,t+.12);
+  src.connect(g);g.connect(sfxBus200());src.start(t,2.45);
+  m.h={src,g};m.quiet=0;return
+ }
+ m.h.g.gain.setTargetAtTime(want,t,.25);
+ if(want>0)m.quiet=0;
+ else if(!m.quiet)m.quiet=now;
+ else if(now-m.quiet>2000){const h=m.h;m.h=null;try{h.src.stop()}catch{}setTimeout(()=>{try{h.g.disconnect()}catch{}},100)}
+}
+setInterval(()=>{try{mantle228tick()}catch(e){console.warn('mantello',e)}},100);
 function stop228(k,fade=.6){
+ if(k==='volo'){mantle228.trip=0;return}
  if(clip228.want)clip228.want[k]=0;
  const h=clip228.live[k];if(!h||!ac)return;clip228.live[k]=null;
  const t=ac.currentTime;h.g.gain.cancelScheduledValues(t);h.g.gain.setValueAtTime(h.g.gain.value,t);h.g.gain.linearRampToValueAtTime(0,t+fade);
