@@ -6897,7 +6897,7 @@ function createPilot(canvas){
     const endY=mid142.y-.332+.062*edge+.009*sin(u*22)+.004*cos(u*51);
     for(let j=0;j<=rows142;j++){
      const v=j/rows142,f=ramp(0,.47,v),wave=wind-5*v+.4*u;
-     const y=mix(ry,endY,v),drift=(.007+.05*flow)*sin(wave)-.069*tilt;
+     const y=mix(ry,endY,v),drift=(.007+.05*flow+.026*breeze224)*sin(wave)-.069*tilt;
      const x=mix(rx,mid142.x*(1-.66*v)+u*(.099-.017*v*v+.002*sin(wave)),f)+drift*v*v;
      const ridges=.0019*cos(47*u+.6*sin(wave))+.0012*sin(83*u+v*5);
      const cloth=clothZ(x,y)-.005-ridges-.035*flow*v*v;
@@ -6909,7 +6909,7 @@ function createPilot(canvas){
    }
    arr.needsUpdate=true;veil142.computeVertexNormals()
   }
-  let gust=0,tilt=0,phase224=0;
+  let gust=0,tilt=0,phase224=0,breeze224=0;
   const toCape=new T.Matrix4(),toHead=new T.Matrix4(),anchor=new T.Vector3(),tip=new T.Vector3();
   // Interpolate the actual deforming cape mesh, in mantle space.
   function clothZ(x,y){
@@ -6927,7 +6927,7 @@ function createPilot(canvas){
    const air=waiting?.09:clamp(.84*fly+.09*hot+.07*speed);
    const response=instant?1:1-Math.exp(-7*Math.min(dt,.1));
    gust+=(air-gust)*response;tilt+=(roll-tilt)*response;
-   const flow=waiting?.065:.88*fly+.12*gust;
+   const flow=waiting?.065:.88*fly+.12*gust;breeze224=waiting?0:1-.7*clamp(fly);
    phase224+=Math.min(dt,.1)*(2.5+3.4*gust);const wind=phase224+.46*sin(t*1.6);
    head.updateWorldMatrix(true,false);mantle.updateWorldMatrix(true,false);
    toCape.copy(mantle.matrixWorld).invert().multiply(head.matrixWorld);
@@ -6941,11 +6941,11 @@ function createPilot(canvas){
     const step=length/(R-9),spread=sa*(.015+.52*sweep);
     for(let j=10;j<=R;j++){
      const v=(j-9)/(R-9),wave=wind-5*v+offset+a*.55;
-     const drift=(.008+.06*flow)*sin(wave)+.022*flow*sin(.5*wave+phi*2.3)-.069*tilt;
+     const drift=(.008+.06*flow)*sin(wave)+(.022*flow+breeze224*.032)*sin(.5*wave+phi*2.3)-.069*tilt;
      const tx=anchor.x+spread*(1-Math.exp(-4*v))+v*v*drift+.003*v*sin(14*v+phi-t*2);
      const ty=y-step,back=clothZ(tx,ty)-.001-width-.002*(1+sin(phi));
      const bend=Math.max(ramp(0,.145,anchor.y-ty),1-ramp(.413,.49,ty));
-     const tz=mix(anchor.z-.025*sign*sa*v,back,bend)-flow*v*v*(.05+.03*sin(1.3*wave+phi));
+     const tz=mix(anchor.z-.025*sign*sa*v,back,bend)-flow*v*v*(.05+.03*sin(1.3*wave+phi))-breeze224*v*v*(.024+.018*sin(.9*wave+phi));
      const dx=tx-x,dz=tz-z,scale=step/Math.hypot(dx,step,dz);
      x+=dx*scale;y-=step*scale;z+=dz*scale;
      tip.set(x,y,z).applyMatrix4(toHead);
