@@ -1388,7 +1388,7 @@ body.waiting9.studying #studio{z-index:70}
    <div id="paper9"><p id="ghost9" aria-hidden="true">Super Josi è un gioco di pura fantasia, nato con affetto per Bacoli. Luoghi e spunti si ispirano alla realtà, ma personaggi, missioni e situazioni sono inventati per divertire. Il Sindaco vi compare come un supereroe, con stima e simpatia. Nessun riferimento vuole offendere o mettere in cattiva luce il Sindaco, i cittadini, gli esercenti, i parcheggiatori o chiunque viva e lavori a Bacoli: i comportamenti scorretti mostrati nelle missioni non si riferiscono a persone reali.</p><p id="type9" aria-hidden="true"></p><p class="sr9">Super Josi è un gioco di pura fantasia, nato con affetto per Bacoli. Luoghi e spunti si ispirano alla realtà, ma personaggi, missioni e situazioni sono inventati per divertire. Il Sindaco vi compare come un supereroe, con stima e simpatia. Nessun riferimento vuole offendere o mettere in cattiva luce il Sindaco, i cittadini, gli esercenti, i parcheggiatori o chiunque viva e lavori a Bacoli: i comportamenti scorretti mostrati nelle missioni non si riferiscono a persone reali.</p></div>
   </section>
   <div id="tileB"></div><div id="actions10"><div id="actions9" hidden><a style="color:#aff4e4" href="https://coniame.github.io/Fly-Monte/bacoli/offline/">Scenario offline</a> <button id="again9">Riprova</button><button id="base9" hidden>Usa mappa base</button><button id="studio9">Pilota 3D</button></div></div>
-  <div id="mark9">Bacoli　 ·　 250 m　 ·　 1.24.0-B prova</div>
+  <div id="mark9">Bacoli　 ·　 250 m　 ·　 1.25.0-B prova</div>
  </div>
 </div>
 <style>
@@ -6897,10 +6897,10 @@ function createPilot(canvas){
     const endY=mid142.y-.332+.062*edge+.009*sin(u*22)+.004*cos(u*51);
     for(let j=0;j<=rows142;j++){
      const v=j/rows142,f=ramp(0,.47,v),wave=wind-5*v+.4*u;
-     const y=mix(ry,endY,v),drift=(.007+.05*flow+.026*breeze224)*sin(wave)-.069*tilt;
+     const y=mix(ry,endY,v),drift=(.007+.05*flow+.026*breeze224)*sin(wave)-.069*tilt+.16*blow225*(1+.15*sin(wave));
      const x=mix(rx,mid142.x*(1-.66*v)+u*(.099-.017*v*v+.002*sin(wave)),f)+drift*v*v;
      const ridges=.0019*cos(47*u+.6*sin(wave))+.0012*sin(83*u+v*5);
-     const cloth=clothZ(x,y)-.005-ridges-.035*flow*v*v;
+     const cloth=clothZ(x,y)-.005-ridges-.035*flow*v*v-.03*Math.abs(blow225)*v*v;
      let z=mix(rz,cloth,ramp(0,.145,ry-y));
      if(y<.44)z=Math.min(z,cloth);
      v142.set(x,y,z).applyMatrix4(toHead);
@@ -6909,7 +6909,7 @@ function createPilot(canvas){
    }
    arr.needsUpdate=true;veil142.computeVertexNormals()
   }
-  let gust=0,tilt=0,phase224=0,breeze224=0;
+  let gust=0,tilt=0,phase224=0,breeze224=0,blow225=0,blowT225=9,blowSide225=1,blowNext225=3+Math.random()*4;
   const toCape=new T.Matrix4(),toHead=new T.Matrix4(),anchor=new T.Vector3(),tip=new T.Vector3();
   // Interpolate the actual deforming cape mesh, in mantle space.
   function clothZ(x,y){
@@ -6928,6 +6928,11 @@ function createPilot(canvas){
    const response=instant?1:1-Math.exp(-7*Math.min(dt,.1));
    gust+=(air-gust)*response;tilt+=(roll-tilt)*response;
    const flow=waiting?.065:.88*fly+.12*gust;breeze224=waiting?0:1-.7*clamp(fly);
+   // 1.25.0-B · ogni tanto un soffio improvviso butta tutti i capelli a destra o a sinistra
+   {const d=Math.min(dt,.1);blowNext225-=d;blowT225+=d;
+    if(blowNext225<=0){blowNext225=6+Math.random()*8;blowT225=0;blowSide225=Math.random()<.5?-1:1}
+    const k=blowT225,env=k<.18?ramp(0,.18,k):k<.75?1:1-ramp(.75,1.7,k);
+    blow225=blowSide225*env*env*(3-2*env)*(1+.12*sin(t*19))}
    phase224+=Math.min(dt,.1)*(2.5+3.4*gust);const wind=phase224+.46*sin(t*1.6);
    head.updateWorldMatrix(true,false);mantle.updateWorldMatrix(true,false);
    toCape.copy(mantle.matrixWorld).invert().multiply(head.matrixWorld);
@@ -6941,11 +6946,11 @@ function createPilot(canvas){
     const step=length/(R-9),spread=sa*(.015+.52*sweep);
     for(let j=10;j<=R;j++){
      const v=(j-9)/(R-9),wave=wind-5*v+offset+a*.55;
-     const drift=(.008+.06*flow)*sin(wave)+(.022*flow+breeze224*.032)*sin(.5*wave+phi*2.3)-.069*tilt;
+     const drift=(.008+.06*flow)*sin(wave)+(.022*flow+breeze224*.032)*sin(.5*wave+phi*2.3)-.069*tilt+blow225*(.2+.04*sin(wave+phi*3));
      const tx=anchor.x+spread*(1-Math.exp(-4*v))+v*v*drift+.003*v*sin(14*v+phi-t*2);
      const ty=y-step,back=clothZ(tx,ty)-.001-width-.002*(1+sin(phi));
      const bend=Math.max(ramp(0,.145,anchor.y-ty),1-ramp(.413,.49,ty));
-     const tz=mix(anchor.z-.025*sign*sa*v,back,bend)-flow*v*v*(.05+.03*sin(1.3*wave+phi))-breeze224*v*v*(.024+.018*sin(.9*wave+phi));
+     const tz=mix(anchor.z-.025*sign*sa*v,back,bend)-flow*v*v*(.05+.03*sin(1.3*wave+phi))-breeze224*v*v*(.024+.018*sin(.9*wave+phi))-Math.abs(blow225)*v*v*(.045+.02*sin(2*wave+phi));
      const dx=tx-x,dz=tz-z,scale=step/Math.hypot(dx,step,dz);
      x+=dx*scale;y-=step*scale;z+=dz*scale;
      tip.set(x,y,z).applyMatrix4(toHead);
@@ -8203,6 +8208,20 @@ function contact123(){
  const pos=C.Cartographic.fromCartesian(hit.position);
  if(pos&&pos.height<h&&pos.height> -80)return pos.height
 }
+// 1.25.0-B · altezze reali (strada, tetti) sotto l'ombra: una griglia 5x5 aggiornata un po' per volta
+const grid225=[];let gridAt225=0;
+function feed225(x,y,R,east,north){
+ for(let k=0;k<3;k++){
+  const i=gridAt225++%25,gx=x+(i%5-2)*R/2/east,gy=y+((i/5|0)-2)*R/2/north;
+  let H;try{H=tiles[0]?.getHeight?.(C.Cartographic.fromDegrees(gx,gy),scene)}catch{}
+  grid225[i]={x:gx,y:gy,H:Number.isFinite(H)&&H<h-1?H:undefined}
+ }
+}
+function look225(x,y,R,east,north,base){
+ let best=base,d0=(R*.4)**2;
+ for(const q of grid225){if(!q||!Number.isFinite(q.H))continue;const d=((q.x-x)*east)**2+((q.y-y)*north)**2;if(d<d0){d0=d;best=q.H}}
+ return Math.abs(best-base)>40?base:best
+}
 function shadow12(g,now){
  if(!pilot||tourB){shadowState='In attesa';return}
  if(!$('shade12').checked){shadowState='Ombra disattivata';return}
@@ -8253,27 +8272,37 @@ function shadow12(g,now){
  const e=proj(x+1/east,y),n=proj(x,y+1/north);
  if(!e||!n)return;
  const metric=Math.max(Math.hypot(e.x-o.x,e.y-o.y),Math.hypot(n.x-o.x,n.y-o.y));
- const px=Math.min(420,Math.max(40,metric*(2.3-.5*near130)));
+ // 1.25.0-B · più Josi è alto, più l'ombra è piccola; più è basso, più è grande
+ const px=Math.min(420,Math.max(22,metric*(3-1.75*ramp(8,320,gap))*(1-.2*near130)));
  const scale=px/Math.max(.01,metric);
  if(!Number.isFinite(px)||metric<.01)return;
  e.x=o.x+(e.x-o.x)*scale;e.y=o.y+(e.y-o.y)*scale;
  n.x=o.x+(n.x-o.x)*scale;n.y=o.y+(n.y-o.y)*scale;
  if(px<.9||px>420)return;
  const c=Math.cos(heading),s=Math.sin(heading);
+ const sm=scale,R225=1.6*sm,steps=google&&mode130!=='walk'&&sm<40,lv=[];
+ if(steps)feed225(x,y,R225,east,north);
  const points=pilot.joints().map(p=>{
   const u=-p.x*c+p.z*s+SX12*p.y,v=p.x*s+p.z*c+SY12*p.y;
-  return [o.x+u*(e.x-o.x)+v*(n.x-o.x),o.y+u*(e.y-o.y)+v*(n.y-o.y)]
+  const flat=[o.x+u*(e.x-o.x)+v*(n.x-o.x),o.y+u*(e.y-o.y)+v*(n.y-o.y)];
+  if(!steps){lv.push(ground12);return flat}
+  const gx=x+u*sm/east,gy=y+v*sm/north,H=look225(gx,gy,R225,east,north,ground12),d=H-ground12;
+  lv.push(H);if(Math.abs(d)<.5)return flat;
+  // su un tetto l'ombra cade più vicino a Josi: il pezzo si stacca da quello sulla strada
+  const q=scene.cartesianToCanvasCoordinates(C.Cartesian3.fromDegrees(gx-SX12*d/east,gy-SY12*d/north,H+.06));
+  return q?[q.x,q.y]:flat
  });
  g.save();g.fillStyle=g.strokeStyle='#101523';g.lineCap=g.lineJoin='round';
  g.beginPath();
  for(const [a,b,r] of [[0,1,.107],[1,2,.155],[1,3,.093],[1,9,.093],[2,6,.092],[2,12,.092],[3,4,.063],[4,5,.05],[9,10,.063],[10,11,.05],[6,7,.082],[7,8,.06],[12,13,.082],[13,14,.06]]){
   const [x,y]=points[a],[u,v]=points[b],w=r*px,t=Math.atan2(v-y,u-x);
+  if(Math.abs(lv[a]-lv[b])>1.2){g.moveTo(x+w,y);g.arc(x,y,w,0,Math.PI*2);g.moveTo(u+w,v);g.arc(u,v,w,0,Math.PI*2);continue}
   g.moveTo(x+w*Math.sin(t),y-w*Math.cos(t));g.arc(u,v,w,t-Math.PI/2,t+Math.PI/2);g.arc(x,y,w,t+Math.PI/2,t+Math.PI*1.5);g.closePath()
  }
 
  const hem=(j,sign)=>[points[j][0]+sign*.24*(c*(e.x-o.x)-s*(n.x-o.x)),points[j][1]+sign*.24*(c*(e.y-o.y)-s*(n.y-o.y))];
  solidCape122(g,[points[1],points[2],points[3],points[9],points[6],points[12],points[7],points[13],points[8],points[14],hem(14,-1),hem(8,1)]);
- g.globalAlpha=.80*(1-.30*ramp(45,350,gap))*(1-.28*mood140.z-.16*mood140.x);g.filter='blur('+Math.min(16,2+px*.05)+'px)';g.fill();g.restore();
+ g.globalAlpha=.6*(1-.4*ramp(45,350,gap))*(1-.28*mood140.z-.16*mood140.x);g.filter='blur('+Math.min(12,2+px*.04)+'px)';g.fill();g.restore();
  if(o.x>=0&&o.x<innerWidth&&o.y>=0&&o.y<innerHeight)shadowState=Math.max(1,Math.round(gap))+' m dal suolo'
 }
 function paint12(now,dt,orbit){
