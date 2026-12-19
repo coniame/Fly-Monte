@@ -1382,7 +1382,7 @@ body.waiting9.studying #studio{z-index:70}
 @keyframes lab191{to{background-position:-250% 0}}@keyframes dot191{50%{opacity:.35;transform:scale(.7)}}
 @media(prefers-reduced-motion:reduce){#lab191,#lab191 b{animation:none}}
 </style>
-<div id="lab191" aria-label="Versione di laboratorio"><b></b>laboratorio 2026-12-19</div>
+<div id="lab191" aria-label="Versione di laboratorio"><b></b>laboratorio 2026-12-19 · game design</div>
 <div id="boarding" aria-label="Caricamento del volo">
  <div id="launch10">
   <div id="title9"><small>Bacoli</small><strong>Super Josi</strong></div>
@@ -1393,7 +1393,7 @@ body.waiting9.studying #studio{z-index:70}
    <div id="paper9"><p id="ghost9" aria-hidden="true">Super Josi è un gioco di pura fantasia, nato con affetto per Bacoli. Luoghi e spunti si ispirano alla realtà, ma personaggi, missioni e situazioni sono inventati per divertire. Il Sindaco vi compare come un supereroe, con stima e simpatia. Nessun riferimento vuole offendere o mettere in cattiva luce il Sindaco, i cittadini, gli esercenti, i parcheggiatori o chiunque viva e lavori a Bacoli: i comportamenti scorretti mostrati nelle missioni non si riferiscono a persone reali.</p><p id="type9" aria-hidden="true"></p><p class="sr9">Super Josi è un gioco di pura fantasia, nato con affetto per Bacoli. Luoghi e spunti si ispirano alla realtà, ma personaggi, missioni e situazioni sono inventati per divertire. Il Sindaco vi compare come un supereroe, con stima e simpatia. Nessun riferimento vuole offendere o mettere in cattiva luce il Sindaco, i cittadini, gli esercenti, i parcheggiatori o chiunque viva e lavori a Bacoli: i comportamenti scorretti mostrati nelle missioni non si riferiscono a persone reali.</p></div>
   </section>
   <div id="tileB"></div><div id="actions10"><div id="actions9" hidden><a style="color:#aff4e4" href="https://coniame.github.io/Fly-Monte/bacoli/offline/">Scenario offline</a> <button id="again9">Riprova</button><button id="base9" hidden>Usa mappa base</button><button id="studio9">Pilota 3D</button></div></div>
-  <div id="mark9">Bacoli　 ·　 250 m　 ·　 1.27.0-B laboratorio 2026-12-19</div>
+  <div id="mark9">Bacoli　 ·　 250 m　 ·　 1.27.0-B laboratorio 2026-12-19 · game design</div>
  </div>
 </div>
 <style>
@@ -9672,7 +9672,8 @@ function show160(view,it,entrance=false){
  btn(nav,'Carriera',()=>show160('career'),view==='career'?'primary160':'');
  btn(nav,'Archivio',()=>show160('archive'),view==='archive'?'primary160':'');
  if(live160)btn(nav,'Sala',()=>leaveDesk160(true));
- if(live160?.id===2)btn(nav,'Rigioca',()=>{const home=live160.home;leaveDesk160(true);begin150(2,home)});
+ // laboratorio 2026-12-19 · game design: «Rigioca» per tutte le missioni civiche (prima solo la 3); se è fallita è il tasto principale.
+ if(live160&&live160.id>=0&&live160.id<4){const won=!!live160.issue160?.ok;btn(nav,won?'Rigioca':'Riprova subito',()=>{const id=live160.id,home=live160.home;leaveDesk160(true);begin150(id,home)},won?'':'primary160')}
  if(live160?.id===4)btn(nav,'Rigioca',()=>{leaveDesk160();begin220(false)});
  btn(nav,live160&&!live160.home?'Volo libero':'Chiudi',()=>leaveDesk160(),live160?'primary160':'');
  if(warning160)el('small',desk160,warning160,'warn160');
@@ -10447,7 +10448,7 @@ function parking155(j){
  walk155(j,Math.min(j.t,j.duration));
  if(j.t<j.duration)return;
  stop153(j);j.phase='pick155';j.t=0;
- say150('Una sola risposta','Chi ha preso la banconota? Clicca sul numero oppure digitalo e premi Invio.',[],76);
+ say150('Una sola risposta','Chi ha preso la banconota? Tocca il suo numero (da tastiera: digitalo e premi Invio).',[],76);
  j.model.crew.forEach(({p},i)=>pin150(String(i+1),()=>[p.position.x,2,p.position.z],()=>reply155(i),'Persona '+(i+1)));
  ask151('Chi ha preso la banconota dal finestrino?')
 }
