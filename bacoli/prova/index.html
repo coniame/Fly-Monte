@@ -8876,15 +8876,16 @@ function tell130(msg){
  badgeB.textContent=msg;badgeB.hidden=false;clearTimeout(badgeTimerB);
  badgeTimerB=setTimeout(()=>badgeB.hidden=true,2300)
 }
+var skip130=[];
 function sample130(x,y){
  if(load9.source==='base')return 0;
  let z;
- try{if(scene.sampleHeightSupported)z=scene.sampleHeight(C.Cartographic.fromDegrees(x,y),undefined,.25)}catch{}
+ try{if(scene.sampleHeightSupported)z=scene.sampleHeight(C.Cartographic.fromDegrees(x,y),skip130?.length?skip130:undefined,.25)}catch{}
  if(!Number.isFinite(z)&&scene.pickFromRay){
   try{
    const origin=C.Cartesian3.fromDegrees(x,y,Math.max(h+25,350));
    const down=C.Cartesian3.negate(C.Ellipsoid.WGS84.geodeticSurfaceNormal(origin),new C.Cartesian3());
-   const hit=scene.pickFromRay(new C.Ray(origin,down),undefined,.25);
+   const hit=scene.pickFromRay(new C.Ray(origin,down),skip130?.length?skip130:undefined,.25);
    if(hit?.position)z=C.Cartographic.fromCartesian(hit.position).height
   }catch{}
  }
@@ -10902,7 +10903,7 @@ const places222=[
  ['🌿','PULIZIA DEL LAGO','Lago Miseno','Corri al Lago Miseno!','I volontari aspettano il sindaco per pulire insieme la riva.','#22e3a6',40.79343,14.07307,2],
  ['🏺','VISITA DEI TURISTI','Piscina Mirabilis','Corri alla Piscina Mirabilis!','I turisti vogliono il benvenuto del sindaco in persona.','#ffd166',40.79520,14.08028,22],
  ['🎻','CONCERTO','Casina Vanvitelliana','Corri alla Casina Vanvitelliana!','Il concerto non comincia finché non arriva il sindaco.','#ff9ff3',40.81971,14.05842,3],
- ['🏖️','SPIAGGIA LIBERA','Miliscola','Corri a Miliscola!','Si apre la spiaggia libera: serve il sindaco per tagliare il nastro.','#38d9ff',40.78815,14.07120,3]
+ ['🏖️','SPIAGGIA LIBERA','Miliscola','Corri a Miliscola!','Si apre la spiaggia libera: serve il sindaco per tagliare il nastro.','#38d9ff',40.78845,14.07120,3]
 ];
 const COUNT222=6,NEAR222=50,LON220=111320*Math.cos(40.795*Math.PI/180);
 let rings220=null,cam223=NaN;
@@ -10930,7 +10931,7 @@ function mark222(p){
  if(!Number.isFinite(p.z))p.z=p.g+sea220();
  const at=up=>new C.CallbackProperty(()=>C.Cartesian3.fromDegrees(p.lon,p.lat,p.z+up),false);
  const pulse=()=>.5+.5*Math.sin(performance.now()/260);
- const add=o=>{const e=viewer.entities.add(o);R.ent.push(e);return e};
+ const add=o=>{const e=viewer.entities.add(o);R.ent.push(e);skip130.push(e);return e};
  add({position:C.Cartesian3.fromDegrees(p.lon,p.lat),ellipse:{semiMajorAxis:NEAR222,semiMinorAxis:NEAR222,classificationType:C.ClassificationType.BOTH,
   material:new C.ColorMaterialProperty(new C.CallbackProperty(()=>col.withAlpha(.16+.1*pulse()),false))}});
  add({position:C.Cartesian3.fromDegrees(p.lon,p.lat),ellipse:{semiMajorAxis:NEAR222*.45,semiMinorAxis:NEAR222*.45,classificationType:C.ClassificationType.BOTH,
@@ -10941,18 +10942,27 @@ function mark222(p){
  add({position:at(160),cylinder:{length:320,topRadius:2,bottomRadius:9,
   material:new C.ColorMaterialProperty(new C.CallbackProperty(()=>col.withAlpha(.18+.12*pulse()),false)),outline:false}});
  // 1.23.0-B · nome in giallo-verde fosforescente, bordo nero e cartello scuro: si legge anche dall'alto
- const neonA=C.Color.fromCssColorString('#f2ff7a'),neonB=C.Color.fromCssColorString('#b6ff1a'),neon=new C.Color();
- const ink=C.Color.fromCssColorString('#020812'),card=C.Color.fromCssColorString('rgba(4,12,30,.7)');
- add({position:at(30),label:{text:p.place.toUpperCase(),font:'900 40px system-ui,sans-serif',
-  fillColor:new C.CallbackProperty(()=>C.Color.lerp(neonA,neonB,still190.matches?0:pulse(),neon),false),
-  outlineColor:ink,outlineWidth:9,style:C.LabelStyle.FILL_AND_OUTLINE,verticalOrigin:C.VerticalOrigin.BOTTOM,
-  showBackground:true,backgroundColor:card,backgroundPadding:new C.Cartesian2(16,8),
+ add({position:at(30),billboard:{image:sign223(p),verticalOrigin:C.VerticalOrigin.BOTTOM,
+  scale:new C.CallbackProperty(()=>.5*(1+(still190.matches?0:.045*pulse())),false),
   scaleByDistance:new C.NearFarScalar(100,1.1,5000,.72),disableDepthTestDistance:Number.POSITIVE_INFINITY}});
- add({position:at(30),label:{text:p.event,font:'italic 800 22px system-ui,sans-serif',fillColor:C.Color.fromCssColorString('#a8fbff'),
-  outlineColor:ink,outlineWidth:6,style:C.LabelStyle.FILL_AND_OUTLINE,verticalOrigin:C.VerticalOrigin.TOP,pixelOffset:new C.Cartesian2(0,8),
-  showBackground:true,backgroundColor:card,backgroundPadding:new C.Cartesian2(12,5),
-  scaleByDistance:new C.NearFarScalar(100,1.05,5000,.7),disableDepthTestDistance:Number.POSITIVE_INFINITY}});
  ground223(p)
+}
+// 1.23.0-B · cartello: nome in giallo-verde fosforescente con alone, evento in azzurro chiaro, fondo scuro.
+function sign223(p){
+ if(p.sign)return p.sign;
+ const cv=document.createElement('canvas'),g=cv.getContext('2d');
+ const top=p.place.toUpperCase(),sub=p.event,f1='900 60px system-ui,sans-serif',f2='italic 800 32px system-ui,sans-serif';
+ g.font=f1;const w1=g.measureText(top).width;g.font=f2;const w2=g.measureText(sub).width;
+ const W=Math.ceil(Math.max(w1,w2)+90),H=150,pad=18;cv.width=W;cv.height=H+pad*2;
+ g.translate(0,pad);
+ const box=(x,y,w,h,r)=>{g.beginPath();g.moveTo(x+r,y);g.arcTo(x+w,y,x+w,y+h,r);g.arcTo(x+w,y+h,x,y+h,r);g.arcTo(x,y+h,x,y,r);g.arcTo(x,y,x+w,y,r);g.closePath()};
+ box(10,4,W-20,H-8,26);g.fillStyle='rgba(4,12,30,.74)';g.shadowColor='#c6ff00';g.shadowBlur=22;g.fill();
+ g.shadowBlur=14;g.lineWidth=5;g.strokeStyle='#d8ff3a';g.stroke();
+ g.textAlign='center';g.textBaseline='middle';g.lineJoin='round';
+ g.font=f1;g.shadowBlur=0;g.lineWidth=12;g.strokeStyle='#020812';g.strokeText(top,W/2,56);
+ g.shadowColor='#b6ff1a';g.shadowBlur=26;g.fillStyle='#ecff6e';g.fillText(top,W/2,56);g.shadowBlur=0;g.fillText(top,W/2,56);
+ g.font=f2;g.lineWidth=8;g.strokeText(sub,W/2,112);g.fillStyle='#a8fbff';g.shadowColor='#38d9ff';g.shadowBlur=12;g.fillText(sub,W/2,112);
+ return p.sign=cv
 }
 // 1.23.0-B · misura l'altezza vera del luogo sulla mappa 3D, così scritta e colonna poggiano sul posto giusto.
 function ground223(p){
@@ -10964,7 +10974,7 @@ function ground223(p){
   p.z=Math.max(...z);p.zOk=true;scene.requestRender()
  }).catch(()=>{})
 }
-function clearMarks222(){const R=rings220;if(!R)return;for(const e of R.ent)viewer.entities.remove(e);R.ent=[]}
+function clearMarks222(){skip130.length=0;const R=rings220;if(!R)return;for(const e of R.ent)viewer.entities.remove(e);R.ent=[]}
 function next222(){
  const R=rings220;if(!R)return;
  clearMarks222();R.i++;
