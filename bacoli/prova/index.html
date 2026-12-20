@@ -1388,7 +1388,7 @@ body.waiting9.studying #studio{z-index:70}
    <div id="paper9"><p id="ghost9" aria-hidden="true">Super Josi è un gioco di fantasia, nato con affetto per Bacoli. Il Sindaco vi compare come supereroe, con stima e simpatia. Personaggi e situazioni delle missioni sono inventati e non si riferiscono a persone reali.</p><p id="type9" aria-hidden="true"></p><p class="sr9">Super Josi è un gioco di fantasia, nato con affetto per Bacoli. Il Sindaco vi compare come supereroe, con stima e simpatia. Personaggi e situazioni delle missioni sono inventati e non si riferiscono a persone reali.</p></div>
   </section>
   <div id="tileB"></div><div id="actions10"><div id="actions9" hidden><a style="color:#aff4e4" href="https://coniame.github.io/Fly-Monte/bacoli/offline/">Scenario offline</a> <button id="again9">Riprova</button><button id="base9" hidden>Usa mappa base</button><button id="studio9">Pilota 3D</button></div></div>
-  <div id="mark9">Bacoli　 ·　 250 m　 ·　 1.29.3-B prova</div>
+  <div id="mark9">Bacoli　 ·　 250 m　 ·　 1.29.4-B prova</div>
  </div>
 </div>
 <style>
@@ -2448,7 +2448,7 @@ body:has(#baseJ:not([hidden])) :is(.panel,#toggle,#pilotBtn,#visor92,#landmarks9
 body.civic150 #enable157{bottom:auto;top:calc(17% + 24px)}
 @media(max-width:680px){#civic150 h2{font-size:clamp(12px,3.8vw,15px);line-height:1.13}}
 </style><button type="button" id="enable157" hidden>Attiva audio</button><button hidden id="skipJ">Salta il sorvolo　→</button><button hidden id="taskJ">Missioni</button>
-<!-- 1.29.0-B laboratorio · Tour di Bacoli con il Sindaco: racconta Geremia, il gabbiano -->
+<!-- 1.29.0-B · Tour di Bacoli con il Sindaco: racconta Annarella la gabbianella (1.29.4-B) -->
 <style>
 #tour229{position:fixed;z-index:38;left:8px;right:8px;top:calc(max(10px,env(safe-area-inset-top)) + 84px);max-width:560px;margin:0 auto;display:block;pointer-events:none;font-family:ui-rounded,"SF Pro Rounded","Nunito","Segoe UI",system-ui,sans-serif;animation:in229 .45s cubic-bezier(.2,1.3,.4,1)}
 #tour229[hidden]{display:none}
@@ -2484,7 +2484,7 @@ body.civic150 #enable157{bottom:auto;top:calc(17% + 24px)}
 <div id="tour229" hidden aria-live="polite">
  <div class="card229">
   <div class="top229"><span class="eq229" aria-hidden="true"><i></i><i></i><i></i></span><span id="step229">Tour di Bacoli</span><span class="dots229" id="dots229"></span></div>
-  <h3 id="title229">Geremia racconta</h3>
+  <h3 id="title229">Annarella racconta</h3>
   <span class="lab229" id="lab229"></span>
   <div class="txt229" id="txt229"></div>
   <div class="bar229"><b id="bar229"></b></div>
@@ -11021,13 +11021,13 @@ function panelJ(atHome){
  $('infoJ').textContent=dest?'Tappa '+(stageJ+1)+' di 4 · '+dest.name+'. '+(stageJ===3?'Rientra alla base per chiudere il servizio.':'Resta per 3 secondi entro 100 m dal punto per completare il rilievo.')+' Puoi guidare con WASD o seguire la rotta automatica. Avventura di fantasia.':'Lago Miseno, faro e castello controllati. Rapporto consegnato al Municipio.';
  $('launchJ').textContent=runJ==='free'?'🐦 Tour di Bacoli con il Sindaco':dest?(atHome?'Decolla e segui la rotta':'Segui la rotta'):'Ripeti la pattuglia';
  $('launchJ').onclick=()=>{
-  // 1.29.0-B · Dal volo libero parte il Tour di Bacoli raccontato da Geremia (al posto della pattuglia).
+  // 1.29.0-B · Dal volo libero parte il Tour di Bacoli raccontato da Annarella la gabbianella (al posto della pattuglia).
   if(runJ==='free'){start229(atHome);return}
   if(!dest)stageJ=0;runJ='mission';saveJ();
   closeJ();const d=routeJ[stageJ];stopNav();target={lat:d.lat,lon:d.lon,label:d.name,siteId:d.id};
   if(atHome)riseJ();startAudio()
  };
- if(runJ==='free')$('infoJ').textContent='Vola con Josi su otto luoghi della storia di Bacoli, dalla Casina Vanvitelliana a Capo Miseno. Racconta Geremia, il gabbiano. Circa un quarto d’ora.';
+ if(runJ==='free')$('infoJ').textContent='Vola con Josi su otto luoghi della storia di Bacoli, dalla Casina Vanvitelliana a Capo Miseno. Racconta Annarella la gabbianella. Circa un quarto d’ora.';
  $('backJ').textContent=atHome?'Decolla in volo libero':'Riprendi il volo';
  $('backJ').onclick=()=>{closeJ();if(atHome){runJ='free';riseJ()}};
  $('menuJ').onclick=()=>{saveJ();const url=new URL(location.href);url.searchParams.delete('studio');url.searchParams.set('menu','1');location.replace(url.href)}
@@ -11086,10 +11086,10 @@ function missionJ(dt){
  return false
 }
 // ===== 1.29.0-B laboratorio · Tour di Bacoli con il Sindaco =====
-// Josi vola da sola di tappa in tappa; a ogni arrivo la camera gira piano intorno e Geremia, il gabbiano, racconta
-// storia e curiosità con la voce più naturale del telefono (tono 1,22 · velocità 1,04) e i sottotitoli.
+// Josi vola da sola di tappa in tappa; a ogni arrivo Josi si ferma davanti al luogo e Annarella, la gabbianella, racconta
+// storia e curiosità con la voce più naturale del telefono (tono 1,3 · velocità 1,1) e i sottotitoli.
 // Testi: bacheca comunicazione/tour-bacoli/tappe.md (bozza approvata dal proprietario il 19/12/2026).
-const intro229='Ciao, sono Geremia, il gabbiano di Bacoli! Oggi volo insieme a Super Josi e vi racconto otto luoghi pieni di storia. Gli antichi Romani chiamavano Bacoli con il nome di Bauli. Secondo la leggenda, qui Ercole fece riposare i buoi rubati al gigante Gerione. Allacciate il mantello, si parte!';
+const intro229='Ciao, sono Annarella, la gabbianella di Bacoli! Oggi volo insieme a Super Josi e vi racconto otto luoghi pieni di storia. Gli antichi Romani chiamavano Bacoli con il nome di Bauli. Secondo la leggenda, qui Ercole fece riposare i buoi rubati al gigante Gerione. Allacciate il mantello, si parte!';
 const outro229='E con Capo Miseno il nostro giro è finito! Dalle ostriche del Fusaro alla Sibilla di Cuma, dalle terme degli imperatori alla cattedrale dell\'acqua: Bacoli è un museo all\'aria aperta. Grazie per aver volato con me e con Super Josi. Ora tocca a voi venirla a scoprire dal vivo. Ciao ciao!';
 // Quota del suolo (metri, circa) sotto ogni luogo: serve a inquadrarlo bene.
 const ground229=[2,40,40,60,5,30,30,100];
@@ -11129,19 +11129,26 @@ const stops229=[
    'Nel 2024, vicino al porto di Miseno, sono stati scoperti i resti di una villa romana. Era la casa di Plinio? Gli archeologi stanno ancora indagando!']}
 ];
 const tour229={on:false,phase:'',i:-1,t:0,wait:0,goal:null,talk:null,hidden:false};
-// Voce da ragazzino: tono poco più alto e ritmo vivace (si possono cambiare nella pagina voce-prova).
-const voice229={pitch:1.22,rate:1.04,v:null,mute:false,silent:false,run:0,timer:0,cut:0,miss:0,keep:[]};
+// Voce da ragazzina entusiasta: tono più alto e ritmo vivace (si possono cambiare nella pagina voce-prova).
+const voice229={pitch:1.3,rate:1.1,v:null,mute:false,silent:false,run:0,timer:0,cut:0,miss:0,keep:[]};
 const synth229=window.speechSynthesis||null;
 // Voce: di base quella italiana predefinita del telefono, che funziona sempre. Se nella pagina «voce-prova»
 // è stata scelta un'altra voce (o un altro tono), la scelta salvata viene usata qui.
 function pick229(){
  if(!synth229)return;voice229.v=null;let p=null;
- try{p=JSON.parse(localStorage.getItem('geremia229')||'null')}catch(e){}
+ try{p=JSON.parse(localStorage.getItem('annarella229')||'null')}catch(e){}
  if(!p)return;
  if(+p.pitch)voice229.pitch=+p.pitch;if(+p.rate)voice229.rate=+p.rate;
  if(p.uri&&!voice229.broken){const all=synth229.getVoices();voice229.v=all.find(v=>v.voiceURI===p.uri)||all.find(v=>v.name===p.name&&/^it/i.test(v.lang))||null}
 }
 if(synth229){pick229();synth229.addEventListener?.('voiceschanged',pick229)}
+// Solo per la voce: la J di «Josi» va letta come la G di «gioco», non come una I. Sullo schermo resta «Josi».
+function say229(t){
+ const ends=[];let out='',last=0;
+ for(const m of t.matchAll(/\bJosi\b/g)){out+=t.slice(last,m.index)+'Giosi';last=m.index+4;ends.push(out.length)}
+ out+=t.slice(last);
+ return {t:out,back:c=>{let k=0;for(const e of ends)if(c>=e)k++;else break;return c-k}}
+}
 function sentences229(t){return t.match(/[^.!?]+[.!?]+\s*|[^.!?]+$/g)||[t]}
 // Mostra il testo nel fumetto, frase per frase e parola per parola.
 function paint229(text){
@@ -11162,10 +11169,10 @@ function mark229(parts,i,c){
  if(c!=null)for(const w of p.sp.querySelectorAll('.w'))if(c>=+w.dataset.a&&c<+w.dataset.b){w.classList.add('on');break}
  const box=$('txt229'),top=p.sp.offsetTop-box.offsetTop;if(top>box.scrollTop+box.clientHeight-28||top<box.scrollTop)box.scrollTop=top-6
 }
-// Su iPhone «ferma» seguito subito da «parla» fa perdere la nuova lettura: si ferma solo se Geremia sta parlando,
+// Su iPhone «ferma» seguito subito da «parla» fa perdere la nuova lettura: si ferma solo se Annarella sta parlando,
 // e dopo una fermata la lettura successiva aspetta un attimo.
 function hush229(){voice229.run++;clearTimeout(voice229.timer);if(synth229&&(synth229.speaking||synth229.pending)){try{synth229.cancel()}catch{}voice229.cut=performance.now()}$('tour229').classList.remove('talk229')}
-// Legge un testo con la voce di Geremia; senza voce (o con la voce spenta) avanza da solo con i sottotitoli.
+// Legge un testo con la voce di Annarella; senza voce (o con la voce spenta) avanza da solo con i sottotitoli.
 function read229(text,done){
  hush229();const run=voice229.run,parts=paint229(text),ui=$('tour229');
  tour229.talk={text,done};
@@ -11199,11 +11206,11 @@ function read229(text,done){
  };
  const speak=()=>{if(run!==voice229.run)return;voice229.keep=[];
  chunks.forEach(([a,b],n)=>{
-  const off=from[a],u=new SpeechSynthesisUtterance(parts.slice(a,b).map(p=>p.s).join(''));
+  const off=from[a],said=say229(parts.slice(a,b).map(p=>p.s).join('')),u=new SpeechSynthesisUtterance(said.t);
   u.lang='it-IT';if(voice229.v)u.voice=voice229.v;u.pitch=voice229.pitch;u.rate=voice229.rate;
   u.volume=Math.min(1,Math.max(.2,Number($('audioVol').value)/100*1.4||1));
   u.onstart=()=>{if(run!==voice229.run)return;started=true;voice229.miss=0;ui.classList.add('talk229');mark229(parts,a,0)};
-  u.onboundary=e=>{if(run===voice229.run&&(!e.name||e.name==='word')){const c=off+e.charIndex,i=where(c);mark229(parts,i,c-from[i])}};
+  u.onboundary=e=>{if(run===voice229.run&&(!e.name||e.name==='word')){const c=off+said.back(e.charIndex),i=where(c);mark229(parts,i,c-from[i])}};
   u.onend=u.onerror=()=>{
    if(run!==voice229.run)return;
    if(!started){fail();return}
@@ -11246,7 +11253,7 @@ function start229(atHome){
  closeJ();stopNav();centerCamera();
  if(atHome)riseJ();
  startAudio();gullStart229();
- show229('Tour di Bacoli con il Sindaco','Ciao, sono Geremia!');controls229();
+ show229('Tour di Bacoli con il Sindaco','Ciao, sono Annarella!');controls229();
  // La prima lettura parte subito dentro il tocco: su iPhone la voce va avviata da un gesto.
  read229(intro229,()=>go229(0))
 }
@@ -11256,9 +11263,13 @@ function go229(i){
  if(i>=stops229.length){end229();return}
  const s=stops229[i];Object.assign(tour229,{phase:'fly',i,t:0});
  // Josi non va sopra il luogo: si ferma un po' prima, sulla linea da cui arriva, così il luogo le resta davanti.
- const cs=Math.cos(s.lat*Math.PI/180),n=(s.lat-lat)*111320,e=(s.lon-lon)*111320*cs,d=Math.max(1,Math.hypot(n,e)),back=Math.max(170,1.25*s.alt);
+ const cs=Math.cos(s.lat*Math.PI/180),n=(s.lat-lat)*111320,e=(s.lon-lon)*111320*cs,d=Math.max(1,Math.hypot(n,e)),back=260;
  const p={lat:s.lat-n/d*back/111320,lon:s.lon-e/d*back/(111320*cs)};
- stopNav();tour229.goal=target={lat:p.lat,lon:p.lon,label:s.name,holdH:Math.max(s.alt,Math.min(h,s.alt+80)),tour229:true};
+ // Quota di sosta: 200 metri sopra il suolo del punto di sosta. Josi ci scende (o ci sale) piano mentre vola,
+ // così arriva alla tappa già alla quota giusta e non resta a lungo ferma con il pugno alzato.
+ let gz=ground229[i];try{const z=sample130(p.lon,p.lat);if(Number.isFinite(z))gz=z}catch(err){}
+ Object.assign(tour229,{h0:h,goalH:gz+200,d0:0,probe:0,still:0});
+ stopNav();tour229.goal=target={lat:p.lat,lon:p.lon,label:s.name,holdH:h,tour229:true};
  show229('Tappa '+(i+1)+' di 8 · in volo',s.name);controls229();$('bar229').style.width='0%';
  read229((i?'Prossima tappa: ':'Prima tappa: ')+s.name+'!',null)
 }
@@ -11306,10 +11317,16 @@ function tour229step(now,dt){
   // dichiarare mai l'arrivo: Josi resterebbe ferma con il pugno alzato. Se è già al punto e quasi ferma, è arrivata.
   if(target&&target.tour229){
    const gd=Math.hypot((target.lat-lat)*111320,(target.lon-lon)*111320*Math.cos(lat*Math.PI/180));
-   if(gd<15&&motion.speed<4){tour229.still=(tour229.still||0)+dt;if(tour229.still>1.5){tour229.still=0;stopNav();arrive229();return}}else tour229.still=0
+   // Quota: da quella di partenza a 200 m dal suolo, raggiunta all'80% del tragitto. Il suolo si rimisura da vicino.
+   if(!tour229.d0)tour229.d0=Math.max(gd,1);
+   if(gd<2500&&now>tour229.probe){tour229.probe=now+1000;try{const z=sample130(target.lon,target.lat);if(Number.isFinite(z))tour229.goalH=z+200}catch(err){}}
+   const k=Math.min(1,Math.max(0,(1-gd/tour229.d0)/.8)),ease=k*k*(3-2*k);
+   target.holdH=tour229.h0+(tour229.goalH-tour229.h0)*ease;
+   // Già sul punto di sosta (in pianta) da un secondo e mezzo: è arrivata, anche se sta ancora aggiustando la quota.
+   if(gd<15){tour229.still+=dt;if(tour229.still>1.5){tour229.still=0;stopNav();arrive229();return}}else tour229.still=0
   }
   if(!target||!target.tour229){
-   if(d<Math.max(170,1.25*s.alt)+80){arrive229();return}
+   if(d<340){arrive229();return}
    // Il volo automatico è stato interrotto (per esempio dal tasto «Annulla volo»): si aspetta il giocatore.
    tour229.phase='pause';show229('Tappa '+(tour229.i+1)+' di 8 · volo interrotto',s.name);controls229();return
   }
@@ -11332,8 +11349,8 @@ function tour229step(now,dt){
   if(tour229.wait<=0)next229()
  }
 }
-// ===== 1.29.1-B laboratorio · Geremia in 3D =====
-// Un gabbiano reale di Bacoli (gabbiano reale mediterraneo, Larus michahellis): dorso grigio perla, punte delle ali
+// ===== 1.29.1-B · Annarella la gabbianella in 3D =====
+// Una gabbianella reale di Bacoli (gabbiano reale mediterraneo, Larus michahellis): dorso grigio perla, punte delle ali
 // nere con macchie bianche, becco giallo con la macchia rossa. Vola accanto a Josi in un livello a tutto schermo che usa
 // la stessa camera di Josi (metri, +Y in alto, +Z in avanti). Arriva ogni volta da un punto e da un'altezza diversi,
 // le resta di fianco in volo, le gira intorno alle tappe e alla fine se ne va.
