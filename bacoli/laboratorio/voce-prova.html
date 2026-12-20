@@ -172,7 +172,7 @@ footer{margin-top:16px;text-align:center;font-size:13px;color:#24384d;opacity:.8
 
   <details>
    <summary>🎛️ Regola tu tono e velocità</summary>
-   <label class="rng">Tono (più alto = più cartone) <span id="pv"></span><input type="range" id="pitch" min="0.5" max="2" step="0.05"></label>
+   <label class="rng">Tono (più alto = più giovane) <span id="pv"></span><input type="range" id="pitch" min="0.5" max="2" step="0.05"></label>
    <label class="rng">Velocità <span id="rv"></span><input type="range" id="rate" min="0.7" max="1.5" step="0.02"></label>
    <label class="rng">Voce del telefono<select id="voice"></select></label>
   </details>
@@ -183,9 +183,10 @@ footer{margin-top:16px;text-align:center;font-size:13px;color:#24384d;opacity:.8
   </div>
   <div class="choice" id="choice"></div>
   <div class="warn" id="warn"></div>
+  <div class="choice" id="tipIos">📱 <b>Su iPhone</b> la voce più fluida si scarica gratis da: <i>Impostazioni › Accessibilità › Contenuto letto ad alta voce › Voci › Italiano</i>. Scegli <b>Alice</b> o <b>Federica</b> nella versione <b>Migliorata</b> o <b>Premium</b>, poi ricarica questa pagina.</div>
  </section>
 
- <footer>Pagina di prova del laboratorio · non fa parte del gioco.<br>La voce è quella già presente nel telefono: su iPhone e su Android suona diversa.</footer>
+ <footer>Pagina di prova del laboratorio · non fa parte del gioco.<br>La voce è quella già presente nel telefono: su iPhone e su Android suona diversa. Il tour usa «Ragazzino».</footer>
 </main>
 
 <script>
@@ -199,9 +200,9 @@ const TEXTS=[
  {k:'casina',name:'Casina',text:'Eccoci sul lago Fusaro! Questa casetta sull\'acqua la volle il re Ferdinando quarto di Borbone, nel 1782. La progettò Carlo Vanvitelli, figlio dell\'architetto della Reggia di Caserta. E lo sapevate? Qui i Borbone allevavano le ostriche!'}
 ];
 const PRESETS=[
- {k:'allegro',em:'😄',name:'Geremia allegro',desc:'squillante e simpatico',pitch:1.7,rate:1.06},
- {k:'birbante',em:'😜',name:'Geremia birbante',desc:'acuto e veloce, molto cartone',pitch:2,rate:1.18},
- {k:'saggio',em:'🧐',name:'Geremia saggio',desc:'più calmo, da cantastorie',pitch:1.3,rate:.94}
+ {k:'ragazzino',em:'🧒',name:'Ragazzino',desc:'la voce del tour: giovane e naturale',pitch:1.22,rate:1.04},
+ {k:'vivace',em:'😄',name:'Ragazzino vivace',desc:'un po\' più acuto e veloce',pitch:1.34,rate:1.1},
+ {k:'tranquillo',em:'🙂',name:'Ragazzino tranquillo',desc:'più calmo, da cantastorie',pitch:1.12,rate:.97}
 ];
 const st={text:TEXTS[0],preset:PRESETS[0],pitch:PRESETS[0].pitch,rate:PRESETS[0].rate,voice:null,voices:[],run:0};
 
@@ -250,18 +251,32 @@ $('voice').onchange=e=>{st.voice=st.voices[+e.target.value]||null;sync()};
 function loadVoices(){
  if(!synth)return;
  const all=synth.getVoices();
- st.voices=all.filter(v=>/^it([-_]|$)/i.test(v.lang));
+ st.voices=all.filter(v=>/^it([-_]|$)/i.test(v.lang)).sort((a,b)=>rank(b)-rank(a));
  const sel=$('voice');sel.replaceChildren();
  if(!st.voices.length){
   const o=document.createElement('option');o.textContent=all.length?'Nessuna voce italiana: uso quella predefinita':'Caricamento voci…';sel.append(o);
   if(all.length)warn('Su questo dispositivo non trovo una voce italiana. Geremia parlerà con la voce predefinita, oppure si leggeranno solo i sottotitoli.');
   return
  }
- st.voices.forEach((v,i)=>{const o=document.createElement('option');o.value=i;o.textContent=v.name+(v.localService?'':' (online)');sel.append(o)});
+ st.voices.forEach((v,i)=>{const o=document.createElement('option');o.value=i;o.textContent=v.name+' · '+quality(v)+(v.localService?'':' (online)');sel.append(o)});
  const keep=st.voice?st.voices.indexOf(st.voice):-1;
- const pick=keep>=0?keep:Math.max(0,st.voices.findIndex(v=>v.localService));
+ const pick=keep>=0?keep:0;
  sel.value=pick;st.voice=st.voices[pick];sync()
 }
+// Le voci «Premium» e «Migliorata» dell'iPhone sono le più fluide; le voci buffe (Eddy, Nonna, Rocko…) suonano da robot.
+function rank(v){
+ const id=(v.voiceURI||'')+' '+v.name;
+ if(/eloquence|novelty|\b(eddy|flo|grandma|grandpa|nonna|nonno|reed|rocko|sandy|shelley)\b/i.test(id))return -100;
+ let n=0;
+ if(/premium/i.test(id))n+=60;else if(/enhanced|migliorat|avanzat/i.test(id))n+=45;
+ if(/natural|neural/i.test(id))n+=50;
+ if(/google/i.test(id))n+=22;
+ if(/compact/i.test(id))n-=4;
+ if(/\b(alice|federica|emma|paola|elsa|isabella)\b/i.test(id))n+=10;
+ if(/it[-_]it/i.test(v.lang))n+=3;
+ return n
+}
+function quality(v){const id=(v.voiceURI||'')+' '+v.name;return rank(v)<0?'buffa':/premium/i.test(id)?'premium':/enhanced|migliorat|avanzat|natural|neural/i.test(id)?'migliorata':'base'}
 function warn(t){const w=$('warn');w.textContent=t;w.style.display='block'}
 
 // ---- Lettura con sottotitoli ----
@@ -275,19 +290,16 @@ function speak(){
  const list=sentences(st.text.text),spans=[...document.querySelectorAll('#bubble .s')];
  spans.forEach(s=>s.classList.remove('on'));
  document.querySelector('.card[aria-pressed=true]')?.classList.add('on');
- list.forEach((s,i)=>{
-  const u=new SpeechSynthesisUtterance(s.trim());
-  u.lang='it-IT';if(st.voice)u.voice=st.voice;u.pitch=st.pitch;u.rate=st.rate;u.volume=1;
-  const lead=s.length-s.trimStart().length;
-  u.onstart=()=>{if(run!==st.run)return;setTalking(true);spans.forEach((x,j)=>x.classList.toggle('on',j===i));clearMarks()};
-  u.onboundary=e=>{
-   if(run!==st.run||e.name&&e.name!=='word')return;
-   const c=e.charIndex+lead;clearMarks();
-   for(const w of spans[i].querySelectorAll('.w'))if(c>=+w.dataset.a&&c<+w.dataset.b){w.classList.add('on');break}
-  };
-  u.onend=u.onerror=()=>{if(run!==st.run)return;if(i===list.length-1){setTalking(false);clearMarks();spans.forEach(x=>x.classList.add('on'));document.querySelectorAll('.card').forEach(c=>c.classList.remove('on'))}};
-  synth.speak(u)
- })
+ // Tutto il testo in una sola lettura: niente pause tra una frase e l'altra.
+ let at=0;const from=list.map(x=>{const a=at;at+=x.length;return a});
+ const u=new SpeechSynthesisUtterance(st.text.text);
+ u.lang='it-IT';if(st.voice)u.voice=st.voice;u.pitch=st.pitch;u.rate=st.rate;u.volume=1;
+ const mark=c=>{let i=0;while(i+1<from.length&&c>=from[i+1])i++;spans.forEach((x,j)=>x.classList.toggle('on',j<=i));clearMarks();
+  for(const w of spans[i].querySelectorAll('.w'))if(c-from[i]>=+w.dataset.a&&c-from[i]<+w.dataset.b){w.classList.add('on');break}};
+ u.onstart=()=>{if(run!==st.run)return;setTalking(true);mark(0)};
+ u.onboundary=e=>{if(run===st.run&&(!e.name||e.name==='word'))mark(e.charIndex)};
+ u.onend=u.onerror=()=>{if(run!==st.run)return;setTalking(false);clearMarks();spans.forEach(x=>x.classList.add('on'));document.querySelectorAll('.card').forEach(c=>c.classList.remove('on'))};
+ synth.speak(u)
 }
 $('play').onclick=speak;
 $('stop').onclick=stop;
