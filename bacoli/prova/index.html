@@ -1388,7 +1388,7 @@ body.waiting9.studying #studio{z-index:70}
    <div id="paper9"><p id="ghost9" aria-hidden="true">Super Josi è un gioco di fantasia, nato con affetto per Bacoli. Il Sindaco vi compare come supereroe, con stima e simpatia. Personaggi e situazioni delle missioni sono inventati e non si riferiscono a persone reali.</p><p id="type9" aria-hidden="true"></p><p class="sr9">Super Josi è un gioco di fantasia, nato con affetto per Bacoli. Il Sindaco vi compare come supereroe, con stima e simpatia. Personaggi e situazioni delle missioni sono inventati e non si riferiscono a persone reali.</p></div>
   </section>
   <div id="tileB"></div><div id="actions10"><div id="actions9" hidden><a style="color:#aff4e4" href="https://coniame.github.io/Fly-Monte/bacoli/offline/">Scenario offline</a> <button id="again9">Riprova</button><button id="base9" hidden>Usa mappa base</button><button id="studio9">Pilota 3D</button></div></div>
-  <div id="mark9">Bacoli　 ·　 250 m　 ·　 1.30.0-B prova</div>
+  <div id="mark9">Bacoli　 ·　 250 m　 ·　 1.31.0-B prova</div>
  </div>
 </div>
 <style>
@@ -2498,6 +2498,16 @@ body.tour229 #touch,body.tour229 #visor92{visibility:hidden!important;pointer-ev
 </style>
 <div id="pauseBox300" hidden role="dialog" aria-modal="true" aria-label="Gioco in pausa"><div class="badge300"><b>⏸ In pausa</b><span>Tocca per riprendere</span></div></div>
 <style>
+/* 1.31.0-B · Animazioni a sorpresa: fumetto della battuta e pannellino di collaudo (?collaudo) */
+#say310{position:fixed;left:50%;top:40%;z-index:24;max-width:min(280px,72vw);padding:10px 15px 8px;border-radius:18px;background:linear-gradient(170deg,#fffef6,#eef4ff);color:#0b1d33;font:800 clamp(15px,4.3vw,19px)/1.22 system-ui,-apple-system,sans-serif;box-shadow:0 8px 26px #0008,inset 0 -2px 0 #c9d8ee;pointer-events:none;opacity:0;transform:translate(-50%,-100%) scale(.55);transform-origin:var(--tail,50%) 100%;transition:opacity .16s ease-out,transform .3s cubic-bezier(.3,1.7,.5,1)}
+#say310.on{opacity:1;transform:translate(-50%,-100%) scale(1)}
+#say310:after{content:'';position:absolute;left:var(--tail,50%);bottom:-10px;border:11px solid transparent;border-top-color:#eef4ff;border-bottom:0;transform:translateX(-50%)}
+#say310 b{display:block;letter-spacing:-.01em}#say310 small{display:block;margin-top:5px;font:600 10.5px system-ui,sans-serif;color:#5c6d84;letter-spacing:.03em;text-transform:uppercase}
+body.pause300 #say310{opacity:.85}
+#dbg310{position:fixed;left:8px;top:96px;z-index:45;display:flex;flex-wrap:wrap;gap:4px;width:198px;padding:7px;border-radius:12px;background:#08182bd9;border:1px solid #9fd8ff55;color:#e8f6ff;font:12px system-ui}
+#dbg310 b{width:100%;font-size:11px;letter-spacing:.04em;text-transform:uppercase;opacity:.8}
+#dbg310 button{width:31px;height:31px;border-radius:8px;border:1px solid #9fd8ff66;background:#12385c;color:#fff;font:700 13px system-ui;cursor:pointer;touch-action:manipulation}
+#dbg310 button:active{background:#2c6fa8}
 #pauseBox300{position:fixed;inset:0;z-index:90;display:grid;place-items:center;background:radial-gradient(circle at 50% 45%,#0a1a2e22,#050d1a8c);cursor:pointer;animation:fade300 .25s ease-out;-webkit-tap-highlight-color:transparent}
 #pauseBox300[hidden]{display:none}
 @keyframes fade300{from{opacity:0}}
@@ -7235,6 +7245,8 @@ function createPilot(canvas){
   }
  }
  batch(body);
+ // 1.31.0-B · Indice teso per le animazioni a sorpresa: nascosto nel volo normale, compare quando Josi indica.
+ for(const L of limbs){const g=group(L.wrist,0,-.068,.0285);ball(g,bootCloth,.002,-.052,0,.0145,.07,.014,12);g.visible=false;L.index310=g}
  let suit=-1,oldSize='',dive=0,turn=0,lean=0,climb=0,throttle=0;
  let breathPhase=0,effortLag=0,trail=0,eyeTurn=0,faceAngle=0,wasLooking=false;
  let changedAt=-10,celebrate=0,lastAir=0;
@@ -7256,6 +7268,7 @@ function createPilot(canvas){
   scene.environmentIntensity=.78-.43*night-.13*overcast;
   renderer.toneMappingExposure=1.04-.19*night-.08*overcast;
   const t=now*.001,moving=!!(f||s),ease=k=>instant?1:1-Math.exp(-dt*k);
+  const E310=!inspect&&!waiting&&motion?.egg310&&motion.egg310.w>.001?motion.egg310:null,gust310=E310?(E310.wind||0)*E310.w:0;
   const braking=motion?.brake??0,push=motion?.push??0;
   dive+=((moving?1:0)-dive)*ease(moving?5.8:4.7);
   const fly=motion?motion.fly:dive*dive*(3-2*dive),wanted=motion?-motion.relative:(moving?Math.atan2(-s,f):0);
@@ -7274,7 +7287,7 @@ function createPilot(canvas){
   const greet=eyeTurn*idle,curious=close?(mood===3?1:0):greet;
   yaw.rotation.y=turn+greet*faceAngle*.78;
   bank.rotation.z=lean;body.rotation.x=level;
-  yaw.position.y=idle*(.021*breathe+.006*sin(t*1.12))+fly*.007*sin(t*3);
+  yaw.position.y=idle*(.021*breathe+.006*sin(t*1.12))+fly*.007*sin(t*3);yaw.position.x=yaw.position.z=0;
   body.position.x=.009*idle*sin(t*1.42);
   body.scale.setScalar(1+swap*.035);
   chest.rotation.x=idle*.016*breathe-fly*.053-.044*braking;
@@ -7362,8 +7375,8 @@ function createPilot(canvas){
   chest.rotation.x-=pose*.072;
   head.rotation.x-=pose*.056;
   if(inspect&&mode===7)yaw.position.y+=.13-.26*spring;
-  if(!inspect&&motion){if(motion.speed>18)lastAir=t;else if(lastAir>0&&motion.speed<.4&&t-lastAir<5){celebrate=t+2.25;lastAir=0}}
-  waveCape(t,dt,fly,clamp((motion?.speed??(boost?85:fly*35))/85),lean,braking,idx,instant);
+  if(!inspect&&motion){if(E310)lastAir=0;else if(motion.speed>18)lastAir=t;else if(lastAir>0&&motion.speed<.4&&t-lastAir<5){celebrate=t+2.25;lastAir=0}}
+  waveCape(t,dt,Math.max(fly,gust310*.5),Math.max(clamp((motion?.speed??(boost?85:fly*35))/85),gust310),lean+.13*gust310*sin(t*1.3),braking,idx,instant);
   if(alert153>0){
    const u=alert153;
    const agitation=sin(7*t)+.32*sin(13*t+.4);
@@ -7404,17 +7417,23 @@ function createPilot(canvas){
    chest.rotation.y+=q*.16*u*(1-Math.min(1,m));
    chest.rotation.x-=.07*u*(1-Math.min(1,m))
   }
+  for(const L of limbs)L.index310.visible=false;
+  sash.position.y=0;sash.rotation.z=0;
+  if(E310)try{egg310pose(E310,orbit)}catch(e){if(!egg310pose.warned){egg310pose.warned=true;console.warn('Sorprese, posa',e)}}
   if(Number.isFinite(gaze151)){
    yaw.rotation.y=bank.rotation.z=chest.rotation.y=neck.rotation.y=head.rotation.y=head.rotation.z=0;
    head.rotation.x=gaze151-body.rotation.x-neck.rotation.x-chest.rotation.x
   }
-  windHair(t,dt,fly,throttle,lean,braking,waiting,instant,clamp((motion?.speed??0)/85));
+  windHair(t,dt,fly,throttle,lean,braking,waiting,instant,Math.max(clamp((motion?.speed??0)/85),gust310*.8));
   const effort=waiting?.27*check:close?(mood===1?1:0):clamp(.47*fly+.49*throttle+braking*.44);
-  expression(t,effort*(1-pose),waiting?clamp(check*.68+bored):close&&mood===2?1:braking*.49,
-   waiting?0:close?(mood===0?.82:mood===3?.24:0):pose?.76:clamp((1-effort)*(.24+.16*sin(t*.9))+.52*greet),
-   curious,ease(8));
+  const ex310=[effort*(1-pose),waiting?clamp(check*.68+bored):close&&mood===2?1:braking*.49,
+   waiting?0:close?(mood===0?.82:mood===3?.24:0):pose?.76:clamp((1-effort)*(.24+.16*sin(t*.9))+.52*greet),curious];
+  if(E310&&E310.ex)for(let i=0;i<4;i++)ex310[i]+=(E310.ex[i]-ex310[i])*E310.w;
+  expression(t,ex310[0],ex310[1],ex310[2],ex310[3],ease(8));
+  // 1.31.0-B · nei primi piani la tela di Josi copre tutto lo schermo (stessa scala), così niente resta tagliato
+  const wide310=!inspect&&!waiting&&!!motion?.egg310?.wide;
   const w=innerWidth,h=innerHeight,diam=2*Math.round(Math.min(w*1.06,h*.91,520)/2);
-  const dim=2*Math.round(Math.min(w*1.05,h*.754,572)/2),cw=waiting?dim:inspect?w:diam,ch=waiting?dim:inspect?h:diam,ratio=Math.min(devicePixelRatio||1,inspect?1.4:.9);
+  const dim=2*Math.round(Math.min(w*1.05,h*.754,572)/2),cw=waiting?dim:inspect||wide310?w:diam,ch=waiting?dim:inspect||wide310?h:diam,ratio=Math.min(devicePixelRatio||1,inspect?1.4:.9);
   const id=[cw,ch,ratio].join('/');
   if(oldSize!==id){oldSize=id;renderer.setPixelRatio(ratio);renderer.setSize(cw,ch,false);canvas.style.width=cw+'px';canvas.style.height=ch+'px';camera.aspect=cw/ch;camera.updateProjectionMatrix()}
   let a=inspect?angle:pi-orbit,e=inspect?elevation:viewPitch;
@@ -7429,6 +7448,8 @@ function createPilot(canvas){
   if(inspect&&close){head.getWorldPosition(focus);focus.y-=.012;dist=Math.max(1.03,.60/camera.aspect)/zoom}
   if(inspect&&mode===5){chest.getWorldPosition(focus);focus.y+=.332;dist=Math.max(2.03,1.14/camera.aspect)/zoom}
   if(waiting){focus.set(0,-.232,.008);a=.28;e=.091;dist=3.74}
+  if(wide310)dist*=ch/diam;
+  if(E310&&E310.lift){const hp=head.localToWorld(new T.Vector3(0,.075,.02));focus.lerp(hp,Math.min(1,E310.lift*E310.w))}
   camera.position.set(sin(a)*cos(e),sin(e),cos(a)*cos(e)).multiplyScalar(dist).add(focus);camera.lookAt(focus);if(!inspect)camera.rotateZ(-viewRoll);
   renderer.render(scene,camera);
   return {pitch:level,turn,bank:lean,fly}
@@ -7450,7 +7471,64 @@ function createPilot(canvas){
   const v=head.getWorldPosition(new T.Vector3()).project(camera),r=canvas.getBoundingClientRect();
   return [r.left+(1+v.x)*r.width/2,r.top+(1-v.y)*r.height/2]
  }
- return {draw,headScreen151,joints,jets,camera,get textured(){return skinReady}}
+ // ===== 1.31.0-B · Animazioni a sorpresa: la posa si sovrappone a quella del volo, dosata da E.w (0..1) =====
+ // Braccia con cinematica inversa (spalla, gomito, polso) come nello scatto 1.27: E.R / E.L = {g:mano, s:verso del gomito,
+ // u:quanto, fist:pugno, point:indice teso, hand:rotazione del polso}. Coordinate nel busto: +Y su, +Z avanti, destra = x negativa.
+ const v310=a=>new T.Vector3(a[0],a[1],a[2]),Y310=new T.Vector3(0,-1,0);
+ function reach310(L,goal,side,u){
+  const g=goal.sub(L.arm.position),d=Math.min(Math.max(g.length(),.12),.566),axis=g.normalize();
+  side.addScaledVector(axis,-side.dot(axis));if(side.lengthSq()<1e-6)side.set(L.s,0,0);side.normalize();
+  const l=(d*d+.307**2-.266**2)/(2*d);
+  const joint=axis.clone().multiplyScalar(l).addScaledVector(side,Math.sqrt(Math.max(0,.307**2-l*l)));
+  const upper=L.arm.quaternion.clone().setFromUnitVectors(Y310,joint.clone().normalize());
+  const fore=L.arm.quaternion.clone().setFromUnitVectors(Y310,axis.multiplyScalar(d).sub(joint).normalize());
+  L.arm.quaternion.slerp(upper,u);
+  L.elbow.quaternion.slerp(upper.invert().multiply(fore),u)
+ }
+ function egg310pose(E,orbit){
+  const w=E.w;
+  if(E.face){const a=pi-orbit;yaw.rotation.y+=wrapAngle(a-yaw.rotation.y)*Math.min(1,E.face)*w}
+  if(E.upright){body.rotation.x*=1-E.upright*w;bank.rotation.z*=1-E.upright*w}
+  if(E.spin){body.rotation.x+=E.spin[0]*w;bank.rotation.z+=E.spin[1]*w}
+  if(E.pos){yaw.position.x+=E.pos[0]*w;yaw.position.y+=E.pos[1]*w;yaw.position.z+=E.pos[2]*w}
+  if(E.chest){chest.rotation.x+=E.chest[0]*w;chest.rotation.y+=E.chest[1]*w;chest.rotation.z+=E.chest[2]*w}
+  if(E.head){head.rotation.x+=E.head[0]*w;head.rotation.y+=E.head[1]*w;head.rotation.z+=E.head[2]*w}
+  for(const L of limbs){
+   const right=L.s===RIGHT190,A=right?E.R:E.L,k=right?0:1;
+   if(E.legs){L.leg.rotation.x+=(E.legs[k]||0)*w;L.knee.rotation.x+=(E.knees?.[k]||0)*w}
+   if(!A||!(A.u>.001))continue;
+   const u=Math.min(1,A.u)*w;
+   reach310(L,v310(A.g),v310(A.s||[L.s,-.4,.2]),u);
+   const hd=A.hand||[0,0,0];L.wrist.quaternion.slerp(L.wrist.quaternion.clone().setFromEuler(L.wrist.rotation.clone().set(hd[0],hd[1],hd[2])),u);
+   L.knuckle.rotation.z+=(-L.s*1.35*(A.fist||0)-L.knuckle.rotation.z)*u;
+   if(A.point>.05&&u>.25){L.index310.visible=true;L.index310.scale.setScalar(Math.min(1,.35+A.point*u))}
+  }
+  if(E.sash){sash.position.y=-.008*E.sash*w;sash.rotation.z=.03*E.sash*w}
+ }
+ function scr310(p,r){const v=p.project(camera);return [r.left+(1+v.x)*r.width/2,r.top+(1-v.y)*r.height/2]}
+ function scale310(r){const d=camera.position.distanceTo(new T.Vector3().setFromMatrixPosition(body.matrixWorld));return r.height/(2*Math.max(.3,d)*Math.tan(camera.fov*pi/360))}
+ // Punti dello schermo per effetti e fumetto: testa, mani, petto e pixel per metro.
+ function points310(){
+  const r=canvas.getBoundingClientRect(),W=o=>new T.Vector3().setFromMatrixPosition(o.matrixWorld);
+  const R=limbs.find(l=>l.s===RIGHT190),L=limbs.find(l=>l.s!==RIGHT190);
+  return {head:scr310(head.localToWorld(new T.Vector3(0,.08,0)),r),top:scr310(head.localToWorld(new T.Vector3(0,.2,0)),r),
+   R:scr310(R.knuckle.localToWorld(new T.Vector3(0,-.02,0)),r),L:scr310(L.knuckle.localToWorld(new T.Vector3(0,-.02,0)),r),
+   body:scr310(chest.localToWorld(new T.Vector3(0,.2,0)),r),ppm:scale310(r)}
+ }
+ // Il tocco è sul personaggio? Distanza dal "manichino" (testa, busto, mantello, braccia, gambe) proiettato sullo schermo.
+ function hit310(x,y,pad=14){
+  const r=canvas.getBoundingClientRect();if(!r.width)return false;
+  const W=o=>new T.Vector3().setFromMatrixPosition(o.matrixWorld),ppm=scale310(r);
+  const segs=[[head.localToWorld(new T.Vector3(0,.09,0)),W(neck),.16],[W(neck),W(body),.17],
+   [chest.localToWorld(new T.Vector3(0,.42,-.12)),chest.localToWorld(new T.Vector3(0,-.72,-.3)),.16]];
+  for(const L of limbs)segs.push([W(L.arm),W(L.elbow),.08],[W(L.elbow),W(L.wrist),.07],[W(L.wrist),W(L.knuckle),.08],[W(L.leg),W(L.knee),.1],[W(L.knee),W(L.ankle),.09]);
+  for(const [a,b,rad] of segs){
+   const A=scr310(a,r),B=scr310(b,r),dx=B[0]-A[0],dy=B[1]-A[1],q=Math.max(0,Math.min(1,((x-A[0])*dx+(y-A[1])*dy)/(dx*dx+dy*dy||1)));
+   if(Math.hypot(x-A[0]-q*dx,y-A[1]-q*dy)<Math.max(pad,rad*ppm))return true
+  }
+  return false
+ }
+ return {draw,headScreen151,joints,jets,camera,points310,hit310,get textured(){return skinReady}}
 }
 
 const byId=id=>document.getElementById(id),canvas=byId('heroCanvas');
@@ -8416,10 +8494,10 @@ function paint12(now,dt,orbit){
  g.save();g.lineCap='round';
  const tint=['#ffcf89','#8af1ff','#fff3bf','#cfacff'][activeArmor]||'#fff';
  if(jetsOn){
-  const size=canvas.clientWidth;
+  const size=canvas.clientWidth,tall=canvas.clientHeight||size;
   for(const [a,b] of pilot.jets()){
-   const x=w*.5+a.x*size*.5,y=h*.51-a.y*size*.5;
-   const u=x+(b.x-a.x)*size*(.35+.57*power),v=y-(b.y-a.y)*size*(.35+.57*power);
+   const x=w*.5+a.x*size*.5,y=h*.51-a.y*tall*.5;
+   const u=x+(b.x-a.x)*size*(.35+.57*power),v=y-(b.y-a.y)*tall*(.35+.57*power);
    if(Math.hypot(x-u,y-v)<3)continue;
    const fade=g.createLinearGradient(x,y,u,v);fade.addColorStop(0,tint);fade.addColorStop(1,tint+'00');
    g.strokeStyle=fade;g.beginPath();g.moveTo(x,y);g.quadraticCurveTo((x+u)/2+motion.roll*17,(y+v)/2+Math.sin(now*.006)*2,u,v);
@@ -8950,6 +9028,8 @@ stageCanvas.addEventListener('pointerup',e=>{
  const now=performance.now(),L=touch190.last,x=e.clientX,y=e.clientY;
  if(L&&now-L.t<340&&Math.hypot(x-L.x,y-L.y)<40){
   clearTimeout(touch190.timer);touch190.last=null;
+  // 1.31.0-B · doppio tocco proprio su Josi: animazione a sorpresa, mai lo scatto verso la mappa
+  if(onJosi310(x,y)){try310();return}
   const g=pick190(x,y);if(g)dash190(g.lat,g.lon,x,y);else showTip190(x,y,'Nessun punto qui','Tocca il terreno o il mare',false);
   return
  }
@@ -10324,7 +10404,7 @@ function move152(j,t){
 }
 let next155=2;
 function sense151(dt){
- if(runJ!=='free'||target||verticalJ||tourB||tour229.on||mode130!=='air'||!$('auto151').checked||$('config').style.display!=='none'||$('arsenal').open||load9.waiting){
+ if(runJ!=='free'||target||verticalJ||tourB||tour229.on||egg310.on||mode130!=='air'||!$('auto151').checked||$('config').style.display!=='none'||$('arsenal').open||load9.waiting){
   if(cue151){reset151();wait151=15}
   return false
  }
@@ -11698,6 +11778,494 @@ window.addEventListener('keydown',e=>{
 },{capture:true});
 // ===== fine Tour 1.29.0-B =====
 
+// ===== 1.31.0-B · Animazioni a sorpresa: doppio tocco (o doppio clic) proprio su Josi =====
+// 12 animazioni normali estratte "a sacchetto" (tutte prima di ricominciare) + una segreta al 2% con conteggio a parte.
+// Solo in volo libero: mai in missione, nel tour, con il pilota automatico, in pausa o in soggettiva.
+// Battute registrate (voce sintetica maschile «Cosimo» di Windows, suoni/josi-*.mp3): non è la voce del sindaco e sono
+// dialoghi di fantasia del personaggio. Le labbra non si muovono perché il volto è ricavato da una foto vera:
+// parlano testa, mani ed espressione, con il fumetto «Battuta di fantasia».
+// Collaudo: aprire il gioco con ?collaudo nell'indirizzo per un pannellino con ogni animazione.
+var egg310={on:null,pose:null,cam:null,arc:0,tilt:0,zoom:1,bag:[],prev:'',cool:0,locked:false,trail:null,fx:null,bus:null,count:0};
+const lines310={
+ meglio:{text:'Ma non hai niente di meglio da fare?',dur:2.202,env:'04697557656776457985411872365589854575367202654455410000'},
+ civico:{text:'Ricordati, anche tu puoi essere un supereroe!',dur:3.267,env:'0476127742387511540000000000047542285026304898777774439768655533550796785665541000'},
+ forza:{text:'Forza, abbiamo ancora tanto da fare!',dur:2.748,env:'004987301354100000000008633997457665414976740486421863661055434531000'},
+ passo:{text:'Un passo alla volta!',dur:1.439,env:'078740698543788865963686543004641000'},
+ mano:{text:'E tu? Che aspetti a darmi una mano?',dur:3.222,env:'064014410000000000000000000000000000002899642099301677438854456554564465434430000'},
+ bacoli:{text:'Bacoli ci aspetta!',dur:1.303,env:'034951389576276996420751004531000'}
+};
+const voice310={raw:{},buf:{},dec:{},ctx:null,src:null,asked:false};
+function fetch310(){
+ if(voice310.asked)return;voice310.asked=true;
+ for(const k in lines310)fetch('suoni/josi-'+k+'.mp3').then(r=>{if(!r.ok)throw 0;return r.arrayBuffer()}).then(a=>{voice310.raw[k]=a}).catch(()=>{voice310.asked=false})
+}
+setTimeout(fetch310,9000);
+function decode310(k){
+ if(!ac)return null;
+ if(voice310.ctx!==ac){voice310.ctx=ac;voice310.buf={};voice310.dec={}}
+ if(voice310.buf[k])return Promise.resolve(voice310.buf[k]);
+ if(!voice310.raw[k])return null;
+ const ctx=ac;
+ return voice310.dec[k]||(voice310.dec[k]=ctx.decodeAudioData(voice310.raw[k].slice(0)).then(b=>{if(voice310.ctx===ctx)voice310.buf[k]=b;return b}).catch(()=>null))
+}
+const lerp310=(a,b,t)=>a.map((v,i)=>v+(b[i]-v)*t);
+const mir310=a=>[-a[0],a[1],a[2]];
+const at310=(E,tag,time,fn)=>{if(E.k>=time&&!E.done[tag]){E.done[tag]=1;try{fn()}catch(e){console.warn('Sorprese',e)}}};
+// Pose ricorrenti (mano destra; la sinistra è lo specchio)
+const HIP310={g:[-.195,.02,.035],s:[-1,.08,-.55],fist:.65,hand:[0,0,.25]};
+const SUPER310={g:[-.12,.93,.13],s:[-1,0,.25],fist:1};
+const POINT310={g:[-.11,.43,.5],s:[-1,-.45,.05],fist:1,point:1};
+function arm310(base,u,more){return Object.assign({},base,{u},more||{})}
+function left310(a){return a&&Object.assign({},a,{g:mir310(a.g),s:mir310(a.s||[-1,-.4,.2]),hand:a.hand?[a.hand[0],-a.hand[1],-a.hand[2]]:undefined})}
+function blank310(){return {face:0,upright:0,lift:0,R:null,L:null,head:[0,0,0],chest:[0,0,0],pos:[0,0,0],spin:null,legs:null,knees:null,ex:null,wind:0,sash:0}}
+const eggs310={
+ A:{name:'Il saluto',dur:3.8,run(k,P,C,E){
+  const u=ramp(.35,.9,k)*(1-ramp(2.95,3.6,k)),wv=Math.sin((k-.85)*10.5)*ramp(.85,1.15,k)*(1-ramp(2.6,2.95,k));
+  P.face=1;P.upright=1;P.wind=.3;
+  P.R={g:[-.34+.06*wv,.72,.1],s:[-1,-.3,.1],u,fist:0,hand:[0,-1.45,.38*wv]};
+  P.head=[-.05+.05*Math.sin(k*3.1)*u,-.08*u,.13*u];P.chest=[-.03*u,-.05*u,-.05*u];
+  P.ex=[0,0,1,.3];
+  C.zoom=.84;C.arc=.14;C.tilt=-.03;
+  at310(E,'s',.6,()=>chime310([79,83,86]));
+ }},
+ B:{name:'La posa eroica',dur:4.4,run(k,P,C,E){
+  const u=ramp(.3,1.05,k)*(1-ramp(3.6,4.3,k));
+  P.face=.6;P.upright=1;P.wind=1;
+  P.R={g:[.07,.29,.205],s:[-.75,-.45,.6],u,fist:.35,hand:[0,.3,-.3]};
+  P.L={g:[-.08,.255,.22],s:[.75,-.5,.6],u,fist:.35,hand:[0,-.3,.3]};
+  P.chest=[-.1*u,0,0];P.head=[-.14*u,.24*u,0];P.pos=[0,.03*u,0];
+  P.legs=[-.04*u,.12*u];P.knees=[.04*u,.2*u];
+  P.ex=[.55,0,.42,0];
+  C.zoom=.8;C.arc=.3;C.tilt=-.17;
+  at310(E,'s',.35,()=>{cape310(1);hero310()});
+ }},
+ C:{name:'La posa cinematografica',dur:6.6,run(k,P,C,E){
+  const u=ramp(.2,.9,k)*(1-ramp(5.9,6.5,k));
+  P.upright=1;P.wind=.9;
+  P.R=arm310(HIP310,u,{fist:.85});P.L=left310(P.R);
+  P.chest=[-.08*u,0,0];P.head=[-.1*u,0,0];P.ex=[.4,0,.5,0];
+  C.raw=true;C.arc=2*Math.PI*ramp(.45,6.1,k);C.zoom=1.25;C.tilt=-.07;
+  at310(E,'m',.25,()=>epic310(5.9));
+ }},
+ D:{name:'Il volo acrobatico',dur:5.6,room:150,run(k,P,C,E,I){
+  I.f=1;I.boost=k<4.7;
+  const lp=ramp(2.9,4.6,k),tk=Math.sin(Math.PI*ramp(1.85,2.7,k));
+  // il giro della morte sale di circa 45 m e torna alla quota di partenza
+  if(E.h0===undefined)E.h0=h;
+  const want=E.h0+46*Math.sin(Math.PI*lp),rate=lp>0&&lp<1?46*Math.PI*Math.cos(Math.PI*lp)/1.7:0;
+  I.v=bound((rate+2.6*(want-h))/78,-1,1);I.fast=true;
+  P.spin=[wrapAngle(-2*Math.PI*ramp(1.85,2.7,k)-2*Math.PI*lp),wrapAngle(2*Math.PI*ramp(.5,1.6,k))];
+  P.R=arm310(SUPER310,ramp(.15,.45,k)*(1-tk)*(1-ramp(4.8,5.4,k)));
+  P.legs=[-1.1*tk,-1.1*tk];P.knees=[1.6*tk,1.6*tk];P.chest=[.35*tk,0,0];P.head=[.4*tk,0,0];
+  P.wind=1;P.ex=[1,0,.3,0];
+  C.zoom=1.32;C.arc=.45;C.tilt=.1+.28*Math.sin(2*Math.PI*lp);
+  at310(E,'a',.5,()=>swish310(.9));at310(E,'b',1.85,()=>swish310(.7));at310(E,'c',2.9,()=>{swish310(1.3);thump310()});
+ }},
+ E:{name:'Il ballo',dur:5.1,run(k,P,C,E){
+  const B=60/124,b=k/B,u=ramp(.3,.7,k)*(1-ramp(4.5,5.05,k)),sw=Math.sin(Math.PI*b),bo=Math.abs(sw);
+  P.face=.85;P.upright=1;P.wind=.35;
+  P.pos=[.045*sw*u,.035*bo*u,0];P.chest=[.03*bo*u,.17*sw*u,.1*sw*u];P.head=[.09*Math.sin(2*Math.PI*b)*u,-.12*sw*u,-.09*sw*u];
+  const ph=b/2,n=Math.floor(ph),f=ramp(0,.45,ph-n),UP=[-.42,.86,.12],DN=[.1,-.02,.3];
+  const disco={g:n%2?lerp310(UP,DN,f):lerp310(DN,UP,f),s:[-1,-.2,.3],fist:.45,point:1};
+  const r=Math.sin(2*Math.PI*b),m=ramp(2.4,2.8,k);
+  const pumpR={g:[-.17,.37+.09*r,.31],s:[-1,-.6,.2],fist:.9},pumpL={g:[.17,.37-.09*r,.31],s:[1,-.6,.2],fist:.9};
+  P.R={g:lerp310(disco.g,pumpR.g,m),s:disco.s,u,fist:.45+.45*m,point:1-m};
+  P.L={g:lerp310(mir310(HIP310.g),pumpL.g,m),s:lerp310(mir310(HIP310.s),pumpL.s,m),u,fist:.8};
+  const kl=Math.max(0,sw),kr=Math.max(0,-sw);
+  P.legs=[-.38*kr*u,-.38*kl*u];P.knees=[.6*kr*u,.6*kl*u];
+  P.ex=[0,0,1,.35];
+  C.zoom=.86;C.arc=.12+.09*Math.sin(k*.9);C.tilt=-.05;
+  at310(E,'m',.25,()=>dance310(B,9));
+  if(u>.5&&Math.floor(b)!==E.beat){E.beat=Math.floor(b);note310()}
+ }},
+ F:{name:'La dimostrazione dei superpoteri',dur:5.3,run(k,P,C,E){
+  const ch=ramp(.3,1.0,k)*(1-ramp(2.65,2.8,k)),go=ramp(2.65,2.85,k)*(1-ramp(4.3,5.1,k)),u=Math.max(ch,go);
+  P.face=.7;P.upright=1;P.wind=.4+.6*go;
+  const g=lerp310([-.075,.3,.31],[-.52,.36,.23],ramp(2.65,2.85,k));
+  P.R={g,s:[-1,-.6,.25],u,fist:.1,hand:[0,-1.2*(1-go),0]};P.L=left310(P.R);
+  P.chest=[.1*ch-.13*go,0,0];P.head=[.26*ch-.16*go,0,0];P.knees=[.16*ch,.16*ch];P.legs=[-.1*ch,-.1*ch];
+  P.ex=[ch,0,.65*go,0];
+  C.zoom=.86-.08*ch+.14*go;C.tilt=-.04;C.arc=.1;
+  E.glow=ramp(.4,2.6,k)*(1-ramp(2.7,2.95,k));
+  at310(E,'c',.35,()=>charge310(2.3));at310(E,'b',2.7,()=>{blast310();shake190(.5)});
+ }},
+ G:{name:'Il sindaco spazientito',dur:4.1,run(k,P,C,E){
+  const u=ramp(.3,.85,k)*(1-ramp(3.4,4.05,k)),sh=Math.sin((k-.75)*2*Math.PI*1.6)*ramp(.75,.95,k)*(1-ramp(1.85,2.25,k));
+  P.face=1;P.upright=1;
+  P.R=arm310(HIP310,u);P.L=left310(P.R);
+  P.head=[-.04+.06*E.talk,.27*sh,.05*sh+.07*ramp(2.4,2.9,k)];P.chest=[-.03*u,.05*sh,0];
+  P.ex=[0,1-.55*ramp(2.6,3.1,k),.12+.6*ramp(2.6,3.1,k),0];
+  C.zoom=.76;C.arc=.1;C.tilt=-.05;
+  at310(E,'v',.75,()=>say310('meglio',E));
+ }},
+ H:{name:'Il richiamo al senso civico',dur:4.7,run(k,P,C,E){
+  const u=ramp(.35,.8,k)*(1-ramp(4.0,4.65,k)),jab=ramp(1.5,1.7,k)*(1-ramp(2.0,2.4,k));
+  P.face=1;P.upright=1;P.wind=.35;
+  P.R=arm310(POINT310,u,{g:[-.11,.43+.03*E.talk,.5+.05*jab]});
+  P.L=left310(arm310(HIP310,u*.9));
+  P.head=[-.05+.06*E.talk,0,-.05];P.chest=[.05*jab,-.13*u,0];
+  P.ex=[.35,0,.7,0];
+  C.zoom=.74;C.tilt=-.06;C.arc=.08;
+  at310(E,'v',.7,()=>say310('civico',E));
+ }},
+ I:{name:'Il volo tricolore',dur:5.3,room:95,run(k,P,C,E,I){
+  I.f=1;I.boost=k<4.4;
+  P.R=arm310(SUPER310,ramp(.1,.4,k)*(1-ramp(4.5,5.1,k)));
+  P.wind=1;P.ex=[.8,0,.35,0];
+  C.zoom=1.55;C.arc=.95;C.tilt=.3;
+  E.trail=k>.25&&k<4.7?1:0;
+  at310(E,'w',.2,()=>{whoosh200('turbo');shimmer310()});
+ }},
+ J:{name:'Il sindaco impaziente',dur:4.9,run(k,P,C,E){
+  const a=ramp(.3,.75,k)*(1-ramp(1.45,1.75,k)),b=ramp(1.55,1.9,k)*(1-ramp(2.6,2.95,k)),c=ramp(2.75,3.1,k)*(1-ramp(4.1,4.75,k));
+  const bk=Math.sin((k-2.9)*2*Math.PI*1.4)*c;
+  P.face=1;P.upright=1;
+  const LW={g:[.035,.33,.27],s:[1,-.6,0],u:a,fist:.3,hand:[0,1.25,0]};
+  const LO={g:[.5,.3,.2],s:[1,-.9,-.1],u:b,fist:0,hand:[0,1.4,0]};
+  const RO=left310(LO),RB={g:[-.25+.02*bk,.52+.08*bk,.3-.1*bk],s:[-1,-.7,.1],u:c,fist:.1,hand:[.5+.4*bk,-1.4,0]};
+  P.L=a>=b?LW:LO;P.R=b>=c?RO:RB;
+  P.head=[.4*a-.05*b+.06*E.talk,.2*a,0];P.pos=[0,.025*b,0];P.chest=[.07*a,0,0];
+  P.ex=[.2*a,.85*a+.5*b,.45*c,0];
+  C.zoom=.8;C.tilt=-.04;C.arc=.1;
+  at310(E,'v',1.6,()=>say310('forza',E));
+ }},
+ K:{name:'Un passo alla volta!',dur:6.4,wide:true,run(k,P,C,E){
+  const close=ramp(.6,2.4,k)*(1-ramp(4.6,5.9,k)),u=ramp(1.5,2.05,k)*(1-ramp(4.2,4.9,k));
+  P.face=ramp(.1,1.0,k);P.upright=1;P.wind=.25;P.lift=close;
+  P.R={g:[-.27,.6,.3],s:[-.7,-1,.1],u,fist:1,point:1,hand:[-.15,-.9,.1]};
+  P.head=[-.03+.05*E.talk,-.06*u,.06*u];P.chest=[-.03,-.08*u,0];
+  P.ex=[.2,0,.25+.7*ramp(1.4,2.0,k),0];
+  C.zoom=1-.72*close;C.tilt=-.12*close;C.arc=.06;
+  at310(E,'p',.8,()=>warm310());at310(E,'t',1.85,()=>spark310());at310(E,'v',2.25,()=>say310('passo',E));
+ }},
+ L:{name:'La rottura della quarta parete',dur:6.1,wide:true,run(k,P,C,E){
+  const close=ramp(.8,2.3,k)*(1-ramp(4.9,5.9,k));
+  const pt=ramp(1.8,2.1,k)*(1-ramp(2.55,2.85,k)),open=ramp(2.6,3.0,k)*(1-ramp(4.6,5.2,k));
+  P.face=ramp(0,.55,k);P.upright=1;P.lift=.92*close;
+  P.R=pt>=open?arm310(POINT310,pt,{g:[-.1,.5,.48]}):{g:[-.14,.43,.48],s:[-1,-.7,0],u:open,fist:0,hand:[.3,-1.5,0]};
+  P.head=[.1*close+.05*E.talk,0,.18*ramp(.4,1.0,k)*(1-ramp(1.8,2.2,k))];P.chest=[.12*close,0,0];
+  P.ex=[0,0,.3+.4*open,1-.6*ramp(1.8,2.3,k)];
+  C.zoom=1-.7*close;C.tilt=-.1*close;
+  at310(E,'v',1.85,()=>say310('mano',E));
+ }},
+ M:{name:'L’Easter egg segreto',dur:7.4,wide:true,room:95,run(k,P,C,E,I){
+  const close=ramp(.6,2.0,k)*(1-ramp(3.85,4.35,k)),fix=ramp(1.6,1.9,k)*(1-ramp(2.5,2.8,k)),go=ramp(4.3,4.6,k);
+  P.face=ramp(.2,.9,k)*(1-ramp(3.9,4.4,k));P.upright=1-go;P.wind=1;P.lift=.78*close;
+  const hip=ramp(.4,.9,k)*(1-ramp(3.9,4.3,k));
+  P.L=fix>.001?{g:[-.1,.29-.035*ramp(2.05,2.35,k),.17],s:[.8,-.6,.4],u:fix,fist:.8}:left310(arm310(HIP310,hip));
+  P.sash=ramp(2.0,2.2,k)*(1-ramp(2.4,2.8,k));
+  P.R=go>0?arm310(SUPER310,go*(1-ramp(6.8,7.3,k))):arm310(HIP310,hip);
+  P.chest=[-.1*close,0,0];P.head=[-.08*close+.05*E.talk,0,0];
+  P.ex=[.3+.5*go,0,.95*ramp(1.1,1.5,k)*(1-go*.6),0];
+  if(k>4.3){I.f=1;I.boost=true}
+  C.zoom=go>0?1+.45*go:1-.64*close;C.tilt=-.15*close+.12*go;C.arc=.15+.5*go;
+  E.trail=k>4.45&&k<7?1:0;
+  at310(E,'h',.45,()=>{hero310();cape310(.8)});at310(E,'t',1.35,()=>spark310());
+  at310(E,'v',2.95,()=>say310('bacoli',E));at310(E,'g',4.35,()=>{bubble310(null);fanfare310();sonic310();shake190(.7)});
+ }}
+};
+// ---- Quando si può: solo volo libero, in aria, senza missioni o altri automatismi ----
+function free310(){
+ return !!pilot&&!first&&!overhead&&mode130==='air'&&!job150&&!egg310.locked&&!rings220&&!tour229.on&&!tourB&&!target&&!verticalJ&&
+  !introJ&&!inspecting&&!(pause300&&pause300.on)&&!load9.waiting&&$('baseJ').hidden&&swapStart<0&&runJ==='free'&&canvas.style.display!=='none'
+}
+function clear310(){return h-(Number.isFinite(floor130)?Math.max(0,floor130):0)}
+// Davanti c'è terreno o un palazzo troppo vicino alla quota di Josi?
+function blocked310(){
+ const c=Math.cos(heading),s=Math.sin(heading),lo=111320*Math.cos(lat*Math.PI/180);
+ for(const d of [140,280,430]){const g=sample130(lon+s*d/lo,lat+c*d/111320);if(Number.isFinite(g)&&h-g<MIN130+25)return true}
+ return false
+}
+function room310(need){return clear310()>=need&&!blocked310()}
+function pick310(){
+ const S=egg310;
+ if(Math.random()<.02&&room310(eggs310.M.room))return 'M';
+ if(!S.bag.length){
+  S.bag='ABCDEFGHIJKL'.split('');
+  for(let i=S.bag.length-1;i>0;i--){const j=Math.random()*(i+1)|0;[S.bag[i],S.bag[j]]=[S.bag[j],S.bag[i]]}
+  if(S.bag[S.bag.length-1]===S.prev)[S.bag[0],S.bag[S.bag.length-1]]=[S.bag[S.bag.length-1],S.bag[0]]
+ }
+ let i=S.bag.length-1;
+ while(i>=0&&eggs310[S.bag[i]].room&&!room310(eggs310[S.bag[i]].room))i--;
+ if(i<0){const ok='ABCEFGHJKL'.split('').filter(c=>c!==S.prev);return ok[Math.random()*ok.length|0]}
+ const id=S.bag.splice(i,1)[0];S.prev=id;return id
+}
+function onJosi310(x,y){try{return !!pilot&&canvas.style.display!=='none'&&pilot.hit310(x,y,coarse190?22:12)}catch(e){return false}}
+function try310(id){
+ const now=performance.now();
+ if(!free310()||egg310.on||now<egg310.cool)return false;
+ startAudio(true);
+ return start310(id||pick310())
+}
+function start310(id){
+ const def=eggs310[id];if(!def)return false;
+ keys.clear();if(stick182.id!==null)release182();motion.face226=undefined;motion.hard=false;
+ egg310.on={id,def,k:0,w:0,done:{},talk:0,said:null,end:false,glow:0,trail:0,beat:-1,brake:motion.speed>8,seen:0,block:false};
+ egg310.count++;fetch310();for(const k in lines310)decode310(k);
+ return true
+}
+function stop310(hard){
+ const S=egg310,E=S.on;if(!E)return;
+ hush310();
+ if(hard){S.on=null;S.pose=null;S.cam=null;S.cool=performance.now()+1500;bubble310(null)}
+ else E.end=true
+}
+function finish310(E){
+ const S=egg310;S.on=null;S.cam=null;S.cool=performance.now()+1500;bubble310(null);
+ S.pose=E.def.wide&&Math.abs(S.zoom-1)>.015?{w:0,wide:true}:null
+}
+// Prima del volo: la sorpresa avanza, calcola posa/camera e (se serve) pilota Josi. I comandi del giocatore la interrompono.
+function egg310input(inputs,now,dt){
+ const S=egg310,E=S.on;if(!E)return;
+ if(!E.end&&!free310())stop310(false);
+ const user=inputs.f||inputs.s||inputs.r||inputs.v||inputs.brake||inputs.boost||motion.hard;
+ if(!E.end&&user&&E.k>.12)stop310(false);
+ E.k+=dt;
+ const def=E.def;
+ if(!E.end&&E.k>=def.dur)E.end=true;
+ E.w=E.end?Math.max(0,E.w-dt/.45):Math.min(1,E.w+dt/.3);
+ if(E.end&&E.w<=0){finish310(E);return}
+ const P=blank310(),C={arc:0,tilt:0,zoom:1,raw:false},I={f:0,s:0,r:0,v:0,boost:false,brake:false,fast:false};
+ E.glow=0;E.trail=0;
+ def.run(Math.min(E.k,def.dur),P,C,E,I);
+ P.w=E.w;P.wide=!!def.wide;
+ S.pose=P;S.cam=C;
+ if(E.end)return;
+ if(E.brake&&E.k<.7&&!I.f&&motion.speed>6)I.brake=true;
+ if(I.f){if(now-E.seen>300){E.seen=now;E.block=blocked310()}if(E.block)I.v=1}
+ if(I.v<0&&clear310()<MIN130+30)I.v=0;
+ Object.assign(inputs,I)
+}
+// Dopo il volo: camera morbida, voce che guida testa e mani, scia tricolore.
+function egg310step(now,dt){
+ const S=egg310,E=S.on,C=S.cam,f=k=>-Math.expm1(-k*dt),w=E?E.w:0;
+ if(C&&C.raw)S.arc=C.arc;else S.arc+=wrapAngle((C?C.arc*w:0)-S.arc)*f(3.2);
+ S.arc=wrapAngle(S.arc);
+ S.tilt+=((C?C.tilt*w:0)-S.tilt)*f(4);
+ S.zoom+=((C?1+(C.zoom-1)*w:1)-S.zoom)*f(3.4);
+ if(!E&&S.pose&&!S.pose.w&&Math.abs(S.zoom-1)<.015)S.pose=null;
+ motion.egg310=S.pose;
+ if(E){
+  E.talk+=(talk310(E)-E.talk)*f(16);
+  if(E.said&&E.k-E.said.k0>E.said.dur+.9)bubble310(null);
+ }
+ trail310(now,dt,E)
+}
+function talk310(E){
+ const s=E.said;if(!s)return 0;
+ const tt=s.start!=null&&ac&&s.ctx===ac?ac.currentTime-s.start:E.k-s.k0;
+ if(tt<0||tt>s.dur)return 0;
+ return (+s.env[Math.min(s.env.length-1,Math.floor(tt*25))]||0)/9
+}
+function say310(key,E){
+ const L=lines310[key];if(!L||E.end)return;
+ const said=E.said={key,dur:L.dur,env:L.env,k0:E.k,start:null,ctx:null};
+ bubble310(L.text);
+ if(!ready200()||!$('audioOn').checked)return;
+ const p=decode310(key);if(!p)return;
+ const ctx=ac;
+ p.then(b=>{
+  if(!b||ac!==ctx||egg310.on!==E||E.said!==said||E.end||E.k-said.k0>.7)return;
+  const t=ac.currentTime+.02,s=ac.createBufferSource(),g=ac.createGain();
+  s.buffer=b;g.gain.value=1.1;s.connect(g);g.connect(sfxBus200());s.start(t);
+  said.start=t;said.ctx=ac;voice310.src={s,g};
+  duck200(.38,b.duration+.4);
+  s.onended=()=>{try{s.disconnect();g.disconnect()}catch{}if(voice310.src&&voice310.src.s===s)voice310.src=null}
+ })
+}
+function hush310(){
+ const v=voice310.src;voice310.src=null;
+ if(v&&ac){try{const t=ac.currentTime;v.g.gain.cancelScheduledValues(t);v.g.gain.setTargetAtTime(0,t,.04);v.s.stop(t+.25)}catch{}}
+ const b=egg310.bus;egg310.bus=null;
+ if(b&&b.ctx===ac&&ac){const t=ac.currentTime;b.g.gain.cancelScheduledValues(t);b.g.gain.setTargetAtTime(0,t,.06);setTimeout(()=>{try{b.g.disconnect()}catch{}},6000)}
+ release200();
+ bubble310(null)
+}
+// ---- Fumetto: la frase accanto alla testa, con la dicitura «Battuta di fantasia» ----
+const say310el=document.createElement('div');say310el.id='say310';say310el.setAttribute('role','status');say310el.setAttribute('aria-live','polite');
+document.body.appendChild(say310el);
+function bubble310(text){
+ if(!text){say310el.classList.remove('on');return}
+ say310el.replaceChildren();const b=document.createElement('b');b.textContent=text;const s=document.createElement('small');s.textContent='Battuta di fantasia';
+ say310el.append(b,s);say310el.classList.add('on')
+}
+// ---- Suoni: musica e fanfare create al momento (originali, nessuna licenza), con i volumi scelti dal giocatore ----
+function bus310(){
+ if(!ready200()||!$('audioOn').checked)return null;
+ const S=egg310;
+ if(!S.bus||S.bus.ctx!==ac){const g=ac.createGain();g.gain.value=1;g.connect(mix200.music);S.bus={g,ctx:ac}}
+ return S.bus.g
+}
+function chime310(ns){const d=bus310();if(!d)return;const t=ac.currentTime+.02;ns.forEach((n,i)=>{note200(d,'triangle',n,t+i*.085,.5,.07,{a:.005,s:.3,r:.5});note200(d,'sine',n+12,t+i*.085,.35,.035,{a:.004,s:.2,r:.4})})}
+function cape310(p){if(!ready200()||!$('audioOn').checked)return;const t=ac.currentTime+.01;sweep200(t,260,1400,.55,.32*p,1);sweep200(t+.32,320,1100,.45,.24*p,1)}
+function thump310(){if(ready200()&&$('audioOn').checked)boom200(ac.currentTime+.01,90,40,.6,.3)}
+function swish310(p){if(!ready200()||!$('audioOn').checked)return;sweep200(ac.currentTime+.01,380,2900,.5,.36*p,1.1)}
+function hero310(){const d=bus310();if(!d)return;const t=ac.currentTime+.03;for(const n of [62,66,69,74])brass200(d,n,t,.9,.04);kick200(d,t);duck200(.35,2.2)}
+function warm310(){const d=bus310();if(!d)return;const t=ac.currentTime+.05;for(const n of [62,66,69,74,78])note200(d,'triangle',n,t,3.6,.03,{a:.6,s:.9,r:1.2,cents:n%2?5:-5});duck200(.3,4.6)}
+function tink310(){chime310([93,98])}
+function shimmer310(){const d=bus310();if(!d)return;const t=ac.currentTime+.05;[74,78,81,86,90,93,98].forEach((n,i)=>note200(d,'triangle',n,t+i*.06,.35,.05,{a:.004,s:.25,r:.35}))}
+function epic310(len){
+ const d=bus310();if(!d)return;const t=ac.currentTime+.05;duck200(.18,len+.6);
+ // archi che crescono, timpani sempre più fitti, piatto che sale e accordo finale degli ottoni
+ for(const [n,c] of [[38,0],[50,-6],[57,6],[62,-5],[66,5],[69,0]])note200(d,'sawtooth',n,t,len-.4,.022,{a:len*.75,s:1,r:.9,cents:c});
+ for(let i=0,x=0;x<len-1.1;i++){kick200(d,t+x);x+=Math.max(.13,.62-i*.045)}
+ const src=ac.createBufferSource(),f=ac.createBiquadFilter(),v=ac.createGain();
+ src.buffer=mix200.noise;src.loop=true;f.type='highpass';f.frequency.value=5200;
+ v.gain.setValueAtTime(0,t);v.gain.linearRampToValueAtTime(.12,t+len-1.1);v.gain.exponentialRampToValueAtTime(.001,t+len+1.2);
+ src.connect(f);f.connect(v);v.connect(d);src.start(t);src.stop(t+len+1.3);src.onended=()=>{src.disconnect();f.disconnect();v.disconnect()};
+ const end=t+len-1.1;
+ [[62,0],[66,.16],[69,.32]].forEach(([n,o])=>brass200(d,n,end+o,.18,.05));
+ for(const n of [62,66,69,74,78])brass200(d,n,end+.5,1.5,.045);
+ kick200(d,end+.5)
+}
+function dance310(B,beats){
+ const d=bus310();if(!d)return;const t=ac.currentTime+.05,bass=[38,38,41,43,38,38,45,43];duck200(.15,beats*B+.4);
+ for(let i=0;i<beats*2;i++){
+  const x=t+i*B/2,beat=i%2===0;
+  if(beat)kick200(d,x);else hit200(d,x,'hat');
+  if(i%4===2)hit200(d,x,'snare');
+  note200(d,'square',bass[i%8],x,B*.4,.06,{a:.005,s:.5,r:.05});
+  if(i%4===1)for(const n of [62,65,69])note200(d,'triangle',n+12,x,B*.3,.035,{a:.004,s:.4,r:.08})
+ }
+}
+function charge310(len){
+ if(!ready200()||!$('audioOn').checked)return;
+ const t=ac.currentTime+.02,o=ac.createOscillator(),o2=ac.createOscillator(),g=ac.createGain(),lfo=ac.createOscillator(),lg=ac.createGain();
+ o.type='sawtooth';o2.type='sine';o.frequency.setValueAtTime(110,t);o.frequency.exponentialRampToValueAtTime(880,t+len);
+ o2.frequency.setValueAtTime(220,t);o2.frequency.exponentialRampToValueAtTime(1760,t+len);
+ lfo.frequency.setValueAtTime(5,t);lfo.frequency.linearRampToValueAtTime(22,t+len);lg.gain.value=.025;lfo.connect(lg);lg.connect(g.gain);
+ const f=ac.createBiquadFilter();f.type='lowpass';f.frequency.setValueAtTime(600,t);f.frequency.exponentialRampToValueAtTime(5000,t+len);
+ g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(.07,t+len);g.gain.linearRampToValueAtTime(0,t+len+.08);
+ o.connect(f);o2.connect(f);f.connect(g);g.connect(sfxBus200());
+ for(const x of [o,o2,lfo]){x.start(t);x.stop(t+len+.12)}
+ o.onended=()=>{for(const x of [o,o2,lfo,lg,f,g])try{x.disconnect()}catch{}};
+ sweep200(t+len*.4,300,4200,len*.6,.2,2)
+}
+function blast310(){
+ if(ready200()&&$('audioOn').checked){const t=ac.currentTime+.01;boom200(t,120,28,1.3,.75);sweep200(t,4200,180,1.2,.5,.7);duck200(.3,1.4)}
+ const F=fx310s();F.wave=0;F.flash=.55
+}
+function sonic310(){
+ if(ready200()&&$('audioOn').checked){const t=ac.currentTime+.01;boom200(t,70,22,1.7,.95);boom200(t+.09,95,30,1.2,.6);sweep200(t,6500,260,1.5,.55,.6);whoosh200('turbo')}
+ const F=fx310s();F.boom=0;F.flash=.7
+}
+function fanfare310(){
+ const d=bus310();if(!d)return;const t=ac.currentTime+.04,s=60/132/2;duck200(.12,3.2);
+ [[62,0,1],[69,1,1],[74,2,1],[78,3,1],[74,4,.5],[78,4.5,.5],[81,5,6]].forEach(([n,i,l])=>brass200(d,n,t+i*s,s*l*.95,.06));
+ for(const n of [50,57,62,66,69])note200(d,'sawtooth',n,t+5*s,s*7,.028,{a:.08,s:.9,r:.9,cents:n%2?6:-6});
+ for(let i=0;i<5;i++)kick200(d,t+i*s);kick200(d,t+5*s)
+}
+function note310(){const F=fx310s();F.notes.push({t:0,x:(Math.random()-.5)*1.2,ch:Math.random()<.5?'♪':'♫'});if(F.notes.length>8)F.notes.shift()}
+function spark310(){const F=fx310s();F.spark=0;tink310()}
+// ---- Effetti luminosi sopra Josi: energia nelle mani, onda circolare, bang supersonico, note, scintilla ----
+const fx310=document.createElement('canvas'),ink310=fx310.getContext('2d');
+fx310.style.cssText='position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:1';fx310.setAttribute('aria-hidden','true');fx310.hidden=true;
+canvas.after(fx310);
+function fx310s(){return egg310.fx||(egg310.fx={wave:-1,boom:-1,flash:0,notes:[],spark:-1})}
+function paint310(now,dt){
+ const S=egg310,E=S.on,F=fx310s(),still=still190.matches;
+ const glow=E?E.glow||0:0,busy=glow>.01||F.wave>=0||F.boom>=0||F.flash>.01||F.notes.length||F.spark>=0;
+ if(say310el.classList.contains('on')&&pilot&&!first){
+  const p=pilot.points310(),bw=say310el.offsetWidth,bh=say310el.offsetHeight;
+  let x=p.top[0]+Math.min(70,p.ppm*.25),y=p.top[1]-10;
+  x=bound(x,bw/2+8,innerWidth-bw/2-8);y=bound(y,bh+74,innerHeight-90);
+  say310el.style.left=x+'px';say310el.style.top=y+'px';say310el.style.setProperty('--tail',bound(p.head[0]-x+bw/2,22,bw-22)+'px')
+ }
+ if(!busy){if(!fx310.hidden){fx310.hidden=true;ink310.clearRect(0,0,fx310.width,fx310.height)}return}
+ const r=Math.min(devicePixelRatio||1,1.5),w=innerWidth,h=innerHeight;
+ if(fx310.width!==Math.round(w*r)||fx310.height!==Math.round(h*r)){fx310.width=Math.round(w*r);fx310.height=Math.round(h*r)}
+ fx310.hidden=false;
+ const g=ink310;g.setTransform(r,0,0,r,0,0);g.clearRect(0,0,w,h);
+ if(!pilot||first)return;
+ const p=pilot.points310(),m=p.ppm,many=low184?10:24;
+ g.save();g.globalCompositeOperation='lighter';
+ if(glow>.01){
+  for(const q of [p.R,p.L]){
+   const rr=m*(.05+.2*glow)*(1+.13*Math.sin(now*.031+q[0]));
+   const gr=g.createRadialGradient(q[0],q[1],0,q[0],q[1],rr*2.6);
+   gr.addColorStop(0,'rgba(255,255,255,'+(.95*glow)+')');gr.addColorStop(.22,'rgba(150,240,255,'+(.8*glow)+')');gr.addColorStop(1,'rgba(30,120,255,0)');
+   g.fillStyle=gr;g.beginPath();g.arc(q[0],q[1],rr*2.6,0,7);g.fill()
+  }
+  const cx=(p.R[0]+p.L[0])/2,cy=(p.R[1]+p.L[1])/2;
+  for(let i=0;i<many;i++){
+   const ph=(now*.0009+i*.137)%1,a=i*2.399+now*.003*(1+i%3*.4),rr=m*(.15+.9*(1-ph))*(.5+glow);
+   g.globalAlpha=Math.min(1,ph*1.6)*glow;g.fillStyle=i%3?'#bff6ff':'#ffffff';
+   g.beginPath();g.arc(cx+Math.cos(a)*rr,cy+Math.sin(a)*rr*.75,1.2+2.2*glow*ph,0,7);g.fill()
+  }
+  if(glow>.55){
+   g.globalAlpha=(glow-.55)*1.8;g.strokeStyle='#e8fdff';g.lineWidth=1.6;g.beginPath();g.moveTo(p.R[0],p.R[1]);
+   for(let i=1;i<7;i++){const u=i/7;g.lineTo(p.R[0]+(p.L[0]-p.R[0])*u+(Math.random()-.5)*m*.07,p.R[1]+(p.L[1]-p.R[1])*u+(Math.random()-.5)*m*.07)}
+   g.lineTo(p.L[0],p.L[1]);g.stroke()
+  }
+  g.globalAlpha=1
+ }
+ for(const kind of ['wave','boom']){
+  if(F[kind]<0)continue;
+  F[kind]+=dt;const life=kind==='wave'?1.35:1.1,u=F[kind]/life;
+  if(u>=1){F[kind]=-1;continue}
+  const [cx,cy]=p.body,big=kind==='wave'?7.5:10;
+  for(const [lag,col] of kind==='wave'?[[0,'150,240,255'],[.12,'255,255,255']]:[[0,'255,236,170'],[.08,'255,255,255'],[.18,'130,220,255']]){
+   const v=Math.max(0,u-lag);if(!v)continue;
+   const rr=m*(.35+big*Math.pow(v,.65));
+   g.globalAlpha=(1-v)*(kind==='wave'?.9:1);g.strokeStyle='rgba('+col+',1)';g.lineWidth=(kind==='wave'?16:22)*(1-v)+1.5;
+   g.beginPath();g.ellipse(cx,cy,rr,rr*(kind==='wave'?.34:.95),0,0,7);g.stroke()
+  }
+  g.globalAlpha=1
+ }
+ if(F.spark>=0){
+  F.spark+=dt;const u=F.spark/.7;
+  if(u>=1)F.spark=-1;
+  else{
+   const x=p.head[0]+m*.06,y=p.head[1]+m*.02,s=m*.09*Math.sin(Math.PI*u);
+   g.globalAlpha=1;g.fillStyle='#fffbe6';g.beginPath();
+   for(let i=0;i<8;i++){const a=i*Math.PI/4+u*1.5,l=i%2?s*.18:s;g.lineTo(x+Math.cos(a)*l,y+Math.sin(a)*l)}
+   g.fill()
+  }
+ }
+ g.globalCompositeOperation='source-over';
+ for(let i=F.notes.length-1;i>=0;i--){
+  const q=F.notes[i];q.t+=dt;const u=q.t/1.6;if(u>=1){F.notes.splice(i,1);continue}
+  g.globalAlpha=Math.sin(Math.PI*u);g.fillStyle='#fff6c8';g.font='700 '+Math.round(16+m*.12)+'px system-ui';
+  g.shadowColor='#000a';g.shadowBlur=6;g.fillText(q.ch,p.body[0]+q.x*m*.6+Math.sin(u*9)*6,p.top[1]-u*m*.6)
+ }
+ g.shadowBlur=0;g.restore();
+ if(F.flash>.01){
+  if(!still&&$('cinema12').checked){g.globalAlpha=F.flash;g.fillStyle='#f4fbff';g.fillRect(0,0,w,h);g.globalAlpha=1}
+  F.flash*=Math.exp(-dt*7)
+ }
+}
+// ---- Scia tricolore nel mondo 3D (verde, bianco, rosso), che si spegne piano dopo l'animazione ----
+function trail310(now,dt,E){
+ const S=egg310,want=!!(E&&!E.end&&E.trail);let T=S.trail;
+ if(!T&&!want)return;
+ if(!T){T=S.trail={col:new C.PolylineCollection(),lines:[],pts:[],alpha:0,last:0};scene.primitives.add(T.col)}
+ if(want&&now-T.last>40){
+  T.last=now;
+  const M=C.Transforms.eastNorthUpToFixedFrame(C.Cartesian3.fromDegrees(lon,lat,h)),fe=Math.sin(heading),fn=Math.cos(heading);
+  T.pts.unshift([-1.9,0,1.9].map(o=>C.Matrix4.multiplyByPoint(M,new C.Cartesian3(-fe*1.3+fn*o,-fn*1.3-fe*o,-.55),new C.Cartesian3())));
+  if(T.pts.length>80)T.pts.pop()
+ }
+ T.alpha+=((want?1:0)-T.alpha)*(-Math.expm1(-(want?7:1.1)*dt));
+ if(!T.lines.length&&T.pts.length>1)[[0,.62,.3],[1,1,1],[.86,.07,.17]].forEach((c,i)=>T.lines.push(T.col.add({positions:T.pts.map(q=>q[i]),width:20,
+  material:C.Material.fromType('PolylineGlow',{color:new C.Color(c[0],c[1],c[2],0),glowPower:.38,taperPower:.9})})));
+ T.lines.forEach((L,i)=>{L.positions=T.pts.map(q=>q[i]);L.material.uniforms.color.alpha=T.alpha*(i===1?.95:.9)});
+ scene.requestRender();
+ if(!want&&T.alpha<.02){scene.primitives.remove(T.col);S.trail=null}
+}
+// ---- Collaudo: ?collaudo nell'indirizzo mostra un pannellino per lanciare ogni animazione ----
+if(new URLSearchParams(location.search).has('collaudo')){
+ const box=document.createElement('div');box.id='dbg310';
+ const head=document.createElement('b');head.textContent='Collaudo sorprese';box.append(head);
+ for(const id of 'ABCDEFGHIJKLM?'){
+  const b=document.createElement('button');b.type='button';b.textContent=id;b.title=id==='?'?'A caso, come il doppio tocco':eggs310[id].name;
+  b.onclick=e=>{e.stopPropagation();const ok=id==='?'?try310():(free310()&&!egg310.on?(startAudio(true),start310(id)):false);
+   if(!ok)$('navmsg').textContent='Collaudo: ora non si può (missione, tour, autopilota o animazione in corso)'};
+  box.append(b)
+ }
+ document.body.append(box)
+}
+// ===== fine Animazioni a sorpresa 1.31.0-B =====
+
 // 1.22.0-B · Missione 5 «Una giornata da sindaco»: appuntamenti nei luoghi di Bacoli dove serve il sindaco.
 const title220='Una giornata da sindaco';
 const places222=[
@@ -12411,6 +12979,7 @@ if(paused){
  requestAnimationFrame(tick);return
 }
 if(tick.resumeViewer){viewer.useDefaultRenderLoop=true;tick.resumeViewer=false;dt=0}
+if(egg310.on&&(job150||introJ||!$('baseJ').hidden))stop310(true);
 {const L=$('lift222'),x=!!(introJ||!$('baseJ').hidden||job150||inspecting||load9.waiting);if(L&&L.hidden!==x){L.hidden=x;if(x){keys.delete('Lift222');keys.delete('Sink222')}}}
 if(introJ){movieJ(now);requestAnimationFrame(tick);return}
 if(!$('baseJ').hidden){requestAnimationFrame(tick);return}
@@ -12429,6 +12998,8 @@ const inputs={
  boost:!!(key('ShiftLeft')||key('ShiftRight')),brake:!!key('KeyF')
 };
 steer182(inputs);
+egg310.locked=!!lockedJ;
+try{egg310input(inputs,now,dt)}catch(e){console.warn('Sorprese',e);stop310(true)}
 if(target&&(inputs.f||inputs.s||inputs.r||inputs.brake||motion.hard))stopNav('Pilota automatico disattivato. Controllo manuale.');
 if(tourB&&(inputs.f||inputs.s||inputs.r||inputs.v||inputs.brake||motion.hard))stopNav('Volo manuale');
 const locationNow={lat,lon,h};
@@ -12448,6 +13019,7 @@ if(tourB){
  scene.requestRender()
 }
 ({lat,lon,h}=locationNow);heading=motion.heading;
+try{egg310step(now,dt)}catch(e){console.warn('Sorprese',e);stop310(true)}
 if(rings220)try{step220(now,dt)}catch(e){console.warn('Anelli',e);end220(false,true)}
 if(arrived)stopNav('Destinazione raggiunta. Sei in volo sopra il punto selezionato.');
 if(target){
@@ -12469,7 +13041,7 @@ lens.lag=follow(lens.lag,.085*motion.hot+.04*motion.push-.045*motion.brake,4,dt)
 const shot=shot174(dt);
 cam223=Number.isFinite(cam223)?cam223+wrapAngle(heading-cam223)*(-Math.expm1(-((target||motion.face226!==undefined)&&!first&&!tourB?2.2:16)*dt)):heading;
 const lag223=bound(wrapAngle(cam223-heading),-1.2,1.2);cam223=heading+lag223;
-const orbit=camOrbit+lens.lagYaw+shot.arc+lag223;
+const orbit=camOrbit+lens.lagYaw+shot.arc+lag223+egg310.arc;
 const rear=Math.max(0,Math.cos(orbit));
 topMix=follow(topMix,overhead&&!tourB?1:0,7,dt);
 near130=follow(near130,mode130==='walk'||mode130==='up'||mode130==='down'&&h-floor130<7?1:0,5,dt);
@@ -12483,9 +13055,9 @@ follow141=follow(follow141,want141?1-ramp(350,460,h-height141):0,6,dt);
 const fit141=follow141*(1-near130);
 const rig141=chase141(Math.max(gap141,raw141*.92),heading+orbit,eye141,10.76*lens.zoomNow,innerWidth/innerHeight);
 const aim141=eye141+(rig141.pitch-eye141)*fit141;
-const elev=bound(aim141+(1.558-aim141)*topMix+shot.tilt*(1-fit141*.85),-.53,1.558);
+const elev=bound(aim141+(1.558-aim141)*topMix+shot.tilt*(1-fit141*.85)+egg310.tilt,-.53,1.558);
 const roll=-motion.roll*(first?.115:.074)*Math.cos(first?0:orbit)-shot.turn*.135;
-const zoomFactor=lens.zoomNow*(1+lens.lag)*(1+shot.zoom);
+const zoomFactor=lens.zoomNow*(1+lens.lag)*(1+shot.zoom)*egg310.zoom;
  let bodyLook=glance*2.35; if(swapStart>=0){let elapsed=now-swapStart;if(!swapApplied&&elapsed>=650){activeArmor=swapTo;armorUI();savePrefs();saveJ();swapApplied=true;}if(elapsed>=1650){swapStart=-1;$('armorFx').classList.remove('fire');$('armorStatus').textContent='Costume attivo: '+armorNames[activeArmor];}}if(!load9.waiting&&ac?.state==="running"&&master){master.gain.setTargetAtTime($('audioOn').checked?Number($('audioVol').value)/100:0,ac.currentTime,.12);try{feel200tick(now)}catch(e){console.warn('effetti',e)}if(now>nextBreath){sound('breath');nextBreath=now+12000+Math.random()*16000}if((moving&&!prevMoving||v>0)&&now-lastEffort>9000){sound('effort');lastEffort=now}}prevMoving=moving;const frame=C.Transforms.eastNorthUpToFixedFrame(p),camHeading=heading+orbit;
 const changing=motion.speed>.12||Math.abs(motion.spin)>.003||Math.abs(lag223)>.003||!!lens.pointer||Math.abs(lens.zoomNow-lens.zoom)>.002||Math.abs(camOrbit-orbitTarget)>.003||!!tourB;
  if(changing)lastMoveB=now;
@@ -12525,6 +13097,7 @@ if(pilot&&!first){
  try{pilot.draw({now,dt,idx:activeArmor,f,s,r,v,boost,glance,orbit,motion,viewPitch:Math.atan2(cameraHeight,horizontal),viewScale:zoomFactor*(1+.36*topMix+.17*fit141*(1-topMix)),viewRoll:roll,swap:swapStart>=0?Math.sin(Math.PI*(now-swapStart)/1650):0})}
  catch(e){failPilot(e)}
 }else canvas.style.display='none';
+try{paint310(now,dt)}catch(e){if(!paint310.warned){paint310.warned=true;console.warn('Sorprese, effetti',e)}}
 try{gullStep229(now,dt,!pilot||first,motion)}catch(e){gullOff229();if(!gullStep229.warned){gullStep229.warned=true;console.warn('Gabbiano 3D',e)}}
 try{paint12(now,dt,orbit)}catch(err){if(!paint12.warned){console.warn('Effetti di volo',err);paint12.warned=true}}
 const displayMode=overhead&&!tourB?'DALL’ALTO · O':first?'SOGGETTIVA':lens.free?'LIBERA':['','LATO','FRONTE'][cameraMode];
