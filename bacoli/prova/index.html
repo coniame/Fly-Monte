@@ -1388,7 +1388,7 @@ body.waiting9.studying #studio{z-index:70}
    <div id="paper9"><p id="ghost9" aria-hidden="true">Super Josi è un gioco di fantasia, nato con affetto per Bacoli. Il Sindaco vi compare come supereroe, con stima e simpatia. Personaggi e situazioni delle missioni sono inventati e non si riferiscono a persone reali.</p><p id="type9" aria-hidden="true"></p><p class="sr9">Super Josi è un gioco di fantasia, nato con affetto per Bacoli. Il Sindaco vi compare come supereroe, con stima e simpatia. Personaggi e situazioni delle missioni sono inventati e non si riferiscono a persone reali.</p></div>
   </section>
   <div id="tileB"></div><div id="actions10"><div id="actions9" hidden><a style="color:#aff4e4" href="https://coniame.github.io/Fly-Monte/bacoli/offline/">Scenario offline</a> <button id="again9">Riprova</button><button id="base9" hidden>Usa mappa base</button><button id="studio9">Pilota 3D</button></div></div>
-  <div id="mark9">Bacoli　 ·　 250 m　 ·　 1.29.4-B prova</div>
+  <div id="mark9">Bacoli　 ·　 250 m　 ·　 1.29.5-B prova</div>
  </div>
 </div>
 <style>
@@ -11027,7 +11027,7 @@ function panelJ(atHome){
   closeJ();const d=routeJ[stageJ];stopNav();target={lat:d.lat,lon:d.lon,label:d.name,siteId:d.id};
   if(atHome)riseJ();startAudio()
  };
- if(runJ==='free')$('infoJ').textContent='Vola con Josi su otto luoghi della storia di Bacoli, dalla Casina Vanvitelliana a Capo Miseno. Racconta Annarella la gabbianella. Circa un quarto d’ora.';
+ if(runJ==='free')$('infoJ').textContent='Vola con Josi su nove luoghi della storia di Bacoli, dalla Casina Vanvitelliana a Capo Miseno. Racconta Annarella la gabbianella. Circa un quarto d’ora.';
  $('backJ').textContent=atHome?'Decolla in volo libero':'Riprendi il volo';
  $('backJ').onclick=()=>{closeJ();if(atHome){runJ='free';riseJ()}};
  $('menuJ').onclick=()=>{saveJ();const url=new URL(location.href);url.searchParams.delete('studio');url.searchParams.set('menu','1');location.replace(url.href)}
@@ -11089,10 +11089,10 @@ function missionJ(dt){
 // Josi vola da sola di tappa in tappa; a ogni arrivo Josi si ferma davanti al luogo e Annarella, la gabbianella, racconta
 // storia e curiosità con la voce più naturale del telefono (tono 1,3 · velocità 1,1) e i sottotitoli.
 // Testi: bacheca comunicazione/tour-bacoli/tappe.md (bozza approvata dal proprietario il 19/12/2026).
-const intro229='Ciao, sono Annarella, la gabbianella di Bacoli! Oggi volo insieme a Super Josi e vi racconto otto luoghi pieni di storia. Gli antichi Romani chiamavano Bacoli con il nome di Bauli. Secondo la leggenda, qui Ercole fece riposare i buoi rubati al gigante Gerione. Allacciate il mantello, si parte!';
+const intro229='Ciao, sono Annarella, la gabbianella di Bacoli! Oggi volo insieme a Super Josi e vi racconto nove luoghi pieni di storia. Gli antichi Romani chiamavano Bacoli con il nome di Bauli. Secondo la leggenda, qui Ercole fece riposare i buoi rubati al gigante Gerione. Allacciate il mantello, si parte!';
 const outro229='E con Capo Miseno il nostro giro è finito! Dalle ostriche del Fusaro alla Sibilla di Cuma, dalle terme degli imperatori alla cattedrale dell\'acqua: Bacoli è un museo all\'aria aperta. Grazie per aver volato con me e con Super Josi. Ora tocca a voi venirla a scoprire dal vivo. Ciao ciao!';
 // Quota del suolo (metri, circa) sotto ogni luogo: serve a inquadrarlo bene.
-const ground229=[2,40,40,60,5,30,30,100];
+const ground229=[2,40,40,60,5,30,30,30,100];
 const stops229=[
  {name:'Casina Vanvitelliana',lat:40.81971,lon:14.05825,alt:150,
   story:'Eccoci sul lago Fusaro! Questa casetta sull\'acqua, unita alla riva da un ponticello, la volle il re Ferdinando quarto di Borbone, nel 1782. La progettò Carlo Vanvitelli, figlio di Luigi, l\'architetto della Reggia di Caserta. Il re ci veniva per la caccia, la pesca e le feste. Ma il Fusaro era famoso anche per un altro tesoro: le ostriche! I Borbone le allevavano nel lago, e all\'inizio del Novecento l\'allevamento dava lavoro a circa mille persone.',
@@ -11115,6 +11115,11 @@ const stops229=[
   story:'Laggiù, sulla spiaggia tra Baia e Capo Miseno, ci sono i resti di un edificio a forma di mezzaluna. La tradizione lo chiama Tomba di Agrippina, la madre dell\'imperatore Nerone, uccisa nel 59 dopo Cristo proprio in questa zona. Ma gli archeologi ci dicono che non è una tomba: è un piccolo teatro con fontane, che faceva parte di una villa romana sul mare.',
   facts:['Lo storico Tacito racconta che Nerone provò a far affondare la nave della madre. Ma Agrippina si salvò a nuoto e raggiunse la sua villa.',
    'Nei secoli del Grand Tour, quando i giovani nobili europei viaggiavano per scoprire l\'Italia, pittori e viaggiatori si fermavano qui a disegnare questo luogo misterioso.']},
+ {name:'Chiesa di Sant\'Anna',lat:40.79821,lon:14.08121,alt:150,
+  story:'Eccoci alla chiesa a cui sono più affezionata: quella di Sant\'Anna, la santa patrona di Bacoli. Io mi chiamo Annarella proprio in suo onore! La costruzione cominciò nel 1688, per volere del vescovo di Pozzuoli Domenico Maria Marchese, e la chiesa fu completata nel 1696. Nel 1700 diventò la parrocchia di Bacoli. Si trova nel centro storico, a due passi dalle Cento Camerelle e dalla Piscina Mirabilis.',
+  facts:['Il primo luglio 1906, durante un temporale, un fulmine provocò un incendio che danneggiò gravemente la chiesa e fece crollare parte del campanile. Per fortuna la statua di Sant\'Anna si salvò, e nel 1907 cominciò la ricostruzione.',
+   'Sant\'Anna era la mamma della Madonna, e per questo è considerata la protettrice delle mamme in attesa di un bambino. La sua festa si celebra il 26 luglio.',
+   'Per la festa patronale il corso di Bacoli si accende di luminarie, e uno dei momenti più attesi è il cosiddetto incendio del campanile. I festeggiamenti di solito continuano fino ai primi giorni di agosto, con la processione della statua della santa, concerti e fuochi d\'artificio.']},
  {name:'Cento Camerelle',lat:40.7983,lon:14.0829,alt:160,
   story:'Il nome dice tutto: Cento Camerelle! È un labirinto di stanze e di gallerie scavate nella roccia. Erano grandi cisterne romane, cioè depositi per l\'acqua, al servizio di una villa sul mare. Sono fatte di due parti diverse, costruite in epoche diverse. La gente del posto le chiama anche Prigioni di Nerone, ma è solo una leggenda.',
   facts:['Sulle pareti si leggono ancora i nomi dei visitatori dei secoli passati, scritti con il carbone: le firme dei turisti di una volta!',
@@ -11238,7 +11243,7 @@ function controls229(){
  const list=[];
  if(tour229.phase==='fly')list.push(['⏭ Salta tappa',()=>go229(tour229.i+1),'go229']);
  else if(tour229.phase==='talk')list.push(['⏭ Avanti',()=>{hush229();next229()},'go229','Vai alla prossima tappa']);
- else if(tour229.phase==='wait')list.push(['⏭ Vai ora',()=>next229(),'go229'],['⏸ Resta qui',()=>{tour229.phase='stay';$('bar229').style.width='0%';show229('Tappa '+(tour229.i+1)+' di 8 · in pausa',stops229[tour229.i].name);controls229()}]);
+ else if(tour229.phase==='wait')list.push(['⏭ Vai ora',()=>next229(),'go229'],['⏸ Resta qui',()=>{tour229.phase='stay';$('bar229').style.width='0%';show229('Tappa '+(tour229.i+1)+' di '+stops229.length+' · in pausa',stops229[tour229.i].name);controls229()}]);
  else if(tour229.phase==='stay')list.push(['▶ Continua',()=>next229(),'go229','Continua il tour'],['↻ Riascolta',()=>arrive229()]);
  else if(tour229.phase==='pause')list.push(['▶ Riprendi il volo',()=>go229(tour229.i),'go229']);
  else if(tour229.phase==='intro')list.push(['⏭ Salta',()=>{hush229();go229(0)},'go229','Salta la presentazione']);
@@ -11270,7 +11275,7 @@ function go229(i){
  let gz=ground229[i];try{const z=sample130(p.lon,p.lat);if(Number.isFinite(z))gz=z}catch(err){}
  Object.assign(tour229,{h0:h,goalH:gz+200,d0:0,probe:0,still:0});
  stopNav();tour229.goal=target={lat:p.lat,lon:p.lon,label:s.name,holdH:h,tour229:true};
- show229('Tappa '+(i+1)+' di 8 · in volo',s.name);controls229();$('bar229').style.width='0%';
+ show229('Tappa '+(i+1)+' di '+stops229.length+' · in volo',s.name);controls229();$('bar229').style.width='0%';
  read229((i?'Prossima tappa: ':'Prima tappa: ')+s.name+'!',null)
 }
 function arrive229(){
@@ -11278,7 +11283,7 @@ function arrive229(){
  // Josi si gira verso il luogo e resta ferma; la camera dietro di lei non gira più.
  centerCamera();lens.zoom=1.12;
  motion.face226=wrapAngle(Math.atan2((s.lon-lon)*111320*Math.cos(lat*Math.PI/180),(s.lat-lat)*111320));
- show229('Tappa '+(tour229.i+1)+' di 8',s.name);controls229();
+ show229('Tappa '+(tour229.i+1)+' di '+stops229.length+'',s.name);controls229();
  const facts=[...s.facts];
  const more=()=>{
   if(!tour229.on||tour229.phase!=='talk')return;
@@ -11290,7 +11295,7 @@ function arrive229(){
 function next229(){go229(tour229.i+1)}
 function end229(){
  Object.assign(tour229,{phase:'end',t:0});stopNav();
- show229('Tour completato · 8 tappe su 8','🎉 Grazie per il volo!');controls229();
+ show229('Tour completato · '+stops229.length+' tappe su '+stops229.length,'🎉 Grazie per il volo!');controls229();
  read229(outro229,()=>{release200();controls229();gullLeave229()})
 }
 function exit229(){
@@ -11312,7 +11317,7 @@ function tour229step(now,dt){
  const p=tour229.phase;tour229.t+=dt;
  if(p==='fly'){
   const s=stops229[tour229.i],d=Math.hypot((s.lat-lat)*111320,(s.lon-lon)*111320*Math.cos(lat*Math.PI/180));
-  $('step229').textContent='Tappa '+(tour229.i+1)+' di 8 · '+(d>950?(d/1000).toFixed(1).replace('.',',')+' km':Math.round(d)+' m');
+  $('step229').textContent='Tappa '+(tour229.i+1)+' di '+stops229.length+' · '+(d>950?(d/1000).toFixed(1).replace('.',',')+' km':Math.round(d)+' m');
   // Con la mappa 3D la quota minima sopra palazzi e colline cambia di continuo e il volo automatico può non
   // dichiarare mai l'arrivo: Josi resterebbe ferma con il pugno alzato. Se è già al punto e quasi ferma, è arrivata.
   if(target&&target.tour229){
@@ -11328,7 +11333,7 @@ function tour229step(now,dt){
   if(!target||!target.tour229){
    if(d<340){arrive229();return}
    // Il volo automatico è stato interrotto (per esempio dal tasto «Annulla volo»): si aspetta il giocatore.
-   tour229.phase='pause';show229('Tappa '+(tour229.i+1)+' di 8 · volo interrotto',s.name);controls229();return
+   tour229.phase='pause';show229('Tappa '+(tour229.i+1)+' di '+stops229.length+' · volo interrotto',s.name);controls229();return
   }
  }
  if(p==='talk'||p==='wait'||p==='stay'){
@@ -11345,7 +11350,7 @@ function tour229step(now,dt){
  }
  if(p==='wait'){
   tour229.wait-=dt;$('bar229').style.width=Math.min(100,(8-tour229.wait)/8*100)+'%';
-  $('step229').textContent='Tappa '+(tour229.i+1)+' di 8 · si riparte tra '+Math.max(0,Math.ceil(tour229.wait))+' s';
+  $('step229').textContent='Tappa '+(tour229.i+1)+' di '+stops229.length+' · si riparte tra '+Math.max(0,Math.ceil(tour229.wait))+' s';
   if(tour229.wait<=0)next229()
  }
 }
