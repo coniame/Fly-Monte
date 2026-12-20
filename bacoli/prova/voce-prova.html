@@ -306,11 +306,12 @@ function speak(){
  const end=()=>{setTalking(false);clearMarks();spans.forEach(x=>x.classList.add('on'));document.querySelectorAll('.card').forEach(c=>c.classList.remove('on'))};
  const go=(voice,before='')=>{
   const name=voice?voice.name:'Voce del telefono';let started=false;
-  // Solo per la voce: «Josi» si legge «Giosi»; le parole evidenziate restano allineate al testo scritto.
+  // Solo per la voce: «Josi» si legge «Giosi» e «Mirabilis» «Miràbilis»; le parole evidenziate restano allineate al testo scritto.
   const ends=[];let said='',last=0;
-  for(const m of st.text.text.matchAll(/\bJosi\b/g)){said+=st.text.text.slice(last,m.index)+'Giosi';last=m.index+4;ends.push(said.length)}
+  const words={Josi:'Giosi',Mirabilis:'Miràbilis'};let shift=0;
+  for(const m of st.text.text.matchAll(/\b(Josi|Mirabilis)\b/g)){const w=words[m[1]];said+=st.text.text.slice(last,m.index)+w;last=m.index+m[1].length;shift+=w.length-m[1].length;ends.push([said.length,shift])}
   said+=st.text.text.slice(last);
-  const back=c=>{let k=0;for(const e of ends)if(c>=e)k++;else break;return c-k};
+  const back=c=>{let k=0;for(const [e,d] of ends)if(c>=e)k=d;else break;return c-k};
   const u=new SpeechSynthesisUtterance(said);
   u.lang='it-IT';if(voice)u.voice=voice;u.pitch=st.pitch;u.rate=st.rate;u.volume=1;
   // Se la voce scelta non parte entro 2 secondi, si riprova con quella del telefono.
