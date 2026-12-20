@@ -1388,7 +1388,7 @@ body.waiting9.studying #studio{z-index:70}
    <div id="paper9"><p id="ghost9" aria-hidden="true">Super Josi è un gioco di fantasia, nato con affetto per Bacoli. Il Sindaco vi compare come supereroe, con stima e simpatia. Personaggi e situazioni delle missioni sono inventati e non si riferiscono a persone reali.</p><p id="type9" aria-hidden="true"></p><p class="sr9">Super Josi è un gioco di fantasia, nato con affetto per Bacoli. Il Sindaco vi compare come supereroe, con stima e simpatia. Personaggi e situazioni delle missioni sono inventati e non si riferiscono a persone reali.</p></div>
   </section>
   <div id="tileB"></div><div id="actions10"><div id="actions9" hidden><a style="color:#aff4e4" href="https://coniame.github.io/Fly-Monte/bacoli/offline/">Scenario offline</a> <button id="again9">Riprova</button><button id="base9" hidden>Usa mappa base</button><button id="studio9">Pilota 3D</button></div></div>
-  <div id="mark9">Bacoli　 ·　 250 m　 ·　 1.28.2-B prova</div>
+  <div id="mark9">Bacoli　 ·　 250 m　 ·　 1.29.2-B prova</div>
  </div>
 </div>
 <style>
@@ -2448,6 +2448,49 @@ body:has(#baseJ:not([hidden])) :is(.panel,#toggle,#pilotBtn,#visor92,#landmarks9
 body.civic150 #enable157{bottom:auto;top:calc(17% + 24px)}
 @media(max-width:680px){#civic150 h2{font-size:clamp(12px,3.8vw,15px);line-height:1.13}}
 </style><button type="button" id="enable157" hidden>Attiva audio</button><button hidden id="skipJ">Salta il sorvolo　→</button><button hidden id="taskJ">Missioni</button>
+<!-- 1.29.0-B laboratorio · Tour di Bacoli con il Sindaco: racconta Geremia, il gabbiano -->
+<style>
+#tour229{position:fixed;z-index:38;left:8px;right:8px;top:calc(max(10px,env(safe-area-inset-top)) + 84px);max-width:560px;margin:0 auto;display:block;pointer-events:none;font-family:ui-rounded,"SF Pro Rounded","Nunito","Segoe UI",system-ui,sans-serif;animation:in229 .45s cubic-bezier(.2,1.3,.4,1)}
+#tour229[hidden]{display:none}
+@keyframes in229{from{opacity:0;transform:translateY(-14px) scale(.96)}}
+#tour229 .eq229{display:inline-flex;align-items:flex-end;gap:2px;height:11px;margin-right:1px}
+#tour229 .eq229 i{width:3px;height:3px;border-radius:2px;background:#d0562a;transition:height .2s}
+#tour229.talk229 .eq229 i{animation:eq229 .5s ease-in-out infinite alternate}
+#tour229.talk229 .eq229 i:nth-child(2){animation-delay:.17s}#tour229.talk229 .eq229 i:nth-child(3){animation-delay:.33s}
+@keyframes eq229{from{height:3px}to{height:11px}}
+#tour229 .card229{pointer-events:auto;position:relative;background:#fffffff2;color:#10243a;border-radius:18px;padding:9px 12px 10px;box-shadow:0 12px 28px #0a28504d,0 0 0 1px #ffffff99 inset;backdrop-filter:blur(8px)}
+#tour229 .top229{display:flex;align-items:center;gap:8px;font:800 11px/1.2 inherit;letter-spacing:.09em;text-transform:uppercase;color:#d0562a;white-space:nowrap}
+#tour229 #step229{overflow:hidden;text-overflow:ellipsis;min-width:0}
+#tour229 .dots229{display:flex;gap:4px;margin-left:auto}
+#tour229 .dots229 i{width:7px;height:7px;border-radius:50%;background:#10243a26;transition:background .3s,transform .3s}
+#tour229 .dots229 i.done{background:#21b07a}#tour229 .dots229 i.now{background:#ff7a45;transform:scale(1.35)}
+#tour229 h3{margin:3px 0 4px;font:900 clamp(17px,4.6vw,21px)/1.15 inherit;color:#0b2a4a}
+#tour229 .lab229{display:inline-block;margin:2px 0 4px;padding:2px 9px;border-radius:99px;background:#ffc83d;font:800 12px inherit;color:#3a2600}
+#tour229 .lab229:empty{display:none}
+#tour229 .txt229{max-height:calc(4.2 * 1.45em);overflow:auto;font:500 clamp(15px,3.9vw,17px)/1.45 inherit;scroll-behavior:smooth;overscroll-behavior:contain}
+#tour229 .txt229 .s{color:#8693a0;transition:color .25s}#tour229 .txt229 .s.on{color:#10243a}
+#tour229 .txt229 .w{border-radius:5px;padding:0 1px;transition:background .12s}
+#tour229 .txt229 .w.on{background:#ffc83d}
+#tour229 .btn229{display:flex;flex-wrap:wrap;gap:6px;margin-top:7px}
+#tour229 .btn229 button{border:0;border-radius:12px;padding:7px 10px;min-height:34px;font:800 13px inherit;cursor:pointer;background:#e9f1f8;color:#10243a;transition:transform .12s}
+#tour229 .btn229 button:active{transform:scale(.95)}
+#tour229 .btn229 .go229{background:linear-gradient(135deg,#ff7a45,#ff5a6e);color:#fff;box-shadow:0 6px 14px #ff5a6e55}
+#tour229 .btn229 .x229{margin-left:auto;background:transparent;color:#5b6b7b}
+#tour229 .bar229{height:4px;border-radius:4px;background:#10243a14;margin-top:8px;overflow:hidden}
+#tour229 .bar229 b{display:block;height:100%;width:0;background:linear-gradient(90deg,#21b07a,#ffc83d);transition:width .25s linear}
+@media(min-width:900px){#tour229{left:auto;right:18px;width:470px;top:calc(max(10px,env(safe-area-inset-top)) + 18px)}}
+@media(prefers-reduced-motion:reduce){#tour229,#tour229 *{animation:none!important}}
+</style>
+<div id="tour229" hidden aria-live="polite">
+ <div class="card229">
+  <div class="top229"><span class="eq229" aria-hidden="true"><i></i><i></i><i></i></span><span id="step229">Tour di Bacoli</span><span class="dots229" id="dots229"></span></div>
+  <h3 id="title229">Geremia racconta</h3>
+  <span class="lab229" id="lab229"></span>
+  <div class="txt229" id="txt229"></div>
+  <div class="bar229"><b id="bar229"></b></div>
+  <div class="btn229" id="btn229"></div>
+ </div>
+</div>
 <style>
 #civicPick{margin:0 0 15px;border-bottom:1px solid #95d7ed33;padding-bottom:10px}
 #baseJ #civicPick button{background:#102f40;border:1px solid #77c7c34a;display:grid;grid-template-columns:30px 1fr;align-items:center;text-align:left;gap:8px;color:#edfaff;padding:11px 12px;margin:7px 0}
@@ -7380,7 +7423,7 @@ function createPilot(canvas){
   const v=head.getWorldPosition(new T.Vector3()).project(camera),r=canvas.getBoundingClientRect();
   return [r.left+(1+v.x)*r.width/2,r.top+(1-v.y)*r.height/2]
  }
- return {draw,headScreen151,joints,jets,get textured(){return skinReady}}
+ return {draw,headScreen151,joints,jets,camera,get textured(){return skinReady}}
 }
 
 const byId=id=>document.getElementById(id),canvas=byId('heroCanvas');
@@ -10234,7 +10277,7 @@ function move152(j,t){
 }
 let next155=2;
 function sense151(dt){
- if(runJ!=='free'||target||verticalJ||tourB||mode130!=='air'||!$('auto151').checked||$('config').style.display!=='none'||$('arsenal').open||load9.waiting){
+ if(runJ!=='free'||target||verticalJ||tourB||tour229.on||mode130!=='air'||!$('auto151').checked||$('config').style.display!=='none'||$('arsenal').open||load9.waiting){
   if(cue151){reset151();wait151=15}
   return false
  }
@@ -10974,13 +11017,15 @@ function panelJ(atHome){
  $('whereJ').textContent=atHome?'CASA COMUNALE　 /　 PIAZZA MARCONI':'RADIO　 /　 SALA OPERATIVA';
  $('headingJ').textContent=runJ==='free'?'Missioni civiche':dest?'Sentinella dei Campi Flegrei':'Pattuglia completata';
  $('infoJ').textContent=dest?'Tappa '+(stageJ+1)+' di 4 · '+dest.name+'. '+(stageJ===3?'Rientra alla base per chiudere il servizio.':'Resta per 3 secondi entro 100 m dal punto per completare il rilievo.')+' Puoi guidare con WASD o seguire la rotta automatica. Avventura di fantasia.':'Lago Miseno, faro e castello controllati. Rapporto consegnato al Municipio.';
- $('launchJ').textContent=runJ==='free'?'Pattuglia dei Campi Flegrei':dest?(atHome?'Decolla e segui la rotta':'Segui la rotta'):'Ripeti la pattuglia';
+ $('launchJ').textContent=runJ==='free'?'🐦 Tour di Bacoli con il Sindaco':dest?(atHome?'Decolla e segui la rotta':'Segui la rotta'):'Ripeti la pattuglia';
  $('launchJ').onclick=()=>{
+  // 1.29.0-B · Dal volo libero parte il Tour di Bacoli raccontato da Geremia (al posto della pattuglia).
+  if(runJ==='free'){start229(atHome);return}
   if(!dest)stageJ=0;runJ='mission';saveJ();
   closeJ();const d=routeJ[stageJ];stopNav();target={lat:d.lat,lon:d.lon,label:d.name,siteId:d.id};
   if(atHome)riseJ();startAudio()
  };
- if(runJ==='free')$('infoJ').textContent='Vuoi esplorare il territorio? Segui le quattro tappe della pattuglia classica.';
+ if(runJ==='free')$('infoJ').textContent='Vola con Josi su otto luoghi della storia di Bacoli, dalla Casina Vanvitelliana a Capo Miseno. Racconta Geremia, il gabbiano. Circa un quarto d’ora.';
  $('backJ').textContent=atHome?'Decolla in volo libero':'Riprendi il volo';
  $('backJ').onclick=()=>{closeJ();if(atHome){runJ='free';riseJ()}};
  $('menuJ').onclick=()=>{saveJ();const url=new URL(location.href);url.searchParams.delete('studio');url.searchParams.set('menu','1');location.replace(url.href)}
@@ -11038,6 +11083,486 @@ function missionJ(dt){
  if(scannedJ>=3){scannedJ=0;stageJ++;saveJ();stopNav();if(stageJ===4)landJ();else panelJ(false);return true}
  return false
 }
+// ===== 1.29.0-B laboratorio · Tour di Bacoli con il Sindaco =====
+// Josi vola da sola di tappa in tappa; a ogni arrivo la camera gira piano intorno e Geremia, il gabbiano, racconta
+// storia e curiosità con la voce più naturale del telefono (tono 1,22 · velocità 1,04) e i sottotitoli.
+// Testi: bacheca comunicazione/tour-bacoli/tappe.md (bozza approvata dal proprietario il 19/12/2026).
+const intro229='Ciao, sono Geremia, il gabbiano di Bacoli! Oggi volo insieme a Super Josi e vi racconto otto luoghi pieni di storia. Gli antichi Romani chiamavano Bacoli con il nome di Bauli. Secondo la leggenda, qui Ercole fece riposare i buoi rubati al gigante Gerione. Allacciate il mantello, si parte!';
+const outro229='E con Capo Miseno il nostro giro è finito! Dalle ostriche del Fusaro alla Sibilla di Cuma, dalle terme degli imperatori alla cattedrale dell\'acqua: Bacoli è un museo all\'aria aperta. Grazie per aver volato con me e con Super Josi. Ora tocca a voi venirla a scoprire dal vivo. Ciao ciao!';
+// Quota del suolo (metri, circa) sotto ogni luogo: serve a inquadrarlo bene.
+const ground229=[2,40,40,60,5,30,30,100];
+const stops229=[
+ {name:'Casina Vanvitelliana',lat:40.81971,lon:14.05825,alt:150,
+  story:'Eccoci sul lago Fusaro! Questa casetta sull\'acqua, unita alla riva da un ponticello, la volle il re Ferdinando quarto di Borbone, nel 1782. La progettò Carlo Vanvitelli, figlio di Luigi, l\'architetto della Reggia di Caserta. Il re ci veniva per la caccia, la pesca e le feste. Ma il Fusaro era famoso anche per un altro tesoro: le ostriche! I Borbone le allevavano nel lago, e all\'inizio del Novecento l\'allevamento dava lavoro a circa mille persone.',
+  facts:['Allevare ostriche qui è un\'idea antichissima: già nel primo secolo avanti Cristo il romano Sergio Orata creò i primi vivai di ostriche nel vicino lago Lucrino.',
+   'Nel 1853 lo scienziato francese Victor Coste venne a studiare le ostriche del Fusaro, e il suo studio aiutò a far rinascere l\'allevamento delle ostriche in Francia.',
+   'E sapete chi passò da queste parti? Il giovane Mozart! Il 13 giugno 1770, a quattordici anni, visitò Baia e Cuma con il padre. La Casina però fu costruita dodici anni dopo: quindi qui dentro, Mozart, non poté mai entrare!']},
+ {name:'Parco archeologico di Cuma',lat:40.84913,lon:14.05418,alt:230,
+  story:'Ora siamo a Cuma, una delle città più antiche d\'Italia! Nella seconda metà dell\'ottavo secolo avanti Cristo arrivarono qui coloni greci dall\'isola di Eubea, che prima si erano fermati a Ischia. Fu una delle prime colonie greche d\'Occidente. Sulla collina c\'è l\'acropoli, con i resti dei templi. E ai suoi piedi si apre la galleria più famosa: l\'Antro della Sibilla, la profetessa che nell\'Eneide di Virgilio guida Enea nel mondo dei morti.',
+  facts:['La galleria dell\'Antro della Sibilla fu riportata alla luce nel 1932 dall\'archeologo Amedeo Maiuri, lo stesso degli scavi di Pompei ed Ercolano.',
+   'Secondo gli studiosi, l\'alfabeto dei Greci di Cuma passò agli Etruschi, e da loro ai Romani. Le lettere che usiamo ancora oggi hanno un pezzo di storia che passa da qui!']},
+ {name:'Terme di Baia',lat:40.81865,lon:14.0694,alt:190,
+  story:'Benvenuti a Baia, la località di vacanza più alla moda dell\'antica Roma! Imperatori, senatori e ricchi patrizi venivano qui per le acque calde e per il mare. Sulla collina restano grandi terme romane, costruite su più livelli, come un enorme teatro affacciato sul golfo. Il filosofo Seneca diceva che a Baia c\'era troppo lusso: segno che era davvero la meta del momento!',
+  facts:['La sala rotonda chiamata Tempio di Mercurio non era un tempio, ma una grande piscina termale. La sua cupola, larga circa ventidue metri, è più antica di quella del Pantheon di Roma.',
+   'Qui il suolo si alza e si abbassa lentamente: è il bradisismo dei Campi Flegrei. Per questo una parte dell\'antica Baia oggi è sott\'acqua, e si visita con la maschera o con le barche dal fondo trasparente.']},
+ {name:'Castello Aragonese di Baia',lat:40.80863,lon:14.08036,alt:200,
+  story:'Guardate che castello! Lo fecero costruire gli Aragonesi alla fine del Quattrocento, per difendere la costa da una possibile invasione francese. Nel 1538 la terra tremò, e in pochi giorni nacque un vulcano nuovo: il Monte Nuovo. Il castello fu danneggiato, e il viceré spagnolo don Pedro de Toledo lo fece restaurare e ingrandire. Oggi ospita il Museo Archeologico dei Campi Flegrei, con i tesori di Cuma, Baia, Pozzuoli e Miseno.',
+  facts:['Nel museo è ricostruita la sala da pranzo dell\'imperatore Claudio, che oggi si trova sott\'acqua, a circa sette metri di profondità. Le statue raccontano Ulisse che offre il vino al ciclope Polifemo, per farlo ubriacare.',
+   'Per gran parte del Novecento, il castello è stato un orfanotrofio militare.']},
+ {name:'Tomba di Agrippina',lat:40.80285,lon:14.08128,alt:150,
+  story:'Laggiù, sulla spiaggia tra Baia e Capo Miseno, ci sono i resti di un edificio a forma di mezzaluna. La tradizione lo chiama Tomba di Agrippina, la madre dell\'imperatore Nerone, uccisa nel 59 dopo Cristo proprio in questa zona. Ma gli archeologi ci dicono che non è una tomba: è un piccolo teatro con fontane, che faceva parte di una villa romana sul mare.',
+  facts:['Lo storico Tacito racconta che Nerone provò a far affondare la nave della madre. Ma Agrippina si salvò a nuoto e raggiunse la sua villa.',
+   'Nei secoli del Grand Tour, quando i giovani nobili europei viaggiavano per scoprire l\'Italia, pittori e viaggiatori si fermavano qui a disegnare questo luogo misterioso.']},
+ {name:'Cento Camerelle',lat:40.7983,lon:14.0829,alt:160,
+  story:'Il nome dice tutto: Cento Camerelle! È un labirinto di stanze e di gallerie scavate nella roccia. Erano grandi cisterne romane, cioè depositi per l\'acqua, al servizio di una villa sul mare. Sono fatte di due parti diverse, costruite in epoche diverse. La gente del posto le chiama anche Prigioni di Nerone, ma è solo una leggenda.',
+  facts:['Sulle pareti si leggono ancora i nomi dei visitatori dei secoli passati, scritti con il carbone: le firme dei turisti di una volta!',
+   'Le gallerie sono strette, lunghe e tutte uguali: è facile capire perché la fantasia popolare ci abbia visto delle prigioni.']},
+ {name:'Piscina Mirabilis',lat:40.79546,lon:14.079992,alt:160,
+  story:'Entrate piano: siamo nella cattedrale dell\'acqua! La Piscina Mirabilis è una delle più grandi cisterne romane mai costruite: lunga circa settanta metri, larga venticinque e alta quindici. Conteneva oltre dodicimila metri cubi di acqua potabile, che arrivava dall\'acquedotto del Serino, lungo circa cento chilometri. Serviva a rifornire la flotta romana del porto di Miseno.',
+  facts:['La volta è sostenuta da quarantotto pilastri a croce, in quattro file: sembrano le navate di una chiesa, per questo la chiamano cattedrale.',
+   'È scavata in gran parte nella collina di tufo, e le pareti erano rivestite di un intonaco speciale, che non lasciava passare l\'acqua.']},
+ {name:'Capo Miseno',lat:40.778271,lon:14.08904,alt:270,
+  story:'Ultima tappa: Capo Miseno, il promontorio che chiude il golfo! Il suo nome viene dall\'Eneide di Virgilio. Miseno era il trombettiere di Enea: un giorno sfidò gli dèi del mare suonando una conchiglia, e il dio Tritone, geloso, lo fece annegare. Enea lo seppellì sotto questo monte, che da allora porta il suo nome. Qui sotto, i Romani costruirono il porto della flotta militare più importante dell\'impero.',
+  facts:['Nel 79 dopo Cristo il comandante della flotta di Miseno era Plinio il Vecchio. Da qui vide la grande nube del Vesuvio, e partì con le navi per aiutare la gente. Suo nipote, Plinio il Giovane, raccontò tutto in famose lettere allo storico Tacito.',
+   'Nel 2024, vicino al porto di Miseno, sono stati scoperti i resti di una villa romana. Era la casa di Plinio? Gli archeologi stanno ancora indagando!']}
+];
+const tour229={on:false,phase:'',i:-1,t:0,wait:0,goal:null,talk:null,hidden:false};
+// Voce da ragazzino: tono poco più alto e ritmo vivace (si possono cambiare nella pagina voce-prova).
+const voice229={pitch:1.22,rate:1.04,v:null,mute:false,silent:false,run:0,timer:0};
+const synth229=window.speechSynthesis||null;
+// Voce: di base quella italiana predefinita del telefono, che funziona sempre. Se nella pagina «voce-prova»
+// è stata scelta un'altra voce (o un altro tono), la scelta salvata viene usata qui.
+function pick229(){
+ if(!synth229)return;voice229.v=null;let p=null;
+ try{p=JSON.parse(localStorage.getItem('geremia229')||'null')}catch(e){}
+ if(!p)return;
+ if(+p.pitch)voice229.pitch=+p.pitch;if(+p.rate)voice229.rate=+p.rate;
+ if(p.uri&&!voice229.broken){const all=synth229.getVoices();voice229.v=all.find(v=>v.voiceURI===p.uri)||all.find(v=>v.name===p.name&&/^it/i.test(v.lang))||null}
+}
+if(synth229){pick229();synth229.addEventListener?.('voiceschanged',pick229)}
+function sentences229(t){return t.match(/[^.!?]+[.!?]+\s*|[^.!?]+$/g)||[t]}
+// Mostra il testo nel fumetto, frase per frase e parola per parola.
+function paint229(text){
+ const box=$('txt229');box.replaceChildren();box.scrollTop=0;
+ return sentences229(text).map(s=>{
+  const sp=document.createElement('span');sp.className='s';
+  for(const m of s.matchAll(/\S+|\s+/g)){
+   if(/^\s+$/.test(m[0])){sp.append(m[0]);continue}
+   const w=document.createElement('span');w.className='w';w.textContent=m[0];w.dataset.a=m.index;w.dataset.b=m.index+m[0].length;sp.append(w)
+  }
+  box.append(sp);return {s,sp}
+ })
+}
+function mark229(parts,i,c){
+ parts.forEach((p,j)=>p.sp.classList.toggle('on',j<=i));
+ for(const w of $('txt229').querySelectorAll('.w.on'))w.classList.remove('on');
+ const p=parts[i];if(!p)return;
+ if(c!=null)for(const w of p.sp.querySelectorAll('.w'))if(c>=+w.dataset.a&&c<+w.dataset.b){w.classList.add('on');break}
+ const box=$('txt229'),top=p.sp.offsetTop-box.offsetTop;if(top>box.scrollTop+box.clientHeight-28||top<box.scrollTop)box.scrollTop=top-6
+}
+function hush229(){voice229.run++;clearTimeout(voice229.timer);if(synth229)try{synth229.cancel()}catch{}$('tour229').classList.remove('talk229')}
+// Legge un testo con la voce di Geremia; senza voce (o con la voce spenta) avanza da solo con i sottotitoli.
+function read229(text,done){
+ hush229();const run=voice229.run,parts=paint229(text),ui=$('tour229');
+ tour229.talk={text,done};
+ if(tour229.on)duck200(.38);
+ const finish=()=>{if(run!==voice229.run)return;ui.classList.remove('talk229');mark229(parts,parts.length-1,null);for(const w of $('txt229').querySelectorAll('.w.on'))w.classList.remove('on');tour229.talk=null;done&&done()};
+ const timed=(from=0)=>{
+  ui.classList.add('talk229');let i=from;
+  const next=()=>{
+   if(run!==voice229.run)return;
+   if(i>=parts.length){finish();return}
+   const words=[...parts[i].s.matchAll(/\S+/g)],per=.34/voice229.rate;let k=0;
+   const word=()=>{if(run!==voice229.run)return;if(k<words.length){mark229(parts,i,words[k].index);k++;voice229.timer=setTimeout(word,per*1000)}else{i++;voice229.timer=setTimeout(next,380)}};
+   word()
+  };
+  next()
+ };
+ if(!synth229||voice229.mute||voice229.silent||!$('audioOn').checked){timed();return}
+ // Un solo testo intero, letto tutto di seguito: niente pause tra una frase e l'altra.
+ // Solo le voci online di Chrome (che si fermano dopo circa 15 secondi) leggono a pezzi di due frasi.
+ let at=0;const from=parts.map(p=>{const a=at;at+=p.s.length;return a});
+ const where=c=>{let i=0;while(i+1<from.length&&c>=from[i+1])i++;return i};
+ const chunks=[];
+ if((!voice229.v||!voice229.v.localService)&&/chrome/i.test(navigator.userAgent))for(let i=0;i<parts.length;i+=2)chunks.push([i,Math.min(parts.length,i+2)]);
+ else chunks.push([0,parts.length]);
+ let started=false;
+ // Nessun avvio: se c'era una voce scelta si riprova con quella del telefono, altrimenti restano i sottotitoli.
+ const fail=()=>{if(run!==voice229.run||started)return;if(voice229.v){voice229.broken=true;voice229.v=null}else voice229.silent=true;hush229();read229(text,done)};
+ chunks.forEach(([a,b],n)=>{
+  const off=from[a],u=new SpeechSynthesisUtterance(parts.slice(a,b).map(p=>p.s).join(''));
+  u.lang='it-IT';if(voice229.v)u.voice=voice229.v;u.pitch=voice229.pitch;u.rate=voice229.rate;
+  u.volume=Math.min(1,Math.max(.2,Number($('audioVol').value)/100*1.4||1));
+  u.onstart=()=>{if(run!==voice229.run)return;started=true;ui.classList.add('talk229');mark229(parts,a,0)};
+  u.onboundary=e=>{if(run===voice229.run&&(!e.name||e.name==='word')){const c=off+e.charIndex,i=where(c);mark229(parts,i,c-from[i])}};
+  u.onend=u.onerror=()=>{
+   if(run!==voice229.run)return;
+   if(!started){fail();return}
+   if(n===chunks.length-1)finish()
+  };
+  synth229.speak(u)
+ });
+ voice229.timer=setTimeout(fail,voice229.v?2000:4000)
+}
+function buttons229(list){
+ const box=$('btn229');box.replaceChildren();
+ for(const [label,fn,cls,tip] of list){const b=document.createElement('button');b.type='button';b.textContent=label;if(cls)b.className=cls;if(tip){b.title=tip;b.setAttribute('aria-label',tip)}b.onclick=e=>{e.stopPropagation();fn()};box.append(b)}
+}
+function dots229(){
+ const box=$('dots229');box.replaceChildren();
+ stops229.forEach((s,j)=>{const d=document.createElement('i');d.title=s.name;if(j<tour229.i||tour229.phase==='end')d.className='done';else if(j===tour229.i)d.className='now';box.append(d)})
+}
+function show229(step,title,label=''){$('step229').textContent=step;$('title229').textContent=title;$('lab229').textContent=label;$('tour229').hidden=false;dots229()}
+function controls229(){
+ const mute=[voice229.mute?'🔇':'🔊',()=>{voice229.mute=!voice229.mute;const t=tour229.talk;if(t){read229(t.text,t.done)}controls229()},'',voice229.mute?'Voce spenta: tocca per riaccenderla':'Voce accesa: tocca per leggere solo i sottotitoli'];
+ const list=[];
+ if(tour229.phase==='fly')list.push(['⏭ Salta tappa',()=>go229(tour229.i+1),'go229']);
+ else if(tour229.phase==='talk')list.push(['⏭ Avanti',()=>{hush229();next229()},'go229','Vai alla prossima tappa']);
+ else if(tour229.phase==='wait')list.push(['⏭ Vai ora',()=>next229(),'go229'],['⏸ Resta qui',()=>{tour229.phase='stay';$('bar229').style.width='0%';show229('Tappa '+(tour229.i+1)+' di 8 · in pausa',stops229[tour229.i].name);controls229()}]);
+ else if(tour229.phase==='stay')list.push(['▶ Continua',()=>next229(),'go229','Continua il tour'],['↻ Riascolta',()=>arrive229()]);
+ else if(tour229.phase==='pause')list.push(['▶ Riprendi il volo',()=>go229(tour229.i),'go229']);
+ else if(tour229.phase==='intro')list.push(['⏭ Salta',()=>{hush229();go229(0)},'go229','Salta la presentazione']);
+ else if(tour229.phase==='end')list.push(['↻ Ricomincia',()=>start229(false),'go229']);
+ if(tour229.phase!=='end')list.push(mute);
+ list.push([tour229.phase==='end'?'✕ Chiudi':'✕',()=>exit229(),'x229','Esci dal tour']);
+ buttons229(list)
+}
+function start229(atHome){
+ hush229();Object.assign(tour229,{on:true,phase:'intro',i:-1,t:0,wait:0,goal:null});
+ voice229.silent=false;pick229();
+ closeJ();stopNav();centerCamera();
+ if(atHome)riseJ();
+ startAudio();gullStart229();
+ show229('Tour di Bacoli con il Sindaco','Ciao, sono Geremia!');controls229();
+ // La prima lettura parte subito dentro il tocco: su iPhone la voce va avviata da un gesto.
+ read229(intro229,()=>go229(0))
+}
+function go229(i){
+ if(!tour229.on)return;
+ hush229();centerCamera();
+ if(i>=stops229.length){end229();return}
+ const s=stops229[i];Object.assign(tour229,{phase:'fly',i,t:0});
+ // Josi non va sopra il luogo: si ferma un po' prima, sulla linea da cui arriva, così il luogo le resta davanti.
+ const cs=Math.cos(s.lat*Math.PI/180),n=(s.lat-lat)*111320,e=(s.lon-lon)*111320*cs,d=Math.max(1,Math.hypot(n,e)),back=Math.max(170,1.25*s.alt);
+ const p={lat:s.lat-n/d*back/111320,lon:s.lon-e/d*back/(111320*cs)};
+ stopNav();tour229.goal=target={lat:p.lat,lon:p.lon,label:s.name,holdH:Math.max(s.alt,Math.min(h,s.alt+80)),tour229:true};
+ show229('Tappa '+(i+1)+' di 8 · in volo',s.name);controls229();$('bar229').style.width='0%';
+ read229((i?'Prossima tappa: ':'Prima tappa: ')+s.name+'!',null)
+}
+function arrive229(){
+ const s=stops229[tour229.i];Object.assign(tour229,{phase:'talk',t:0});
+ // Josi si gira verso il luogo e resta ferma; la camera dietro di lei non gira più.
+ centerCamera();lens.zoom=1.12;
+ motion.face226=wrapAngle(Math.atan2((s.lon-lon)*111320*Math.cos(lat*Math.PI/180),(s.lat-lat)*111320));
+ show229('Tappa '+(tour229.i+1)+' di 8',s.name);controls229();
+ const facts=[...s.facts];
+ const more=()=>{
+  if(!tour229.on||tour229.phase!=='talk')return;
+  if(!facts.length){if(tour229.on){release200();tour229.phase='wait';tour229.wait=8;controls229()}return}
+  $('lab229').textContent='💡 Lo sapevi?';read229(facts.shift(),more)
+ };
+ read229(s.story,more)
+}
+function next229(){go229(tour229.i+1)}
+function end229(){
+ Object.assign(tour229,{phase:'end',t:0});stopNav();
+ show229('Tour completato · 8 tappe su 8','🎉 Grazie per il volo!');controls229();
+ read229(outro229,()=>{release200();controls229();gullLeave229()})
+}
+function exit229(){
+ if(!tour229.on&&$('tour229').hidden)return;
+ hush229();release200();gullLeave229();
+ if(target&&target.tour229)stopNav('Volo manuale');
+ Object.assign(tour229,{on:false,phase:'',goal:null,talk:null});
+ centerCamera();$('tour229').hidden=true
+}
+document.addEventListener('visibilitychange',()=>{
+ if(!tour229.on)return;
+ if(document.hidden){const t=tour229.talk;hush229();tour229.talk=t;tour229.hidden=true}
+ else if(tour229.hidden){tour229.hidden=false;const t=tour229.talk;if(t)read229(t.text,t.done)}
+});
+// Chiamata a ogni fotogramma dal ciclo di volo.
+function tour229step(now,dt){
+ if(!tour229.on)return;
+ if(job150||rings220){exit229();return}
+ const p=tour229.phase;tour229.t+=dt;
+ if(p==='fly'){
+  const s=stops229[tour229.i],d=Math.hypot((s.lat-lat)*111320,(s.lon-lon)*111320*Math.cos(lat*Math.PI/180));
+  $('step229').textContent='Tappa '+(tour229.i+1)+' di 8 · '+(d>950?(d/1000).toFixed(1).replace('.',',')+' km':Math.round(d)+' m');
+  if(!target||!target.tour229){
+   if(d<Math.max(170,1.25*s.alt)+80){arrive229();return}
+   // Il volo automatico è stato interrotto (per esempio dal tasto «Annulla volo»): si aspetta il giocatore.
+   tour229.phase='pause';show229('Tappa '+(tour229.i+1)+' di 8 · volo interrotto',s.name);controls229();return
+  }
+ }
+ if(p==='talk'||p==='wait'||p==='stay'){
+  // Camera ferma dietro Josi. Solo l'inclinazione si regola, piano, finché il luogo si vede appena oltre Josi,
+  // tra il riquadro dei testi e la testa di Josi; poi resta immobile.
+  if(!lens.pointer&&!lens.free){
+   const s=stops229[tour229.i],xy=viewer.scene.cartesianToCanvasCoordinates(C.Cartesian3.fromDegrees(s.lon,s.lat,ground229[tour229.i]));
+   if(xy){
+    const card=$('tour229').getBoundingClientRect().bottom,head=pilot?.headScreen151?.()[1]??innerHeight*.43;
+    const aim=Math.max(card+34,Math.min(head-26,card+(head-card)*.45)),err=(xy.y-aim)/innerHeight;
+    if(Math.abs(err)>.012)lens.pitch=bound(lens.pitch+Math.max(-.6,Math.min(.6,err*2.4))*dt,-.29,.89)
+   }
+  }
+ }
+ if(p==='wait'){
+  tour229.wait-=dt;$('bar229').style.width=Math.min(100,(8-tour229.wait)/8*100)+'%';
+  $('step229').textContent='Tappa '+(tour229.i+1)+' di 8 · si riparte tra '+Math.max(0,Math.ceil(tour229.wait))+' s';
+  if(tour229.wait<=0)next229()
+ }
+}
+// ===== 1.29.1-B laboratorio · Geremia in 3D =====
+// Un gabbiano reale di Bacoli (gabbiano reale mediterraneo, Larus michahellis): dorso grigio perla, punte delle ali
+// nere con macchie bianche, becco giallo con la macchia rossa. Vola accanto a Josi in un livello a tutto schermo che usa
+// la stessa camera di Josi (metri, +Y in alto, +Z in avanti). Arriva ogni volta da un punto e da un'altezza diversi,
+// le resta di fianco in volo, le gira intorno alle tappe e alla fine se ne va.
+const gull229={mode:'off',k:null,p:null,v:null,side:1,t:0,phase:0,amp:1,burst:0,nextBurst:3,yaw:0,yawRate:0,bank:0,pitch:0,spin:0,away:null,front:-1,size:'',failed:false};
+function gullKit229(){
+ if(gull229.k||gull229.failed)return gull229.k;
+ try{
+ const {T,RoomEnvironment}=FlightKit,V=(x,y,z)=>new T.Vector3(x,y,z),PI=Math.PI;
+ const smooth=x=>{x=Math.max(0,Math.min(1,x));return x*x*(3-2*x)};
+ const cv=document.createElement('canvas');cv.id='gull229';cv.setAttribute('aria-hidden','true');
+ cv.style.cssText='position:fixed;left:0;top:0;width:100vw;height:100vh;pointer-events:none;z-index:1;display:none';
+ const hero=document.getElementById('heroCanvas');hero.parentNode.insertBefore(cv,hero);
+ const renderer=new T.WebGLRenderer({canvas:cv,alpha:true,antialias:true,premultipliedAlpha:true});
+ renderer.setClearColor(0,0);renderer.outputColorSpace=T.SRGBColorSpace;renderer.toneMapping=T.ACESFilmicToneMapping;renderer.toneMappingExposure=1.04;
+ const scene=new T.Scene(),camera=new T.PerspectiveCamera(36,1,.05,600);
+ const pmrem=new T.PMREMGenerator(renderer),room=new RoomEnvironment();scene.environment=pmrem.fromScene(room,.03).texture;room.dispose();pmrem.dispose();
+ scene.environmentIntensity=.72;
+ const key=new T.DirectionalLight(0xfff1de,1.65);key.position.set(3.2,5.3,3.8);
+ const rim=new T.DirectionalLight(0xb3dbff,1.25);rim.position.set(-4,3,-4);
+ scene.add(key,rim,new T.HemisphereLight(0xdcefff,0x5f6873,1.05));
+ const col=h=>new T.Color(h);
+ const WHITE=col(0xf4f5f2),GREY=col(0x6b7682),BLACK=col(0x15171a),UNDER=col(0xe6eaed),UNDER2=col(0xaab3bb),YEL=col(0xf1bf2d),RED=col(0xd2321f);
+ // Superficie chiusa costruita per anelli: righe [z, mezza larghezza, sopra, sotto, centro].
+ function loft(prof,segs,steps,paint){
+  const pos=[],clr=[],idx=[],c=new T.Color();
+  const at=u=>{
+   const f=u*(prof.length-1),i=Math.min(prof.length-2,Math.floor(f)),t=f-i;
+   const p0=prof[Math.max(0,i-1)],p1=prof[i],p2=prof[i+1],p3=prof[Math.min(prof.length-1,i+2)];
+   return p1.map((_,k)=>{const a=p0[k],b=p1[k],q=p2[k],d=p3[k];return .5*(2*b+(-a+q)*t+(2*a-5*b+4*q-d)*t*t+(-a+3*b-3*q+d)*t*t*t)})
+  };
+  for(let j=0;j<=steps;j++){
+   const [z,w,top,bot,yc]=at(j/steps);
+   for(let i=0;i<=segs;i++){
+    const a=i/segs*PI*2,cs=Math.cos(a),sn=Math.sin(a);
+    const x=w*Math.sign(sn)*Math.abs(sn)**.85,y=yc+(cs>0?top:bot)*Math.sign(cs)*Math.abs(cs)**.9;
+    pos.push(x,y,z);paint(c,cs,z);clr.push(c.r,c.g,c.b)
+   }
+  }
+  for(let j=0;j<steps;j++)for(let i=0;i<segs;i++){const a=j*(segs+1)+i,b=a+segs+1;idx.push(a,b,a+1,b,b+1,a+1)}
+  const g=new T.BufferGeometry();g.setAttribute('position',new T.Float32BufferAttribute(pos,3));g.setAttribute('color',new T.Float32BufferAttribute(clr,3));g.setIndex(idx);g.computeVertexNormals();return g
+ }
+ const feathers=new T.MeshStandardMaterial({vertexColors:true,roughness:.82,metalness:0,side:T.DoubleSide});
+ const glossy=new T.MeshStandardMaterial({vertexColors:true,roughness:.42,metalness:0,side:T.DoubleSide});
+ const root=new T.Group(),body=new T.Group();root.add(body);scene.add(root);root.scale.setScalar(1.15);
+ // Corpo e testa: bianchi, con il mantello grigio sul dorso.
+ body.add(new T.Mesh(loft([
+  [-.17,.004,.003,.003,.016],[-.15,.022,.014,.012,.014],[-.11,.044,.032,.028,.010],[-.05,.066,.052,.052,.004],
+  [.01,.075,.062,.066,0],[.07,.069,.058,.060,.006],[.115,.052,.047,.046,.018],[.15,.040,.040,.037,.030],
+  [.18,.043,.044,.039,.038],[.21,.047,.046,.041,.042],[.24,.041,.040,.034,.040],[.262,.024,.024,.019,.036],[.272,.006,.006,.005,.034]
+ ],22,34,(c,cs,z)=>c.copy(WHITE).lerp(GREY,smooth((cs-.2)/.4)*smooth((z+.13)/.06)*(1-smooth((z-.085)/.05)))),feathers));
+ // Becco giallo, un po' uncinato, con la macchia rossa sulla mandibola.
+ body.add(new T.Mesh(loft([[.255,.015,.013,.002,.034],[.28,.011,.010,.002,.033],[.305,.008,.008,.002,.031],[.322,.006,.007,.003,.027],[.334,.002,.002,.002,.021]],10,8,
+  (c,cs,z)=>c.copy(YEL).lerp(WHITE,smooth((z-.315)/.02)*.25)),glossy));
+ const jaw=new T.Group();jaw.position.set(0,.033,.255);body.add(jaw);
+ jaw.add(new T.Mesh(loft([[0,.013,.002,.006,0],[.025,.010,.002,.009,-.002],[.048,.007,.002,.011,-.003],[.062,.004,.002,.005,-.002],[.07,.001,.001,.001,0]],10,8,
+  (c,cs,z)=>c.copy(YEL).lerp(RED,cs<0?smooth(1-Math.abs(z-.05)/.012):0)),glossy));
+ // Occhi: iride chiara e pupilla scura.
+ const iris=new T.MeshStandardMaterial({color:0xe6cf73,roughness:.3}),pupil=new T.MeshStandardMaterial({color:0x0c0c0c,roughness:.2});
+ for(const s of [-1,1]){
+  const e=new T.Mesh(new T.SphereGeometry(.0075,10,8),iris);e.position.set(s*.0355,.053,.214);body.add(e);
+  const p=new T.Mesh(new T.SphereGeometry(.0041,8,6),pupil);p.position.set(s*.0412,.0535,.2165);body.add(p)
+ }
+ // Coda bianca, squadrata.
+ const tp=[0,0,-.1],ti=[];
+ for(let i=0;i<=8;i++){const u=i/8*2-1;tp.push(u*.035,0,-.1,u*.062,0,-.24-.022*(1-u*u))}
+ for(let i=0;i<8;i++){const a=1+i*2;ti.push(0,a,a+2,a,a+1,a+3,a,a+3,a+2)}
+ const tailGeo=new T.BufferGeometry();tailGeo.setAttribute('position',new T.Float32BufferAttribute(tp,3));tailGeo.setIndex(ti);tailGeo.computeVertexNormals();
+ const tail=new T.Group();tail.position.set(0,.014,0);body.add(tail);
+ tail.add(new T.Mesh(tailGeo,new T.MeshStandardMaterial({color:WHITE,roughness:.85,side:T.DoubleSide})));
+ // Trama delle piume sull'ala: file di copritrici e remiganti, appena accennate.
+ const tc=document.createElement('canvas');tc.width=tc.height=256;const x=tc.getContext('2d');
+ x.fillStyle='#fff';x.fillRect(0,0,256,256);
+ x.lineWidth=1.3;
+ for(let row=0;row<5;row++){x.strokeStyle=`rgba(55,65,78,${.1+row*.025})`;const y=16+row*26;for(let c=-1;c<18;c++){const cx=c*15+(row%2)*7.5;x.beginPath();x.arc(cx,y,8.5,.12*PI,.88*PI);x.stroke()}}
+ x.strokeStyle='rgba(40,50,62,.16)';x.lineWidth=1;
+ for(let c=0;c<30;c++){const cx=c*256/30+3;x.beginPath();x.moveTo(cx,150);x.lineTo(cx+1.5,256);x.stroke()}
+ for(let i=0;i<2600;i++){x.fillStyle=`rgba(${Math.random()<.5?'255,255,255':'40,50,60'},${Math.random()*.06})`;x.fillRect(Math.random()*256,Math.random()*256,1.5,1.5)}
+ const tex=new T.CanvasTexture(tc);tex.colorSpace=T.SRGBColorSpace;tex.flipY=false;tex.anisotropy=4;
+ const wingMat=new T.MeshStandardMaterial({vertexColors:true,roughness:.84,metalness:0,side:T.DoubleSide,map:tex});
+ // Ala: braccio fino al polso, mano, poi dieci remiganti primarie una per una.
+ const NU=12,NH=5,K=NU+NH+1,VS=[0,.08,.2,.36,.55,.72,.84,.9,1],NV=VS.length;
+ function wingGeo(){
+  const g=new T.BufferGeometry(),uv=[],clr=[],idx=[],c=new T.Color();
+  for(const up of [1,0])for(let k=0;k<K;k++)for(let j=0;j<NV;j++){
+   const v=VS[j];uv.push(k/(K-1),v);
+   if(up){c.copy(GREY);if(k<=NU&&v>=.9)c.copy(WHITE).lerp(GREY,v>=1?0:.55);if(k<=1&&v>=.84)c.copy(WHITE)}
+   else c.copy(k>NU?UNDER2:v<.55?UNDER:UNDER2);
+   clr.push(c.r,c.g,c.b)
+  }
+  const off=K*NV;
+  for(const base of [0,off])for(let k=0;k<K-1;k++)for(let j=0;j<NV-1;j++){const a=base+k*NV+j,b=a+NV;idx.push(a,b,a+1,b,b+1,a+1)}
+  g.setAttribute('position',new T.Float32BufferAttribute(new Float32Array(off*2*3),3));
+  g.setAttribute('uv',new T.Float32BufferAttribute(uv,2));g.setAttribute('color',new T.Float32BufferAttribute(clr,3));g.setIndex(idx);return g
+ }
+ const PL=[.16,.172,.188,.206,.226,.248,.27,.288,.296,.284],PW=[.046,.046,.045,.044,.043,.042,.04,.038,.036,.033];
+ const BLK=[2,2,2,2,.86,.76,.62,.5,.42,.34],MIR=[null,null,null,null,null,null,null,null,[.85,.91],[.79,.92]];
+ function featherGeo(i){
+  const pos=[],clr=[],idx=[],c=new T.Color(),N=22;
+  for(let j=0;j<=N;j++){
+   const t=j/N,w=Math.min(1,.65+4*t)*(t>.8?Math.sqrt(Math.max(0,1-(t-.8)/.2)):1);
+   const tip=i<9?.94:.975,m=MIR[i];
+   if(t>=tip)c.copy(WHITE);else if(m&&t>=m[0]&&t<=m[1])c.copy(WHITE);else if(t>=BLK[i])c.copy(BLACK);else c.copy(GREY);
+   for(const z of [-.42,0,.58]){pos.push(t,(z?0:.0035)-.012*t*t,z*w);const k=z?1:1.08;clr.push(c.r*k,c.g*k,c.b*k)}
+  }
+  for(let j=0;j<N;j++)for(let q=0;q<2;q++){const a=j*3+q,b=a+3;idx.push(a,b,a+1,b,b+1,a+1)}
+  const g=new T.BufferGeometry();g.setAttribute('position',new T.Float32BufferAttribute(pos,3));g.setAttribute('color',new T.Float32BufferAttribute(clr,3));g.setIndex(idx);g.computeVertexNormals();return g
+ }
+ const fGeo=PL.map((_,i)=>featherGeo(i)),primMat=new T.MeshStandardMaterial({vertexColors:true,roughness:.7,metalness:0,side:T.DoubleSide});
+ const wings=[-1,1].map(s=>{
+  const mesh=new T.Mesh(wingGeo(),wingMat);mesh.frustumCulled=false;body.add(mesh);
+  const prim=fGeo.map(g=>{const m=new T.Mesh(g,primMat);m.matrixAutoUpdate=false;m.frustumCulled=false;body.add(m);return m});
+  return {s,mesh,prim}
+ });
+ // Piega dell'ala: l'angolo cambia dolcemente al polso, così braccio e mano restano un'unica superficie.
+ const TX=new Float32Array(100),TY=new Float32Array(100),TA=new Float32Array(100),SH=.03;
+ function bend(thA,thH,wx){let X=.045,Y=0;for(let i=0;i<100;i++){const px=.045+i*.01,a=thA+thH*smooth((px-wx+.035)/.08);TX[i]=X;TY[i]=Y;TA[i]=a;X+=Math.cos(a)*.01;Y+=Math.sin(a)*.01}}
+ function map(o,s,px,pz,py){
+  const f=Math.max(0,Math.min(98.999,(px-.045)/.01)),i=Math.floor(f),t=f-i;
+  const X=TX[i]+(TX[i+1]-TX[i])*t,Y=TY[i]+(TY[i+1]-TY[i])*t,a=TA[i]+(TA[i+1]-TA[i])*t;
+  return o.set(s*(X-Math.sin(a)*py),SH+Y+Math.cos(a)*py,pz)
+ }
+ const P=V(0,0,0),B=V(0,0,0),Tp=V(0,0,0),Nn=V(0,0,0),AX=V(0,0,0),AY=V(0,0,0),AZ=V(0,0,0),M=new T.Matrix4(),SC=V(1,1,1);
+ function poseWing(w,thA,thH,fold,splay){
+  const s=w.s,Wx=.345-.08*fold,Wz=.12-.05*fold,ah=-.36-.7*fold,Hx=Wx+.135*Math.cos(ah),Hz=Wz+.135*Math.sin(ah),SEx=Wx-.012,SEz=Wz-.175+.03*fold;
+  bend(thA,thH,Wx);
+  const arr=w.mesh.geometry.attributes.position.array,off=K*NV*3;
+  for(let k=0;k<K;k++){
+   let lx,lz,tx,tz;
+   if(k<=NU){const u=k/NU;lx=.045+(Wx-.045)*u;lz=.075+(Wz-.075)*u+.012*Math.sin(PI*u);tx=.045+(SEx-.045)*u;tz=-.1+(SEz+.1)*u-.006*Math.sin(PI*u)}
+   else{const u=(k-NU)/NH;lx=Wx+(Hx-Wx)*u;lz=Wz+(Hz-Wz)*u;tx=SEx+(Hx-.01-SEx)*u;tz=SEz+(Hz-.05-SEz)*u}
+   const span=k/(K-1),chord=Math.hypot(tx-lx,tz-lz);
+   for(let j=0;j<NV;j++){
+    const v=VS[j],px=lx+(tx-lx)*v,pz=lz+(tz-lz)*v,cam=chord*.07*4*v*(1-v)*(1-.3*span),th=.045*(1-.82*span)*Math.sqrt(v)*(1-v)*1.6,n=(k*NV+j)*3;
+    map(P,s,px,pz,cam+th*.6);arr[n]=P.x;arr[n+1]=P.y;arr[n+2]=P.z;
+    map(P,s,px,pz,cam-th*.4);arr[off+n]=P.x;arr[off+n+1]=P.y;arr[off+n+2]=P.z
+   }
+  }
+  w.mesh.geometry.attributes.position.needsUpdate=true;w.mesh.geometry.computeVertexNormals();
+  const B0x=Wx+.012,B0z=Wz-.075,H1x=Hx,H1z=Hz-.012;
+  w.prim.forEach((m,i)=>{
+   const q=i/9,bx=B0x+(H1x-B0x)*q,bz=B0z+(H1z-B0z)*q,ang=-1.42+1.22*Math.pow(q,.9)-fold*.8*(.35+.65*q)+splay*(q-.5),L=PL[i],yb=.004-.0007*i;
+   map(B,s,bx,bz,yb);map(Tp,s,bx+Math.cos(ang)*L,bz+Math.sin(ang)*L,yb-.003);map(Nn,s,bx,bz,yb+.01).sub(B).normalize();
+   AX.copy(Tp).sub(B);const len=AX.length();AX.divideScalar(len||1);
+   AY.copy(Nn).addScaledVector(AX,-Nn.dot(AX)).normalize();AZ.crossVectors(AX,AY);
+   M.makeBasis(AX,AY,AZ);M.scale(SC.set(len,1,PW[i]*s));M.setPosition(B);m.matrix.copy(M)
+  })
+ }
+ return gull229.k={T,V,cv,hero,renderer,scene,camera,root,body,jaw,tail,wings,poseWing}
+ }catch(e){gull229.failed=true;console.warn('Gabbiano 3D',e);return null}
+}
+function gullCall229(level){
+ try{
+  if(!ac||ac.state!=='running'||!$('audioOn').checked)return;
+  const list=gullLoad172().filter(Boolean);if(!list.length)return;
+  const s=ac.createBufferSource(),g=ac.createGain();s.buffer=list[Math.floor(Math.random()*list.length)];g.gain.value=level;
+  s.connect(g).connect(sfxBus200());s.start()
+ }catch(e){}
+}
+function gullStart229(){
+ const k=gullKit229();if(!k)return;const g=gull229,{V}=k;
+ if(g.mode==='come'||g.mode==='with')return;
+ const fwd=V(0,0,1),cam=pilot&&pilot.camera;
+ if(cam){cam.getWorldDirection(fwd);fwd.y=0;if(fwd.lengthSq()<1e-4)fwd.set(0,0,1);fwd.normalize()}
+ // Ogni volta da un punto diverso davanti alla camera, lontano, più in alto o più in basso di Josi.
+ const dir=fwd.clone().applyAxisAngle(V(0,1,0),(Math.random()*2-1)*1.15),dist=42+Math.random()*26,up=-9+Math.random()*30;
+ Object.assign(g,{mode:'come',t:0,phase:Math.random()*6.28,amp:1,burst:0,nextBurst:4,yawRate:0,bank:0,pitch:0,spin:Math.random()*6.28,
+  side:innerWidth>=900?-1:Math.random()<.5?-1:1,front:-1});
+ g.p=dir.clone().multiplyScalar(dist);g.p.y=up;
+ const across=V(-dir.z,0,dir.x).multiplyScalar((Math.random()<.5?-1:1)*(5+Math.random()*4));
+ g.v=dir.clone().multiplyScalar(-6).add(across);g.v.y=-up*.08;g.yaw=Math.atan2(g.v.x,g.v.z);
+ setTimeout(()=>gullCall229(.22),600)
+}
+function gullLeave229(){
+ const g=gull229;if(g.mode!=='come'&&g.mode!=='with')return;
+ const {V}=g.k,d=g.p.clone();d.y=0;if(d.lengthSq()<.01)d.set(1,0,0);d.normalize();
+ g.mode='leave';g.t=0;g.away=d.multiplyScalar(95).add(V(0,32,0));gullCall229(.3)
+}
+function gullOff229(){const g=gull229;g.mode='off';if(g.k)g.k.cv.style.display='none'}
+// Chiamata a ogni fotogramma, subito dopo il disegno di Josi.
+function gullStep229(now,dt,hidden,motion){
+ const g=gull229,k=g.k;if(g.mode==='off'||!k)return;
+ if(job150||rings220){gullOff229();return}
+ const {V,cv,hero,camera}=k,cam=pilot&&pilot.camera;dt=Math.min(dt,.05);g.t+=dt;
+ const r=hero.getBoundingClientRect(),show=!!(cam&&!hidden&&hero.style.display!=='none'&&r.width>0);
+ if(cam&&r.width>0){
+  camera.position.copy(cam.position);camera.quaternion.copy(cam.quaternion);camera.fov=cam.fov;
+  camera.setViewOffset(r.width,r.height,-r.left,-r.top,innerWidth,innerHeight);camera.updateProjectionMatrix();camera.updateMatrixWorld()
+ }
+ const focus=V(0,-.15,0),eye=camera.position,look=camera.getWorldDirection(V(0,0,0)),dJ=eye.distanceTo(focus);
+ const stop=tour229.on&&tour229.phase!=='fly';
+ let goal,goalV=V(0,0,0);
+ if(g.mode==='leave')goal=g.away;
+ else if(stop){
+  // Alle tappe gira piano intorno a Josi, come i gabbiani sospesi nel vento.
+  // Un'ellisse vista dalla camera: larga di lato, stretta in profondità, all'altezza di Josi.
+  g.spin+=dt*.5;
+  const half=Math.tan(18*Math.PI/180)*dJ*Math.min(1,innerWidth/Math.max(1,r.height)),rad=Math.max(1.3,Math.min(2.5,half*.78));
+  const R=V(1,0,0).applyQuaternion(camera.quaternion).setY(0).normalize(),F=look.clone().setY(0).normalize(),c=Math.cos(g.spin),sn=Math.sin(g.spin);
+  goal=V(0,-.2+.18*Math.sin(g.spin*1.7),0).addScaledVector(R,c*rad).addScaledVector(F,sn*rad*.55);
+  goalV=V(0,.15*Math.cos(g.spin*1.7),0).addScaledVector(R,-sn*rad*.5).addScaledVector(F,c*rad*.275)
+ }else{
+  // In volo resta di fianco a Josi, nello stesso punto dello schermo, con un leggero ondeggiare.
+  const asp=innerWidth/innerHeight,sx=g.side*(asp<1?.5:Math.max(.26,Math.min(.42,.6/asp)))+.035*Math.sin(g.t*.37),sy=(asp<1?.2:.15)+.035*Math.sin(g.t*.29+1);
+  const ray=V(sx,sy,.5).unproject(camera).sub(eye).normalize();
+  goal=eye.clone().addScaledVector(ray,(dJ+.6+.35*Math.sin(g.t*.23))/Math.max(.2,ray.dot(look)))
+ }
+ // Mai sotto il riquadro dei testi: se il punto finisce lassù, scende quanto basta.
+ if(g.mode!=='leave'&&r.height>0){
+  const card=$('tour229').hidden?0:$('tour229').getBoundingClientRect().bottom+24,q=goal.clone().project(camera),sy=(1-q.y)/2*innerHeight;
+  if(sy<card){const up=V(0,1,0).applyQuaternion(camera.quaternion),d=eye.distanceTo(goal);goal.addScaledVector(up,-(card-sy)*2*Math.tan(18*Math.PI/180)*d/r.height)}
+ }
+ const to=goal.clone().sub(g.p),far=to.length(),vmax=g.mode==='leave'?16:13;
+ const want=to.multiplyScalar(Math.min(vmax,far*1.5)/Math.max(far,1e-3)).add(goalV);
+ const acc=want.sub(g.v).multiplyScalar(g.mode==='with'?3.2:2.2),amax=g.mode==='with'?9:14;if(acc.length()>amax)acc.setLength(amax);
+ g.v.addScaledVector(acc,dt);if(g.v.length()>vmax)g.v.setLength(vmax);g.p.addScaledVector(g.v,dt);
+ if(g.mode==='come'&&far<2.2){g.mode='with';g.burst=0;g.nextBurst=3+Math.random()*3}
+ if(g.mode==='leave'&&(g.t>10||g.p.length()>90)){gullOff229();return}
+ // Direzione del corpo: velocità di Josi più quella del gabbiano rispetto a lei.
+ const J=stop?0:Math.min(30,Math.max(0,motion?motion.speed:0)),Wx=g.v.x,Wy=g.v.y,Wz=g.v.z+J,hs=Math.hypot(Wx,Wz);
+ const yawT=hs>.6?Math.atan2(Wx,Wz):g.yaw,turn=Math.max(-2.4,Math.min(2.4,wrapAngle(yawT-g.yaw)*4));
+ g.yaw=wrapAngle(g.yaw+turn*dt);g.yawRate+=(turn-g.yawRate)*Math.min(1,dt*4);
+ g.bank+=(Math.max(-.62,Math.min(.62,-g.yawRate*Math.max(2,hs)*.08))-g.bank)*Math.min(1,dt*3);
+ g.pitch+=(Math.max(-.45,Math.min(.45,-Math.atan2(Wy,Math.max(1,hs))))-g.pitch)*Math.min(1,dt*3);
+ // Battiti d'ala: continui mentre arriva o se ne va, a brevi serie in volo accanto a Josi, poi lunghe planate.
+ let flap=0;
+ if(g.mode!=='with')flap=Math.sin(g.t*1.3)>-.55?1:.15;
+ else{
+  g.nextBurst-=dt;if(g.nextBurst<=0){g.burst=1.1+Math.random()*1.3;g.nextBurst=(stop?6:4)+Math.random()*5}
+  if(g.burst>0){g.burst-=dt;flap=.85}
+  if(acc.length()>5||g.v.y>1.2)flap=1
+ }
+ g.amp+=(flap-g.amp)*Math.min(1,dt*(flap>g.amp?5:2.2));
+ if(g.amp>.03)g.phase+=dt*Math.PI*2*(2.8+.5*g.amp);
+ const A=g.amp,ph=g.phase,thA=.1+A*.6*Math.cos(ph),thH=-.2*(1-A)+A*.42*Math.cos(ph-.9),fold=.07*(1-A)+A*.58*Math.max(0,-Math.sin(ph));
+ for(const w of k.wings)k.poseWing(w,thA,thH,fold,(1-A)*.06);
+ k.body.position.y=-A*.018*Math.sin(ph);
+ k.root.position.copy(g.p);k.root.rotation.set(g.pitch,g.yaw,g.bank,'YXZ');
+ k.tail.rotation.z=g.bank*.3;k.tail.scale.x=1+Math.min(.3,Math.abs(g.yawRate)*.25);
+ k.jaw.rotation.x=g.mode==='with'&&$('tour229').classList.contains('talk229')?.16+.12*Math.sin(now*.028):0;
+ // Davanti o dietro Josi, secondo chi è più vicino alla camera.
+ const front=eye.distanceTo(g.p)<dJ-.15?1:0;if(front!==g.front){g.front=front;cv.style.zIndex=front?'2':'1'}
+ cv.style.display=show?'block':'none';if(!show)return;
+ const pr=Math.min(devicePixelRatio||1,low184?1:1.5),size=innerWidth+'x'+innerHeight+'@'+pr;
+ if(size!==g.size){g.size=size;k.renderer.setPixelRatio(pr);k.renderer.setSize(innerWidth,innerHeight,false)}
+ k.renderer.render(k.scene,camera)
+}
+// ===== fine Tour 1.29.0-B =====
+
 // 1.22.0-B · Missione 5 «Una giornata da sindaco»: appuntamenti nei luoghi di Bacoli dove serve il sindaco.
 const title220='Una giornata da sindaco';
 const places222=[
@@ -11760,6 +12285,7 @@ if(job150){
  }
  if(sense151(dt)){requestAnimationFrame(tick);return}
  const lockedJ=missionJ(dt);
+ try{tour229step(now,dt)}catch(e){console.warn('Tour',e)}
 const key=code=>keys.has(code)?1:0;
 const inputs={
  f:Math.max(key('KeyW'),key('ArrowUp'))-Math.max(key('KeyS'),key('ArrowDown')),
@@ -11864,6 +12390,7 @@ if(pilot&&!first){
  try{pilot.draw({now,dt,idx:activeArmor,f,s,r,v,boost,glance,orbit,motion,viewPitch:Math.atan2(cameraHeight,horizontal),viewScale:zoomFactor*(1+.36*topMix+.17*fit141*(1-topMix)),viewRoll:roll,swap:swapStart>=0?Math.sin(Math.PI*(now-swapStart)/1650):0})}
  catch(e){failPilot(e)}
 }else canvas.style.display='none';
+try{gullStep229(now,dt,!pilot||first,motion)}catch(e){gullOff229();if(!gullStep229.warned){gullStep229.warned=true;console.warn('Gabbiano 3D',e)}}
 try{paint12(now,dt,orbit)}catch(err){if(!paint12.warned){console.warn('Effetti di volo',err);paint12.warned=true}}
 const displayMode=overhead&&!tourB?'DALL’ALTO · O':first?'SOGGETTIVA':lens.free?'LIBERA':['','LATO','FRONTE'][cameraMode];
 $('flightMode').textContent=(displayMode?displayMode+' · ':'')+(overhead&&!tourB?shadowState:motion.phase);
