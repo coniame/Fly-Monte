@@ -290,7 +290,8 @@ function warn(t){const w=$('warn');w.textContent=t;w.style.display='block'}
 // ---- Lettura con sottotitoli ----
 function setTalking(on){$('stage').classList.toggle('talking',on)}
 function clearMarks(){document.querySelectorAll('#bubble .w.on').forEach(w=>w.classList.remove('on'))}
-function stop(){st.run++;if(synth)synth.cancel();setTalking(false);clearMarks();document.querySelectorAll('#bubble .s').forEach(s=>s.classList.add('on'));document.querySelectorAll('.card').forEach(c=>c.classList.remove('on'))}
+// Su iPhone «ferma» seguito subito da «parla» fa perdere la lettura: si ferma solo se sta parlando.
+function stop(){st.run++;if(synth&&(synth.speaking||synth.pending)){synth.cancel();st.cut=performance.now()}setTalking(false);clearMarks();document.querySelectorAll('#bubble .s').forEach(s=>s.classList.add('on'));document.querySelectorAll('.card').forEach(c=>c.classList.remove('on'))}
 function speak(){
  if(!synth){warn('Questo browser non sa leggere i testi ad alta voce. Restano i sottotitoli.');return}
  stop();const run=st.run;
@@ -309,16 +310,18 @@ function speak(){
   u.lang='it-IT';if(voice)u.voice=voice;u.pitch=st.pitch;u.rate=st.rate;u.volume=1;
   // Se la voce scelta non parte entro 2 secondi, si riprova con quella del telefono.
   const retry=why=>{if(run!==st.run||started)return;
-   if(voice){diag('⚠️ '+name+': '+why+' · riprovo con la voce del telefono');synth.cancel();setTimeout(()=>{if(run===st.run)go(null,' · '+name+' non partiva')},120)}
+   if(voice){diag('⚠️ '+name+': '+why+' · riprovo con la voce del telefono');if(synth.speaking||synth.pending)synth.cancel();setTimeout(()=>{if(run===st.run)go(null,' · '+name+' non partiva')},400)}
    else{diag('❌ Voce del telefono: '+why+'. Controlla che l’iPhone non sia in silenzioso e che il volume sia alto.');end()}};
   u.onstart=()=>{if(run!==st.run)return;started=true;diag('✅ '+name+': parla'+before);setTalking(true);mark(0)};
   u.onboundary=e=>{if(run===st.run&&(!e.name||e.name==='word'))mark(e.charIndex)};
   u.onend=()=>{if(run!==st.run)return;if(!started){retry('non è partita');return}end()};
   u.onerror=e=>{if(run!==st.run)return;if(!started){retry('errore '+(e.error||''));return}diag('❌ '+name+': errore '+(e.error||''));end()};
-  diag('… '+name+': avvio');synth.speak(u);
+  diag('… '+name+': avvio');window.__keep=u;synth.speak(u);
   setTimeout(()=>retry('non risponde'),2000)
  };
- go(st.voice)
+ // La prima lettura parte subito dentro il tocco; dopo una fermata aspetta un attimo.
+ const pause=st.cut?350-(performance.now()-st.cut):0;
+ if(pause>0)setTimeout(()=>{if(run===st.run)go(st.voice)},pause);else go(st.voice)
 }
 $('play').onclick=speak;
 $('stop').onclick=stop;
