@@ -21,3 +21,7 @@ GitHub Pages usa Jekyll con il ramo main e la cartella principale. Il contenuto 
 Il Worker in `_worker/` accetta dal sito la richiesta di avvio del solo asset Google 3D 2275207. Il segreto `CESIUM_ION_TOKEN` va impostato su Cloudflare, mai nel repository. Usare un token Cesium ion dedicato alla sola lettura di questo asset. Il browser riceve le credenziali necessarie per le tessere cartografiche. I consumi rientrano nella quota del titolare del progetto.
 
 Il controllo dell’origine e il limite locale di otto avvii per minuto e IP riducono le richieste ripetute. Non garantiscono un tetto globale. La configurazione Wrangler consente di aggiungere il limite Cloudflare per punto di presenza.
+
+## Copyright
+
+© 2026 Pasqualino Barone. Tutti i diritti riservati. Il progetto non è open source: per usarlo, copiarlo o modificarlo serve un permesso scritto. Mappe, librerie e contenuti di terzi restano dei rispettivi titolari. Vedi [LICENSE](LICENSE).
