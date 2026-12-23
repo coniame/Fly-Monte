@@ -1787,8 +1787,8 @@ const sites93=[
   "Archeologia",
   "Piscina Mirabilis",
   "Piscina Mirabilis",
-  40.79546,
-  14.079992,
+  40.79518,
+  14.08028,
   18,
   5
  ],
@@ -1796,8 +1796,8 @@ const sites93=[
   "Archeologia",
   "Cento Camerelle",
   "Cento Camerelle",
-  40.7983,
-  14.0829,
+  40.79821,
+  14.08407,
   32,
   4,
   1
@@ -1806,8 +1806,8 @@ const sites93=[
   "Baia",
   "Castello Aragonese di Baia",
   "Castello di Baia",
-  40.80863,
-  14.08036,
+  40.81107,
+  14.0804,
   57,
   5
  ],
@@ -1815,8 +1815,8 @@ const sites93=[
   "Baia",
   "Parco archeologico delle Terme di Baia",
   "Terme di Baia",
-  40.81865,
-  14.0694,
+  40.81754,
+  14.07041,
   30,
   4,
   1
@@ -2455,6 +2455,19 @@ body.civic150 #enable157{bottom:auto;top:calc(17% + 24px)}
 /* 1.30.0-B · niente più colonna Turbo, Visuale, Angolo, Riparti, Atterra. Durante il tour Josi vola da sola:
    spariscono anche i comandi in basso a sinistra e lo stradario, e al loro posto c'è il riquadro di Annarella. */
 #vertical{display:none!important}
+#mira229{position:fixed;inset:0;z-index:1;pointer-events:none;overflow:hidden}
+#mira229[hidden]{display:none}
+#mira229 svg{position:absolute;inset:0;width:100%;height:100%;overflow:visible}
+#mira229 path{fill:none;stroke-linejoin:round}
+#mira229 .alone{stroke:#3a200099;stroke-width:8;fill:#ffd24a24}
+#mira229 .giro{stroke:#ffd24a;stroke-width:4;filter:drop-shadow(0 0 7px #ffb300)}
+#mira229 .onda{stroke:#fff0b3;stroke-width:2.5}
+#mira229 line{stroke:#ffd24a;stroke-width:2;stroke-dasharray:5 4}#mira229 circle{fill:#fff;stroke:#ff9d00;stroke-width:2.5}
+#mira229 .nome{position:absolute;transform:translate(-50%,-100%);padding:6px 13px 7px;border-radius:99px;background:linear-gradient(135deg,#ffe08a,#ffb52e);color:#2b1800;font:800 clamp(13px,3.7vw,16px)/1.2 ui-rounded,"SF Pro Rounded",system-ui,sans-serif;white-space:nowrap;box-shadow:0 5px 16px #0007,0 0 0 2px #fff9}
+#mira229 .freccia{position:absolute;transform:translate(-50%,-50%);display:flex;flex-direction:column;align-items:center;gap:3px;color:#ffd24a}
+#mira229 .freccia i{font:normal 34px/1 system-ui;text-shadow:0 2px 8px #000,0 0 12px #ff9d00}
+#mira229 .freccia b{font:800 12px/1.15 system-ui;max-width:96px;text-align:center;color:#fff;text-shadow:0 1px 5px #000,0 0 3px #000}
+body.mira229 #landmarks93{visibility:hidden}
 body.tour229 #touch,body.tour229 #visor92{visibility:hidden!important;pointer-events:none!important}
 @media(prefers-reduced-motion:reduce){#tour229,#tour229 *{animation:none!important}}
 </style>
@@ -11218,43 +11231,51 @@ function missionJ(dt){
 const intro229='Ciao, sono Annarella, la gabbianella di Bacoli! Oggi volo insieme a Super Josi e vi racconto nove luoghi pieni di storia. Gli antichi Romani chiamavano Bacoli con il nome di Bauli. Secondo la leggenda, qui Ercole fece riposare i buoi rubati al gigante Gerione. Allacciate il mantello, si parte!';
 const outro229='E con Capo Miseno il nostro giro è finito! Dalle ostriche del Fusaro alla Sibilla di Cuma, dalle terme degli imperatori alla cattedrale dell\'acqua: Bacoli è un museo all\'aria aperta. Grazie per aver volato con me e con Super Josi. Ora tocca a voi venirla a scoprire dal vivo. Ciao ciao!';
 // Quota del suolo (metri, circa) sotto ogni luogo: serve a inquadrarlo bene.
-const ground229=[2,40,40,60,5,30,30,30,100];
+const ground229=[2,60,30,45,5,30,30,30,110];
+// Quanto prima si ferma Josi: più il luogo è grande, più resta indietro, così lo si vede tutto.
+const back229=s=>235+1.3*s.r;
+// Altezza del luogo sulla mappa in uso: quella vera se la mappa 3D è carica, altrimenti la stima.
+function place229(i){
+ const s=stops229[i];let z;try{z=sample130(s.lon,s.lat)}catch(e){}
+ return Number.isFinite(z)?z:ground229[i]+(load9.source==='google'?46:0)
+}
+// r = raggio del luogo in metri: decide quanto prima fermarsi e quanto è grande il cerchio dorato.
 const stops229=[
- {name:'Casina Vanvitelliana',lat:40.81971,lon:14.05825,alt:150,
+ {name:'Casina Vanvitelliana',lat:40.81971,lon:14.05842,r:30,
   story:'Eccoci sul lago Fusaro! Questa casetta sull\'acqua, unita alla riva da un ponticello, la volle il re Ferdinando quarto di Borbone, nel 1782. La progettò Carlo Vanvitelli, figlio di Luigi, l\'architetto della Reggia di Caserta. Il re ci veniva per la caccia, la pesca e le feste. Ma il Fusaro era famoso anche per un altro tesoro: le ostriche! I Borbone le allevavano nel lago, e all\'inizio del Novecento l\'allevamento dava lavoro a circa mille persone.',
   facts:['Allevare ostriche qui è un\'idea antichissima: già nel primo secolo avanti Cristo il romano Sergio Orata creò i primi vivai di ostriche nel vicino lago Lucrino.',
    'Nel 1853 lo scienziato francese Victor Coste venne a studiare le ostriche del Fusaro, e il suo studio aiutò a far rinascere l\'allevamento delle ostriche in Francia.',
    'E sapete chi passò da queste parti? Il giovane Mozart! Il 13 giugno 1770, a quattordici anni, visitò Baia e Cuma con il padre. La Casina però fu costruita dodici anni dopo: quindi qui dentro, Mozart, non poté mai entrare!']},
- {name:'Parco archeologico di Cuma',lat:40.84913,lon:14.05418,alt:230,
+ {name:'Parco archeologico di Cuma',lat:40.8486,lon:14.0520,r:130,
   story:'Ora siamo a Cuma, una delle città più antiche d\'Italia! Nella seconda metà dell\'ottavo secolo avanti Cristo arrivarono qui coloni greci dall\'isola di Eubea, che prima si erano fermati a Ischia. Fu una delle prime colonie greche d\'Occidente. Sulla collina c\'è l\'acropoli, con i resti dei templi. E ai suoi piedi si apre la galleria più famosa: l\'Antro della Sibilla, la profetessa che nell\'Eneide di Virgilio guida Enea nel mondo dei morti.',
   facts:['La galleria dell\'Antro della Sibilla fu riportata alla luce nel 1932 dall\'archeologo Amedeo Maiuri, lo stesso degli scavi di Pompei ed Ercolano.',
    'Secondo gli studiosi, l\'alfabeto dei Greci di Cuma passò agli Etruschi, e da loro ai Romani. Le lettere che usiamo ancora oggi hanno un pezzo di storia che passa da qui!']},
- {name:'Terme di Baia',lat:40.81865,lon:14.0694,alt:190,
+ {name:'Terme di Baia',lat:40.81754,lon:14.07041,r:170,
   story:'Benvenuti a Baia, la località di vacanza più alla moda dell\'antica Roma! Imperatori, senatori e ricchi patrizi venivano qui per le acque calde e per il mare. Sulla collina restano grandi terme romane, costruite su più livelli, come un enorme teatro affacciato sul golfo. Il filosofo Seneca diceva che a Baia c\'era troppo lusso: segno che era davvero la meta del momento!',
   facts:['La sala rotonda chiamata Tempio di Mercurio non era un tempio, ma una grande piscina termale. La sua cupola, larga circa ventidue metri, è più antica di quella del Pantheon di Roma.',
    'Qui il suolo si alza e si abbassa lentamente: è il bradisismo dei Campi Flegrei. Per questo una parte dell\'antica Baia oggi è sott\'acqua, e si visita con la maschera o con le barche dal fondo trasparente.']},
- {name:'Castello Aragonese di Baia',lat:40.80863,lon:14.08036,alt:200,
+ {name:'Castello Aragonese di Baia',lat:40.81107,lon:14.0804,r:120,
   story:'Guardate che castello! Lo fecero costruire gli Aragonesi alla fine del Quattrocento, per difendere la costa da una possibile invasione francese. Nel 1538 la terra tremò, e in pochi giorni nacque un vulcano nuovo: il Monte Nuovo. Il castello fu danneggiato, e il viceré spagnolo don Pedro de Toledo lo fece restaurare e ingrandire. Oggi ospita il Museo Archeologico dei Campi Flegrei, con i tesori di Cuma, Baia, Pozzuoli e Miseno.',
   facts:['Nel museo è ricostruita la sala da pranzo dell\'imperatore Claudio, che oggi si trova sott\'acqua, a circa sette metri di profondità. Le statue raccontano Ulisse che offre il vino al ciclope Polifemo, per farlo ubriacare.',
    'Per gran parte del Novecento, il castello è stato un orfanotrofio militare.']},
- {name:'Tomba di Agrippina',lat:40.80285,lon:14.08128,alt:150,
+ {name:'Tomba di Agrippina',lat:40.80285,lon:14.08128,r:32,
   story:'Laggiù, sulla spiaggia tra Baia e Capo Miseno, ci sono i resti di un edificio a forma di mezzaluna. La tradizione lo chiama Tomba di Agrippina, la madre dell\'imperatore Nerone, uccisa nel 59 dopo Cristo proprio in questa zona. Ma gli archeologi ci dicono che non è una tomba: è un piccolo teatro con fontane, che faceva parte di una villa romana sul mare.',
   facts:['Lo storico Tacito racconta che Nerone provò a far affondare la nave della madre. Ma Agrippina si salvò a nuoto e raggiunse la sua villa.',
    'Nei secoli del Grand Tour, quando i giovani nobili europei viaggiavano per scoprire l\'Italia, pittori e viaggiatori si fermavano qui a disegnare questo luogo misterioso.']},
- {name:'Chiesa di Sant\'Anna',lat:40.79821,lon:14.08121,alt:150,
+ {name:'Chiesa di Sant\'Anna',lat:40.79821,lon:14.08121,r:32,
   story:'Eccoci alla chiesa a cui sono più affezionata: quella di Sant\'Anna, la santa patrona di Bacoli. Io mi chiamo Annarella proprio in suo onore! La costruzione cominciò nel 1688, per volere del vescovo di Pozzuoli Domenico Maria Marchese, e la chiesa fu completata nel 1696. Nel 1700 diventò la parrocchia di Bacoli. Si trova nel centro storico, a due passi dalle Cento Camerelle e dalla Piscina Mirabilis.',
   facts:['Il primo luglio 1906, durante un temporale, un fulmine provocò un incendio che danneggiò gravemente la chiesa e fece crollare parte del campanile. Per fortuna la statua di Sant\'Anna si salvò, e nel 1907 cominciò la ricostruzione.',
    'Sant\'Anna era la mamma della Madonna, e per questo è considerata la protettrice delle mamme in attesa di un bambino. La sua festa si celebra il 26 luglio.',
    'Per la festa patronale il corso di Bacoli si accende di luminarie, e uno dei momenti più attesi è il cosiddetto incendio del campanile. I festeggiamenti di solito continuano fino ai primi giorni di agosto, con la processione della statua della santa, concerti e fuochi d\'artificio.']},
- {name:'Cento Camerelle',lat:40.7983,lon:14.0829,alt:160,
+ {name:'Cento Camerelle',lat:40.79821,lon:14.08407,r:40,
   story:'Il nome dice tutto: Cento Camerelle! È un labirinto di stanze e di gallerie scavate nella roccia. Erano grandi cisterne romane, cioè depositi per l\'acqua, al servizio di una villa sul mare. Sono fatte di due parti diverse, costruite in epoche diverse. La gente del posto le chiama anche Prigioni di Nerone, ma è solo una leggenda.',
   facts:['Sulle pareti si leggono ancora i nomi dei visitatori dei secoli passati, scritti con il carbone: le firme dei turisti di una volta!',
    'Le gallerie sono strette, lunghe e tutte uguali: è facile capire perché la fantasia popolare ci abbia visto delle prigioni.']},
- {name:'Piscina Mirabilis',lat:40.79546,lon:14.079992,alt:160,
+ {name:'Piscina Mirabilis',lat:40.79518,lon:14.08028,r:42,
   story:'Entrate piano: siamo nella cattedrale dell\'acqua! La Piscina Mirabilis è una delle più grandi cisterne romane mai costruite: lunga circa settanta metri, larga venticinque e alta quindici. Conteneva oltre dodicimila metri cubi di acqua potabile, che arrivava dall\'acquedotto del Serino, lungo circa cento chilometri. Serviva a rifornire la flotta romana del porto di Miseno.',
   facts:['La volta è sostenuta da quarantotto pilastri a croce, in quattro file: sembrano le navate di una chiesa, per questo la chiamano cattedrale.',
    'È scavata in gran parte nella collina di tufo, e le pareti erano rivestite di un intonaco speciale, che non lasciava passare l\'acqua.']},
- {name:'Capo Miseno',lat:40.778271,lon:14.08904,alt:270,
+ {name:'Capo Miseno',lat:40.7807,lon:14.0884,r:170,
   story:'Ultima tappa: Capo Miseno, il promontorio che chiude il golfo! Il suo nome viene dall\'Eneide di Virgilio. Miseno era il trombettiere di Enea: un giorno sfidò gli dèi del mare suonando una conchiglia, e il dio Tritone, geloso, lo fece annegare. Enea lo seppellì sotto questo monte, che da allora porta il suo nome. Qui sotto, i Romani costruirono il porto della flotta militare più importante dell\'impero.',
   facts:['Nel 79 dopo Cristo il comandante della flotta di Miseno era Plinio il Vecchio. Da qui vide la grande nube del Vesuvio, e partì con le navi per aiutare la gente. Suo nipote, Plinio il Giovane, raccontò tutto in famose lettere allo storico Tacito.',
    'Nel 2024, vicino al porto di Miseno, sono stati scoperti i resti di una villa romana. Era la casa di Plinio? Gli archeologi stanno ancora indagando!']}
@@ -11309,7 +11330,7 @@ function hush229(){voice229.run++;clearTimeout(voice229.timer);if(synth229&&(syn
 function read229(text,done){
  hush229();const run=voice229.run,parts=paint229(text),ui=$('tour229');
  tour229.talk={text,done};
- if(tour229.on)duck200(.38);
+ if(tour229.on)duck200(.62);
  const finish=()=>{if(run!==voice229.run)return;ui.classList.remove('talk229');mark229(parts,parts.length-1,null);for(const w of $('txt229').querySelectorAll('.w.on'))w.classList.remove('on');tour229.talk=null;done&&done()};
  const timed=(from=0)=>{
   ui.classList.add('talk229');let i=from;
@@ -11396,18 +11417,19 @@ function go229(i){
  if(i>=stops229.length){end229();return}
  const s=stops229[i];Object.assign(tour229,{phase:'fly',i,t:0});
  // Josi non va sopra il luogo: si ferma un po' prima, sulla linea da cui arriva, così il luogo le resta davanti.
- const cs=Math.cos(s.lat*Math.PI/180),n=(s.lat-lat)*111320,e=(s.lon-lon)*111320*cs,d=Math.max(1,Math.hypot(n,e)),back=260;
+ const cs=Math.cos(s.lat*Math.PI/180),n=(s.lat-lat)*111320,e=(s.lon-lon)*111320*cs,d=Math.max(1,Math.hypot(n,e)),back=back229(s);
  const p={lat:s.lat-n/d*back/111320,lon:s.lon-e/d*back/(111320*cs)};
  // Quota di sosta: 200 metri sopra il suolo del punto di sosta. Josi ci scende (o ci sale) piano mentre vola,
  // così arriva alla tappa già alla quota giusta e non resta a lungo ferma con il pugno alzato.
- let gz=ground229[i];try{const z=sample130(p.lon,p.lat);if(Number.isFinite(z))gz=z}catch(err){}
- Object.assign(tour229,{h0:h,goalH:gz+200,d0:0,probe:0,still:0});
+ tour229.pz=place229(i);let gz=tour229.pz;try{const z=sample130(p.lon,p.lat);if(Number.isFinite(z))gz=z}catch(err){}
+ const alto=g=>Math.max(g+200,tour229.pz+150);
+ Object.assign(tour229,{alto,h0:h,goalH:alto(gz),d0:0,probe:0,still:0});
  stopNav();tour229.goal=target={lat:p.lat,lon:p.lon,label:s.name,holdH:h,tour229:true};
  show229('Tappa '+(i+1)+' di '+stops229.length+' · in volo',s.name);controls229();$('bar229').style.width='0%';
  read229((i?'Prossima tappa: ':'Prima tappa: ')+s.name+'!',null)
 }
 function arrive229(){
- const s=stops229[tour229.i];Object.assign(tour229,{phase:'talk',t:0});
+ const s=stops229[tour229.i];Object.assign(tour229,{phase:'talk',t:0,pz:place229(tour229.i),turn:0});
  // Josi si gira verso il luogo e resta ferma; la camera dietro di lei non gira più.
  centerCamera();lens.zoom=1.12;
  motion.face226=wrapAngle(Math.atan2((s.lon-lon)*111320*Math.cos(lat*Math.PI/180),(s.lat-lat)*111320));
@@ -11438,8 +11460,77 @@ document.addEventListener('visibilitychange',()=>{
  if(document.hidden){const t=tour229.talk;hush229();tour229.talk=t;tour229.hidden=true}
  else if(tour229.hidden){tour229.hidden=false;const t=tour229.talk;if(t)read229(t.text,t.done)}
 });
+// Sottofondo del tour: da ferma e in quota il vento e il mare del gioco tacciono, quindi qui ci sono brezza, mare e gabbiani.
+const amb229={ctx:null,next:0,gull:0,wake:0};
+function letto229(now){
+ const a=amb229;
+ if(tour229.on&&ac&&primed157&&ac.state!=='running'&&ac.state!=='closed'&&!pause300.on&&!document.hidden&&$('audioOn').checked&&now>a.wake){
+  // Alcuni telefoni mettono in pausa i suoni quando parte la voce: si prova a riaccenderli.
+  a.wake=now+1500;try{ac.resume().catch(()=>{})}catch(e){}
+ }
+ if(!ready200())return;
+ if(a.ctx!==ac){a.ctx=null;a.bus=null}
+ if(!tour229.on){
+  if(a.bus){const {bus,src}=a;a.bus=null;a.ctx=null;bus.gain.setTargetAtTime(0,ac.currentTime,.6);setTimeout(()=>{try{src.stop();bus.disconnect()}catch(e){}},3500)}
+  return
+ }
+ if(now<a.next)return;a.next=now+250;
+ const t=ac.currentTime;
+ if(!a.bus){
+  const src=ac.createBufferSource(),bus=ac.createGain();src.buffer=mix200.noise;src.loop=true;bus.gain.value=0;bus.gain.setTargetAtTime(1,t,1.2);bus.connect(ambBus200());
+  const via=(hz)=>{const f=ac.createBiquadFilter(),g=ac.createGain();f.type='lowpass';f.frequency.value=hz;f.Q.value=.5;g.gain.value=0;src.connect(f);f.connect(g);g.connect(bus);return {f,g}};
+  Object.assign(a,{ctx:ac,bus,src,wind:via(380),sea:via(620),gull:now+4000});src.start()
+ }
+ const k=now*.001,soffio=.5+.3*Math.sin(k*.37)+.2*Math.sin(k*.91+1),onda=.5+.5*Math.sin(k*1.25+.6*Math.sin(k*.5));
+ a.wind.f.frequency.setTargetAtTime(300+360*soffio,t,.5);
+ a.wind.g.gain.setTargetAtTime($('wind122').checked?.05+.07*soffio:0,t,.5);
+ const costa=$('marine172').checked?1-.8*ramp(80,470,shore172):0;
+ a.sea.f.frequency.setTargetAtTime(420+650*onda,t,.35);
+ a.sea.g.gain.setTargetAtTime(costa*(.035+.10*onda),t,.35);
+ if(now>a.gull){
+  a.gull=now+9000+Math.random()*9000;
+  const list=$('gulls172').checked?gullLoad172().filter(Boolean):[];
+  if(list.length){const s=ac.createBufferSource(),g=ac.createGain();s.buffer=list[Math.floor(Math.random()*list.length)];s.playbackRate.value=.92+Math.random()*.14;g.gain.value=.10+.08*Math.random();s.connect(g);g.connect(a.bus);s.start();s.onended=()=>g.disconnect()}
+ }
+}
+// Il luogo della tappa in evidenza: cerchio dorato a terra, etichetta con il nome e freccia se esce dalla vista.
+const segno229=(()=>{
+ const box=document.createElement('div');box.id='mira229';box.hidden=true;box.setAttribute('aria-hidden','true');
+ box.innerHTML='<svg><path class="alone"/><path class="onda"/><path class="giro"/><line/><circle r="4"/></svg><span class="nome"></span><span class="freccia"><i>➤</i><b></b></span>';
+ canvas.before(box);
+ const q=x=>box.querySelector(x);
+ return {box,svg:q('svg'),alone:q('.alone'),onda:q('.onda'),giro:q('.giro'),line:q('line'),dot:q('circle'),nome:q('.nome'),freccia:q('.freccia'),punta:q('.freccia i'),dove:q('.freccia b'),i:-1,since:0}
+})();
+const calmo229=matchMedia('(prefers-reduced-motion:reduce)');
+function mira229(now){
+ const g=segno229,p=tour229.phase,on=tour229.on&&(p==='talk'||p==='wait'||p==='stay')&&!load9.waiting;
+ if(!on){if(!g.box.hidden){g.box.hidden=true;g.i=-1;document.body.classList.remove('mira229')}return}
+ const s=stops229[tour229.i];
+ if(g.i!==tour229.i){g.i=tour229.i;g.since=now;g.nome.textContent=g.dove.textContent=s.name;g.box.hidden=false;document.body.classList.add('mira229')}
+ const W=innerWidth,H=innerHeight,cs=Math.cos(s.lat*Math.PI/180),z=(tour229.pz??0)+3,scena=viewer.scene;
+ const pt=(e,n,u=0)=>scena.cartesianToCanvasCoordinates(C.Cartesian3.fromDegrees(s.lon+e/(111320*cs),s.lat+n/111320,z+u));
+ // davanti alla camera?
+ const cam=viewer.camera,v=C.Cartesian3.subtract(C.Cartesian3.fromDegrees(s.lon,s.lat,z),cam.positionWC,new C.Cartesian3()),davanti=C.Cartesian3.dot(v,cam.directionWC)>1,lato=C.Cartesian3.dot(v,cam.rightWC),su=C.Cartesian3.dot(v,cam.upWC);
+ const c=davanti?pt(0,0):null,vista=!!c&&c.x>10&&c.x<W-10&&c.y>50&&c.y<H-10;
+ g.svg.style.display=g.nome.style.display=vista?'':'none';g.freccia.style.display=vista?'none':'';
+ if(!vista){
+  const a=Math.atan2(-su,davanti?lato:(lato<0?-1:1)*Math.max(Math.abs(lato),Math.abs(su)*2)),m=54,k=Math.min((W/2-m)/Math.max(1e-3,Math.abs(Math.cos(a))),(H*.27)/Math.max(1e-3,Math.abs(Math.sin(a))));
+  g.freccia.style.left=W/2+Math.cos(a)*k+'px';g.freccia.style.top=H*.42+Math.sin(a)*k+'px';g.punta.style.transform='rotate('+a+'rad)';return
+ }
+ const anello=r=>{let d='';for(let k=0;k<=48;k++){const a=k/48*2*Math.PI,q=pt(Math.sin(a)*r,Math.cos(a)*r);if(!q)return '';d+=(k?'L':'M')+q.x.toFixed(1)+' '+q.y.toFixed(1)}return d+'Z'};
+ const nasce=calmo229.matches?1:Math.min(1,(now-g.since)/900),e=1-(1-nasce)**3,u=calmo229.matches?0:(now%2200)/2200;
+ const base=anello(s.r*(1.7-.7*e));g.giro.setAttribute('d',base);g.alone.setAttribute('d',base);
+ g.onda.setAttribute('d',anello(s.r*(1+.38*u)));g.onda.style.opacity=nasce<1?0:.75*(1-u);
+ g.box.style.opacity=e;
+ const alto=Math.max(76,($('hud')?.getBoundingClientRect().bottom||0)+22),cima=pt(0,0,28+s.r*.45)||c;
+ let y=Math.max(alto,Math.min(cima.y,c.y-46));const half=g.nome.offsetWidth/2+8,x=Math.min(W-half,Math.max(half,c.x));
+ g.nome.style.left=x+'px';g.nome.style.top=y+'px';
+ const L=g.line;L.setAttribute('x1',x);L.setAttribute('y1',Math.min(y,c.y));L.setAttribute('x2',c.x);L.setAttribute('y2',c.y);
+ g.dot.setAttribute('cx',c.x);g.dot.setAttribute('cy',c.y)
+}
 // Chiamata a ogni fotogramma dal ciclo di volo.
 function tour229step(now,dt){
+ mira229(now);letto229(now);
  if(!tour229.on)return;
  if(job150||rings220){exit229();return}
  const p=tour229.phase;tour229.t+=dt;
@@ -11452,14 +11543,14 @@ function tour229step(now,dt){
    const gd=Math.hypot((target.lat-lat)*111320,(target.lon-lon)*111320*Math.cos(lat*Math.PI/180));
    // Quota: da quella di partenza a 200 m dal suolo, raggiunta all'80% del tragitto. Il suolo si rimisura da vicino.
    if(!tour229.d0)tour229.d0=Math.max(gd,1);
-   if(gd<2500&&now>tour229.probe){tour229.probe=now+1000;try{const z=sample130(target.lon,target.lat);if(Number.isFinite(z))tour229.goalH=z+200}catch(err){}}
+   if(gd<2500&&now>tour229.probe){tour229.probe=now+1000;try{const z=sample130(target.lon,target.lat);tour229.pz=place229(tour229.i);if(Number.isFinite(z))tour229.goalH=tour229.alto(z)}catch(err){}}
    const k=Math.min(1,Math.max(0,(1-gd/tour229.d0)/.8)),ease=k*k*(3-2*k);
    target.holdH=tour229.h0+(tour229.goalH-tour229.h0)*ease;
    // Già sul punto di sosta (in pianta) da un secondo e mezzo: è arrivata, anche se sta ancora aggiustando la quota.
    if(gd<15){tour229.still+=dt;if(tour229.still>1.5){tour229.still=0;stopNav();arrive229();return}}else tour229.still=0
   }
   if(!target||!target.tour229){
-   if(d<340){arrive229();return}
+   if(d<back229(s)+80){arrive229();return}
    // Il volo automatico è stato interrotto (per esempio dal tasto «Annulla volo»): si aspetta il giocatore.
    tour229.phase='pause';show229('Tappa '+(tour229.i+1)+' di '+stops229.length+' · volo interrotto',s.name);controls229();return
   }
@@ -11468,11 +11559,14 @@ function tour229step(now,dt){
   // Camera ferma dietro Josi. Solo l'inclinazione si regola, piano, finché il luogo si vede appena oltre Josi,
   // tra il riquadro dei testi e la testa di Josi; poi resta immobile.
   if(!lens.pointer&&!lens.free){
-   const s=stops229[tour229.i],xy=viewer.scene.cartesianToCanvasCoordinates(C.Cartesian3.fromDegrees(s.lon,s.lat,ground229[tour229.i]));
+   const s=stops229[tour229.i];
+   if(motion.face226===undefined&&motion.speed<2&&now>(tour229.turn||0)){tour229.turn=now+1500;const b=Math.atan2((s.lon-lon)*111320*Math.cos(lat*Math.PI/180),(s.lat-lat)*111320);if(Math.abs(wrapAngle(b-motion.heading))>.06)motion.face226=wrapAngle(b)}
+   if(now>(tour229.look||0)){tour229.look=now+3000;tour229.pz=place229(tour229.i)}
+   const xy=viewer.scene.cartesianToCanvasCoordinates(C.Cartesian3.fromDegrees(s.lon,s.lat,tour229.pz??ground229[tour229.i]));
    if(xy){
     const top=Math.max(90,$('hud')?.getBoundingClientRect().bottom||0)+20,head=pilot?.headScreen151?.()[1]??innerHeight*.43;
     const aim=Math.max(top,Math.min(head-30,top+(head-top)*.55)),err=(xy.y-aim)/innerHeight;
-    if(Math.abs(err)>.012)lens.pitch=bound(lens.pitch+Math.max(-.6,Math.min(.6,err*2.4))*dt,-.29,.89)
+    if(Math.abs(err)>.012)lens.pitch=bound(lens.pitch+Math.max(-.6,Math.min(.6,err*2.4))*dt,-.36,.89)
    }
   }
  }
