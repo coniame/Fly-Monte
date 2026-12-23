@@ -11496,6 +11496,8 @@ function exit229(){
  hush229();release200();gullLeave229();
  if(target&&target.tour229)stopNav('Volo manuale');
  Object.assign(tour229,{on:false,phase:'',goal:null,talk:null});
+ // Subito, senza aspettare il prossimo fotogramma: in una missione il ciclo del tour non gira più.
+ mira229(performance.now());letto229(performance.now());
  centerCamera();$('tour229').hidden=true;document.body.classList.remove('tour229');sveglia229()
 }
 document.addEventListener('visibilitychange',()=>{
