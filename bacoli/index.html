@@ -11327,8 +11327,49 @@ function mark229(parts,i,c){
 // e dopo una fermata la lettura successiva aspetta un attimo.
 function hush229(){voice229.run++;clearTimeout(voice229.timer);if(synth229&&(synth229.speaking||synth229.pending)){try{synth229.cancel()}catch{}voice229.cut=performance.now()}$('tour229').classList.remove('talk229')}
 // Legge un testo con la voce di Annarella; senza voce (o con la voce spenta) avanza da solo con i sottotitoli.
+// iPhone: quando parla la voce di sistema i suoni del gioco vengono fermati o abbassati, e possono restare muti anche
+// se risultano accesi. Finita la voce si spegne e si riaccende l'audio; se non basta, si ricrea al primo tocco.
+const audio229={id:0,usata:false,rifare:false,muto:false,nato:-1e4,log:[]};
+const nota229=x=>{audio229.log.push(x);if(audio229.log.length>40)audio229.log.shift()};
+function sessione229(){try{if(navigator.audioSession){navigator.audioSession.type='auto';navigator.audioSession.type='playback'}}catch(e){}}
+function sveglia229(){
+ const a=audio229,id=++a.id;if(!a.usata)return;
+ if(!ios157&&ac&&ac.state==='running'){a.usata=false;return}
+ let giri=0;const fermo=()=>id!==a.id||!ac||ac.state==='closed'||document.hidden||pause300.on||!$('audioOn').checked;
+ const prova=()=>{
+  if(fermo())return;
+  if(synth229&&synth229.speaking){setTimeout(prova,300);return}
+  const ctx=ac;giri++;amb229.wake=performance.now()+2500;nota229('giro '+giri+' '+ctx.state);
+  Promise.race([ctx.state==='running'?ctx.suspend().catch(()=>{}):Promise.resolve(),new Promise(r=>setTimeout(r,500))]).then(()=>setTimeout(()=>{
+   if(fermo()||ac!==ctx)return;
+   sessione229();try{ctx.resume().catch(()=>{})}catch(e){}
+   setTimeout(()=>{
+    if(fermo()||ac!==ctx)return;const t0=ctx.currentTime;
+    setTimeout(()=>{
+     if(fermo()||ac!==ctx)return;
+     if(ctx.state==='running'&&ctx.currentTime>t0+.1){a.usata=a.muto=false;failed157=false;status157();nota229('ok');return}
+     if(giri<3){setTimeout(prova,700);return}
+     a.muto=true;failed157=true;status157();nota229('muto')
+    },350)
+   },450)
+  },220))
+ };
+ setTimeout(prova,650)
+}
+// Audio nuovo: si può creare solo dentro un tocco.
+function rinasci229(){
+ const a=audio229;a.id++;a.nato=performance.now();a.rifare=a.muto=false;if(!ac||pause300.on||!$('audioOn').checked)return;
+ try{
+  stop153(job150,true);ac.onstatechange=null;try{ac.close().catch(()=>{})}catch(e){}
+  ac=null;master=null;wind12=null;primed157=false;failed157=false;sessione229();startAudio(true);nota229('nuovo');
+  decode228('volo');
+  // controllo: se la voce appena fermata lo ha interrotto di nuovo, si riaccende
+  a.usata=true;const ctx=ac;setTimeout(()=>{if(ac===ctx&&ctx){if(ctx.state==='running'&&ctx.currentTime>.3){a.usata=a.muto=false;nota229('nuovo ok')}else sveglia229()}},1300)
+ }catch(e){console.warn('Audio tour',e)}
+}
+for(const type of ['pointerup','touchend'])window.addEventListener(type,e=>{if((audio229.muto||ios157&&audio229.rifare&&tour229.phase==='fly')&&performance.now()-audio229.nato>1200&&e.isTrusted&&!e.target?.closest?.('#btn229')&&e.target!==enable157&&e.target!==test157&&!(synth229&&synth229.speaking))rinasci229()},{capture:true,passive:true});
 function read229(text,done){
- hush229();const run=voice229.run,parts=paint229(text),ui=$('tour229');
+ audio229.id++;hush229();const run=voice229.run,parts=paint229(text),ui=$('tour229');
  tour229.talk={text,done};
  if(tour229.on)duck200(.62);
  const finish=()=>{if(run!==voice229.run)return;ui.classList.remove('talk229');mark229(parts,parts.length-1,null);for(const w of $('txt229').querySelectorAll('.w.on'))w.classList.remove('on');tour229.talk=null;done&&done()};
@@ -11363,7 +11404,7 @@ function read229(text,done){
   const off=from[a],said=say229(parts.slice(a,b).map(p=>p.s).join('')),u=new SpeechSynthesisUtterance(said.t);
   u.lang='it-IT';if(voice229.v)u.voice=voice229.v;u.pitch=voice229.pitch;u.rate=voice229.rate;
   u.volume=Math.min(1,Math.max(.2,Number($('audioVol').value)/100*1.4||1));
-  u.onstart=()=>{if(run!==voice229.run)return;started=true;voice229.miss=0;ui.classList.add('talk229');mark229(parts,a,0)};
+  u.onstart=()=>{if(run!==voice229.run)return;started=true;audio229.usata=audio229.rifare=true;voice229.miss=0;ui.classList.add('talk229');mark229(parts,a,0)};
   u.onboundary=e=>{if(run===voice229.run&&(!e.name||e.name==='word')){const c=off+said.back(e.charIndex),i=where(c);mark229(parts,i,c-from[i])}};
   u.onend=u.onerror=()=>{
    if(run!==voice229.run)return;
@@ -11380,7 +11421,7 @@ function read229(text,done){
 }
 function buttons229(list){
  const box=$('btn229');box.replaceChildren();
- for(const [label,fn,cls,tip] of list){const b=document.createElement('button');b.type='button';b.textContent=label;if(cls)b.className=cls;if(tip){b.title=tip;b.setAttribute('aria-label',tip)}b.onclick=e=>{e.stopPropagation();fn()};box.append(b)}
+ for(const [label,fn,cls,tip] of list){const b=document.createElement('button');b.type='button';b.textContent=label;if(cls)b.className=cls;if(tip){b.title=tip;b.setAttribute('aria-label',tip)}b.onclick=e=>{e.stopPropagation();fn();if(ios157&&audio229.rifare&&!tour229.talk&&e.isTrusted&&performance.now()-audio229.nato>1200)rinasci229()};box.append(b)}
 }
 function dots229(){
  const box=$('dots229');box.replaceChildren();
@@ -11426,7 +11467,9 @@ function go229(i){
  Object.assign(tour229,{alto,h0:h,goalH:alto(gz),d0:0,probe:0,still:0});
  stopNav();tour229.goal=target={lat:p.lat,lon:p.lon,label:s.name,holdH:h,tour229:true};
  show229('Tappa '+(i+1)+' di '+stops229.length+' · in volo',s.name);controls229();$('bar229').style.width='0%';
- read229((i?'Prossima tappa: ':'Prima tappa: ')+s.name+'!',null)
+ // In volo solo il testo: su iPhone la voce di sistema ferma mantello e ambiente proprio mentre Josi riparte.
+ tour229.talk=null;paint229((i?'Prossima tappa: ':'Prima tappa: ')+s.name+'!').forEach(p=>p.sp.classList.add('on'));release200();
+ sveglia229()
 }
 function arrive229(){
  const s=stops229[tour229.i];Object.assign(tour229,{phase:'talk',t:0,pz:place229(tour229.i),turn:0});
@@ -11437,7 +11480,7 @@ function arrive229(){
  const facts=[...s.facts];
  const more=()=>{
   if(!tour229.on||tour229.phase!=='talk')return;
-  if(!facts.length){if(tour229.on){release200();tour229.phase='wait';tour229.wait=8;controls229()}return}
+  if(!facts.length){if(tour229.on){release200();tour229.phase='wait';tour229.wait=8;controls229();sveglia229()}return}
   $('lab229').textContent='💡 Lo sapevi?';read229(facts.shift(),more)
  };
  read229(s.story,more)
@@ -11446,14 +11489,14 @@ function next229(){go229(tour229.i+1)}
 function end229(){
  Object.assign(tour229,{phase:'end',t:0});stopNav();
  show229('Tour completato · '+stops229.length+' tappe su '+stops229.length,'🎉 Grazie per il volo!');controls229();
- read229(outro229,()=>{release200();controls229();gullLeave229()})
+ read229(outro229,()=>{release200();controls229();gullLeave229();sveglia229()})
 }
 function exit229(){
  if(!tour229.on&&$('tour229').hidden)return;
  hush229();release200();gullLeave229();
  if(target&&target.tour229)stopNav('Volo manuale');
  Object.assign(tour229,{on:false,phase:'',goal:null,talk:null});
- centerCamera();$('tour229').hidden=true;document.body.classList.remove('tour229')
+ centerCamera();$('tour229').hidden=true;document.body.classList.remove('tour229');sveglia229()
 }
 document.addEventListener('visibilitychange',()=>{
  if(!tour229.on)return;
@@ -11464,7 +11507,7 @@ document.addEventListener('visibilitychange',()=>{
 const amb229={ctx:null,next:0,gull:0,wake:0};
 function letto229(now){
  const a=amb229;
- if(tour229.on&&ac&&primed157&&ac.state!=='running'&&ac.state!=='closed'&&!pause300.on&&!document.hidden&&$('audioOn').checked&&now>a.wake){
+ if(tour229.on&&ac&&primed157&&ac.state!=='running'&&ac.state!=='closed'&&!pause300.on&&!document.hidden&&$('audioOn').checked&&now>a.wake&&!(synth229&&synth229.speaking)){
   // Alcuni telefoni mettono in pausa i suoni quando parte la voce: si prova a riaccenderli.
   a.wake=now+1500;try{ac.resume().catch(()=>{})}catch(e){}
  }
